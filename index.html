@@ -1,0 +1,1411 @@
+import React, { useState } from 'react';
+import { 
+  Menu, X, Home, BookOpen, Users, Calendar, 
+  MapPin, Clock, ArrowRight, BookMarked, 
+  Phone, Sparkles, User, MessageCircle, CheckCircle2, Heart, Star, Send, ShieldCheck
+} from 'lucide-react';
+
+export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('home');
+
+  // Interactive states
+  const [hoveredCard, setHoveredCard] = useState(null);
+
+  // Modals
+  const [studyModalOpen, setStudyModalOpen] = useState(false);
+  const [selectedStudy, setSelectedStudy] = useState(null);
+
+  const [eventModalOpen, setEventModalOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
+  // Registration Modal State
+  const [registerModalOpen, setRegisterModalOpen] = useState(false);
+  const [registerTarget, setRegisterTarget] = useState(null);
+  const [regName, setRegName] = useState('');
+  const [regPhone, setRegPhone] = useState('');
+
+  // Shoe Box & Ratings Mutable State
+  const [pastStudies, setPastStudies] = useState([
+    {
+      id: 'masks-we-wear',
+      title: 'The Masks We Wear',
+      subheading: 'Mental Health Awareness & Faith',
+      topic: 'Mental Health Awareness',
+      ledBy: 'Thokozile Kadango',
+      specialGuests: ['Thokozile Kadango'],
+      date: 'June 27, 2026',
+      time: '12:30 - 4:00 PM',
+      location: 'Lilongwe Central SDA Church Campsite',
+      verses: 'Psalm 34:18, 2 Corinthians 12:9',
+      iceBreaker: 'Share a moment when you felt you had to pretend everything was okay when wasn\'t.',
+      keyPoints: [
+        'Acknowledging our mental health struggles is not a sign of weak faith.',
+        'God\'s grace is sufficient in our weakness (2 Cor 12:9).',
+        'Creating a safe, judgment-free space for vulnerability within the church community.'
+      ],
+      googlePhotosLink: 'https://photos.app.goo.gl/gHizahap4WZ4oxQJ9',
+      photos: [
+        'image.png',
+        '20260627_152508.jpg',
+        '20260627_152458.jpg',
+        '20260627_152431.jpg',
+        '20260627_152426.jpg',
+        '20260627_152412.jpg',
+        '20260627_152407.jpg',
+        '20260627_152341.jpg',
+        '20260627_152330.jpg',
+        '20260627_152315.jpg',
+        '20260627_152313.jpg'
+      ],
+      isPopular: true,
+      rating: 4.9,
+      ratingsCount: 28,
+      shoeBox: [
+        { id: 1, text: 'How do I support a friend who is isolating due to anxiety?', time: '2 days ago' }
+      ]
+    },
+    {
+      id: 'sex-and-romance',
+      title: 'Sex and Romance',
+      subheading: 'Biblical Guidelines & Cultivating Joy',
+      topic: 'Relationships & Purity',
+      ledBy: 'Maclean Banda',
+      specialGuests: ['Special Guests'],
+      date: 'June 6, 2026',
+      time: '2:30 PM',
+      location: 'Lilongwe Central SDA Church Campsite',
+      verses: 'Song of Songs 8:6, 1 Corinthians 6:18-20',
+      iceBreaker: 'What is one healthy boundary you believe is essential in modern dating?',
+      keyPoints: [
+        'Understanding God’s original design and purpose for romance.',
+        'Cultivating joy, patience, and commitment before marriage.',
+        'Practical biblical guidelines for maintaining purity and mutual respect.'
+      ],
+      googlePhotosLink: 'https://photos.app.goo.gl/gHizahap4WZ4oxQJ9',
+      photos: [
+        'IMG-20260505-WA0018.jpg',
+        'IMG-20260606-WA0066.jpg',
+        '20260606_130649.jpg',
+        'IMG-20260606-WA0064.jpg',
+        'IMG-20260606-WA0151.jpg',
+        '20260606_162454.jpg',
+        'IMG-20260606-WA0192.jpg',
+        'IMG-20260606-WA0144.jpg',
+        'IMG-20260606-WA0115.jpg',
+        'IMG-20260606-WA0132.jpg'
+      ],
+      isPopular: true,
+      rating: 4.8,
+      ratingsCount: 35,
+      shoeBox: []
+    },
+    {
+      id: 'humble-beginnings',
+      title: 'Standing Firm Without Isolation',
+      subheading: 'Humble Beginnings & Cultural Discernment',
+      topic: 'Faith VS Culture',
+      ledBy: 'Maclean Banda',
+      specialGuests: ['Ministry Leadership'],
+      date: 'May 30, 2026',
+      time: 'Afternoon Session',
+      location: 'Lilongwe Central SDA Church Hall',
+      verses: 'Daniel 1:8, Romans 12:2',
+      tag: 'Our First Bible Study',
+      iceBreaker: 'How do you navigate cultural expectations without compromising your Christian values?',
+      keyPoints: [
+        'Standing firm in biblical truth amidst cultural pressures.',
+        'Engaging the world with love and conviction without isolating ourselves.',
+        'Learning from the early foundational steps of our youth fellowship.'
+      ],
+      googlePhotosLink: 'https://photos.app.goo.gl/Nj4cX1Vfdc7iYj4BA',
+      photos: [
+        '20260530_154444.jpg',
+        'IMG-20260531-WA0011.jpg'
+      ],
+      isPopular: false,
+      rating: 5.0,
+      ratingsCount: 19,
+      shoeBox: []
+    },
+    {
+      id: 'drugs-substance-abuse',
+      title: 'Drugs & Substance Abuse',
+      subheading: 'Mind, Body, and Spirit Wellness',
+      topic: 'Health & Wholeness',
+      ledBy: 'Dr. H. Sigauke, Nyasha Sigauke & Nyokase Madise',
+      specialGuests: ['Dr. H. Sigauke', 'Nyasha Sigauke', 'Nyokase Madise'],
+      date: 'July 11, 2026',
+      time: '14:00 PM - 16:00 PM',
+      location: 'Lilongwe Central SDA Church Camp Site',
+      verses: '1 Corinthians 3:16-17, Proverbs 20:1',
+      iceBreaker: 'What are some practical ways youth can support friends dealing with peer pressure?',
+      keyPoints: [
+        'Understanding the physiological and spiritual impact of substance abuse.',
+        'Medical insights on mental clarity, addiction, and recovery.',
+        'Building a supportive, Christ-centered community for healing.'
+      ],
+      googlePhotosLink: '',
+      photos: [],
+      isPopular: false,
+      rating: 4.7,
+      ratingsCount: 15,
+      shoeBox: []
+    }
+  ]);
+
+  const [upcomingStudies, setUpcomingStudies] = useState([
+    {
+      id: 'courtship',
+      title: 'Courtship',
+      subheading: 'Intentional Relationships & Godly Foundations',
+      topic: 'Upcoming Bible Study',
+      ledBy: 'Special Guest',
+      specialGuests: ['Special Guest Speaker'],
+      date: 'July 25, 2026',
+      time: '2:00 PM',
+      location: 'Lilongwe Central SDA Church Campsite',
+      verses: 'Proverbs 4:23, Amos 3:3',
+      iceBreaker: 'What does intentional relationship-building mean in today\'s generation?',
+      keyPoints: [
+        'The difference between modern dating and biblical courtship.',
+        'Establishing spiritual compatibility and shared values before commitment.',
+        'Involving mentors and community in your relationship journey.'
+      ],
+      googlePhotosLink: '',
+      photos: [],
+      isPopular: true,
+      rating: 5.0,
+      ratingsCount: 12,
+      shoeBox: []
+    }
+  ]);
+
+  const [pastEvents, setPastEvents] = useState([
+    {
+      id: 'vespers',
+      title: 'Friday Vespers',
+      category: 'Opening Sabbath Worship',
+      date: 'June 5, 2026',
+      time: '5:30 PM - 7:00 PM',
+      location: 'Lilongwe Central Seventh-Day Adventist Church',
+      description: 'Opening Sabbath worship hosted by LCC Youth with special music by Patriarchs.',
+      googlePhotosLink: 'https://photos.google.com/album/AF1QipNsjXbYDfl9chgJ7PxdA5m1uvZZgae8F4bFrJkv',
+      photos: ['IMG-20260603-WA0038.jpg'],
+      isPopular: true,
+      rating: 4.9,
+      ratingsCount: 31,
+      shoeBox: []
+    },
+    {
+      id: 'youth-hike',
+      title: 'Youth Hike',
+      category: 'Outdoor Fellowship',
+      date: 'May 2026',
+      time: 'All Day',
+      location: 'Bunda Mountain',
+      description: 'An invigorating outdoor hike scaling Bunda Mountain, combining nature exploration with prayer and fellowship.',
+      googlePhotosLink: 'https://photos.app.goo.gl/7tNa9aDm5qhRbyFc7',
+      photos: [],
+      isPopular: true,
+      rating: 4.8,
+      ratingsCount: 22,
+      shoeBox: []
+    },
+    {
+      id: 'youth-picnic',
+      title: 'Youth Picnic',
+      category: 'Community Gathering',
+      date: 'May 2026',
+      time: 'Afternoon',
+      location: 'Lilongwe Botanical Garden',
+      description: 'A relaxing afternoon of food, games, and fellowship surrounded by the beauty of nature at the Lilongwe Botanical Garden.',
+      googlePhotosLink: 'https://photos.app.goo.gl/HRw1SLxeXyc6V6AUA',
+      photos: [],
+      isPopular: false,
+      rating: 4.7,
+      ratingsCount: 18,
+      shoeBox: []
+    }
+  ]);
+
+  // Shoe Box Input State per modal
+  const [shoeBoxInput, setShoeBoxInput] = useState('');
+
+  // Handle adding anonymous question to shoe box
+  const handleAddShoeBox = (type, id) => {
+    if (!shoeBoxInput.trim()) return;
+    const newItem = { id: Date.now(), text: shoeBoxInput.trim(), time: 'Just now' };
+
+    if (type === 'pastStudy') {
+      setPastStudies(prev => prev.map(s => s.id === id ? { ...s, shoeBox: [newItem, ...s.shoeBox] } : s));
+      if (selectedStudy && selectedStudy.id === id) {
+        setSelectedStudy(prev => ({ ...prev, shoeBox: [newItem, ...prev.shoeBox] }));
+      }
+    } else if (type === 'upcomingStudy') {
+      setUpcomingStudies(prev => prev.map(s => s.id === id ? { ...s, shoeBox: [newItem, ...s.shoeBox] } : s));
+      if (selectedStudy && selectedStudy.id === id) {
+        setSelectedStudy(prev => ({ ...prev, shoeBox: [newItem, ...prev.shoeBox] }));
+      }
+    } else if (type === 'event') {
+      setPastEvents(prev => prev.map(e => e.id === id ? { ...e, shoeBox: [newItem, ...e.shoeBox] } : e));
+      if (selectedEvent && selectedEvent.id === id) {
+        setSelectedEvent(prev => ({ ...prev, shoeBox: [newItem, ...prev.shoeBox] }));
+      }
+    }
+    setShoeBoxInput('');
+  };
+
+  // Handle rating
+  const handleRate = (type, id, stars) => {
+    if (type === 'pastStudy') {
+      setPastStudies(prev => prev.map(s => s.id === id ? { ...s, rating: ((s.rating * s.ratingsCount + stars) / (s.ratingsCount + 1)).toFixed(1), ratingsCount: s.ratingsCount + 1 } : s));
+      if (selectedStudy && selectedStudy.id === id) {
+        setSelectedStudy(prev => ({ ...prev, rating: ((prev.rating * prev.ratingsCount + stars) / (prev.ratingsCount + 1)).toFixed(1), ratingsCount: prev.ratingsCount + 1 }));
+      }
+    } else if (type === 'upcomingStudy') {
+      setUpcomingStudies(prev => prev.map(s => s.id === id ? { ...s, rating: ((s.rating * s.ratingsCount + stars) / (s.ratingsCount + 1)).toFixed(1), ratingsCount: s.ratingsCount + 1 } : s));
+      if (selectedStudy && selectedStudy.id === id) {
+        setSelectedStudy(prev => ({ ...prev, rating: ((prev.rating * prev.ratingsCount + stars) / (prev.ratingsCount + 1)).toFixed(1), ratingsCount: prev.ratingsCount + 1 }));
+      }
+    } else if (type === 'event') {
+      setPastEvents(prev => prev.map(e => e.id === id ? { ...e, rating: ((e.rating * e.ratingsCount + stars) / (e.ratingsCount + 1)).toFixed(1), ratingsCount: e.ratingsCount + 1 } : e));
+      if (selectedEvent && selectedEvent.id === id) {
+        setSelectedEvent(prev => ({ ...prev, rating: ((prev.rating * prev.ratingsCount + stars) / (prev.ratingsCount + 1)).toFixed(1), ratingsCount: prev.ratingsCount + 1 }));
+      }
+    }
+  };
+
+  // WhatsApp Registration Handler
+  const handleWhatsAppRegister = (e) => {
+    e.preventDefault();
+    if (!regName.trim() || !regPhone.trim()) return;
+    const message = encodeURIComponent(`Hello Maclean, I would like to sign up for the upcoming session: "${registerTarget.title}". My Name: ${regName}, Phone: ${regPhone}`);
+    window.open(`https://wa.me/265998538892?text=${message}`, '_blank');
+    setRegisterModalOpen(false);
+    setRegName('');
+    setRegPhone('');
+  };
+
+  // Navigation items with About Us to the right of Our Beliefs
+  const navItems = [
+    { id: 'home', label: 'Home', icon: Home },
+    { id: 'studies', label: 'Bible Studies', icon: BookOpen },
+    { id: 'events', label: 'Events', icon: Calendar },
+    { id: 'beliefs', label: 'Our Beliefs', icon: Heart },
+    { id: 'about', label: 'About Us', icon: Users },
+    { id: 'join', label: 'Join Us', icon: MessageCircle },
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-amber-500/30">
+      
+      {/* Navigation Header */}
+      <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800 transition-all duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-20 items-center">
+            
+            <div 
+              className="flex items-center gap-3 cursor-pointer group"
+              onClick={() => setActiveTab('home')}
+            >
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                <BookOpen className="text-slate-900 w-6 h-6" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-black text-xl tracking-tight text-white leading-none">
+                  Young Adults
+                </span>
+                <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-1">
+                  Youth Ministry
+                </span>
+              </div>
+            </div>
+
+            {/* Desktop Nav */}
+            <div className="hidden md:flex items-center space-x-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveTab(item.id)}
+                    className={`px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2
+                      ${isActive 
+                        ? 'bg-slate-800 text-amber-400 shadow-inner' 
+                        : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                      }`}
+                  >
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-amber-400' : ''}`} />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-900/50"
+              >
+                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Nav Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-20 left-0 w-full bg-slate-900 border-b border-slate-800 shadow-2xl overflow-hidden animate-in slide-in-from-top-2">
+            <div className="px-4 py-6 space-y-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setIsMenuOpen(false);
+                    }}
+                    className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl text-left font-bold transition-all
+                      ${isActive 
+                        ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' 
+                        : 'text-slate-300 hover:bg-slate-800'
+                      }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Main Content Area */}
+      <main className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex flex-col">
+        
+        {/* HOME TAB */}
+        {activeTab === 'home' && (
+          <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            
+            {/* Hero Section with Official Cover Photo */}
+            <div className="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl min-h-[480px] flex flex-col items-center justify-center p-8 sm:p-16 text-center">
+              <div className="absolute inset-0 z-0">
+                <img 
+                  src="IMG-20260606-WA0202_2.jpg" 
+                  alt="Young Adults Fellowship" 
+                  className="w-full h-full object-cover object-center filter brightness-50 contrast-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+              </div>
+
+              <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+                <span className="inline-block py-1 px-3 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-500/30 text-amber-300 text-xs font-bold tracking-wider uppercase mb-2 shadow-lg">
+                  Welcome to our Community
+                </span>
+                <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight drop-shadow-md">
+                  Grow in Faith. <br/>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">
+                    Connect in Purpose.
+                  </span>
+                </h1>
+                <p className="text-slate-200 text-lg max-w-2xl mx-auto leading-relaxed drop-shadow">
+                  Join a vibrant community of young adults dedicated to studying the Word, sharing life together, and growing deeper in faith.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                  <button 
+                    onClick={() => setActiveTab('studies')}
+                    className="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2"
+                  >
+                    Explore Bible Studies <ArrowRight className="w-5 h-5" />
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab('join')}
+                    className="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold backdrop-blur-md rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg"
+                  >
+                    <MessageCircle className="w-5 h-5" /> Join WhatsApp Group
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Upcoming Bible Studies & Events Highlights */}
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-2xl font-black text-white">Upcoming Sessions & Events</h2>
+                  <p className="text-slate-400 text-xs sm:text-sm">Don't miss our next gathering</p>
+                </div>
+                <button 
+                  onClick={() => setActiveTab('studies')}
+                  className="text-amber-400 hover:text-amber-300 text-xs font-bold flex items-center gap-1"
+                >
+                  View All <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {upcomingStudies.map((study) => (
+                  <div 
+                    key={study.id}
+                    className="bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl space-y-4 group relative"
+                  >
+                    <div className="flex justify-between items-start">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-amber-500 text-slate-950">
+                          Upcoming Study
+                        </span>
+                        {study.isPopular && (
+                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            Most Popular
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs font-bold text-amber-400">{study.date}</span>
+                    </div>
+                    <div 
+                      onClick={() => {
+                        setSelectedStudy(study);
+                        setStudyModalOpen(true);
+                      }}
+                      className="cursor-pointer"
+                    >
+                      <h3 className="text-2xl font-black text-white group-hover:text-amber-300 transition-colors">{study.title}</h3>
+                      <p className="text-xs text-amber-200/80 mt-1 font-semibold">{study.subheading}</p>
+                    </div>
+                    <div className="flex flex-wrap gap-3 text-xs text-slate-300 pt-2 border-t border-slate-800 items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-amber-400" /> {study.time}</span>
+                        <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-amber-400" /> {study.location}</span>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setRegisterTarget(study);
+                          setRegisterModalOpen(true);
+                        }}
+                        className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl transition-all shadow"
+                      >
+                        Register / Sign Up
+                      </button>
+                    </div>
+                  </div>
+                ))}
+
+                {pastEvents.slice(0, 1).map((ev) => (
+                  <div 
+                    key={ev.id}
+                    onClick={() => {
+                      setSelectedEvent(ev);
+                      setEventModalOpen(true);
+                    }}
+                    className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 cursor-pointer hover:border-slate-700 transition-all shadow-xl space-y-4 group"
+                  >
+                    <div className="flex justify-between items-start">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                          Recent Event
+                        </span>
+                        {ev.isPopular && (
+                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            Most Popular
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs font-bold text-slate-400">{ev.date}</span>
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-black text-white group-hover:text-blue-400 transition-colors">{ev.title}</h3>
+                      <p className="text-xs text-slate-400 mt-1">{ev.category}</p>
+                    </div>
+                    <p className="text-xs text-slate-300 line-clamp-2">{ev.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Links Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { title: 'Bible Studies', icon: BookOpen, desc: 'Explore past and upcoming sessions with full photo galleries and Q&A shoe boxes.', color: 'text-amber-400', bg: 'bg-amber-400/10', tab: 'studies' },
+                { title: 'Ministry Events', icon: Calendar, desc: 'Vespers, hikes, picnics, and community gatherings.', color: 'text-blue-400', bg: 'bg-blue-400/10', tab: 'events' },
+                { title: 'Join WhatsApp', icon: MessageCircle, desc: 'Connect directly with our young adults group chat.', color: 'text-emerald-400', bg: 'bg-emerald-400/10', tab: 'join' },
+              ].map((card, idx) => (
+                <div 
+                  key={idx}
+                  onClick={() => setActiveTab(card.tab)}
+                  onMouseEnter={() => setHoveredCard(idx)}
+                  onMouseLeave={() => setHoveredCard(null)}
+                  className={`bg-slate-900 border border-slate-800 rounded-3xl p-6 transition-all duration-300 cursor-pointer
+                    ${hoveredCard === idx ? 'scale-105 border-slate-700 shadow-xl' : ''}
+                  `}
+                >
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${card.bg}`}>
+                    <card.icon className={`w-6 h-6 ${card.color}`} />
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2">{card.title}</h3>
+                  <p className="text-slate-400 text-sm">{card.desc}</p>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        )}
+
+        {/* BIBLE STUDIES TAB */}
+        {activeTab === 'studies' && (
+          <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="border-b border-slate-800 pb-4">
+              <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
+                <BookOpen className="w-7 h-7 text-amber-400" />
+                Bible Studies Archive & Upcoming
+              </h1>
+              <p className="text-slate-400 text-xs sm:text-sm mt-1">
+                Explore interactive youth bible study sessions, leave anonymous questions in our Shoe Box, and rate sessions.
+              </p>
+            </div>
+
+            {/* Upcoming Bible Studies Section */}
+            <div className="space-y-4">
+              <h2 className="text-lg font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                <Sparkles className="w-4 h-4" /> Upcoming Session
+              </h2>
+              <div className="grid grid-cols-1 gap-6">
+                {upcomingStudies.map((study) => (
+                  <div 
+                    key={study.id} 
+                    className="bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl"
+                  >
+                    <div className="flex flex-wrap justify-between items-center gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-black uppercase px-3 py-1 rounded-full bg-amber-500 text-slate-950">
+                          {study.topic}
+                        </span>
+                        {study.isPopular && (
+                          <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            Most Popular
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" /> {study.date} ({study.time})
+                      </span>
+                    </div>
+
+                    <div 
+                      onClick={() => {
+                        setSelectedStudy(study);
+                        setStudyModalOpen(true);
+                      }}
+                      className="cursor-pointer group"
+                    >
+                      <h3 className="text-2xl sm:text-3xl font-black text-white group-hover:text-amber-300 transition-colors">{study.title}</h3>
+                      <p className="text-sm font-semibold text-amber-200/90 mt-1">{study.subheading}</p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-800">
+                      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+                        <span className="flex items-center gap-1 bg-slate-800 px-3 py-1 rounded-lg">
+                          <User className="w-3.5 h-3.5 text-amber-400" /> Led by: {study.ledBy}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-amber-400" /> {study.location}
+                        </span>
+                        <span className="flex items-center gap-1 text-amber-400 font-bold">
+                          <Star className="w-3.5 h-3.5 fill-amber-400" /> {study.rating} ({study.ratingsCount})
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => {
+                            setSelectedStudy(study);
+                            setStudyModalOpen(true);
+                          }}
+                          className="text-xs font-bold text-amber-400 hover:underline flex items-center gap-1"
+                        >
+                          Details & Shoe Box <ArrowRight className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => {
+                            setRegisterTarget(study);
+                            setRegisterModalOpen(true);
+                          }}
+                          className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs shadow-lg transition-all"
+                        >
+                          Register / Sign Up
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Past Bible Studies Archive */}
+            <div className="space-y-4 pt-4">
+              <h2 className="text-lg font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <BookMarked className="w-4 h-4 text-amber-400" /> Past Bible Studies Archive ({pastStudies.length} Sessions)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {pastStudies.map((study) => (
+                  <div 
+                    key={study.id} 
+                    onClick={() => {
+                      setSelectedStudy(study);
+                      setStudyModalOpen(true);
+                    }}
+                    className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 hover:border-amber-500/50 hover:bg-slate-800/50 cursor-pointer transition-all group flex flex-col justify-between shadow-lg"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-start">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                            {study.topic}
+                          </span>
+                          {study.tag && (
+                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                              {study.tag}
+                            </span>
+                          )}
+                          {study.isPopular && (
+                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                              Most Popular
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-[10px] text-slate-400 font-bold">{study.date}</span>
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">{study.title}</h3>
+                        {study.subheading && <p className="text-xs text-amber-200/80 mt-1 font-medium">{study.subheading}</p>}
+                        <p className="text-xs text-slate-400 mt-2">Led by: {study.ledBy}</p>
+                      </div>
+                      <p className="text-sm text-slate-300 line-clamp-2">
+                        Key Verses: {study.verses}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                      <div className="flex items-center gap-3 text-xs text-slate-400">
+                        <span>{study.photos.length} Photos</span>
+                        <span className="flex items-center gap-1 text-amber-400 font-bold">
+                          <Star className="w-3.5 h-3.5 fill-amber-400" /> {study.rating} ({study.ratingsCount})
+                        </span>
+                      </div>
+                      <div className="flex items-center text-xs font-bold text-amber-400 group-hover:translate-x-1 transition-transform">
+                        View Study & Shoe Box <ArrowRight className="w-4 h-4 ml-1" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        )}
+
+        {/* EVENTS TAB */}
+        {activeTab === 'events' && (
+          <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="border-b border-slate-800 pb-4">
+              <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
+                <Calendar className="w-7 h-7 text-blue-400" />
+                Ministry Events & Gatherings
+              </h1>
+              <p className="text-slate-400 text-xs sm:text-sm mt-1">
+                Explore our past events, hikes, picnics, and worship vespers. Rate events and leave anonymous feedback in the shoe box.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {pastEvents.map((ev) => (
+                <div 
+                  key={ev.id}
+                  onClick={() => {
+                    setSelectedEvent(ev);
+                    setEventModalOpen(true);
+                  }}
+                  className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-slate-700 cursor-pointer transition-all duration-300 group flex flex-col justify-between shadow-xl"
+                >
+                  <div>
+                    {ev.photos.length > 0 ? (
+                      <div className="h-48 w-full bg-slate-950 relative overflow-hidden">
+                        <img 
+                          src={ev.photos[0]} 
+                          alt={ev.title} 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80" />
+                      </div>
+                    ) : (
+                      <div className="h-48 w-full bg-gradient-to-br from-blue-500/10 to-slate-900 flex items-center justify-center">
+                        <Calendar className="w-12 h-12 text-slate-700 group-hover:scale-110 transition-transform duration-500" />
+                      </div>
+                    )}
+                    
+                    <div className="p-6 space-y-3">
+                      <div className="flex justify-between items-start flex-wrap gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30">
+                            {ev.category}
+                          </span>
+                          {ev.isPopular && (
+                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                              Most Popular
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs text-slate-400 font-semibold">{ev.date}</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">{ev.title}</h3>
+                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">{ev.description}</p>
+                      <div className="flex items-center justify-between text-xs text-slate-400 pt-2">
+                        <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-amber-400" /> {ev.location}</span>
+                        <span className="flex items-center gap-1 text-amber-400 font-bold">
+                          <Star className="w-3.5 h-3.5 fill-amber-400" /> {ev.rating} ({ev.ratingsCount})
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 pt-0 flex items-center justify-between text-xs font-bold text-blue-400">
+                    <span>{ev.googlePhotosLink ? 'Album & Shoe Box' : 'View Memories'}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* OUR BELIEFS TAB */}
+        {activeTab === 'beliefs' && (
+          <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="border-b border-slate-800 pb-4">
+              <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
+                <Heart className="w-7 h-7 text-emerald-400" />
+                Our Beliefs & Values
+              </h1>
+              <p className="text-slate-400 text-xs sm:text-sm mt-1">
+                The foundational principles and doctrines that guide our Seventh-day Adventist young adult ministry.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { title: 'The Holy Scriptures', desc: 'We accept the Bible as the inspired word of God, the infallible revelation of His will, and the standard of character.', icon: BookMarked },
+                { title: 'Grace & Salvation', desc: 'Salvation is a free gift of God through Christ, received by faith, transforming our lives for His service.', icon: Sparkles },
+                { title: 'Christian Fellowship', desc: 'We believe in fostering a warm, inclusive, and supportive community where young adults grow together in love.', icon: Users },
+              ].map((belief, idx) => (
+                <div key={idx} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg hover:border-slate-700 transition-all">
+                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <belief.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white">{belief.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{belief.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ABOUT US TAB */}
+        {activeTab === 'about' && (
+          <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 p-8 sm:p-12 shadow-2xl text-center flex flex-col items-center justify-center min-h-[300px]">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-slate-900 to-slate-900 z-0" />
+              <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+                <span className="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-wider uppercase mb-2">
+                  Who We Are
+                </span>
+                <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                  About <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Young Adults</span>
+                </h1>
+                <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+                  We are a passionate group of young people committed to fostering spiritual growth, mental well-being, and a strong sense of community within our local church.
+                </p>
+              </div>
+            </div>
+
+            {/* Meet Our Leaders Section */}
+            <div className="space-y-8">
+              <div className="text-center space-y-2">
+                <h2 className="text-3xl font-black text-white">Meet Our Leaders</h2>
+                <p className="text-slate-400 text-sm max-w-xl mx-auto">
+                  The dedicated individuals who help guide, organize, and inspire our youth ministry.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  {
+                    name: "Maclean Banda",
+                    role: "Chair",
+                    phone: "+265 998 538 892",
+                    tel: "265998538892",
+                    bio: "Maclean started the youth bible studies initiative, creating a dedicated space for young adults to engage deeply with scripture and real-world issues.",
+                    color: "from-blue-500/20 to-slate-900"
+                  },
+                  {
+                    name: "Emma Nayeja",
+                    role: "Senior Youth Leader",
+                    phone: null,
+                    bio: "Emma brings vibrant energy and thoughtful leadership to our sessions, ensuring every voice is heard and valued in our community discussions.",
+                    color: "from-amber-500/20 to-slate-900"
+                  },
+                  {
+                    name: "Tiya Numero",
+                    role: "Senior Youth Leader",
+                    phone: null,
+                    bio: "With a passion for mentorship, Tiya helps guide our youth programs and fosters a welcoming environment for both new and returning members.",
+                    color: "from-emerald-500/20 to-slate-900"
+                  },
+                  {
+                    name: "Thokozani Mwenyekonde",
+                    role: "Senior Youth Leader",
+                    phone: null,
+                    bio: "Thokozani is dedicated to guiding youth activities, encouraging spiritual growth, and fostering active fellowship within the ministry.",
+                    color: "from-purple-500/20 to-slate-900"
+                  }
+                ].map((leader, idx) => (
+                  <div key={idx} className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-slate-700 transition-all duration-300 group flex flex-col justify-between shadow-xl">
+                    <div>
+                      <div className={`h-48 w-full bg-gradient-to-b ${leader.color} flex items-center justify-center relative overflow-hidden`}>
+                        <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition-colors duration-500" />
+                        <User className="w-16 h-16 text-slate-700 group-hover:scale-110 transition-transform duration-500" />
+                        <div className="absolute bottom-2 right-2 bg-slate-950/50 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-slate-400 border border-slate-800">
+                          Photo Placeholder
+                        </div>
+                      </div>
+                      
+                      <div className="p-6 space-y-3">
+                        <div>
+                          <h3 className="text-xl font-bold text-white">{leader.name}</h3>
+                          <p className="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">{leader.role}</p>
+                        </div>
+                        <p className="text-slate-400 text-sm leading-relaxed">
+                          {leader.bio}
+                        </p>
+                      </div>
+                    </div>
+
+                    {leader.phone && (
+                      <div className="p-6 pt-0">
+                        <a 
+                          href={`tel:${leader.tel}`} 
+                          className="w-full py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all shadow"
+                        >
+                          <Phone className="w-3.5 h-3.5" /> {leader.phone}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        )}
+
+        {/* JOIN US TAB */}
+        {activeTab === 'join' && (
+          <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-4xl mx-auto">
+            <div className="border-b border-slate-800 pb-4 text-center">
+              <h1 className="text-3xl sm:text-4xl font-black text-white flex items-center justify-center gap-3">
+                <MessageCircle className="w-8 h-8 text-emerald-400" />
+                Join Our WhatsApp Community
+              </h1>
+              <p className="text-slate-400 text-sm mt-2 max-w-xl mx-auto">
+                Connect with our Young Adults ministry group to stay updated on upcoming studies, events, daily fellowship, and prayer requests.
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center gap-8">
+              
+              <div className="bg-emerald-600 p-4 rounded-3xl shadow-xl flex flex-col items-center justify-center text-center max-w-xs w-full">
+                <div className="bg-white p-3 rounded-2xl shadow-inner w-full aspect-square flex items-center justify-center overflow-hidden relative">
+                  <img 
+                    src="shared_qr_code.png" 
+                    alt="Young Adults WhatsApp QR Code" 
+                    className="w-full h-full object-contain rounded-xl"
+                  />
+                </div>
+                <p className="text-white text-xs font-bold mt-3 tracking-wide">
+                  SCAN WITH WHATSAPP CAMERA
+                </p>
+              </div>
+
+              <div className="space-y-6 text-center md:text-left flex-1">
+                <div>
+                  <span className="inline-block py-1 px-3 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+                    Official Group
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-black text-white">YOUNG ADULTS- LCC</h2>
+                  <p className="text-slate-300 text-sm mt-2 leading-relaxed">
+                    Scan the QR code with your phone camera or click the button below to join our active WhatsApp community instantly.
+                  </p>
+                </div>
+
+                <div className="pt-2">
+                  <a 
+                    href="https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl transition-all shadow-xl shadow-emerald-500/20 w-full sm:w-auto text-base"
+                  >
+                    <MessageCircle className="w-5 h-5" /> Join WhatsApp Group Now <ArrowRight className="w-5 h-5" />
+                  </a>
+                </div>
+
+                <div className="text-xs text-slate-400 pt-4 border-t border-slate-800">
+                  <p>💡 Tip: Ensure you have WhatsApp installed on your device before clicking or scanning.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        )}
+
+      </main>
+
+      {/* Bible Study Details Modal */}
+      {studyModalOpen && selectedStudy && (
+        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-300">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+            
+            <div className="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800 p-4 sm:p-6 flex items-start justify-between">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                    {selectedStudy.topic}
+                  </span>
+                  {selectedStudy.tag && (
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      {selectedStudy.tag}
+                    </span>
+                  )}
+                  {selectedStudy.isPopular && (
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                      Most Popular
+                    </span>
+                  )}
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black text-white">{selectedStudy.title}</h2>
+                {selectedStudy.subheading && (
+                  <p className="text-xs font-semibold text-amber-200/90 mt-1">{selectedStudy.subheading}</p>
+                )}
+                
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-3 text-xs font-medium text-slate-400">
+                  <span className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-md text-amber-200">
+                    <User className="w-3.5 h-3.5" /> Led by: {selectedStudy.ledBy}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5" /> {selectedStudy.date}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" /> {selectedStudy.time}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" /> {selectedStudy.location}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                {selectedStudy.date && new Date(selectedStudy.date) >= new Date('2026-06-01') && (
+                  <button
+                    onClick={() => {
+                      setRegisterTarget(selectedStudy);
+                      setRegisterModalOpen(true);
+                    }}
+                    className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl shadow transition-all"
+                  >
+                    Register / Sign Up
+                  </button>
+                )}
+                <button
+                  onClick={() => setStudyModalOpen(false)}
+                  className="text-slate-400 hover:text-white font-bold text-xs px-3 py-1.5 bg-slate-800 hover:bg-slate-700 transition-colors rounded-lg flex-shrink-0"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-8">
+              
+              {/* Star Rating Section */}
+              <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <Star className="w-6 h-6 fill-amber-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-sm">Rate This Bible Study</h4>
+                    <p className="text-xs text-slate-400">Average: <span className="text-amber-400 font-bold">{selectedStudy.rating} / 5.0</span> ({selectedStudy.ratingsCount} ratings)</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      onClick={() => handleRate(selectedStudy.date && selectedStudy.date.includes('July 25') ? 'upcomingStudy' : 'pastStudy', selectedStudy.id, star)}
+                      className="p-1 hover:scale-125 transition-transform"
+                    >
+                      <Star className="w-6 h-6 text-amber-400 hover:fill-amber-400" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Google Photos Album Link Banner */}
+              {selectedStudy.googlePhotosLink && (
+                <div className="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-slate-950 border border-amber-500/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                  <div className="space-y-1 text-center sm:text-left">
+                    <h4 className="font-bold text-amber-400 flex items-center justify-center sm:justify-start gap-2 text-sm sm:text-base">
+                      <Sparkles className="w-5 h-5 text-amber-400" /> Official Google Photos Album Available
+                    </h4>
+                    <p className="text-xs text-slate-300">
+                      Explore and download all high-resolution pictures and moments from this session directly on Google Photos.
+                    </p>
+                  </div>
+                  <a 
+                    href={selectedStudy.googlePhotosLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap"
+                  >
+                    Open Album <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
+
+              {/* Overview Section */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-6">
+                  <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner relative overflow-hidden">
+                    <div className="absolute top-0 right-0 p-4 opacity-5">
+                      <BookMarked className="w-24 h-24" />
+                    </div>
+                    <h3 className="text-sm font-bold text-amber-400 flex items-center gap-2 mb-3 relative z-10">
+                      <BookMarked className="w-4 h-4" /> Key Verses
+                    </h3>
+                    <p className="text-slate-200 text-sm italic relative z-10">"{selectedStudy.verses}"</p>
+                  </div>
+                  
+                  <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
+                    <h3 className="text-sm font-bold text-blue-400 flex items-center gap-2 mb-3">
+                      <MessageCircle className="w-4 h-4" /> Ice Breaker
+                    </h3>
+                    <p className="text-slate-300 text-sm">{selectedStudy.iceBreaker}</p>
+                  </div>
+                </div>
+
+                <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
+                  <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2 mb-4">
+                    <CheckCircle2 className="w-4 h-4" /> Key Points Discussed
+                  </h3>
+                  <ul className="space-y-3">
+                    {selectedStudy.keyPoints.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-sm text-slate-300">
+                        <span className="text-emerald-500 mt-0.5">•</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* SHOE BOX SECTION (Anonymous Questions/Comments) */}
+              <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white">The Shoe Box: Anonymous Q&A & Comments</h3>
+                    <p className="text-xs text-slate-400">Leave a question or comment anonymously for the leaders to address during or after sessions.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Type an anonymous question or comment..."
+                    value={shoeBoxInput}
+                    onChange={(e) => setShoeBoxInput(e.target.value)}
+                    className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                  />
+                  <button
+                    onClick={() => handleAddShoeBox(selectedStudy.date && selectedStudy.date.includes('July 25') ? 'upcomingStudy' : 'pastStudy', selectedStudy.id)}
+                    className="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 transition-all shadow"
+                  >
+                    <Send className="w-4 h-4" /> Submit
+                  </button>
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  {selectedStudy.shoeBox && selectedStudy.shoeBox.length > 0 ? (
+                    selectedStudy.shoeBox.map((item) => (
+                      <div key={item.id} className="bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex justify-between items-center text-xs">
+                        <span className="text-slate-300">🔒 "{item.text}"</span>
+                        <span className="text-slate-500 text-[10px]">{item.time}</span>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-xs text-slate-500 italic">No anonymous questions in the shoe box yet. Be the first to ask!</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Photo Gallery Section */}
+              {selectedStudy.photos && selectedStudy.photos.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <Sparkles className="w-5 h-5 text-amber-400" /> Session Gallery ({selectedStudy.photos.length} Photos / Posters)
+                  </h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    {selectedStudy.photos.map((photo, idx) => (
+                      <div 
+                        key={idx} 
+                        className={`aspect-square rounded-xl overflow-hidden bg-slate-950 border border-slate-700 relative group shadow-md flex items-center justify-center
+                          ${idx === 0 ? 'ring-2 ring-amber-500/50' : ''}`}
+                      >
+                        <span className="text-[10px] text-slate-700 absolute z-0 truncate px-2">{photo}</span>
+                        <img 
+                          src={photo} 
+                          alt={idx === 0 ? "Official Session Poster" : `Study session moment ${idx}`} 
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 z-10"
+                          onError={(e) => {
+                            e.target.style.display = 'none';
+                          }}
+                        />
+                        {idx === 0 && (
+                          <div className="absolute top-2 left-2 z-20 bg-amber-500 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-lg">
+                            Poster
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Event Details Modal */}
+      {eventModalOpen && selectedEvent && (
+        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-300">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+            
+            <div className="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800 p-4 sm:p-6 flex items-start justify-between">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30">
+                    Ministry Event
+                  </span>
+                  {selectedEvent.isPopular && (
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                      Most Popular
+                    </span>
+                  )}
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black text-white">{selectedEvent.title}</h2>
+                <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-medium text-slate-400">
+                  <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-amber-400" /> {selectedEvent.location}</span>
+                  {selectedEvent.date && <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {selectedEvent.date}</span>}
+                </div>
+              </div>
+              <button
+                onClick={() => setEventModalOpen(false)}
+                className="text-slate-400 hover:text-white font-bold text-xs px-3 py-1.5 bg-slate-800 hover:bg-slate-700 transition-colors rounded-lg flex-shrink-0"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-6">
+
+              {/* Star Rating Section */}
+              <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <Star className="w-6 h-6 fill-amber-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-sm">Rate This Event</h4>
+                    <p className="text-xs text-slate-400">Average: <span className="text-amber-400 font-bold">{selectedEvent.rating} / 5.0</span> ({selectedEvent.ratingsCount} ratings)</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      onClick={() => handleRate('event', selectedEvent.id, star)}
+                      className="p-1 hover:scale-125 transition-transform"
+                    >
+                      <Star className="w-6 h-6 text-amber-400 hover:fill-amber-400" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {selectedEvent.googlePhotosLink && (
+                <div className="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-slate-950 border border-amber-500/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                  <div className="space-y-1 text-center sm:text-left">
+                    <h4 className="font-bold text-amber-400 flex items-center justify-center sm:justify-start gap-2 text-sm sm:text-base">
+                      <Sparkles className="w-5 h-5 text-amber-400" /> Official Event Google Photos Album
+                    </h4>
+                    <p className="text-xs text-slate-300">
+                      View and download all pictures from this gathering.
+                    </p>
+                  </div>
+                  <a 
+                    href={selectedEvent.googlePhotosLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg whitespace-nowrap"
+                  >
+                    Open Album <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
+
+              <p className="text-slate-300 text-sm leading-relaxed">{selectedEvent.description}</p>
+
+              {/* SHOE BOX SECTION */}
+              <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white">The Shoe Box: Anonymous Q&A & Comments</h3>
+                    <p className="text-xs text-slate-400">Leave an anonymous comment or question regarding this event.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Type an anonymous note..."
+                    value={shoeBoxInput}
+                    onChange={(e) => setShoeBoxInput(e.target.value)}
+                    className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                  />
+                  <button
+                    onClick={() => handleAddShoeBox('event', selectedEvent.id)}
+                    className="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 transition-all shadow"
+                  >
+                    <Send className="w-4 h-4" /> Submit
+                  </button>
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  {selectedEvent.shoeBox && selectedEvent.shoeBox.length > 0 ? (
+                    selectedEvent.shoeBox.map((item) => (
+                      <div key={item.id} className="bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex justify-between items-center text-xs">
+                        <span className="text-slate-300">🔒 "{item.text}"</span>
+                        <span className="text-slate-500 text-[10px]">{item.time}</span>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-xs text-slate-500 italic">No notes in the shoe box yet.</p>
+                  )}
+                </div>
+              </div>
+
+              {selectedEvent.photos && selectedEvent.photos.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-400" /> Event Poster / Memories
+                  </h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {selectedEvent.photos.map((photo, idx) => (
+                      <div key={idx} className="aspect-square rounded-xl overflow-hidden bg-slate-950 border border-slate-700 relative">
+                        <img 
+                          src={photo} 
+                          alt="Event visual" 
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* WhatsApp Registration / Sign Up Modal */}
+      {registerModalOpen && registerTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-300">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-6">
+            
+            <div className="flex justify-between items-start">
+              <div>
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+                  Event Registration
+                </span>
+                <h3 className="text-xl font-black text-white mt-2">Sign Up for {registerTarget.title}</h3>
+                <p className="text-xs text-slate-400 mt-1">Your registration will be sent directly to Maclean Banda via WhatsApp (265998538892).</p>
+              </div>
+              <button 
+                onClick={() => setRegisterModalOpen(false)}
+                className="text-slate-400 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleWhatsAppRegister} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-300">Your Full Name</label>
+                <input 
+                  type="text" 
+                  required
+                  placeholder="e.g. John Banda"
+                  value={regName}
+                  onChange={(e) => setRegName(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-300">Your Phone / WhatsApp Number</label>
+                <input 
+                  type="text" 
+                  required
+                  placeholder="e.g. +265 99... / 099..."
+                  value={regPhone}
+                  onChange={(e) => setRegPhone(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+                />
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/20 transition-all"
+                >
+                  <MessageCircle className="w-5 h-5" /> Send Registration via WhatsApp <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
