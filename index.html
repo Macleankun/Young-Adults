@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Adults Ministry</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Alpine.js CDN for reactive SPA state -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-screen selection:bg-amber-500/30" x-data="appData()">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                
+                <div class="flex items-center gap-3 cursor-pointer group" @click="activeTab = 'home'">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="text-slate-900 w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-black text-xl tracking-tight text-white leading-none">Young Adults</span>
+                        <span class="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-1">Youth Ministry</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <template x-for="item in navItems" :key="item.id">
+                        <button 
+                            @click="activeTab = item.id"
+                            :class="activeTab === item.id ? 'bg-slate-800 text-amber-400 shadow-inner' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'"
+                            class="px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2"
+                        >
+                            <span x-text="item.label"></span>
+                        </button>
+                    </template>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="isMenuOpen = !isMenuOpen" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-900/50">
+                        <svg x-show="!isMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg x-show="isMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="isMenuOpen" class="md:hidden absolute top-20 left-0 w-full bg-slate-900 border-b border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-4 py-6 space-y-2">
+                <template x-for="item in navItems" :key="item.id">
+                    <button 
+                        @click="activeTab = item.id; isMenuOpen = false;"
+                        :class="activeTab === item.id ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'text-slate-300 hover:bg-slate-800'"
+                        class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-left font-bold transition-all"
+                    >
+                        <span x-text="item.label"></span>
+                    </button>
+                </template>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex flex-col">
+        
+        <!-- HOME TAB -->
+        <div x-show="activeTab === 'home'" class="space-y-12 animate-in fade-in duration-500">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl min-h-[480px] flex flex-col items-center justify-center p-8 sm:p-16 text-center">
+                <div class="absolute inset-0 z-0">
+                    <img src="IMG-20260606-WA0202_2.jpg" alt="Young Adults Fellowship" class="w-full h-full object-cover object-center filter brightness-50 contrast-110" onerror="this.src='https://placehold.co/1200x800/0f172a/fbbf24?text=Young+Adults+Fellowship'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent"></div>
+                </div>
+                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                    <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-500/30 text-amber-300 text-xs font-bold tracking-wider uppercase mb-2 shadow-lg">Welcome to our Community</span>
+                    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight drop-shadow-md">
+                        Grow in Faith. <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">Connect in Purpose.</span>
+                    </h1>
+                    <p class="text-slate-200 text-lg max-w-2xl mx-auto leading-relaxed drop-shadow">
+                        Join a vibrant community of young adults dedicated to studying the Word, sharing life together, and growing deeper in faith.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                        <button @click="activeTab = 'studies'" class="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2">
+                            Explore Bible Studies
+                        </button>
+                        <button @click="activeTab = 'join'" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold backdrop-blur-md rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg">
+                            Join WhatsApp Group
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-black text-white">Upcoming Sessions & Events</h2>
+                        <p class="text-slate-400 text-xs sm:text-sm">Don't miss our next gathering</p>
+                    </div>
+                    <button @click="activeTab = 'studies'" class="text-amber-400 hover:text-amber-300 text-xs font-bold flex items-center gap-1">View All &rarr;</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <template x-for="study in upcomingStudies" :key="study.id">
+                        <div class="bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl space-y-4 group">
+                            <div class="flex justify-between items-start">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-amber-500 text-slate-950">Upcoming Study</span>
+                                    <span x-show="study.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
+                                </div>
+                                <span class="text-xs font-bold text-amber-400" x-text="study.date"></span>
+                            </div>
+                            <div @click="openStudy(study)" class="cursor-pointer">
+                                <h3 class="text-2xl font-black text-white group-hover:text-amber-300 transition-colors" x-text="study.title"></h3>
+                                <p class="text-xs text-amber-200/80 mt-1 font-semibold" x-text="study.subheading"></p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 text-xs text-slate-300 pt-2 border-t border-slate-800 items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span x-text="study.time"></span>
+                                    <span x-text="study.location"></span>
+                                </div>
+                                <button @click="openRegister(study)" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl transition-all shadow">Register / Sign Up</button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template x-for="ev in pastEvents.slice(0, 1)" :key="ev.id">
+                        <div @click="openEvent(ev)" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 cursor-pointer hover:border-slate-700 transition-all shadow-xl space-y-4 group">
+                            <div class="flex justify-between items-start">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">Recent Event</span>
+                                    <span x-show="ev.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400" x-text="ev.date"></span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-white group-hover:text-blue-400 transition-colors" x-text="ev.title"></h3>
+                                <p class="text-xs text-slate-400 mt-1" x-text="ev.category"></p>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2" x-text="ev.description"></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIBLE STUDIES TAB -->
+        <div x-show="activeTab === 'studies'" class="space-y-10 animate-in fade-in duration-500">
+            <div class="border-b border-slate-800 pb-4">
+                <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">Bible Studies Archive & Upcoming</h1>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">Explore interactive youth bible study sessions, leave anonymous questions in our Shoe Box, and rate sessions.</p>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider">Upcoming Session</h2>
+                <div class="grid grid-cols-1 gap-6">
+                    <template x-for="study in upcomingStudies" :key="study.id">
+                        <div class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-black uppercase px-3 py-1 rounded-full bg-amber-500 text-slate-950" x-text="study.topic"></span>
+                                    <span x-show="study.isPopular" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
+                                </div>
+                                <span class="text-xs font-bold text-amber-400" x-text="study.date + ' (' + study.time + ')'"></span>
+                            </div>
+                            <div @click="openStudy(study)" class="cursor-pointer group">
+                                <h3 class="text-2xl sm:text-3xl font-black text-white group-hover:text-amber-300 transition-colors" x-text="study.title"></h3>
+                                <p class="text-sm font-semibold text-amber-200/90 mt-1" x-text="study.subheading"></p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-800">
+                                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+                                    <span class="bg-slate-800 px-3 py-1 rounded-lg" x-text="'Led by: ' + study.ledBy"></span>
+                                    <span x-text="study.location"></span>
+                                    <span class="text-amber-400 font-bold" x-text="study.rating + ' (' + study.ratingsCount + ')'"></span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button @click="openStudy(study)" class="text-xs font-bold text-amber-400 hover:underline">Details & Shoe Box &rarr;</button>
+                                    <button @click="openRegister(study)" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs shadow-lg transition-all">Register / Sign Up</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="space-y-4 pt-4">
+                <h2 class="text-lg font-bold text-white uppercase tracking-wider">Past Bible Studies Archive</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <template x-for="study in pastStudies" :key="study.id">
+                        <div @click="openStudy(study)" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 hover:border-amber-500/50 hover:bg-slate-800/50 cursor-pointer transition-all group flex flex-col justify-between shadow-lg">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30" x-text="study.topic"></span>
+                                        <span x-show="study.tag" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" x-text="study.tag"></span>
+                                        <span x-show="study.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400 font-bold" x-text="study.date"></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors" x-text="study.title"></h3>
+                                    <p class="text-xs text-amber-200/80 mt-1 font-medium" x-text="study.subheading"></p>
+                                    <p class="text-xs text-slate-400 mt-2" x-text="'Led by: ' + study.ledBy"></p>
+                                </div>
+                                <p class="text-sm text-slate-300 line-clamp-2" x-text="'Key Verses: ' + study.verses"></p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                                <span class="text-slate-400" x-text="study.photos.length + ' Photos'"></span>
+                                <span class="text-amber-400 font-bold" x-text="study.rating + ' (' + study.ratingsCount + ')'"></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVENTS TAB -->
+        <div x-show="activeTab === 'events'" class="space-y-8 animate-in fade-in duration-500">
+            <div class="border-b border-slate-800 pb-4">
+                <h1 class="text-2xl sm:text-3xl font-black text-white">Ministry Events & Gatherings</h1>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">Explore our past events, hikes, picnics, and worship vespers. Rate events and leave anonymous feedback in the shoe box.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <template x-for="ev in pastEvents" :key="ev.id">
+                    <div @click="openEvent(ev)" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-slate-700 cursor-pointer transition-all duration-300 group flex flex-col justify-between shadow-xl">
+                        <div>
+                            <div class="h-48 w-full bg-slate-950 relative overflow-hidden flex items-center justify-center">
+                                <template x-if="ev.photos.length > 0">
+                                    <img :src="ev.photos[0]" :alt="ev.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </template>
+                                <template x-if="ev.photos.length === 0">
+                                    <div class="text-slate-700 text-xs font-bold">Event Memories</div>
+                                </template>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start flex-wrap gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30" x-text="ev.category"></span>
+                                        <span x-show="ev.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
+                                    </div>
+                                    <span class="text-xs text-slate-400 font-semibold" x-text="ev.date"></span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors" x-text="ev.title"></h3>
+                                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3" x-text="ev.description"></p>
+                                <div class="flex items-center justify-between text-xs text-slate-400 pt-2">
+                                    <span x-text="ev.location"></span>
+                                    <span class="text-amber-400 font-bold" x-text="ev.rating + ' (' + ev.ratingsCount + ')'"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 flex items-center justify-between text-xs font-bold text-blue-400">
+                            <span x-text="ev.googlePhotosLink ? 'Album & Shoe Box' : 'View Memories'"></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- OUR BELIEFS TAB -->
+        <div x-show="activeTab === 'beliefs'" class="space-y-8 animate-in fade-in duration-500">
+            <div class="border-b border-slate-800 pb-4">
+                <h1 class="text-2xl sm:text-3xl font-black text-white">Our Beliefs & Values</h1>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">The foundational principles and doctrines that guide our Seventh-day Adventist young adult ministry.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg">
+                    <h3 class="text-xl font-bold text-white">The Holy Scriptures</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">We accept the Bible as the inspired word of God, the infallible revelation of His will, and the standard of character.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg">
+                    <h3 class="text-xl font-bold text-white">Grace & Salvation</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Salvation is a free gift of God through Christ, received by faith, transforming our lives for His service.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg">
+                    <h3 class="text-xl font-bold text-white">Christian Fellowship</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">We believe in fostering a warm, inclusive, and supportive community where young adults grow together in love.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT US TAB -->
+        <div x-show="activeTab === 'about'" class="space-y-12 animate-in fade-in duration-500">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 p-8 sm:p-12 shadow-2xl text-center flex flex-col items-center justify-center min-h-[300px]">
+                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-wider uppercase mb-2">Who We Are</span>
+                    <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-tight">About <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Young Adults</span></h1>
+                    <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">We are a passionate group of young people committed to fostering spiritual growth, mental well-being, and a strong sense of community within our local church.</p>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-black text-white">Meet Our Leaders</h2>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">The dedicated individuals who help guide, organize, and inspire our youth ministry.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Maclean Banda</h3>
+                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Chair</p>
+                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">Maclean started the youth bible studies initiative, creating a dedicated space for young adults to engage deeply with scripture.</p>
+                        </div>
+                        <a href="tel:265998538892" class="py-2.5 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow">+265 998 538 892</a>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Emma Nayeja</h3>
+                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Senior Youth Leader</p>
+                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">Emma brings vibrant energy and thoughtful leadership to our sessions, ensuring every voice is heard.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Tiya Numero</h3>
+                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Senior Youth Leader</p>
+                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">With a passion for mentorship, Tiya helps guide our youth programs and fosters a welcoming environment.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Thokozani Mwenyekonde</h3>
+                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Senior Youth Leader</p>
+                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">Thokozani is dedicated to guiding youth activities, encouraging spiritual growth, and active fellowship.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOIN US TAB -->
+        <div x-show="activeTab === 'join'" class="space-y-8 animate-in fade-in duration-500 max-w-4xl mx-auto">
+            <div class="border-b border-slate-800 pb-4 text-center">
+                <h1 class="text-3xl sm:text-4xl font-black text-white">Join Our WhatsApp Community</h1>
+                <p class="text-slate-400 text-sm mt-2 max-w-xl mx-auto">Connect with our Young Adults ministry group to stay updated on upcoming studies, events, daily fellowship, and prayer requests.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center gap-8">
+                <div class="bg-emerald-600 p-4 rounded-3xl shadow-xl flex flex-col items-center justify-center text-center max-w-xs w-full">
+                    <div class="bg-white p-3 rounded-2xl shadow-inner w-full aspect-square flex items-center justify-center overflow-hidden">
+                        <img src="shared_qr_code.png" alt="WhatsApp QR Code" class="w-full h-full object-contain rounded-xl" onerror="this.src='https://placehold.co/300x300/10b981/ffffff?text=Scan+QR+Code'">
+                    </div>
+                    <p class="text-white text-xs font-bold mt-3 tracking-wide">SCAN WITH WHATSAPP CAMERA</p>
+                </div>
+                <div class="space-y-6 text-center md:text-left flex-1">
+                    <div>
+                        <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">Official Group</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">YOUNG ADULTS- LCC</h2>
+                        <p class="text-slate-300 text-sm mt-2 leading-relaxed">Scan the QR code with your phone camera or click the button below to join our active WhatsApp community instantly.</p>
+                    </div>
+                    <div>
+                        <a href="https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl transition-all shadow-xl shadow-emerald-500/20 w-full sm:w-auto text-base">
+                            Join WhatsApp Group Now &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Study Modal -->
+    <div x-show="studyModalOpen && selectedStudy" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative" @click.away="studyModalOpen = false">
+            <div class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800 p-4 sm:p-6 flex items-start justify-between">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30" x-text="selectedStudy ? selectedStudy.topic : ''"></span>
+                        <span x-show="selectedStudy && selectedStudy.tag" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" x-text="selectedStudy ? selectedStudy.tag : ''"></span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white" x-text="selectedStudy ? selectedStudy.title : ''"></h2>
+                    <p class="text-xs font-semibold text-amber-200/90 mt-1" x-text="selectedStudy ? selectedStudy.subheading : ''"></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button @click="studyModalOpen = false" class="text-slate-400 hover:text-white font-bold text-xs px-3 py-1.5 bg-slate-800 rounded-lg">Close</button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-8">
+                <!-- Star Rating Section -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Rate This Bible Study</h4>
+                        <p class="text-xs text-slate-400">Average: <span class="text-amber-400 font-bold" x-text="selectedStudy ? (selectedStudy.rating + ' / 5.0 (' + selectedStudy.ratingsCount + ' ratings)') : ''"></span></p>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <template x-for="star in [1,2,3,4,5]">
+                            <button @click="rateItem(selectedStudy && selectedStudy.date && selectedStudy.date.includes('July 25') ? 'upcomingStudy' : 'pastStudy', selectedStudy.id, star)" class="p-1 text-amber-400 hover:scale-125 transition-transform font-bold text-lg">&#9733;</button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Google Photos Link Banner -->
+                <template x-if="selectedStudy && selectedStudy.googlePhotosLink">
+                    <div class="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-slate-950 border border-amber-500/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                        <div>
+                            <h4 class="font-bold text-amber-400 text-sm sm:text-base">Official Google Photos Album Available</h4>
+                            <p class="text-xs text-slate-300">Explore and download all high-resolution pictures and moments from this session.</p>
+                        </div>
+                        <a :href="selectedStudy ? selectedStudy.googlePhotosLink : '#'" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap shadow-lg">Open Album &rarr;</a>
+                    </div>
+                </template>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-6">
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
+                            <h3 class="text-sm font-bold text-amber-400 mb-3">Key Verses</h3>
+                            <p class="text-slate-200 text-sm italic" x-text="selectedStudy ? ('\"' + selectedStudy.verses + '\"') : ''"></p>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
+                            <h3 class="text-sm font-bold text-blue-400 mb-3">Ice Breaker</h3>
+                            <p class="text-slate-300 text-sm" x-text="selectedStudy ? selectedStudy.iceBreaker : ''"></p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
+                        <h3 class="text-sm font-bold text-emerald-400 mb-4">Key Points Discussed</h3>
+                        <ul class="space-y-3">
+                            <template x-for="pt in (selectedStudy ? selectedStudy.keyPoints : [])">
+                                <li class="flex items-start gap-2 text-sm text-slate-300">
+                                    <span class="text-emerald-500 mt-0.5">•</span>
+                                    <span x-text="pt"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Shoe Box Section -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">The Shoe Box: Anonymous Q&A & Comments</h3>
+                        <p class="text-xs text-slate-400">Leave a question or comment anonymously for the leaders to address.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="Type an anonymous question or comment..." x-model="shoeBoxInput" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                        <button @click="addShoeBox(selectedStudy && selectedStudy.date && selectedStudy.date.includes('July 25') ? 'upcomingStudy' : 'pastStudy', selectedStudy.id)" class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs">Submit</button>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <template x-for="item in (selectedStudy ? selectedStudy.shoeBox : [])">
+                            <div class="bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex justify-between items-center text-xs">
+                                <span class="text-slate-300" x-text="'🔒 \"' + item.text + '\"'"></span>
+                                <span class="text-slate-500 text-[10px]" x-text="item.time"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div x-show="eventModalOpen && selectedEvent" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative" @click.away="eventModalOpen = false">
+            <div class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800 p-4 sm:p-6 flex items-start justify-between">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white" x-text="selectedEvent ? selectedEvent.title : ''"></h2>
+                    <p class="text-xs text-slate-400 mt-1" x-text="selectedEvent ? selectedEvent.location : ''"></p>
+                </div>
+                <button @click="eventModalOpen = false" class="text-slate-400 hover:text-white font-bold text-xs px-3 py-1.5 bg-slate-800 rounded-lg">Close</button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
+                <!-- Star Rating Section -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Rate This Event</h4>
+                        <p class="text-xs text-slate-400">Average: <span class="text-amber-400 font-bold" x-text="selectedEvent ? (selectedEvent.rating + ' / 5.0 (' + selectedEvent.ratingsCount + ' ratings)') : ''"></span></p>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <template x-for="star in [1,2,3,4,5]">
+                            <button @click="rateItem('event', selectedEvent.id, star)" class="p-1 text-amber-400 hover:scale-125 transition-transform font-bold text-lg">&#9733;</button>
+                        </template>
+                    </div>
+                </div>
+
+                <template x-if="selectedEvent && selectedEvent.googlePhotosLink">
+                    <div class="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-slate-950 border border-amber-500/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                        <div>
+                            <h4 class="font-bold text-amber-400 text-sm">Official Event Google Photos Album</h4>
+                            <p class="text-xs text-slate-300">View and download all pictures from this gathering.</p>
+                        </div>
+                        <a :href="selectedEvent ? selectedEvent.googlePhotosLink : '#'" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap">Open Album &rarr;</a>
+                    </div>
+                </template>
+
+                <p class="text-slate-300 text-sm leading-relaxed" x-text="selectedEvent ? selectedEvent.description : ''"></p>
+
+                <!-- Shoe Box Section -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">The Shoe Box: Anonymous Q&A & Comments</h3>
+                        <p class="text-xs text-slate-400">Leave an anonymous comment or question regarding this event.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="Type an anonymous note..." x-model="shoeBoxInput" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                        <button @click="addShoeBox('event', selectedEvent.id)" class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs">Submit</button>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <template x-for="item in (selectedEvent ? selectedEvent.shoeBox : [])">
+                            <div class="bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex justify-between items-center text-xs">
+                                <span class="text-slate-300" x-text="'🔒 \"' + item.text + '\"'"></span>
+                                <span class="text-slate-500 text-[10px]" x-text="item.time"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div x-show="registerModalOpen && registerTarget" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-6" @click.away="registerModalOpen = false">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">Event Registration</span>
+                    <h3 class="text-xl font-black text-white mt-2" x-text="registerTarget ? ('Sign Up for ' + registerTarget.title) : ''"></h3>
+                    <p class="text-xs text-slate-400 mt-1">Your registration will be sent directly to Maclean Banda via WhatsApp (265998538892).</p>
+                </div>
+                <button @click="registerModalOpen = false" class="text-slate-400 hover:text-white">✕</button>
+            </div>
+            <form @submit.prevent="submitRegistration" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-300">Your Full Name</label>
+                    <input type="text" required placeholder="e.g. John Banda" x-model="regName" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-300">Your Phone / WhatsApp Number</label>
+                    <input type="text" required placeholder="e.g. +265 99..." x-model="regPhone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl text-sm shadow-xl transition-all">Send Registration via WhatsApp &rarr;</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function appData() {
+            return {
+                activeTab: 'home',
+                isMenuOpen: false,
+                studyModalOpen: false,
+                selectedStudy: null,
+                eventModalOpen: false,
+                selectedEvent: null,
+                registerModalOpen: false,
+                registerTarget: null,
+                regName: '',
+                regPhone: '',
+                shoeBoxInput: '',
+
+                navItems: [
+                    { id: 'home', label: 'Home' },
+                    { id: 'studies', label: 'Bible Studies' },
+                    { id: 'events', label: 'Events' },
+                    { id: 'beliefs', label: 'Our Beliefs' },
+                    { id: 'about', label: 'About Us' },
+                    { id: 'join', label: 'Join Us' }
+                ],
+
+                pastStudies: [
+                    {
+                        id: 'masks-we-wear',
+                        title: 'The Masks We Wear',
+                        subheading: 'Mental Health Awareness & Faith',
+                        topic: 'Mental Health Awareness',
+                        ledBy: 'Thokozile Kadango',
+                        date: 'June 27, 2026',
+                        time: '12:30 - 4:00 PM',
+                        location: 'Lilongwe Central SDA Church Campsite',
+                        verses: 'Psalm 34:18, 2 Corinthians 12:9',
+                        iceBreaker: 'Share a moment when you felt you had to pretend everything was okay when wasn\'t.',
+                        keyPoints: [
+                            'Acknowledging our mental health struggles is not a sign of weak faith.',
+                            'God\'s grace is sufficient in our weakness (2 Cor 12:9).',
+                            'Creating a safe, judgment-free space for vulnerability within the church community.'
+                        ],
+                        googlePhotosLink: 'https://photos.app.goo.gl/gHizahap4WZ4oxQJ9',
+                        photos: ['image.png', '20260627_152508.jpg', '20260627_152458.jpg'],
+                        isPopular: true,
+                        rating: 4.9,
+                        ratingsCount: 28,
+                        shoeBox: [
+                            { id: 1, text: 'How do I support a friend who is isolating due to anxiety?', time: '2 days ago' }
+                        ]
+                    },
+                    {
+                        id: 'sex-and-romance',
+                        title: 'Sex and Romance',
+                        subheading: 'Biblical Guidelines & Cultivating Joy',
+                        topic: 'Relationships & Purity',
+                        ledBy: 'Maclean Banda',
+                        date: 'June 6, 2026',
+                        time: '2:30 PM',
+                        location: 'Lilongwe Central SDA Church Campsite',
+                        verses: 'Song of Songs 8:6, 1 Corinthians 6:18-20',
+                        iceBreaker: 'What is one healthy boundary you believe is essential in modern dating?',
+                        keyPoints: [
+                            'Understanding God’s original design and purpose for romance.',
+                            'Cultivating joy, patience, and commitment before marriage.',
+                            'Practical biblical guidelines for maintaining purity and mutual respect.'
+                        ],
+                        googlePhotosLink: 'https://photos.google.com/album/AF1QipNsjXbYDfl9chgJ7PxdA5m1uvZZgae8F4bFrJkv',
+                        photos: ['IMG-20260505-WA0018.jpg', 'IMG-20260606-WA0066.jpg'],
+                        isPopular: true,
+                        rating: 4.8,
+                        ratingsCount: 35,
+                        shoeBox: []
+                    },
+                    {
+                        id: 'standing-firm',
+                        title: 'Standing Firm Without Isolation',
+                        subheading: 'Humble Beginnings & Cultural Discernment',
+                        topic: 'Faith VS Culture',
+                        ledBy: 'Maclean Banda',
+                        date: 'May 30, 2026',
+                        time: 'Afternoon Session',
+                        location: 'Lilongwe Central SDA Church Hall',
+                        verses: 'Daniel 1:8, Romans 12:2',
+                        tag: 'Our First Bible Study',
+                        googlePhotosLink: 'https://photos.app.goo.gl/Nj4cX1Vfdc7iYj4BA',
+                        photos: ['20260530_154444.jpg', 'IMG-20260531-WA0011.jpg'],
+                        isPopular: false,
+                        rating: 5.0,
+                        ratingsCount: 19,
+                        shoeBox: []
+                    },
+                    {
+                        id: 'drugs-substance-abuse',
+                        title: 'Drugs & Substance Abuse',
+                        subheading: 'Mind, Body, and Spirit Wellness',
+                        topic: 'Health & Wholeness',
+                        ledBy: 'Dr. H. Sigauke, Nyasha Sigauke & Nyokase Madise',
+                        date: 'July 11, 2026',
+                        time: '14:00 PM - 16:00 PM',
+                        location: 'Lilongwe Central SDA Church Camp Site',
+                        verses: '1 Corinthians 3:16-17, Proverbs 20:1',
+                        iceBreaker: 'What are some practical ways youth can support friends dealing with peer pressure?',
+                        keyPoints: [
+                            'Understanding the physiological and spiritual impact of substance abuse.',
+                            'Medical insights on mental clarity, addiction, and recovery.',
+                            'Building a supportive, Christ-centered community for healing.'
+                        ],
+                        googlePhotosLink: '',
+                        photos: [],
+                        isPopular: false,
+                        rating: 4.7,
+                        ratingsCount: 15,
+                        shoeBox: []
+                    }
+                ],
+
+                upcomingStudies: [
+                    {
+                        id: 'courtship',
+                        title: 'Courtship',
+                        subheading: 'Intentional Relationships & Godly Foundations',
+                        topic: 'Upcoming Bible Study',
+                        ledBy: 'Special Guest',
+                        date: 'July 25, 2026',
+                        time: '2:00 PM',
+                        location: 'Lilongwe Central SDA Church Campsite',
+                        verses: 'Proverbs 4:23, Amos 3:3',
+                        iceBreaker: 'What does intentional relationship-building mean in today\'s generation?',
+                        keyPoints: [
+                            'The difference between modern dating and biblical courtship.',
+                            'Establishing spiritual compatibility and shared values before commitment.',
+                            'Involving mentors and community in your relationship journey.'
+                        ],
+                        googlePhotosLink: '',
+                        photos: [],
+                        isPopular: true,
+                        rating: 5.0,
+                        ratingsCount: 12,
+                        shoeBox: []
+                    }
+                ],
+
+                pastEvents: [
+                    {
+                        id: 'vespers',
+                        title: 'Friday Vespers',
+                        category: 'Opening Sabbath Worship',
+                        date: 'June 5, 2026',
+                        time: '5:30 PM - 7:00 PM',
+                        location: 'Lilongwe Central Seventh-Day Adventist Church',
+                        description: 'Opening Sabbath worship hosted by LCC Youth with special music by Patriarchs.',
+                        googlePhotosLink: 'https://photos.google.com/album/AF1QipMtGE0gH-jmP9qKm80bbchHczyFE4jSdWngIwBY',
+                        photos: ['IMG-20260603-WA0038.jpg'],
+                        isPopular: true,
+                        rating: 4.9,
+                        ratingsCount: 31,
+                        shoeBox: []
+                    },
+                    {
+                        id: 'youth-hike',
+                        title: 'Youth Hike',
+                        category: 'Outdoor Fellowship',
+                        date: 'May 2026',
+                        time: 'All Day',
+                        location: 'Bunda Mountain',
+                        description: 'An invigorating outdoor hike scaling Bunda Mountain, combining nature exploration with prayer and fellowship.',
+                        googlePhotosLink: 'https://photos.app.goo.gl/7tNa9aDm5qhRbyFc7',
+                        photos: [],
+                        isPopular: true,
+                        rating: 4.8,
+                        ratingsCount: 22,
+                        shoeBox: []
+                    },
+                    {
+                        id: 'youth-picnic',
+                        title: 'Youth Picnic',
+                        category: 'Community Gathering',
+                        date: 'May 2026',
+                        time: 'Afternoon',
+                        location: 'Lilongwe Botanical Garden',
+                        description: 'A relaxing afternoon of food, games, and fellowship surrounded by the beauty of nature at the Lilongwe Botanical Garden.',
+                        googlePhotosLink: 'https://photos.app.goo.gl/HRw1SLxeXyc6V6AUA',
+                        photos: [],
+                        isPopular: false,
+                        rating: 4.7,
+                        ratingsCount: 18,
+                        shoeBox: []
+                    }
+                ],
+
+                openStudy(study) {
+                    this.selectedStudy = study;
+                    this.studyModalOpen = true;
+                },
+                openEvent(ev) {
+                    this.selectedEvent = ev;
+                    this.eventModalOpen = true;
+                },
+                openRegister(target) {
+                    this.registerTarget = target;
+                    this.registerModalOpen = true;
+                },
+                addShoeBox(type, id) {
+                    if (!this.shoeBoxInput.trim()) return;
+                    const newItem = { id: Date.now(), text: this.shoeBoxInput.trim(), time: 'Just now' };
+                    if (type === 'pastStudy') {
+                        const s = this.pastStudies.find(x => x.id === id);
+                        if (s) { s.shoeBox.unshift(newItem); }
+                        if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy.shoeBox.unshift(newItem); }
+                    } else if (type === 'upcomingStudy') {
+                        const s = this.upcomingStudies.find(x => x.id === id);
+                        if (s) { s.shoeBox.unshift(newItem); }
+                        if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy.shoeBox.unshift(newItem); }
+                    } else if (type === 'event') {
+                        const e = this.pastEvents.find(x => x.id === id);
+                        if (e) { e.shoeBox.unshift(newItem); }
+                        if (this.selectedEvent && this.selectedEvent.id === id) { this.selectedEvent.shoeBox.unshift(newItem); }
+                    }
+                    this.shoeBoxInput = '';
+                },
+                rateItem(type, id, stars) {
+                    if (type === 'pastStudy') {
+                        const s = this.pastStudies.find(x => x.id === id);
+                        if (s) {
+                            s.rating = Number(((s.rating * s.ratingsCount + stars) / (s.ratingsCount + 1)).toFixed(1));
+                            s.ratingsCount += 1;
+                            if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy = Object.assign({}, s); }
+                        }
+                    } else if (type === 'upcomingStudy') {
+                        const s = this.upcomingStudies.find(x => x.id === id);
+                        if (s) {
+                            s.rating = Number(((s.rating * s.ratingsCount + stars) / (s.ratingsCount + 1)).toFixed(1));
+                            s.ratingsCount += 1;
+                            if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy = Object.assign({}, s); }
+                        }
+                    } else if (type === 'event') {
+                        const e = this.pastEvents.find(x => x.id === id);
+                        if (e) {
+                            e.rating = Number(((e.rating * e.ratingsCount + stars) / (e.ratingsCount + 1)).toFixed(1));
+                            e.ratingsCount += 1;
+                            if (this.selectedEvent && this.selectedEvent.id === id) { this.selectedEvent = Object.assign({}, e); }
+                        }
+                    }
+                },
+                submitRegistration(e) {
+                    e.preventDefault();
+                    if (!this.regName.trim() || !this.regPhone.trim()) return;
+                    const message = encodeURIComponent('Hello Maclean, I would like to sign up for the upcoming session: "' + this.registerTarget.title + '". My Name: ' + this.regName + ', Phone: ' + this.regPhone);
+                    window.open('https://wa.me/265998538892?text=' + message, '_blank');
+                    this.registerModalOpen = false;
+                    this.regName = '';
+                    this.regPhone = '';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
