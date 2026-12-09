@@ -797,6 +797,281 @@
     }
 
     /* =========================================================================
+       DAILY VERSE (NKJV) CARD
+       ========================================================================= */
+    .daily-verse-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.96) 55%, rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: var(--radius-3xl);
+      padding: 1.6rem 1.75rem;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .daily-verse-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .daily-verse-ref {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .daily-verse-reflection {
+      font-size: 0.95rem;
+      color: var(--slate-200);
+      line-height: 1.65;
+      max-width: 56rem;
+    }
+
+    .daily-verse-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+    }
+
+    /* =========================================================================
+       UPCOMING EVENT SPOTLIGHT (END OF YEAR YOUTH DINNER)
+       ========================================================================= */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(88, 12, 20, 0.88), rgba(32, 8, 14, 0.96) 55%, var(--slate-950));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: var(--radius-3xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .media-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .media-tabs {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius-full);
+      padding: 0.25rem;
+      width: fit-content;
+      gap: 0.25rem;
+    }
+
+    .media-tab-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--slate-300);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .media-tab-btn.active {
+      background: var(--amber-500);
+      color: var(--slate-950);
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      background: #1b0509;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      box-shadow: var(--shadow-xl);
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #140306;
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 1.75rem 1.25rem;
+      background: radial-gradient(circle at 50% 35%, #5c1019, #2b060b 78%);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.85rem;
+      color: var(--amber-200);
+    }
+
+    .spotlight-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .info-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .info-tile {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .info-tile-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-400);
+    }
+
+    .info-tile-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .payment-box {
+      background: rgba(2, 6, 23, 0.74);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: var(--radius-2xl);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .payment-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-lg);
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .copy-mini-btn {
+      padding: 0.35rem 0.6rem;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber-300);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-mini-btn:hover {
+      background: rgba(245, 158, 11, 0.28);
+    }
+
+    .event-poster-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    /* =========================================================================
+       PRAYER REQUEST & PRAISE WALL
+       ========================================================================= */
+    .prayer-section {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), var(--slate-900) 58%, rgba(2, 6, 23, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-3xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .prayer-card {
+      background: var(--slate-950);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-2xl);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pray-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-700);
+      color: var(--slate-200);
+      transition: all 0.2s ease;
+      width: fit-content;
+    }
+
+    .pray-btn:hover {
+      border-color: var(--emerald-400);
+      color: var(--emerald-300);
+    }
+
+    .pray-btn.prayed {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: var(--emerald-300);
+    }
+
+    /* =========================================================================
        FEEDBACK & SUGGESTIONS SECTION
        ========================================================================= */
     .feedback-section {
@@ -1590,6 +1865,10 @@
       .feedback-grid {
         grid-template-columns: 1.1fr 0.9fr;
       }
+
+      .spotlight-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
     }
   </style>
 </head>
@@ -1629,12 +1908,13 @@
         <button type="button" class="footer-link-btn" data-nav="studies">Bible Studies</button>
         <button type="button" class="footer-link-btn" data-nav="events">Events</button>
         <button type="button" class="footer-link-btn" data-nav="beliefs">Our Beliefs</button>
+        <button type="button" class="footer-link-btn" id="jumpPrayerBtn">Prayer Wall</button>
         <button type="button" class="footer-link-btn" data-nav="about">About Us</button>
         <button type="button" class="footer-link-btn" data-nav="join">Join WhatsApp</button>
         <button type="button" class="footer-link-btn" id="jumpFeedbackBtn">Leave Feedback</button>
         <button type="button" class="footer-link-btn" id="openQuickRegisterBtn">Register / Inquire</button>
       </div>
-      <p style="font-size: 0.72rem; color: var(--slate-600);">Ratings, Feedback &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
+      <p style="font-size: 0.72rem; color: var(--slate-600);">Ratings, Prayer Wall, Feedback &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
     </div>
   </footer>
 
@@ -1689,7 +1969,13 @@
       archive: '<svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
       barChart: '<svg viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>',
       lock: '<svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-      share2: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>'
+      share2: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>',
+      copy: '<svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+      play: '<svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+      image: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+      calendarPlus: '<svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>',
+      externalLink: '<svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+      refreshCw: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'
     };
 
     function iconHTML(name, filled = false) {
@@ -1865,6 +2151,41 @@
 
     const DEFAULT_EVENTS = [
       {
+        id: 'end-of-year-dinner',
+        title: 'End of Year Youth Dinner',
+        category: 'Upcoming Gala · Black Tie',
+        theme: 'Celebrating Treasured Moments',
+        date: 'Saturday, 19th December 2026',
+        time: '6:00 PM – 11:00 PM (6:00 PM prompt)',
+        location: 'Edge Water Court, Area 47 (Sector 5)',
+        description: 'Hosted by Lilongwe Central Church Senior Youth. Join us for an unforgettable evening of dinner, live music, awards, purpose talks, and good vibes as we celebrate treasured moments together. Senior youth, guests, and friends are all welcome!',
+        dressCode: 'Black Tie',
+        contribution: '40,000.00 MWK',
+        payment: {
+          accountName: 'Gift Tchukambiri',
+          bankAccount: '1009606536',
+          airtelMoney: '0984347819',
+          note: 'Kindly send proof of payment along with the applicable withdrawal fee after making the payment.'
+        },
+        rsvpPhoneDisplay: '+265 (0) 993 961 668',
+        rsvpPhoneTel: '+265993961668',
+        rsvpWhatsapp: '265993961668',
+        posterSrc: './poster.jpg',
+        videoSrc: './VID-20261128-WA0016.mp4',
+        ics: {
+          uid: 'end-of-year-youth-dinner-2026@lcc-young-adults',
+          startUtc: '20261219T160000Z',
+          endUtc: '20261219T210000Z',
+          filename: 'end-of-year-youth-dinner-2026.ics'
+        },
+        googlePhotosLink: '',
+        isUpcoming: true,
+        isPopular: true,
+        rating: 5.0,
+        ratingsCount: 14,
+        shoeBox: []
+      },
+      {
         id: 'vespers',
         title: 'Friday Vespers',
         category: 'Opening Sabbath Worship',
@@ -1905,6 +2226,100 @@
         rating: 4.7,
         ratingsCount: 18,
         shoeBox: []
+      }
+    ];
+
+    /* Daily scripture devotional rotation (original ministry reflections with direct NKJV reading links) */
+    const BIBLE_VERSION_LABEL = 'New King James Version (NKJV)';
+    const DAILY_VERSES = [
+      {
+        ref: 'Jeremiah 29:11',
+        theme: 'Hope & Future',
+        reflection: 'God holds your future with intention and care—even when plans feel uncertain, He is actively shaping a path of peace and hope for your life.'
+      },
+      {
+        ref: 'Proverbs 3:5-6',
+        theme: 'Guidance & Trust',
+        reflection: 'When big decisions weigh on you, choose wholehearted trust in the Lord over relying solely on your own perspective, and He will make your next steps clear.'
+      },
+      {
+        ref: '1 Timothy 4:12',
+        theme: 'Youth Leadership',
+        reflection: 'Never let your age hold you back from leading with integrity—let your words, character, love, faith, and purity set an example for everyone around you.'
+      },
+      {
+        ref: 'Philippians 4:6-7',
+        theme: 'Peace Over Anxiety',
+        reflection: 'Trade anxious thoughts for honest, thankful prayer, trusting God’s steady peace to guard both your heart and mind through every season.'
+      },
+      {
+        ref: 'Isaiah 40:31',
+        theme: 'Renewed Strength',
+        reflection: 'Waiting patiently on God is never wasted time—He renews weary strength so you can rise above pressure and keep running your race without burning out.'
+      },
+      {
+        ref: 'Psalm 119:105',
+        theme: 'Daily Direction',
+        reflection: 'Scripture acts like a lamp in the dark: it may not reveal the entire road ten miles ahead, but it always illuminates the faithful step right in front of you.'
+      },
+      {
+        ref: 'Joshua 1:9',
+        theme: 'Courage',
+        reflection: 'Step boldly into new chapters with strength and courage, anchored in the promise that the Lord walks beside you everywhere you go.'
+      },
+      {
+        ref: 'Romans 8:28',
+        theme: 'Purpose in Every Season',
+        reflection: 'Even setbacks and detours are not wasted in God’s hands—He weaves every experience together for the ultimate good of those who love Him.'
+      },
+      {
+        ref: 'Psalm 34:18',
+        theme: 'Comfort & Healing',
+        reflection: 'God does not stay distant when you feel overwhelmed or brokenhearted; He draws closest in your hardest moments to rescue and restore your spirit.'
+      },
+      {
+        ref: 'Colossians 3:23',
+        theme: 'Excellence & Calling',
+        reflection: 'Approach your studies, work, and everyday responsibilities with wholehearted excellence—serving as though you are working directly for the Lord.'
+      },
+      {
+        ref: '2 Timothy 1:7',
+        theme: 'Confidence in Faith',
+        reflection: 'Fear does not come from God; He equips young believers with spiritual power, genuine love, and a calm, disciplined mind.'
+      },
+      {
+        ref: 'Matthew 6:33',
+        theme: 'Right Priorities',
+        reflection: 'Put God’s kingdom and righteousness at the center of your ambitions first, and trust Him to faithfully supply everything else you need.'
+      },
+      {
+        ref: 'Micah 6:8',
+        theme: 'Living Out Faith',
+        reflection: 'Authentic faith shows up in everyday choices: stand up for justice, show generous mercy, and walk humbly alongside God.'
+      },
+      {
+        ref: 'Hebrews 12:1-2',
+        theme: 'Perseverance',
+        reflection: 'Let go of the distractions that slow you down and run your race with endurance by keeping your eyes steadily fixed on Jesus.'
+      }
+    ];
+
+    const DEFAULT_PRAYERS = [
+      {
+        id: 'prayer-seed-1',
+        name: 'Anonymous',
+        type: 'Prayer Request',
+        message: 'Praying for peace, focus, and strength for all university and college students writing exams and finishing the year strong.',
+        prayedCount: 9,
+        time: 'Community Prayer'
+      },
+      {
+        id: 'prayer-seed-2',
+        name: 'LCC Youth Member',
+        type: 'Praise Report',
+        message: 'Grateful for the friendships, honest conversations, and spiritual growth we experienced throughout our 2026 Bible study sessions!',
+        prayedCount: 14,
+        time: 'Praise Note'
       }
     ];
 
@@ -1979,6 +2394,8 @@
       events: 'ya_ministry_events_v1',
       userRatings: 'ya_ministry_user_ratings_v1',
       feedback: 'ya_ministry_feedback_v1',
+      prayers: 'ya_ministry_prayers_v1',
+      prayedIds: 'ya_ministry_prayed_ids_v1',
       analytics: 'ya_ministry_analytics_v1',
       visitorFlag: 'ya_ministry_visitor_counted_v1',
       adminHash: 'ya_ministry_admin_pass_hash_v1'
@@ -2047,6 +2464,8 @@
       analyticsOpen: false,
       adminUnlocked: false,
       adminPinError: '',
+      dinnerMediaTab: 'poster',
+      verseOffset: 0,
       traffic: {
         globalViews: null,
         globalUnique: null,
@@ -2060,7 +2479,9 @@
       studies: mergePersistedItems(DEFAULT_STUDIES, safeReadStorage(STORAGE_KEYS.studies, null)),
       events: mergePersistedItems(DEFAULT_EVENTS, safeReadStorage(STORAGE_KEYS.events, null)),
       userRatings: safeReadStorage(STORAGE_KEYS.userRatings, {}),
-      feedbackList: safeReadStorage(STORAGE_KEYS.feedback, [...DEFAULT_FEEDBACK])
+      feedbackList: safeReadStorage(STORAGE_KEYS.feedback, [...DEFAULT_FEEDBACK]),
+      prayerList: safeReadStorage(STORAGE_KEYS.prayers, [...DEFAULT_PRAYERS]),
+      prayedIds: safeReadStorage(STORAGE_KEYS.prayedIds, {})
     };
 
     function persistAll() {
@@ -2068,6 +2489,8 @@
       safeWriteStorage(STORAGE_KEYS.events, serializeInteractiveMap(state.events));
       safeWriteStorage(STORAGE_KEYS.userRatings, state.userRatings);
       safeWriteStorage(STORAGE_KEYS.feedback, state.feedbackList);
+      safeWriteStorage(STORAGE_KEYS.prayers, state.prayerList);
+      safeWriteStorage(STORAGE_KEYS.prayedIds, state.prayedIds);
       safeWriteStorage(STORAGE_KEYS.analytics, state.traffic.localLog);
     }
 
@@ -2383,6 +2806,109 @@
       } catch (_) {
         window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
       }
+    }
+
+    async function copyToClipboard(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} copied: ${text}`, 'success');
+      } catch (_) {
+        showToast(`${label}: ${text}`, 'amber');
+      }
+    }
+
+    function getCurrentDailyVerse() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+      const idx = (dayOfYear + state.verseOffset) % DAILY_VERSES.length;
+      return DAILY_VERSES[idx];
+    }
+
+    function downloadEventICS(eventId) {
+      const ev = state.events.find((item) => item.id === eventId);
+      if (!ev || !ev.ics) return;
+
+      const escapeICS = (val) => String(val || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const details = [
+        ev.theme ? `Theme: ${ev.theme}` : '',
+        ev.dressCode ? `Dress Code: ${ev.dressCode}` : '',
+        ev.contribution ? `Contribution: ${ev.contribution}` : '',
+        ev.rsvpPhoneDisplay ? `RSVP: ${ev.rsvpPhoneDisplay}` : '',
+        ev.description || ''
+      ].filter(Boolean).join('\n');
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Young Adults Youth Ministry//LCC//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${ev.ics.uid}`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${ev.ics.startUtc}`,
+        `DTEND:${ev.ics.endUtc}`,
+        `SUMMARY:${escapeICS(ev.title)}`,
+        `LOCATION:${escapeICS(ev.location)}`,
+        `DESCRIPTION:${escapeICS(details)}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = ev.ics.filename || 'ministry-event.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Calendar invite (.ics) downloaded!', 'success');
+    }
+
+    function handleAddPrayer(rawName, type, rawMessage) {
+      const message = rawMessage.trim();
+      if (!message) return;
+
+      const name = rawName.trim() || 'Anonymous';
+      const timestamp = new Date().toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      state.prayerList.unshift({
+        id: `prayer-${Date.now()}`,
+        name,
+        type: type || 'Prayer Request',
+        message,
+        prayedCount: 1,
+        time: timestamp
+      });
+
+      persistAll();
+      renderMain();
+      showToast('Shared on the Prayer & Praise Wall!', 'success');
+    }
+
+    function handleTogglePrayed(prayerId) {
+      const item = state.prayerList.find((p) => p.id === prayerId);
+      if (!item) return;
+
+      if (state.prayedIds[prayerId]) {
+        delete state.prayedIds[prayerId];
+        item.prayedCount = Math.max(0, (item.prayedCount || 1) - 1);
+      } else {
+        state.prayedIds[prayerId] = true;
+        item.prayedCount = (item.prayedCount || 0) + 1;
+        showToast('Marked as prayed! Thank you for lifting them up.', 'success');
+      }
+
+      persistAll();
+      renderMain();
     }
 
     /* =========================================================================
@@ -2703,8 +3229,232 @@
       `;
     }
 
+    function renderDailyVerseCard() {
+      const verse = getCurrentDailyVerse();
+      const nkjvUrl = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(verse.ref)}&version=NKJV`;
+      const todayLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
+      return `
+        <section class="daily-verse-card" aria-labelledby="dailyVerseHeading">
+          <div class="daily-verse-header">
+            <div class="badge-group">
+              <span class="badge badge-pill badge-amber">${iconHTML('bookMarked')} Daily Verse</span>
+              <span class="badge badge-pill badge-emerald">${escapeHTML(BIBLE_VERSION_LABEL)}</span>
+              <span class="badge badge-pill badge-blue">${escapeHTML(verse.theme)}</span>
+            </div>
+            <span class="date-label">${escapeHTML(todayLabel)}</span>
+          </div>
+
+          <div>
+            <h2 id="dailyVerseHeading" class="daily-verse-ref">${escapeHTML(verse.ref)} · <span style="color:var(--amber-400); font-weight:700; font-size:0.95rem;">NKJV</span></h2>
+            <p class="daily-verse-reflection" style="margin-top:0.45rem;">${escapeHTML(verse.reflection)}</p>
+          </div>
+
+          <div class="daily-verse-actions">
+            <a
+              href="${nkjvUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-amber"
+            >
+              Read Full Passage (NKJV) ${iconHTML('externalLink')}
+            </a>
+            <button
+              type="button"
+              class="btn btn-sm btn-slate"
+              data-share-title="Daily Verse: ${escapeHTML(verse.ref)} (NKJV)"
+              data-share-sub="${escapeHTML(verse.reflection)}"
+              data-share-section="home"
+            >
+              ${iconHTML('share2')} Share
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-amber" data-cycle-verse="1">
+              ${iconHTML('refreshCw')} Next Verse
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDinnerMediaStage(dinner) {
+      const showingVideo = state.dinnerMediaTab === 'video';
+      return `
+        <div class="media-stage">
+          <div class="media-tabs" role="tablist" aria-label="Event Promo Media">
+            <button type="button" class="media-tab-btn ${!showingVideo ? 'active' : ''}" data-dinner-media="poster">
+              ${iconHTML('image')} Official Poster
+            </button>
+            <button type="button" class="media-tab-btn ${showingVideo ? 'active' : ''}" data-dinner-media="video">
+              ${iconHTML('play')} Promo Video
+            </button>
+          </div>
+
+          <div class="media-frame">
+            ${!showingVideo ? `
+              <img
+                src="${escapeHTML(dinner.posterSrc)}"
+                alt="End of Year Youth Dinner Official Poster — Saturday 19th December 2026 at Edge Water Court"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="poster-fallback" style="display:none;">
+                <span style="font-size:0.68rem; font-weight:800; letter-spacing:0.18em; text-transform:uppercase;">Lilongwe Central Church Senior Youth</span>
+                <span style="font-size:0.9rem; font-style:italic; color:var(--amber-300);">You are invited to the</span>
+                <h3 style="font-size:1.85rem; font-weight:900; line-height:1.1; color:#fff; letter-spacing:0.04em;">END OF YEAR<br />YOUTH DINNER</h3>
+                <span style="font-size:0.72rem; font-weight:700; letter-spacing:0.14em; color:var(--amber-300);">MUSIC &amp; AWARDS ◆ PURPOSE TALKS</span>
+                <p style="font-style:italic; font-size:0.95rem; color:var(--amber-200); margin-top:0.25rem;">Celebrating treasured moments</p>
+                <div style="width:100%; border-top:1px solid rgba(251,191,36,0.35); border-bottom:1px solid rgba(251,191,36,0.35); padding:0.75rem 0; font-size:0.78rem; color:#fff; display:flex; justify-content:space-around; gap:0.5rem;">
+                  <span><strong>Sat. 19 Dec</strong><br />2026</span>
+                  <span><strong>6:00 PM</strong><br />Prompt</span>
+                  <span><strong>Edge Water</strong><br />Court</span>
+                </div>
+                <span style="font-size:0.72rem; letter-spacing:0.12em; color:var(--amber-300);">DRESS CODE: BLACK TIE · 40,000 MWK</span>
+              </div>
+            ` : `
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="${escapeHTML(dinner.posterSrc)}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              >
+                <source src="${escapeHTML(dinner.videoSrc)}" type="video/mp4" />
+              </video>
+              <div class="poster-fallback" style="display:none;">
+                <span style="font-size:2.2rem; color:var(--amber-400);">${iconHTML('play')}</span>
+                <h4 style="color:#fff; font-weight:800; font-size:1rem;">Promo Video Ready</h4>
+                <p style="font-size:0.8rem; color:var(--slate-300); max-width:16rem;">
+                  Upload <strong>VID-20261128-WA0016.mp4</strong> to your GitHub repo root alongside <strong>index.html</strong> to play the promo video right here.
+                </p>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUpcomingDinnerSpotlight() {
+      const dinner = state.events.find((e) => e.id === 'end-of-year-dinner');
+      if (!dinner) return '';
+
+      const rsvpMsg = encodeURIComponent(
+        'Hello! I would like to RSVP for the End of Year Youth Dinner (Sat 19th December 2026 at Edge Water Court) and share proof of payment.'
+      );
+
+      return `
+        <section id="upcomingSpotlight" class="spotlight-card" aria-labelledby="spotlightHeading">
+          <div class="sub-heading-bar">
+            <div class="badge-group">
+              <span class="badge badge-pill badge-amber-solid">${iconHTML('sparkles')} Next Up · Upcoming Event</span>
+              <span class="badge badge-pill badge-rose">Dress Code: ${escapeHTML(dinner.dressCode)}</span>
+              <span class="badge badge-pill badge-emerald">${escapeHTML(dinner.contribution)}</span>
+            </div>
+            <button type="button" class="cta-link" data-open-event="${escapeHTML(dinner.id)}">
+              Full Event Details &amp; Q&amp;A ${iconHTML('arrowRight')}
+            </button>
+          </div>
+
+          <div class="spotlight-grid">
+            ${renderDinnerMediaStage(dinner)}
+
+            <div class="spotlight-details">
+              <div>
+                <p style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--amber-300);">
+                  Lilongwe Central Church Senior Youth
+                </p>
+                <h2 id="spotlightHeading" style="font-size:2rem; font-weight:900; color:#fff; line-height:1.15; margin-top:0.25rem;">
+                  ${escapeHTML(dinner.title)}
+                </h2>
+                <p style="font-size:1rem; font-style:italic; color:var(--amber-200); margin-top:0.35rem;">
+                  Theme: "${escapeHTML(dinner.theme)}" — Music &amp; Awards · Purpose Talks · Food &amp; Good Vibes
+                </p>
+                <p style="color:var(--slate-300); font-size:0.9rem; margin-top:0.65rem; line-height:1.6;">
+                  Whether you are Senior Youth, a guest, or a friend—you are invited! Bring your people and don't come alone.
+                </p>
+              </div>
+
+              <div class="info-pills-grid">
+                <div class="info-tile">
+                  <span class="info-tile-label">${iconHTML('calendar')} Date</span>
+                  <span class="info-tile-value">${escapeHTML(dinner.date)}</span>
+                </div>
+                <div class="info-tile">
+                  <span class="info-tile-label">${iconHTML('clock')} Time</span>
+                  <span class="info-tile-value">${escapeHTML(dinner.time)}</span>
+                </div>
+                <div class="info-tile">
+                  <span class="info-tile-label">${iconHTML('mapPin')} Venue</span>
+                  <span class="info-tile-value">${escapeHTML(dinner.location)}</span>
+                </div>
+                <div class="info-tile">
+                  <span class="info-tile-label">${iconHTML('sparkles')} Contribution</span>
+                  <span class="info-tile-value">${escapeHTML(dinner.contribution)}</span>
+                </div>
+              </div>
+
+              <div class="payment-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                  <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber-400);">
+                    Payment Details · Account Name: ${escapeHTML(dinner.payment.accountName)}
+                  </span>
+                </div>
+
+                <div class="payment-grid">
+                  <div class="payment-item">
+                    <div>
+                      <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Bank Account</div>
+                      <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(dinner.payment.bankAccount)}</div>
+                    </div>
+                    <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(dinner.payment.bankAccount)}" data-copy-label="Bank Account">
+                      ${iconHTML('copy')} Copy
+                    </button>
+                  </div>
+
+                  <div class="payment-item">
+                    <div>
+                      <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Airtel Money</div>
+                      <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(dinner.payment.airtelMoney)}</div>
+                    </div>
+                    <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(dinner.payment.airtelMoney)}" data-copy-label="Airtel Money">
+                      ${iconHTML('copy')} Copy
+                    </button>
+                  </div>
+                </div>
+
+                <p style="font-size:0.75rem; color:var(--amber-200); line-height:1.45;">
+                  <strong>NB:</strong> ${escapeHTML(dinner.payment.note)}
+                </p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                <a
+                  href="https://wa.me/${escapeHTML(dinner.rsvpWhatsapp)}?text=${rsvpMsg}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-emerald"
+                >
+                  ${iconHTML('messageCircle')} RSVP &amp; Send Proof (${escapeHTML(dinner.rsvpPhoneDisplay)})
+                </a>
+                <button type="button" class="btn btn-sm btn-amber" data-download-ics="${escapeHTML(dinner.id)}">
+                  ${iconHTML('calendarPlus')} Add to Calendar (.ics)
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-slate"
+                  data-share-title="${escapeHTML(dinner.title)}"
+                  data-share-sub="${escapeHTML(dinner.date)} · ${escapeHTML(dinner.location)} · ${escapeHTML(dinner.dressCode)}"
+                  data-share-section="events"
+                >
+                  ${iconHTML('share2')} Share Invite
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     function renderHome() {
-      const recentEventsHTML = state.events.slice(0, 2).map((ev) => `
+      const recentEventsHTML = state.events.filter((ev) => !ev.isUpcoming).slice(0, 2).map((ev) => `
         <article class="card card-clickable blue-hover" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}">
           <div style="display:flex; flex-direction:column; gap:0.85rem;">
             <div class="card-meta-row">
@@ -2769,11 +3519,15 @@
             </div>
           </section>
 
+          ${renderDailyVerseCard()}
+
+          ${renderUpcomingDinnerSpotlight()}
+
           <section style="display:flex; flex-direction:column; gap:1.25rem;">
             <div class="sub-heading-bar">
               <div>
-                <h2 style="font-size:1.5rem; font-weight:900; color:#fff;">Sessions &amp; Events</h2>
-                <p class="section-sub">Don't miss our recent gatherings and memories</p>
+                <h2 style="font-size:1.5rem; font-weight:900; color:#fff;">Past Events &amp; Memories</h2>
+                <p class="section-sub">Revisit our recent gatherings, vespers, and outdoor fellowships</p>
               </div>
               <button type="button" class="cta-link" data-nav="events">
                 View All Events ${iconHTML('arrowRight')}
@@ -2883,16 +3637,26 @@
 
     function renderEvents() {
       const cardsHTML = state.events.map((ev) => `
-        <article class="card card-media-flush card-clickable blue-hover" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}">
+        <article class="card card-media-flush card-clickable ${ev.isUpcoming ? '' : 'blue-hover'}" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}" style="${ev.isUpcoming ? 'border-color:rgba(245,158,11,0.45);' : ''}">
           <div>
-            <div class="card-banner event-banner-blue">
-              <span class="card-banner-icon">${iconHTML('calendar')}</span>
+            <div class="card-banner event-banner-blue" style="${ev.isUpcoming ? 'background:linear-gradient(135deg, #4c0912, #1c0408);' : ''}">
+              ${ev.posterSrc ? `
+                <img
+                  src="${escapeHTML(ev.posterSrc)}"
+                  alt="${escapeHTML(ev.title)} Poster"
+                  class="event-poster-thumb"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span class="card-banner-icon" style="display:none; color:var(--amber-400);">${iconHTML('sparkles')}</span>
+              ` : `
+                <span class="card-banner-icon">${iconHTML('calendar')}</span>
+              `}
             </div>
 
             <div class="card-body">
               <div class="card-meta-row">
                 <div class="badge-group">
-                  <span class="badge badge-blue">${escapeHTML(ev.category)}</span>
+                  ${ev.isUpcoming ? `<span class="badge badge-amber-solid">Upcoming</span>` : `<span class="badge badge-blue">${escapeHTML(ev.category)}</span>`}
                   ${ev.isPopular ? `<span class="badge badge-rose">Most Popular</span>` : ''}
                 </div>
                 <span class="date-label">${escapeHTML(ev.date)}</span>
@@ -2911,8 +3675,8 @@
           </div>
 
           <div style="padding:0 1.5rem 1.4rem; display:flex; align-items:center; justify-content:space-between; font-size:0.78rem;">
-            <span class="cta-link blue">${ev.googlePhotosLink ? 'Album &amp; Shoe Box' : 'View Memories'}</span>
-            <span class="cta-link blue">${iconHTML('arrowRight')}</span>
+            <span class="cta-link ${ev.isUpcoming ? '' : 'blue'}">${ev.isUpcoming ? 'Poster, Video &amp; RSVP' : (ev.googlePhotosLink ? 'Album &amp; Shoe Box' : 'View Memories')}</span>
+            <span class="cta-link ${ev.isUpcoming ? '' : 'blue'}">${iconHTML('arrowRight')}</span>
           </div>
         </article>
       `).join('');
@@ -2926,15 +3690,142 @@
                 Ministry Events &amp; Gatherings
               </h1>
               <p class="section-sub">
-                Explore our past events, hikes, picnics, and worship vespers. Rate events and leave anonymous feedback in the shoe box.
+                Join our upcoming End of Year Youth Dinner or revisit past hikes, picnics, and worship vespers.
               </p>
             </div>
-            <button type="button" class="btn btn-sm btn-emerald" data-register="Upcoming Youth Event">
+            <button type="button" class="btn btn-sm btn-emerald" data-register="End of Year Youth Dinner">
               ${iconHTML('messageCircle')} Register via WhatsApp
             </button>
           </div>
 
           <div class="grid-3">${cardsHTML}</div>
+        </div>
+      `;
+    }
+
+    function renderPrayerWallSection() {
+      const prayersHTML = state.prayerList.map((entry) => {
+        const hasPrayed = Boolean(state.prayedIds[entry.id]);
+        const isPraise = entry.type === 'Praise Report';
+        return `
+          <article class="prayer-card">
+            <div class="feedback-item-header">
+              <div class="badge-group">
+                <span class="feedback-author">${iconHTML('user')} ${escapeHTML(entry.name)}</span>
+                <span class="badge ${isPraise ? 'badge-amber' : 'badge-emerald'}">${escapeHTML(entry.type)}</span>
+              </div>
+              <span class="date-label">${escapeHTML(entry.time)}</span>
+            </div>
+            <p class="feedback-message">"${escapeHTML(entry.message)}"</p>
+            <div style="padding-top:0.25rem;">
+              <button
+                type="button"
+                class="pray-btn ${hasPrayed ? 'prayed' : ''}"
+                data-toggle-pray="${escapeHTML(entry.id)}"
+                aria-pressed="${String(hasPrayed)}"
+              >
+                <span>🙏</span>
+                <span>${hasPrayed ? 'Prayed' : 'I Prayed'} (${entry.prayedCount || 0})</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <section id="prayerWallSection" class="prayer-section" aria-labelledby="prayerWallHeading">
+          <div>
+            <span class="badge badge-pill badge-emerald" style="margin-bottom:0.5rem;">Community Intercession</span>
+            <h2 id="prayerWallHeading" style="font-size:1.55rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:0.55rem;">
+              <span style="color:var(--emerald-400);">${iconHTML('heart')}</span> Prayer Request &amp; Praise Wall
+            </h2>
+            <p class="section-sub">
+              Share a prayer need or praise report anonymously or with your name, and tap "I Prayed" to encourage fellow young adults.
+            </p>
+          </div>
+
+          <div class="feedback-grid">
+            <form id="prayerWallForm" class="feedback-form-card">
+              <div class="feedback-row">
+                <div class="form-group">
+                  <label class="form-label" for="prayerNameInput">Your Name (Optional)</label>
+                  <input
+                    type="text"
+                    id="prayerNameInput"
+                    name="name"
+                    class="text-input amber-focus"
+                    maxlength="80"
+                    placeholder="Leave blank to stay anonymous"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prayerTypeSelect">Post Type</label>
+                  <select id="prayerTypeSelect" name="type" class="select-input">
+                    <option value="Prayer Request">Prayer Request</option>
+                    <option value="Praise Report">Praise Report / Testimony</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prayerMessageInput">How can we pray or rejoice with you? *</label>
+                <textarea
+                  id="prayerMessageInput"
+                  name="message"
+                  class="textarea-input"
+                  maxlength="500"
+                  placeholder="Share your prayer request or praise report..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-sm btn-emerald" style="width:fit-content;">
+                ${iconHTML('send')} Post to Prayer Wall
+              </button>
+            </form>
+
+            <div class="feedback-board">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-400);">
+                  Community Prayers (${state.prayerList.length})
+                </span>
+                <span style="font-size:0.72rem; color:var(--slate-500);">Saved locally in browser</span>
+              </div>
+              ${prayersHTML}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBeliefs() {
+      const cardsHTML = BELIEFS.map((belief) => `
+        <article class="card">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="icon-box icon-box-emerald">${iconHTML(belief.icon)}</div>
+            <h3 class="card-title">${escapeHTML(belief.title)}</h3>
+            <p style="color:var(--slate-400); font-size:0.9rem; line-height:1.65;">${escapeHTML(belief.desc)}</p>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <div class="section-stack animate-view">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <span style="color:var(--emerald-400);">${iconHTML('heart')}</span>
+                Our Beliefs &amp; Values
+              </h1>
+              <p class="section-sub">
+                The foundational principles and doctrines that guide our Seventh-day Adventist young adult ministry.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">${cardsHTML}</div>
+
+          ${renderPrayerWallSection()}
         </div>
       `;
     }
@@ -3315,14 +4206,20 @@
         return;
       }
 
+      const rsvpMsg = encodeURIComponent(
+        `Hello! I would like to RSVP for ${ev.title} (${ev.date} at ${ev.location}).`
+      );
+
       target.innerHTML = `
         <div class="modal-header">
           <div>
             <div class="badge-group" style="margin-bottom:0.5rem;">
-              <span class="badge badge-blue">${escapeHTML(ev.category)}</span>
+              ${ev.isUpcoming ? `<span class="badge badge-amber-solid">Upcoming Event</span>` : `<span class="badge badge-blue">${escapeHTML(ev.category)}</span>`}
+              ${ev.dressCode ? `<span class="badge badge-rose">Dress Code: ${escapeHTML(ev.dressCode)}</span>` : ''}
               ${ev.isPopular ? `<span class="badge badge-rose">Most Popular</span>` : ''}
             </div>
             <h2 class="modal-title" id="eventModalTitle">${escapeHTML(ev.title)}</h2>
+            ${ev.theme ? `<p class="card-subheading">Theme: "${escapeHTML(ev.theme)}"</p>` : ''}
             <div class="modal-meta-list">
               <span class="modal-meta-item">${iconHTML('calendar')} ${escapeHTML(ev.date)}</span>
               <span class="modal-meta-item">${iconHTML('clock')} ${escapeHTML(ev.time)}</span>
@@ -3347,6 +4244,56 @@
         </div>
 
         <div class="modal-body">
+          ${ev.isUpcoming ? `
+            ${renderDinnerMediaStage(ev)}
+
+            <div class="payment-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                <span style="font-size:0.78rem; font-weight:800; color:var(--amber-400);">
+                  Contribution: ${escapeHTML(ev.contribution)} · Account Name: ${escapeHTML(ev.payment.accountName)}
+                </span>
+              </div>
+              <div class="payment-grid">
+                <div class="payment-item">
+                  <div>
+                    <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Bank Account</div>
+                    <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(ev.payment.bankAccount)}</div>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(ev.payment.bankAccount)}" data-copy-label="Bank Account">
+                    ${iconHTML('copy')} Copy
+                  </button>
+                </div>
+                <div class="payment-item">
+                  <div>
+                    <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Airtel Money</div>
+                    <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(ev.payment.airtelMoney)}</div>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(ev.payment.airtelMoney)}" data-copy-label="Airtel Money">
+                    ${iconHTML('copy')} Copy
+                  </button>
+                </div>
+              </div>
+              <p style="font-size:0.76rem; color:var(--amber-200);">
+                <strong>NB:</strong> ${escapeHTML(ev.payment.note)}
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem; padding-top:0.25rem;">
+                <a
+                  href="https://wa.me/${escapeHTML(ev.rsvpWhatsapp)}?text=${rsvpMsg}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-emerald"
+                >
+                  ${iconHTML('messageCircle')} RSVP via WhatsApp (${escapeHTML(ev.rsvpPhoneDisplay)})
+                </a>
+                ${ev.ics ? `
+                  <button type="button" class="btn btn-sm btn-amber" data-download-ics="${escapeHTML(ev.id)}">
+                    ${iconHTML('calendarPlus')} Add to Calendar (.ics)
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
           ${renderStarsWidget('event', ev)}
 
           ${ev.googlePhotosLink ? `
@@ -3447,6 +4394,11 @@
         setActiveTab('home', true, 'feedbackSection');
       });
 
+      // Footer quick jump to prayer wall
+      document.getElementById('jumpPrayerBtn').addEventListener('click', () => {
+        setActiveTab('beliefs', true, 'prayerWallSection');
+      });
+
       // Footer quick register
       document.getElementById('openQuickRegisterBtn').addEventListener('click', () => {
         openRegisterModal('Young Adults Ministry');
@@ -3457,6 +4409,44 @@
         const navBtn = e.target.closest('[data-nav]');
         if (navBtn) {
           setActiveTab(navBtn.getAttribute('data-nav'));
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-copy-text]');
+        if (copyBtn) {
+          e.stopPropagation();
+          copyToClipboard(
+            copyBtn.getAttribute('data-copy-text'),
+            copyBtn.getAttribute('data-copy-label') || 'Details'
+          );
+          return;
+        }
+
+        const icsBtn = e.target.closest('[data-download-ics]');
+        if (icsBtn) {
+          e.stopPropagation();
+          downloadEventICS(icsBtn.getAttribute('data-download-ics'));
+          return;
+        }
+
+        const mediaTabBtn = e.target.closest('[data-dinner-media]');
+        if (mediaTabBtn) {
+          state.dinnerMediaTab = mediaTabBtn.getAttribute('data-dinner-media');
+          if (state.selectedEventId) renderEventModal();
+          else renderMain();
+          return;
+        }
+
+        const cycleVerseBtn = e.target.closest('[data-cycle-verse]');
+        if (cycleVerseBtn) {
+          state.verseOffset += 1;
+          renderMain();
+          return;
+        }
+
+        const prayBtn = e.target.closest('[data-toggle-pray]');
+        if (prayBtn) {
+          handleTogglePrayed(prayBtn.getAttribute('data-toggle-pray'));
           return;
         }
 
@@ -3608,6 +4598,21 @@
               categorySelect ? categorySelect.value : 'General Feedback',
               messageInput.value,
               sendToWhatsApp
+            );
+          }
+          return;
+        }
+
+        if (e.target.id === 'prayerWallForm') {
+          e.preventDefault();
+          const nameInput = document.getElementById('prayerNameInput');
+          const typeSelect = document.getElementById('prayerTypeSelect');
+          const messageInput = document.getElementById('prayerMessageInput');
+          if (messageInput && messageInput.value.trim()) {
+            handleAddPrayer(
+              nameInput ? nameInput.value : '',
+              typeSelect ? typeSelect.value : 'Prayer Request',
+              messageInput.value
             );
           }
           return;
