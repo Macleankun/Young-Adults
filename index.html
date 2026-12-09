@@ -11,6 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <!-- Vercel Web Analytics (activates automatically once enabled in Vercel Dashboard) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <style>
     /* =========================================================================
        DESIGN TOKENS & RESET
@@ -87,7 +93,7 @@
       color: #fff;
     }
 
-    button, input {
+    button, input, textarea, select {
       font-family: inherit;
     }
 
@@ -791,6 +797,127 @@
     }
 
     /* =========================================================================
+       FEEDBACK & SUGGESTIONS SECTION
+       ========================================================================= */
+    .feedback-section {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.55), var(--slate-900) 60%, rgba(2, 6, 23, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius-3xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .feedback-form-card {
+      background: var(--slate-950);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-2xl);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feedback-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .textarea-input {
+      width: 100%;
+      min-height: 105px;
+      resize: vertical;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-xl);
+      padding: 0.85rem 1rem;
+      color: #fff;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      transition: border-color 0.2s ease;
+    }
+
+    .textarea-input::placeholder {
+      color: var(--slate-500);
+    }
+
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--amber-500);
+    }
+
+    .select-input {
+      width: 100%;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-xl);
+      padding: 0.8rem 1rem;
+      color: #fff;
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .select-input:focus {
+      outline: none;
+      border-color: var(--amber-500);
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .feedback-board {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .feedback-item {
+      background: var(--slate-950);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-2xl);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .feedback-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .feedback-author {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .feedback-message {
+      font-size: 0.85rem;
+      color: var(--slate-300);
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
        FILTER BAR (BIBLE STUDIES)
        ========================================================================= */
     .filter-bar {
@@ -1256,6 +1383,58 @@
       color: var(--amber-400);
     }
 
+    /* Admin Analytics Modal */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stat-card {
+      background: var(--slate-950);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-2xl);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-400);
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 0.45rem;
+      background: var(--slate-900);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-500), var(--emerald-400));
+      border-radius: var(--radius-full);
+    }
+
     /* Toast Notifications */
     .toast-container {
       position: fixed;
@@ -1332,6 +1511,10 @@
         white-space: nowrap;
       }
 
+      .feedback-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .filter-bar {
         flex-direction: row;
         align-items: center;
@@ -1380,6 +1563,10 @@
       .grid-4 {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
+
+      .feedback-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
     }
   </style>
 </head>
@@ -1421,11 +1608,17 @@
         <button type="button" class="footer-link-btn" data-nav="beliefs">Our Beliefs</button>
         <button type="button" class="footer-link-btn" data-nav="about">About Us</button>
         <button type="button" class="footer-link-btn" data-nav="join">Join WhatsApp</button>
+        <button type="button" class="footer-link-btn" id="jumpFeedbackBtn">Leave Feedback</button>
         <button type="button" class="footer-link-btn" id="openQuickRegisterBtn">Register / Inquire</button>
       </div>
-      <p style="font-size: 0.72rem; color: var(--slate-600);">Ratings &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
+      <p style="font-size: 0.72rem; color: var(--slate-600);">Ratings, Feedback &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
     </div>
   </footer>
+
+  <!-- Private Admin Site Traffic Modal (Open via #analytics or Cmd/Ctrl + Shift + A) -->
+  <div class="modal-backdrop" id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
+    <div class="modal-dialog modal-md" id="analyticsModalContent"></div>
+  </div>
 
   <!-- Study Details Modal -->
   <div class="modal-backdrop" id="studyModal" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
@@ -1463,13 +1656,16 @@
       sparkles: '<svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>',
       user: '<svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
       messageCircle: '<svg viewBox="0 0 24 24"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>',
+      messageSquarePlus: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" x2="15" y1="10" y2="10"/><line x1="12" x2="12" y1="7" y2="13"/></svg>',
       checkCircle2: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
       heart: '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
       star: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
       send: '<svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
       shieldCheck: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
       search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
-      archive: '<svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>'
+      archive: '<svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+      barChart: '<svg viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>',
+      lock: '<svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
     };
 
     function iconHTML(name, filled = false) {
@@ -1672,6 +1868,16 @@
       }
     ];
 
+    const DEFAULT_FEEDBACK = [
+      {
+        id: 'fb-seed-1',
+        name: 'Community Member',
+        category: 'Topic Suggestion',
+        message: 'Would love a future Bible study on navigating career choices, purpose, and financial stewardship as young adults!',
+        time: 'Community Note'
+      }
+    ];
+
     const BELIEFS = [
       {
         title: 'The Holy Scriptures',
@@ -1694,8 +1900,8 @@
       {
         name: 'Maclean Banda',
         role: 'Chair',
-        phone: '+265 998 538 892',
-        tel: '265998538892',
+        phone: '+44 7833 856 629',
+        tel: '+447833856629',
         bio: 'Maclean started the youth bible studies initiative, creating a dedicated space for young adults to engage deeply with scripture and real-world issues.',
         bannerClass: 'leader-banner-blue'
       },
@@ -1723,7 +1929,7 @@
     ];
 
     const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0';
-    const LEADER_WHATSAPP_NUMBER = '265998538892';
+    const LEADER_WHATSAPP_NUMBER = '447833856629';
 
     /* =========================================================================
        LOCALSTORAGE PERSISTENCE LAYER
@@ -1731,8 +1937,13 @@
     const STORAGE_KEYS = {
       studies: 'ya_ministry_studies_v1',
       events: 'ya_ministry_events_v1',
-      userRatings: 'ya_ministry_user_ratings_v1'
+      userRatings: 'ya_ministry_user_ratings_v1',
+      feedback: 'ya_ministry_feedback_v1',
+      analytics: 'ya_ministry_analytics_v1',
+      visitorFlag: 'ya_ministry_visitor_counted_v1'
     };
+
+    const TRAFFIC_NAMESPACE = 'young-adults-lcc-ministry';
 
     function safeReadStorage(key, fallback) {
       try {
@@ -1752,10 +1963,6 @@
       }
     }
 
-    /**
-     * Merges persisted interactive state (ratings, ratingsCount, shoeBox) into
-     * default seed data so updates to core copy/links remain intact.
-     */
     function mergePersistedItems(defaults, savedMap) {
       return defaults.map((item) => {
         const saved = savedMap && savedMap[item.id];
@@ -1794,15 +2001,210 @@
       selectedStudyId: null,
       selectedEventId: null,
       registerTargetTitle: null,
+      analyticsOpen: false,
+      traffic: {
+        globalViews: null,
+        globalUnique: null,
+        loading: true,
+        localLog: safeReadStorage(STORAGE_KEYS.analytics, {
+          visits: [],
+          tabViews: { home: 0, studies: 0, events: 0, beliefs: 0, about: 0, join: 0 },
+          itemViews: {}
+        })
+      },
       studies: mergePersistedItems(DEFAULT_STUDIES, safeReadStorage(STORAGE_KEYS.studies, null)),
       events: mergePersistedItems(DEFAULT_EVENTS, safeReadStorage(STORAGE_KEYS.events, null)),
-      userRatings: safeReadStorage(STORAGE_KEYS.userRatings, {})
+      userRatings: safeReadStorage(STORAGE_KEYS.userRatings, {}),
+      feedbackList: safeReadStorage(STORAGE_KEYS.feedback, [...DEFAULT_FEEDBACK])
     };
 
     function persistAll() {
       safeWriteStorage(STORAGE_KEYS.studies, serializeInteractiveMap(state.studies));
       safeWriteStorage(STORAGE_KEYS.events, serializeInteractiveMap(state.events));
       safeWriteStorage(STORAGE_KEYS.userRatings, state.userRatings);
+      safeWriteStorage(STORAGE_KEYS.feedback, state.feedbackList);
+      safeWriteStorage(STORAGE_KEYS.analytics, state.traffic.localLog);
+    }
+
+    /* =========================================================================
+       SILENT TRAFFIC TRACKER + PRIVATE ADMIN ANALYTICS MODAL (#analytics)
+       ========================================================================= */
+    async function trackGlobalTraffic() {
+      const log = state.traffic.localLog;
+      const now = new Date();
+      log.visits.unshift({
+        timestamp: now.toLocaleString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+        referrer: document.referrer ? new URL(document.referrer).hostname : 'Direct / Link'
+      });
+      if (log.visits.length > 25) log.visits.length = 25;
+      persistAll();
+
+      // Do not inflate counts when you open the private #analytics view yourself
+      const isAdminView = window.location.hash.replace('#', '') === 'analytics';
+      const isReturningBrowser = Boolean(safeReadStorage(STORAGE_KEYS.visitorFlag, false));
+
+      const viewsEndpoint = isAdminView
+        ? `https://api.counterapi.dev/v1/${TRAFFIC_NAMESPACE}/total-views`
+        : `https://api.counterapi.dev/v1/${TRAFFIC_NAMESPACE}/total-views/up`;
+
+      const uniqueEndpoint = (isAdminView || isReturningBrowser)
+        ? `https://api.counterapi.dev/v1/${TRAFFIC_NAMESPACE}/unique-visitors`
+        : `https://api.counterapi.dev/v1/${TRAFFIC_NAMESPACE}/unique-visitors/up`;
+
+      try {
+        const [viewsRes, uniqueRes] = await Promise.all([
+          fetch(viewsEndpoint),
+          fetch(uniqueEndpoint)
+        ]);
+
+        if (viewsRes.ok) {
+          const viewsData = await viewsRes.json();
+          state.traffic.globalViews = typeof viewsData.count === 'number' ? viewsData.count : null;
+        }
+        if (uniqueRes.ok) {
+          const uniqueData = await uniqueRes.json();
+          state.traffic.globalUnique = typeof uniqueData.count === 'number' ? uniqueData.count : null;
+          if (!isAdminView && !isReturningBrowser) {
+            safeWriteStorage(STORAGE_KEYS.visitorFlag, true);
+          }
+        }
+      } catch (err) {
+        console.warn('Global traffic counter unavailable (offline or blocked):', err);
+      } finally {
+        state.traffic.loading = false;
+        if (state.analyticsOpen) renderAnalyticsModal();
+      }
+    }
+
+    function recordTabView(tabId) {
+      const log = state.traffic.localLog;
+      log.tabViews[tabId] = (log.tabViews[tabId] || 0) + 1;
+      persistAll();
+    }
+
+    function recordItemView(label) {
+      const log = state.traffic.localLog;
+      log.itemViews[label] = (log.itemViews[label] || 0) + 1;
+      persistAll();
+    }
+
+    function openAnalyticsModal() {
+      state.analyticsOpen = true;
+      renderAnalyticsModal();
+      document.getElementById('analyticsModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAnalyticsModal() {
+      state.analyticsOpen = false;
+      document.getElementById('analyticsModal').classList.remove('open');
+      if (window.location.hash === '#analytics') {
+        try {
+          window.history.replaceState(null, '', `#${state.activeTab}`);
+        } catch (_) {}
+      }
+      syncBodyScroll();
+    }
+
+    function renderAnalyticsModal() {
+      const target = document.getElementById('analyticsModalContent');
+      if (!state.analyticsOpen) {
+        target.innerHTML = '';
+        return;
+      }
+
+      const { globalViews, globalUnique, loading, localLog } = state.traffic;
+      const totalTabClicks = Object.values(localLog.tabViews).reduce((sum, n) => sum + n, 0) || 1;
+
+      const tabBarsHTML = NAV_ITEMS.map((item) => {
+        const count = localLog.tabViews[item.id] || 0;
+        const pct = Math.round((count / totalTabClicks) * 100);
+        return `
+          <div class="bar-row">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem;">
+              <span style="color:var(--slate-200); font-weight:700;">${escapeHTML(item.label)}</span>
+              <span style="color:var(--slate-400);">${count} views (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      const itemEntries = Object.entries(localLog.itemViews).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const topItemsHTML = itemEntries.length > 0
+        ? itemEntries.map(([title, count]) => `
+            <div class="shoebox-item">
+              <span style="color:var(--slate-200); font-weight:600;">${escapeHTML(title)}</span>
+              <span class="badge badge-amber">${count} open${count === 1 ? '' : 's'}</span>
+            </div>
+          `).join('')
+        : `<p style="font-size:0.78rem; color:var(--slate-500); font-style:italic;">Click any Bible Study or Event card to track session popularity.</p>`;
+
+      const recentVisitsHTML = localLog.visits.slice(0, 8).map((v) => `
+        <div class="shoebox-item">
+          <span style="color:var(--slate-300);">Source: <strong>${escapeHTML(v.referrer)}</strong></span>
+          <span class="shoebox-time">${escapeHTML(v.timestamp)}</span>
+        </div>
+      `).join('');
+
+      target.innerHTML = `
+        <div class="modal-header">
+          <div>
+            <div class="badge-group" style="margin-bottom:0.45rem;">
+              <span class="badge badge-emerald">${iconHTML('lock')} Private Owner View</span>
+              <span class="badge badge-amber">Shortcut: Cmd/Ctrl + Shift + A</span>
+            </div>
+            <h2 class="modal-title" id="analyticsModalTitle" style="font-size:1.35rem; display:flex; align-items:center; gap:0.5rem;">
+              <span style="color:var(--amber-400);">${iconHTML('barChart')}</span> Site Traffic &amp; Visitor Insights
+            </h2>
+            <p style="font-size:0.78rem; color:var(--slate-400); margin-top:0.35rem;">
+              Hidden from public visitors. Access anytime via <strong>#analytics</strong> or <strong>Cmd/Ctrl + Shift + A</strong>.
+            </p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="analytics" aria-label="Close traffic stats">Close</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-label">Global Total Views</span>
+              <span class="stat-value" style="color:var(--amber-400);">${loading ? '...' : (typeof globalViews === 'number' ? globalViews.toLocaleString() : '—')}</span>
+              <span style="font-size:0.72rem; color:var(--slate-500);">All visitors across devices</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Unique Visitors</span>
+              <span class="stat-value" style="color:var(--emerald-400);">${loading ? '...' : (typeof globalUnique === 'number' ? globalUnique.toLocaleString() : '—')}</span>
+              <span style="font-size:0.72rem; color:var(--slate-500);">Distinct browsers</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Feedback Notes</span>
+              <span class="stat-value">${state.feedbackList.length}</span>
+              <span style="font-size:0.72rem; color:var(--slate-500);">Saved on board</span>
+            </div>
+          </div>
+
+          <div class="panel-box" style="display:flex; flex-direction:column; gap:0.85rem;">
+            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Section Popularity (This Browser)</h3>
+            ${tabBarsHTML}
+          </div>
+
+          <div class="panel-box" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Most Opened Studies &amp; Events</h3>
+            ${topItemsHTML}
+          </div>
+
+          <div class="panel-box" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Recent Access Log</h3>
+            ${recentVisitsHTML}
+          </div>
+        </div>
+      `;
     }
 
     /* =========================================================================
@@ -1826,13 +2228,18 @@
     }
 
     /* =========================================================================
-       ACTIONS (RATINGS, SHOE BOX, NAVIGATION, MODALS)
+       ACTIONS (RATINGS, SHOE BOX, FEEDBACK, NAVIGATION, MODALS)
        ========================================================================= */
-    function setActiveTab(tabId, updateHash = true) {
+    function setActiveTab(tabId, updateHash = true, scrollTargetId = null) {
+      if (tabId === 'analytics') {
+        openAnalyticsModal();
+        return;
+      }
       const validIds = NAV_ITEMS.map((i) => i.id);
       const nextTab = validIds.includes(tabId) ? tabId : 'home';
       state.activeTab = nextTab;
       state.mobileMenuOpen = false;
+      recordTabView(nextTab);
       if (updateHash && window.location.hash !== `#${nextTab}`) {
         try {
           window.history.pushState(null, '', `#${nextTab}`);
@@ -1842,7 +2249,17 @@
       }
       renderNav();
       renderMain();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (scrollTargetId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function handleRate(type, id, stars) {
@@ -1854,7 +2271,6 @@
       const previousUserStars = state.userRatings[ratingKey];
 
       if (previousUserStars) {
-        // Adjust existing rating rather than inflating ratingsCount repeatedly
         const total = item.rating * item.ratingsCount - previousUserStars + stars;
         item.rating = Number((total / item.ratingsCount).toFixed(1));
       } else {
@@ -1899,9 +2315,44 @@
       showToast('Your anonymous note was dropped in The Shoe Box!', 'success');
     }
 
+    function handleAddFeedback(rawName, category, rawMessage, sendToWhatsApp = false) {
+      const message = rawMessage.trim();
+      if (!message) return;
+
+      const name = rawName.trim() || 'Anonymous';
+      const timestamp = new Date().toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      state.feedbackList.unshift({
+        id: `fb-${Date.now()}`,
+        name,
+        category: category || 'General Feedback',
+        message,
+        time: timestamp
+      });
+
+      persistAll();
+      renderMain();
+
+      if (sendToWhatsApp) {
+        const waText = encodeURIComponent(
+          `Hello Maclean, here is feedback for the Young Adults Ministry website:\n• From: ${name}\n• Category: ${category}\n• Feedback: ${message}`
+        );
+        window.open(`https://wa.me/${LEADER_WHATSAPP_NUMBER}?text=${waText}`, '_blank', 'noopener,noreferrer');
+        showToast('Feedback saved & opened in WhatsApp for Maclean!', 'success');
+      } else {
+        showToast('Thank you! Your feedback has been posted below.', 'amber');
+      }
+    }
+
     function openStudyModal(id) {
       state.selectedStudyId = id;
       state.selectedEventId = null;
+      const study = state.studies.find((s) => s.id === id);
+      if (study) recordItemView(`Study: ${study.title}`);
       renderStudyModal();
       document.getElementById('studyModal').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -1916,6 +2367,8 @@
     function openEventModal(id) {
       state.selectedEventId = id;
       state.selectedStudyId = null;
+      const ev = state.events.find((e) => e.id === id);
+      if (ev) recordItemView(`Event: ${ev.title}`);
       renderEventModal();
       document.getElementById('eventModal').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -1941,7 +2394,7 @@
     }
 
     function syncBodyScroll() {
-      const anyOpen = state.selectedStudyId || state.selectedEventId || state.registerTargetTitle;
+      const anyOpen = state.selectedStudyId || state.selectedEventId || state.registerTargetTitle || state.analyticsOpen;
       document.body.style.overflow = anyOpen ? 'hidden' : '';
     }
 
@@ -1999,6 +2452,96 @@
             <span class="cta-link">View Study &amp; Shoe Box ${iconHTML('arrowRight')}</span>
           </div>
         </article>
+      `;
+    }
+
+    function renderFeedbackSection() {
+      const itemsHTML = state.feedbackList.map((entry) => `
+        <article class="feedback-item">
+          <div class="feedback-item-header">
+            <div class="badge-group">
+              <span class="feedback-author">${iconHTML('user')} ${escapeHTML(entry.name)}</span>
+              <span class="badge badge-amber">${escapeHTML(entry.category)}</span>
+            </div>
+            <span class="date-label">${escapeHTML(entry.time)}</span>
+          </div>
+          <p class="feedback-message">"${escapeHTML(entry.message)}"</p>
+        </article>
+      `).join('');
+
+      return `
+        <section id="feedbackSection" class="feedback-section" aria-labelledby="feedbackHeading">
+          <div class="sub-heading-bar">
+            <div>
+              <span class="badge badge-pill badge-amber" style="margin-bottom:0.5rem;">Community Voice</span>
+              <h2 id="feedbackHeading" style="font-size:1.5rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:0.55rem;">
+                <span style="color:var(--amber-400);">${iconHTML('messageSquarePlus')}</span> Feedback &amp; Topic Suggestions
+              </h2>
+              <p class="section-sub">
+                Have ideas for future Bible study topics, ministry events, or improvements to this site? Leave a note for Maclean and the leadership team.
+              </p>
+            </div>
+          </div>
+
+          <div class="feedback-grid">
+            <form id="siteFeedbackForm" class="feedback-form-card">
+              <div class="feedback-row">
+                <div class="form-group">
+                  <label class="form-label" for="feedbackNameInput">Your Name (Optional)</label>
+                  <input
+                    type="text"
+                    id="feedbackNameInput"
+                    name="name"
+                    class="text-input amber-focus"
+                    maxlength="80"
+                    placeholder="Leave blank to post anonymously"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="feedbackCategorySelect">Category</label>
+                  <select id="feedbackCategorySelect" name="category" class="select-input">
+                    <option value="Topic Suggestion">Bible Study Topic Suggestion</option>
+                    <option value="Event Idea">Event / Fellowship Idea</option>
+                    <option value="Website Feedback">Website Feedback</option>
+                    <option value="General Encouragement">General Note / Encouragement</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="feedbackMessageInput">Your Feedback or Idea *</label>
+                <textarea
+                  id="feedbackMessageInput"
+                  name="message"
+                  class="textarea-input"
+                  maxlength="600"
+                  placeholder="Share your thoughts, topic requests, or suggestions..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="feedback-actions">
+                <button type="submit" name="action" value="save" class="btn btn-sm btn-amber">
+                  ${iconHTML('send')} Post Feedback on Page
+                </button>
+                <button type="submit" name="action" value="whatsapp" class="btn btn-sm btn-emerald">
+                  ${iconHTML('messageCircle')} Save &amp; Send Direct to Maclean
+                </button>
+              </div>
+            </form>
+
+            <div class="feedback-board">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-400);">
+                  Recent Notes (${state.feedbackList.length})
+                </span>
+                <span style="font-size:0.72rem; color:var(--slate-500);">Saved locally in browser</span>
+              </div>
+              ${itemsHTML}
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -2095,6 +2638,8 @@
             </div>
             <div class="grid-4">${archivePreviewHTML}</div>
           </section>
+
+          ${renderFeedbackSection()}
         </div>
       `;
     }
@@ -2404,7 +2949,6 @@
           break;
       }
 
-      // Bind live search input if currently on Bible Studies tab
       const searchInput = document.getElementById('studySearchInput');
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -2665,7 +3209,7 @@
             <span class="badge badge-amber-solid" style="margin-bottom:0.45rem;">Event Registration</span>
             <h3 class="modal-title" id="registerModalTitle" style="font-size:1.3rem;">Sign Up for ${escapeHTML(state.registerTargetTitle)}</h3>
             <p style="font-size:0.78rem; color:var(--slate-400); margin-top:0.35rem;">
-              Your registration will open directly in WhatsApp to Maclean Banda (+265 998 538 892).
+              Your registration will open directly in WhatsApp to Maclean Banda (+44 7833 856 629).
             </p>
           </div>
           <button type="button" class="modal-close" data-close-modal="register" aria-label="Close registration">Close</button>
@@ -2690,7 +3234,7 @@
                 type="tel"
                 id="regPhoneInput"
                 class="text-input amber-focus"
-                placeholder="e.g. +265 99... / 099..."
+                placeholder="e.g. +44 78... or +265 99..."
                 required
               />
             </div>
@@ -2714,6 +3258,11 @@
       document.getElementById('mobileMenuToggle').addEventListener('click', () => {
         state.mobileMenuOpen = !state.mobileMenuOpen;
         renderNav();
+      });
+
+      // Footer quick jump to feedback section
+      document.getElementById('jumpFeedbackBtn').addEventListener('click', () => {
+        setActiveTab('home', true, 'feedbackSection');
       });
 
       // Footer quick register
@@ -2769,6 +3318,7 @@
           if (modalType === 'study') closeStudyModal();
           if (modalType === 'event') closeEventModal();
           if (modalType === 'register') closeRegisterModal();
+          if (modalType === 'analytics') closeAnalyticsModal();
           return;
         }
 
@@ -2776,12 +3326,21 @@
         if (e.target.id === 'studyModal') closeStudyModal();
         if (e.target.id === 'eventModal') closeEventModal();
         if (e.target.id === 'registerModal') closeRegisterModal();
+        if (e.target.id === 'analyticsModal') closeAnalyticsModal();
       });
 
-      // Keyboard accessibility for clickable cards & Escape to close modals
+      // Keyboard shortcuts: Cmd/Ctrl + Shift + A opens private traffic stats; Escape closes modals
       document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          if (state.analyticsOpen) closeAnalyticsModal();
+          else openAnalyticsModal();
+          return;
+        }
+
         if (e.key === 'Escape') {
-          if (state.registerTargetTitle) closeRegisterModal();
+          if (state.analyticsOpen) closeAnalyticsModal();
+          else if (state.registerTargetTitle) closeRegisterModal();
           else if (state.selectedStudyId) closeStudyModal();
           else if (state.selectedEventId) closeEventModal();
           else if (state.mobileMenuOpen) {
@@ -2803,7 +3362,7 @@
         }
       });
 
-      // Delegated form submit handler (Shoe Box & WhatsApp Registration)
+      // Delegated form submit handler (Shoe Box, Feedback & WhatsApp Registration)
       document.addEventListener('submit', (e) => {
         const shoeForm = e.target.closest('[data-shoebox-form]');
         if (shoeForm) {
@@ -2813,6 +3372,25 @@
           const input = shoeForm.querySelector('input[name="note"]');
           if (input && input.value.trim()) {
             handleAddShoeBox(type, id, input.value);
+          }
+          return;
+        }
+
+        if (e.target.id === 'siteFeedbackForm') {
+          e.preventDefault();
+          const nameInput = document.getElementById('feedbackNameInput');
+          const categorySelect = document.getElementById('feedbackCategorySelect');
+          const messageInput = document.getElementById('feedbackMessageInput');
+          const submitter = e.submitter;
+          const sendToWhatsApp = submitter && submitter.value === 'whatsapp';
+
+          if (messageInput && messageInput.value.trim()) {
+            handleAddFeedback(
+              nameInput ? nameInput.value : '',
+              categorySelect ? categorySelect.value : 'General Feedback',
+              messageInput.value,
+              sendToWhatsApp
+            );
           }
           return;
         }
@@ -2834,9 +3412,13 @@
         }
       });
 
-      // Support URL hash navigation (e.g., index.html#studies) for GitHub Pages
+      // Support URL hash navigation (e.g., index.html#studies or #analytics)
       window.addEventListener('hashchange', () => {
         const hashTab = window.location.hash.replace('#', '');
+        if (hashTab === 'analytics') {
+          openAnalyticsModal();
+          return;
+        }
         if (hashTab && hashTab !== state.activeTab) {
           setActiveTab(hashTab, false);
         }
@@ -2850,8 +3432,13 @@
         state.activeTab = initialHash;
       }
       initEvents();
+      recordTabView(state.activeTab);
       renderNav();
       renderMain();
+      trackGlobalTraffic();
+      if (initialHash === 'analytics') {
+        openAnalyticsModal();
+      }
     });
   </script>
 </body>
