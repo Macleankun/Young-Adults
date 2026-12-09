@@ -1,813 +1,2858 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Young Adults Ministry</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Alpine.js CDN for reactive SPA state -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Young Adults · Youth Ministry</title>
+  <meta name="description" content="Young Adults Youth Ministry — Lilongwe Central SDA Church. Explore Bible studies, ministry events, beliefs, and connect with our community." />
+
+  <!-- Optional Google Font (Inter) with crisp system UI fallbacks for offline use -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+
+      --amber-200: #fde68a;
+      --amber-300: #fcd34d;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+
+      --emerald-300: #6ee7b7;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-950: #022c22;
+
+      --blue-400: #60a5fa;
+      --blue-500: #3b82f6;
+
+      --purple-400: #c084fc;
+      --purple-500: #a855f7;
+      --purple-600: #9333ea;
+
+      --rose-300: #fda4af;
+      --rose-500: #f43f5e;
+
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.25rem;
+      --radius-3xl: 1.5rem;
+      --radius-full: 9999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--slate-950);
+      color: var(--slate-50);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: rgba(245, 158, 11, 0.3);
+      color: #fff;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon svg {
+      width: 1em;
+      height: 1em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-fill svg {
+      fill: currentColor;
+    }
+
+    /* =========================================================================
+       ANIMATIONS
+       ========================================================================= */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* =========================================================================
+       NAVIGATION HEADER
+       ========================================================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--slate-800);
+    }
+
+    .nav-container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      height: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, var(--amber-400), var(--amber-600));
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.06);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.025em;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: var(--amber-500);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-top: 0.25rem;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(30, 41, 59, 0.6);
+    }
+
+    .nav-btn.active {
+      background: var(--slate-800);
+      color: var(--amber-400);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--slate-800);
+      color: var(--slate-300);
+      font-size: 1.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      color: #fff;
+      border-color: var(--slate-700);
+    }
+
+    .mobile-dropdown {
+      display: none;
+      position: absolute;
+      top: 5rem;
+      left: 0;
+      width: 100%;
+      background: var(--slate-900);
+      border-bottom: 1px solid var(--slate-800);
+      box-shadow: var(--shadow-2xl);
+      padding: 1.25rem 1rem 1.5rem;
+      animation: slideDown 0.2s ease forwards;
+    }
+
+    .mobile-dropdown.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mobile-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-xl);
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--slate-300);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-nav-btn:hover {
+      background: var(--slate-800);
+      color: #fff;
+    }
+
+    .mobile-nav-btn.active {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber-400);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    /* =========================================================================
+       LAYOUT CONTAINERS & TYPOGRAPHY
+       ========================================================================= */
+    .main-container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 7rem 1rem 5rem;
+      min-height: calc(100vh - 5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--slate-800);
+      padding-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--slate-400);
+      font-size: 0.875rem;
+      margin-top: 0.35rem;
+    }
+
+    .sub-heading-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* =========================================================================
+       GRIDS
+       ========================================================================= */
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    /* =========================================================================
+       HERO SECTIONS
+       ========================================================================= */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-3xl);
+      overflow: hidden;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      box-shadow: var(--shadow-2xl);
+      min-height: 440px;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-card.compact {
+      min-height: 290px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.10), transparent 50%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.4), rgba(2, 6, 23, 0.92));
+    }
+
+    .hero-bg.blue {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.15), transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(245, 158, 11, 0.08), transparent 55%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.5), rgba(2, 6, 23, 0.92));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 48rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .hero-title {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .gradient-amber {
+      background: linear-gradient(90deg, var(--amber-400), var(--amber-200));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--slate-300);
+      font-size: 1.05rem;
+      max-width: 40rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 34rem;
+      gap: 0.85rem;
+      padding-top: 0.5rem;
+    }
+
+    /* =========================================================================
+       BUTTONS & BADGES
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: var(--radius-xl);
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      min-height: 46px;
+      text-align: center;
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.1rem;
+      font-size: 0.8rem;
+      min-height: 38px;
+      border-radius: var(--radius-lg);
+    }
+
+    .btn-amber {
+      background: var(--amber-500);
+      color: var(--slate-950);
+      font-weight: 900;
+      box-shadow: 0 12px 24px rgba(245, 158, 11, 0.22);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-400);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-500);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald-bright {
+      background: var(--emerald-500);
+      color: var(--slate-950);
+      font-weight: 900;
+      box-shadow: 0 12px 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-emerald-bright:hover {
+      background: var(--emerald-400);
+      transform: translateY(-1px);
+    }
+
+    .btn-slate {
+      background: var(--slate-800);
+      color: #fff;
+      border: 1px solid var(--slate-700);
+    }
+
+    .btn-slate:hover {
+      background: var(--slate-700);
+    }
+
+    .btn-purple {
+      background: var(--purple-600);
+      color: #fff;
+    }
+
+    .btn-purple:hover {
+      background: var(--purple-500);
+    }
+
+    .btn-outline-amber {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber-400);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-outline-amber:hover {
+      background: rgba(245, 158, 11, 0.2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.45rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-pill {
+      border-radius: var(--radius-full);
+      padding: 0.3rem 0.75rem;
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber-400);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-amber-solid {
+      background: var(--amber-500);
+      color: var(--slate-950);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-300);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .badge-rose {
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--rose-300);
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--blue-400);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.14);
+      color: var(--purple-400);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    /* =========================================================================
+       CARDS
+       ========================================================================= */
+    .card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-3xl);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-xl);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .card-clickable {
+      cursor: pointer;
+    }
+
+    .card-clickable:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(30, 41, 59, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .card-clickable.blue-hover:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
+    .card-media-flush {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .card-banner {
+      height: 11.5rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-banner-icon {
+      font-size: 3.25rem;
+      color: var(--slate-700);
+      transition: transform 0.4s ease;
+    }
+
+    .card-clickable:hover .card-banner-icon,
+    .leader-card:hover .card-banner-icon {
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .date-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      transition: color 0.2s ease;
+    }
+
+    .card-clickable:hover .card-title {
+      color: var(--amber-400);
+    }
+
+    .card-clickable.blue-hover:hover .card-title {
+      color: var(--blue-400);
+    }
+
+    .card-subheading {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(253, 230, 138, 0.85);
+      margin-top: 0.2rem;
+    }
+
+    .card-led-by {
+      font-size: 0.78rem;
+      color: var(--slate-400);
+      margin-top: 0.45rem;
+    }
+
+    .card-excerpt {
+      font-size: 0.85rem;
+      color: var(--slate-300);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(30, 41, 59, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+
+    .rating-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--amber-400);
+      font-weight: 700;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 700;
+      color: var(--amber-400);
+      transition: transform 0.2s ease;
+    }
+
+    .card-clickable:hover .cta-link {
+      transform: translateX(3px);
+    }
+
+    .cta-link.blue {
+      color: var(--blue-400);
+    }
+
+    /* =========================================================================
+       FILTER BAR (BIBLE STUDIES)
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box .icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-xl);
+      padding: 0.78rem 1rem 0.78rem 2.65rem;
+      color: #fff;
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--slate-500);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--amber-500);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-chip {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      color: #fff;
+      border-color: var(--slate-700);
+    }
+
+    .filter-chip.active {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber-400);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    /* =========================================================================
+       BELIEFS & LEADERS
+       ========================================================================= */
+    .icon-box {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .icon-box-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--emerald-400);
+    }
+
+    .icon-box-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--amber-400);
+    }
+
+    .icon-box-purple {
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: var(--purple-400);
+    }
+
+    .leader-banner-blue { background: linear-gradient(180deg, rgba(59, 130, 246, 0.22), var(--slate-900)); }
+    .leader-banner-amber { background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), var(--slate-900)); }
+    .leader-banner-emerald { background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), var(--slate-900)); }
+    .leader-banner-purple { background: linear-gradient(180deg, rgba(168, 85, 247, 0.22), var(--slate-900)); }
+    .event-banner-blue { background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), var(--slate-900)); }
+
+    .leader-role {
+      color: var(--amber-400);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================================================
+       JOIN US WHATSAPP CARD
+       ========================================================================= */
+    .join-wrapper {
+      max-width: 56rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .join-card {
+      background: linear-gradient(135deg, rgba(2, 44, 34, 0.55), var(--slate-900) 55%, var(--slate-900));
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius-3xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-2xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .qr-panel {
+      background: var(--emerald-600);
+      padding: 1rem;
+      border-radius: var(--radius-3xl);
+      box-shadow: var(--shadow-xl);
+      width: 100%;
+      max-width: 16rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .qr-inner {
+      background: #fff;
+      padding: 0.75rem;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-caption {
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-top: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================================================
+       MODALS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-3xl);
+      width: 100%;
+      max-width: 56rem;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-2xl);
+      animation: fadeInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .modal-dialog.modal-sm {
+      max-width: 28rem;
+    }
+
+    .modal-dialog.modal-md {
+      max-width: 48rem;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-800);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .modal-close {
+      background: var(--slate-800);
+      color: var(--slate-300);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-lg);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--slate-700);
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .modal-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--slate-400);
+      font-weight: 500;
+    }
+
+    .modal-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--slate-800);
+      color: var(--amber-200);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.45rem;
+    }
+
+    .modal-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .panel-box {
+      background: var(--slate-950);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-2xl);
+      padding: 1.25rem;
+    }
+
+    .rating-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .star-row {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .star-btn {
+      padding: 0.35rem;
+      font-size: 1.45rem;
+      color: var(--amber-400);
+      transition: transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.22);
+    }
+
+    .star-btn.filled svg,
+    .star-btn:hover svg {
+      fill: var(--amber-400);
+    }
+
+    .album-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.08), var(--slate-950));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: var(--radius-2xl);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .key-points-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .key-points-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      color: var(--slate-300);
+    }
+
+    .key-point-dot {
+      color: var(--emerald-500);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    /* Shoe Box */
+    .shoebox-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: var(--radius-xl);
+      padding: 0.8rem 1rem;
+      color: #fff;
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-input::placeholder {
+      color: var(--slate-500);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--purple-500);
+    }
+
+    .text-input.amber-focus:focus {
+      border-color: var(--amber-500);
+    }
+
+    .shoebox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .shoebox-item {
+      background: var(--slate-900);
+      border: 1px solid rgba(30, 41, 59, 0.9);
+      border-radius: var(--radius-xl);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .shoebox-time {
+      color: var(--slate-500);
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+
+    /* Form labels */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-300);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--slate-800);
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+    }
+
+    .footer-link-btn {
+      color: var(--slate-400);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--amber-400);
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-width: calc(100vw - 2.5rem);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-700);
+      color: #fff;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-2xl);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: fadeInUp 0.25s ease forwards;
+      pointer-events: auto;
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .toast.amber {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (min-width: 640px) {
+      .nav-container, .main-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      .hero-card {
+        padding: 3.5rem 2.5rem;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .rating-panel, .album-banner {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .shoebox-form {
+        flex-direction: row;
+      }
+
+      .shoebox-form .btn {
+        white-space: nowrap;
+      }
+
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .search-box {
+        max-width: 20rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .mobile-menu-btn, .mobile-dropdown.open {
+        display: none;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .join-card {
+        flex-direction: row;
+        padding: 2.5rem;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-container, .main-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-50 min-h-screen selection:bg-amber-500/30" x-data="appData()">
+<body>
 
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                
-                <div class="flex items-center gap-3 cursor-pointer group" @click="activeTab = 'home'">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                        <svg class="text-slate-900 w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-black text-xl tracking-tight text-white leading-none">Young Adults</span>
-                        <span class="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-1">Youth Ministry</span>
-                    </div>
-                </div>
+  <!-- Navigation Header -->
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-container">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Home">
+        <span class="brand-logo" id="brandLogoIcon"></span>
+        <span class="brand-text">
+          <span class="brand-title">Young Adults</span>
+          <span class="brand-sub">Youth Ministry</span>
+        </span>
+      </button>
 
-                <!-- Desktop Navigation Links -->
-                <div class="hidden md:flex items-center space-x-1">
-                    <template x-for="item in navItems" :key="item.id">
-                        <button 
-                            @click="activeTab = item.id"
-                            :class="activeTab === item.id ? 'bg-slate-800 text-amber-400 shadow-inner' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'"
-                            class="px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2"
-                        >
-                            <span x-text="item.label"></span>
-                        </button>
-                    </template>
-                </div>
+      <div class="desktop-nav" id="desktopNav"></div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button @click="isMenuOpen = !isMenuOpen" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-900/50">
-                        <svg x-show="!isMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                        <svg x-show="isMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div x-show="isMenuOpen" class="md:hidden absolute top-20 left-0 w-full bg-slate-900 border-b border-slate-800 shadow-2xl overflow-hidden">
-            <div class="px-4 py-6 space-y-2">
-                <template x-for="item in navItems" :key="item.id">
-                    <button 
-                        @click="activeTab = item.id; isMenuOpen = false;"
-                        :class="activeTab === item.id ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'text-slate-300 hover:bg-slate-800'"
-                        class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-left font-bold transition-all"
-                    >
-                        <span x-text="item.label"></span>
-                    </button>
-                </template>
-            </div>
-        </div>
-    </nav>
-
-    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex flex-col">
-        
-        <!-- HOME TAB -->
-        <div x-show="activeTab === 'home'" class="space-y-12 animate-in fade-in duration-500">
-            <div class="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl min-h-[480px] flex flex-col items-center justify-center p-8 sm:p-16 text-center">
-                <div class="absolute inset-0 z-0">
-                    <img src="IMG-20260606-WA0202_2.jpg" alt="Young Adults Fellowship" class="w-full h-full object-cover object-center filter brightness-50 contrast-110" onerror="this.src='https://placehold.co/1200x800/0f172a/fbbf24?text=Young+Adults+Fellowship'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent"></div>
-                </div>
-                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
-                    <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-500/30 text-amber-300 text-xs font-bold tracking-wider uppercase mb-2 shadow-lg">Welcome to our Community</span>
-                    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight drop-shadow-md">
-                        Grow in Faith. <br/>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">Connect in Purpose.</span>
-                    </h1>
-                    <p class="text-slate-200 text-lg max-w-2xl mx-auto leading-relaxed drop-shadow">
-                        Join a vibrant community of young adults dedicated to studying the Word, sharing life together, and growing deeper in faith.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-                        <button @click="activeTab = 'studies'" class="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2">
-                            Explore Bible Studies
-                        </button>
-                        <button @click="activeTab = 'join'" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold backdrop-blur-md rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg">
-                            Join WhatsApp Group
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-2xl font-black text-white">Upcoming Sessions & Events</h2>
-                        <p class="text-slate-400 text-xs sm:text-sm">Don't miss our next gathering</p>
-                    </div>
-                    <button @click="activeTab = 'studies'" class="text-amber-400 hover:text-amber-300 text-xs font-bold flex items-center gap-1">View All &rarr;</button>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <template x-for="study in upcomingStudies" :key="study.id">
-                        <div class="bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl space-y-4 group">
-                            <div class="flex justify-between items-start">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-amber-500 text-slate-950">Upcoming Study</span>
-                                    <span x-show="study.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
-                                </div>
-                                <span class="text-xs font-bold text-amber-400" x-text="study.date"></span>
-                            </div>
-                            <div @click="openStudy(study)" class="cursor-pointer">
-                                <h3 class="text-2xl font-black text-white group-hover:text-amber-300 transition-colors" x-text="study.title"></h3>
-                                <p class="text-xs text-amber-200/80 mt-1 font-semibold" x-text="study.subheading"></p>
-                            </div>
-                            <div class="flex flex-wrap gap-3 text-xs text-slate-300 pt-2 border-t border-slate-800 items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <span x-text="study.time"></span>
-                                    <span x-text="study.location"></span>
-                                </div>
-                                <button @click="openRegister(study)" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl transition-all shadow">Register / Sign Up</button>
-                            </div>
-                        </div>
-                    </template>
-
-                    <template x-for="ev in pastEvents.slice(0, 1)" :key="ev.id">
-                        <div @click="openEvent(ev)" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 cursor-pointer hover:border-slate-700 transition-all shadow-xl space-y-4 group">
-                            <div class="flex justify-between items-start">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">Recent Event</span>
-                                    <span x-show="ev.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
-                                </div>
-                                <span class="text-xs font-bold text-slate-400" x-text="ev.date"></span>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-black text-white group-hover:text-blue-400 transition-colors" x-text="ev.title"></h3>
-                                <p class="text-xs text-slate-400 mt-1" x-text="ev.category"></p>
-                            </div>
-                            <p class="text-xs text-slate-300 line-clamp-2" x-text="ev.description"></p>
-                        </div>
-                    </template>
-                </div>
-            </div>
-        </div>
-
-        <!-- BIBLE STUDIES TAB -->
-        <div x-show="activeTab === 'studies'" class="space-y-10 animate-in fade-in duration-500">
-            <div class="border-b border-slate-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">Bible Studies Archive & Upcoming</h1>
-                <p class="text-slate-400 text-xs sm:text-sm mt-1">Explore interactive youth bible study sessions, leave anonymous questions in our Shoe Box, and rate sessions.</p>
-            </div>
-
-            <div class="space-y-4">
-                <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider">Upcoming Session</h2>
-                <div class="grid grid-cols-1 gap-6">
-                    <template x-for="study in upcomingStudies" :key="study.id">
-                        <div class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
-                            <div class="flex flex-wrap justify-between items-center gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-black uppercase px-3 py-1 rounded-full bg-amber-500 text-slate-950" x-text="study.topic"></span>
-                                    <span x-show="study.isPopular" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
-                                </div>
-                                <span class="text-xs font-bold text-amber-400" x-text="study.date + ' (' + study.time + ')'"></span>
-                            </div>
-                            <div @click="openStudy(study)" class="cursor-pointer group">
-                                <h3 class="text-2xl sm:text-3xl font-black text-white group-hover:text-amber-300 transition-colors" x-text="study.title"></h3>
-                                <p class="text-sm font-semibold text-amber-200/90 mt-1" x-text="study.subheading"></p>
-                            </div>
-                            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-800">
-                                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300">
-                                    <span class="bg-slate-800 px-3 py-1 rounded-lg" x-text="'Led by: ' + study.ledBy"></span>
-                                    <span x-text="study.location"></span>
-                                    <span class="text-amber-400 font-bold" x-text="study.rating + ' (' + study.ratingsCount + ')'"></span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <button @click="openStudy(study)" class="text-xs font-bold text-amber-400 hover:underline">Details & Shoe Box &rarr;</button>
-                                    <button @click="openRegister(study)" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs shadow-lg transition-all">Register / Sign Up</button>
-                                </div>
-                            </div>
-                        </div>
-                    </template>
-                </div>
-            </div>
-
-            <div class="space-y-4 pt-4">
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider">Past Bible Studies Archive</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <template x-for="study in pastStudies" :key="study.id">
-                        <div @click="openStudy(study)" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 hover:border-amber-500/50 hover:bg-slate-800/50 cursor-pointer transition-all group flex flex-col justify-between shadow-lg">
-                            <div class="space-y-3">
-                                <div class="flex justify-between items-start">
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30" x-text="study.topic"></span>
-                                        <span x-show="study.tag" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" x-text="study.tag"></span>
-                                        <span x-show="study.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
-                                    </div>
-                                    <span class="text-[10px] text-slate-400 font-bold" x-text="study.date"></span>
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors" x-text="study.title"></h3>
-                                    <p class="text-xs text-amber-200/80 mt-1 font-medium" x-text="study.subheading"></p>
-                                    <p class="text-xs text-slate-400 mt-2" x-text="'Led by: ' + study.ledBy"></p>
-                                </div>
-                                <p class="text-sm text-slate-300 line-clamp-2" x-text="'Key Verses: ' + study.verses"></p>
-                            </div>
-                            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                                <span class="text-slate-400" x-text="study.photos.length + ' Photos'"></span>
-                                <span class="text-amber-400 font-bold" x-text="study.rating + ' (' + study.ratingsCount + ')'"></span>
-                            </div>
-                        </div>
-                    </template>
-                </div>
-            </div>
-        </div>
-
-        <!-- EVENTS TAB -->
-        <div x-show="activeTab === 'events'" class="space-y-8 animate-in fade-in duration-500">
-            <div class="border-b border-slate-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-black text-white">Ministry Events & Gatherings</h1>
-                <p class="text-slate-400 text-xs sm:text-sm mt-1">Explore our past events, hikes, picnics, and worship vespers. Rate events and leave anonymous feedback in the shoe box.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <template x-for="ev in pastEvents" :key="ev.id">
-                    <div @click="openEvent(ev)" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-slate-700 cursor-pointer transition-all duration-300 group flex flex-col justify-between shadow-xl">
-                        <div>
-                            <div class="h-48 w-full bg-slate-950 relative overflow-hidden flex items-center justify-center">
-                                <template x-if="ev.photos.length > 0">
-                                    <img :src="ev.photos[0]" :alt="ev.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                </template>
-                                <template x-if="ev.photos.length === 0">
-                                    <div class="text-slate-700 text-xs font-bold">Event Memories</div>
-                                </template>
-                            </div>
-                            <div class="p-6 space-y-3">
-                                <div class="flex justify-between items-start flex-wrap gap-2">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30" x-text="ev.category"></span>
-                                        <span x-show="ev.isPopular" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Most Popular</span>
-                                    </div>
-                                    <span class="text-xs text-slate-400 font-semibold" x-text="ev.date"></span>
-                                </div>
-                                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors" x-text="ev.title"></h3>
-                                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3" x-text="ev.description"></p>
-                                <div class="flex items-center justify-between text-xs text-slate-400 pt-2">
-                                    <span x-text="ev.location"></span>
-                                    <span class="text-amber-400 font-bold" x-text="ev.rating + ' (' + ev.ratingsCount + ')'"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6 pt-0 flex items-center justify-between text-xs font-bold text-blue-400">
-                            <span x-text="ev.googlePhotosLink ? 'Album & Shoe Box' : 'View Memories'"></span>
-                        </div>
-                    </div>
-                </template>
-            </div>
-        </div>
-
-        <!-- OUR BELIEFS TAB -->
-        <div x-show="activeTab === 'beliefs'" class="space-y-8 animate-in fade-in duration-500">
-            <div class="border-b border-slate-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-black text-white">Our Beliefs & Values</h1>
-                <p class="text-slate-400 text-xs sm:text-sm mt-1">The foundational principles and doctrines that guide our Seventh-day Adventist young adult ministry.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg">
-                    <h3 class="text-xl font-bold text-white">The Holy Scriptures</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">We accept the Bible as the inspired word of God, the infallible revelation of His will, and the standard of character.</p>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg">
-                    <h3 class="text-xl font-bold text-white">Grace & Salvation</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Salvation is a free gift of God through Christ, received by faith, transforming our lives for His service.</p>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-lg">
-                    <h3 class="text-xl font-bold text-white">Christian Fellowship</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">We believe in fostering a warm, inclusive, and supportive community where young adults grow together in love.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ABOUT US TAB -->
-        <div x-show="activeTab === 'about'" class="space-y-12 animate-in fade-in duration-500">
-            <div class="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 p-8 sm:p-12 shadow-2xl text-center flex flex-col items-center justify-center min-h-[300px]">
-                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
-                    <span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-wider uppercase mb-2">Who We Are</span>
-                    <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-tight">About <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Young Adults</span></h1>
-                    <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">We are a passionate group of young people committed to fostering spiritual growth, mental well-being, and a strong sense of community within our local church.</p>
-                </div>
-            </div>
-
-            <div class="space-y-8">
-                <div class="text-center space-y-2">
-                    <h2 class="text-3xl font-black text-white">Meet Our Leaders</h2>
-                    <p class="text-slate-400 text-sm max-w-xl mx-auto">The dedicated individuals who help guide, organize, and inspire our youth ministry.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Maclean Banda</h3>
-                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Chair</p>
-                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">Maclean started the youth bible studies initiative, creating a dedicated space for young adults to engage deeply with scripture.</p>
-                        </div>
-                        <a href="tel:265998538892" class="py-2.5 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow">+265 998 538 892</a>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Emma Nayeja</h3>
-                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Senior Youth Leader</p>
-                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">Emma brings vibrant energy and thoughtful leadership to our sessions, ensuring every voice is heard.</p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Tiya Numero</h3>
-                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Senior Youth Leader</p>
-                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">With a passion for mentorship, Tiya helps guide our youth programs and fosters a welcoming environment.</p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Thokozani Mwenyekonde</h3>
-                            <p class="text-amber-400 text-xs font-bold uppercase tracking-wider mt-1">Senior Youth Leader</p>
-                            <p class="text-slate-400 text-sm mt-3 leading-relaxed">Thokozani is dedicated to guiding youth activities, encouraging spiritual growth, and active fellowship.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- JOIN US TAB -->
-        <div x-show="activeTab === 'join'" class="space-y-8 animate-in fade-in duration-500 max-w-4xl mx-auto">
-            <div class="border-b border-slate-800 pb-4 text-center">
-                <h1 class="text-3xl sm:text-4xl font-black text-white">Join Our WhatsApp Community</h1>
-                <p class="text-slate-400 text-sm mt-2 max-w-xl mx-auto">Connect with our Young Adults ministry group to stay updated on upcoming studies, events, daily fellowship, and prayer requests.</p>
-            </div>
-
-            <div class="bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center gap-8">
-                <div class="bg-emerald-600 p-4 rounded-3xl shadow-xl flex flex-col items-center justify-center text-center max-w-xs w-full">
-                    <div class="bg-white p-3 rounded-2xl shadow-inner w-full aspect-square flex items-center justify-center overflow-hidden">
-                        <img src="shared_qr_code.png" alt="WhatsApp QR Code" class="w-full h-full object-contain rounded-xl" onerror="this.src='https://placehold.co/300x300/10b981/ffffff?text=Scan+QR+Code'">
-                    </div>
-                    <p class="text-white text-xs font-bold mt-3 tracking-wide">SCAN WITH WHATSAPP CAMERA</p>
-                </div>
-                <div class="space-y-6 text-center md:text-left flex-1">
-                    <div>
-                        <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">Official Group</span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-white">YOUNG ADULTS- LCC</h2>
-                        <p class="text-slate-300 text-sm mt-2 leading-relaxed">Scan the QR code with your phone camera or click the button below to join our active WhatsApp community instantly.</p>
-                    </div>
-                    <div>
-                        <a href="https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl transition-all shadow-xl shadow-emerald-500/20 w-full sm:w-auto text-base">
-                            Join WhatsApp Group Now &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Study Modal -->
-    <div x-show="studyModalOpen && selectedStudy" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative" @click.away="studyModalOpen = false">
-            <div class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800 p-4 sm:p-6 flex items-start justify-between">
-                <div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30" x-text="selectedStudy ? selectedStudy.topic : ''"></span>
-                        <span x-show="selectedStudy && selectedStudy.tag" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" x-text="selectedStudy ? selectedStudy.tag : ''"></span>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-white" x-text="selectedStudy ? selectedStudy.title : ''"></h2>
-                    <p class="text-xs font-semibold text-amber-200/90 mt-1" x-text="selectedStudy ? selectedStudy.subheading : ''"></p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <button @click="studyModalOpen = false" class="text-slate-400 hover:text-white font-bold text-xs px-3 py-1.5 bg-slate-800 rounded-lg">Close</button>
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-6 overflow-y-auto space-y-8">
-                <!-- Star Rating Section -->
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div>
-                        <h4 class="font-bold text-white text-sm">Rate This Bible Study</h4>
-                        <p class="text-xs text-slate-400">Average: <span class="text-amber-400 font-bold" x-text="selectedStudy ? (selectedStudy.rating + ' / 5.0 (' + selectedStudy.ratingsCount + ' ratings)') : ''"></span></p>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <template x-for="star in [1,2,3,4,5]">
-                            <button @click="rateItem(selectedStudy && selectedStudy.date && selectedStudy.date.includes('July 25') ? 'upcomingStudy' : 'pastStudy', selectedStudy.id, star)" class="p-1 text-amber-400 hover:scale-125 transition-transform font-bold text-lg">&#9733;</button>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Google Photos Link Banner -->
-                <template x-if="selectedStudy && selectedStudy.googlePhotosLink">
-                    <div class="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-slate-950 border border-amber-500/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
-                        <div>
-                            <h4 class="font-bold text-amber-400 text-sm sm:text-base">Official Google Photos Album Available</h4>
-                            <p class="text-xs text-slate-300">Explore and download all high-resolution pictures and moments from this session.</p>
-                        </div>
-                        <a :href="selectedStudy ? selectedStudy.googlePhotosLink : '#'" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap shadow-lg">Open Album &rarr;</a>
-                    </div>
-                </template>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="space-y-6">
-                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
-                            <h3 class="text-sm font-bold text-amber-400 mb-3">Key Verses</h3>
-                            <p class="text-slate-200 text-sm italic" x-text="selectedStudy ? ('\"' + selectedStudy.verses + '\"') : ''"></p>
-                        </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
-                            <h3 class="text-sm font-bold text-blue-400 mb-3">Ice Breaker</h3>
-                            <p class="text-slate-300 text-sm" x-text="selectedStudy ? selectedStudy.iceBreaker : ''"></p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-inner">
-                        <h3 class="text-sm font-bold text-emerald-400 mb-4">Key Points Discussed</h3>
-                        <ul class="space-y-3">
-                            <template x-for="pt in (selectedStudy ? selectedStudy.keyPoints : [])">
-                                <li class="flex items-start gap-2 text-sm text-slate-300">
-                                    <span class="text-emerald-500 mt-0.5">•</span>
-                                    <span x-text="pt"></span>
-                                </li>
-                            </template>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Shoe Box Section -->
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold text-white">The Shoe Box: Anonymous Q&A & Comments</h3>
-                        <p class="text-xs text-slate-400">Leave a question or comment anonymously for the leaders to address.</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" placeholder="Type an anonymous question or comment..." x-model="shoeBoxInput" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
-                        <button @click="addShoeBox(selectedStudy && selectedStudy.date && selectedStudy.date.includes('July 25') ? 'upcomingStudy' : 'pastStudy', selectedStudy.id)" class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs">Submit</button>
-                    </div>
-                    <div class="space-y-2 pt-2">
-                        <template x-for="item in (selectedStudy ? selectedStudy.shoeBox : [])">
-                            <div class="bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex justify-between items-center text-xs">
-                                <span class="text-slate-300" x-text="'🔒 \"' + item.text + '\"'"></span>
-                                <span class="text-slate-500 text-[10px]" x-text="item.time"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span id="mobileMenuIcon"></span>
+      </button>
     </div>
 
-    <!-- Event Modal -->
-    <div x-show="eventModalOpen && selectedEvent" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative" @click.away="eventModalOpen = false">
-            <div class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800 p-4 sm:p-6 flex items-start justify-between">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-white" x-text="selectedEvent ? selectedEvent.title : ''"></h2>
-                    <p class="text-xs text-slate-400 mt-1" x-text="selectedEvent ? selectedEvent.location : ''"></p>
-                </div>
-                <button @click="eventModalOpen = false" class="text-slate-400 hover:text-white font-bold text-xs px-3 py-1.5 bg-slate-800 rounded-lg">Close</button>
-            </div>
-            <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
-                <!-- Star Rating Section -->
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div>
-                        <h4 class="font-bold text-white text-sm">Rate This Event</h4>
-                        <p class="text-xs text-slate-400">Average: <span class="text-amber-400 font-bold" x-text="selectedEvent ? (selectedEvent.rating + ' / 5.0 (' + selectedEvent.ratingsCount + ' ratings)') : ''"></span></p>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <template x-for="star in [1,2,3,4,5]">
-                            <button @click="rateItem('event', selectedEvent.id, star)" class="p-1 text-amber-400 hover:scale-125 transition-transform font-bold text-lg">&#9733;</button>
-                        </template>
-                    </div>
-                </div>
-
-                <template x-if="selectedEvent && selectedEvent.googlePhotosLink">
-                    <div class="bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-slate-950 border border-amber-500/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
-                        <div>
-                            <h4 class="font-bold text-amber-400 text-sm">Official Event Google Photos Album</h4>
-                            <p class="text-xs text-slate-300">View and download all pictures from this gathering.</p>
-                        </div>
-                        <a :href="selectedEvent ? selectedEvent.googlePhotosLink : '#'" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap">Open Album &rarr;</a>
-                    </div>
-                </template>
-
-                <p class="text-slate-300 text-sm leading-relaxed" x-text="selectedEvent ? selectedEvent.description : ''"></p>
-
-                <!-- Shoe Box Section -->
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold text-white">The Shoe Box: Anonymous Q&A & Comments</h3>
-                        <p class="text-xs text-slate-400">Leave an anonymous comment or question regarding this event.</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" placeholder="Type an anonymous note..." x-model="shoeBoxInput" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
-                        <button @click="addShoeBox('event', selectedEvent.id)" class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs">Submit</button>
-                    </div>
-                    <div class="space-y-2 pt-2">
-                        <template x-for="item in (selectedEvent ? selectedEvent.shoeBox : [])">
-                            <div class="bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex justify-between items-center text-xs">
-                                <span class="text-slate-300" x-text="'🔒 \"' + item.text + '\"'"></span>
-                                <span class="text-slate-500 text-[10px]" x-text="item.time"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="mobile-dropdown" id="mobileDropdown">
+      <div class="mobile-nav-list" id="mobileNavList"></div>
     </div>
+  </nav>
 
-    <!-- Registration Modal -->
-    <div x-show="registerModalOpen && registerTarget" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-6" @click.away="registerModalOpen = false">
-            <div class="flex justify-between items-start">
-                <div>
-                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">Event Registration</span>
-                    <h3 class="text-xl font-black text-white mt-2" x-text="registerTarget ? ('Sign Up for ' + registerTarget.title) : ''"></h3>
-                    <p class="text-xs text-slate-400 mt-1">Your registration will be sent directly to Maclean Banda via WhatsApp (265998538892).</p>
-                </div>
-                <button @click="registerModalOpen = false" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <form @submit.prevent="submitRegistration" class="space-y-4">
-                <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-300">Your Full Name</label>
-                    <input type="text" required placeholder="e.g. John Banda" x-model="regName" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
-                </div>
-                <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-300">Your Phone / WhatsApp Number</label>
-                    <input type="text" required placeholder="e.g. +265 99..." x-model="regPhone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
-                </div>
-                <div class="pt-2">
-                    <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl text-sm shadow-xl transition-all">Send Registration via WhatsApp &rarr;</button>
-                </div>
-            </form>
-        </div>
+  <!-- Main Content -->
+  <main class="main-container" id="mainContent" aria-live="polite"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Young Adults Youth Ministry</strong> · Lilongwe Central Seventh-day Adventist Church</p>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-nav="studies">Bible Studies</button>
+        <button type="button" class="footer-link-btn" data-nav="events">Events</button>
+        <button type="button" class="footer-link-btn" data-nav="beliefs">Our Beliefs</button>
+        <button type="button" class="footer-link-btn" data-nav="about">About Us</button>
+        <button type="button" class="footer-link-btn" data-nav="join">Join WhatsApp</button>
+        <button type="button" class="footer-link-btn" id="openQuickRegisterBtn">Register / Inquire</button>
+      </div>
+      <p style="font-size: 0.72rem; color: var(--slate-600);">Ratings &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
     </div>
+  </footer>
 
-    <script>
-        function appData() {
-            return {
-                activeTab: 'home',
-                isMenuOpen: false,
-                studyModalOpen: false,
-                selectedStudy: null,
-                eventModalOpen: false,
-                selectedEvent: null,
-                registerModalOpen: false,
-                registerTarget: null,
-                regName: '',
-                regPhone: '',
-                shoeBoxInput: '',
+  <!-- Study Details Modal -->
+  <div class="modal-backdrop" id="studyModal" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
+    <div class="modal-dialog" id="studyModalContent"></div>
+  </div>
 
-                navItems: [
-                    { id: 'home', label: 'Home' },
-                    { id: 'studies', label: 'Bible Studies' },
-                    { id: 'events', label: 'Events' },
-                    { id: 'beliefs', label: 'Our Beliefs' },
-                    { id: 'about', label: 'About Us' },
-                    { id: 'join', label: 'Join Us' }
-                ],
+  <!-- Event Details Modal -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-dialog modal-md" id="eventModalContent"></div>
+  </div>
 
-                pastStudies: [
-                    {
-                        id: 'masks-we-wear',
-                        title: 'The Masks We Wear',
-                        subheading: 'Mental Health Awareness & Faith',
-                        topic: 'Mental Health Awareness',
-                        ledBy: 'Thokozile Kadango',
-                        date: 'June 27, 2026',
-                        time: '12:30 - 4:00 PM',
-                        location: 'Lilongwe Central SDA Church Campsite',
-                        verses: 'Psalm 34:18, 2 Corinthians 12:9',
-                        iceBreaker: 'Share a moment when you felt you had to pretend everything was okay when wasn\'t.',
-                        keyPoints: [
-                            'Acknowledging our mental health struggles is not a sign of weak faith.',
-                            'God\'s grace is sufficient in our weakness (2 Cor 12:9).',
-                            'Creating a safe, judgment-free space for vulnerability within the church community.'
-                        ],
-                        googlePhotosLink: 'https://photos.app.goo.gl/gHizahap4WZ4oxQJ9',
-                        photos: ['image.png', '20260627_152508.jpg', '20260627_152458.jpg'],
-                        isPopular: true,
-                        rating: 4.9,
-                        ratingsCount: 28,
-                        shoeBox: [
-                            { id: 1, text: 'How do I support a friend who is isolating due to anxiety?', time: '2 days ago' }
-                        ]
-                    },
-                    {
-                        id: 'sex-and-romance',
-                        title: 'Sex and Romance',
-                        subheading: 'Biblical Guidelines & Cultivating Joy',
-                        topic: 'Relationships & Purity',
-                        ledBy: 'Maclean Banda',
-                        date: 'June 6, 2026',
-                        time: '2:30 PM',
-                        location: 'Lilongwe Central SDA Church Campsite',
-                        verses: 'Song of Songs 8:6, 1 Corinthians 6:18-20',
-                        iceBreaker: 'What is one healthy boundary you believe is essential in modern dating?',
-                        keyPoints: [
-                            'Understanding God’s original design and purpose for romance.',
-                            'Cultivating joy, patience, and commitment before marriage.',
-                            'Practical biblical guidelines for maintaining purity and mutual respect.'
-                        ],
-                        googlePhotosLink: 'https://photos.google.com/album/AF1QipNsjXbYDfl9chgJ7PxdA5m1uvZZgae8F4bFrJkv',
-                        photos: ['IMG-20260505-WA0018.jpg', 'IMG-20260606-WA0066.jpg'],
-                        isPopular: true,
-                        rating: 4.8,
-                        ratingsCount: 35,
-                        shoeBox: []
-                    },
-                    {
-                        id: 'standing-firm',
-                        title: 'Standing Firm Without Isolation',
-                        subheading: 'Humble Beginnings & Cultural Discernment',
-                        topic: 'Faith VS Culture',
-                        ledBy: 'Maclean Banda',
-                        date: 'May 30, 2026',
-                        time: 'Afternoon Session',
-                        location: 'Lilongwe Central SDA Church Hall',
-                        verses: 'Daniel 1:8, Romans 12:2',
-                        tag: 'Our First Bible Study',
-                        googlePhotosLink: 'https://photos.app.goo.gl/Nj4cX1Vfdc7iYj4BA',
-                        photos: ['20260530_154444.jpg', 'IMG-20260531-WA0011.jpg'],
-                        isPopular: false,
-                        rating: 5.0,
-                        ratingsCount: 19,
-                        shoeBox: []
-                    },
-                    {
-                        id: 'drugs-substance-abuse',
-                        title: 'Drugs & Substance Abuse',
-                        subheading: 'Mind, Body, and Spirit Wellness',
-                        topic: 'Health & Wholeness',
-                        ledBy: 'Dr. H. Sigauke, Nyasha Sigauke & Nyokase Madise',
-                        date: 'July 11, 2026',
-                        time: '14:00 PM - 16:00 PM',
-                        location: 'Lilongwe Central SDA Church Camp Site',
-                        verses: '1 Corinthians 3:16-17, Proverbs 20:1',
-                        iceBreaker: 'What are some practical ways youth can support friends dealing with peer pressure?',
-                        keyPoints: [
-                            'Understanding the physiological and spiritual impact of substance abuse.',
-                            'Medical insights on mental clarity, addiction, and recovery.',
-                            'Building a supportive, Christ-centered community for healing.'
-                        ],
-                        googlePhotosLink: '',
-                        photos: [],
-                        isPopular: false,
-                        rating: 4.7,
-                        ratingsCount: 15,
-                        shoeBox: []
-                    }
-                ],
+  <!-- WhatsApp Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-dialog modal-sm" id="registerModalContent"></div>
+  </div>
 
-                upcomingStudies: [
-                    {
-                        id: 'courtship',
-                        title: 'Courtship',
-                        subheading: 'Intentional Relationships & Godly Foundations',
-                        topic: 'Upcoming Bible Study',
-                        ledBy: 'Special Guest',
-                        date: 'July 25, 2026',
-                        time: '2:00 PM',
-                        location: 'Lilongwe Central SDA Church Campsite',
-                        verses: 'Proverbs 4:23, Amos 3:3',
-                        iceBreaker: 'What does intentional relationship-building mean in today\'s generation?',
-                        keyPoints: [
-                            'The difference between modern dating and biblical courtship.',
-                            'Establishing spiritual compatibility and shared values before commitment.',
-                            'Involving mentors and community in your relationship journey.'
-                        ],
-                        googlePhotosLink: '',
-                        photos: [],
-                        isPopular: true,
-                        rating: 5.0,
-                        ratingsCount: 12,
-                        shoeBox: []
-                    }
-                ],
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-                pastEvents: [
-                    {
-                        id: 'vespers',
-                        title: 'Friday Vespers',
-                        category: 'Opening Sabbath Worship',
-                        date: 'June 5, 2026',
-                        time: '5:30 PM - 7:00 PM',
-                        location: 'Lilongwe Central Seventh-Day Adventist Church',
-                        description: 'Opening Sabbath worship hosted by LCC Youth with special music by Patriarchs.',
-                        googlePhotosLink: 'https://photos.google.com/album/AF1QipMtGE0gH-jmP9qKm80bbchHczyFE4jSdWngIwBY',
-                        photos: ['IMG-20260603-WA0038.jpg'],
-                        isPopular: true,
-                        rating: 4.9,
-                        ratingsCount: 31,
-                        shoeBox: []
-                    },
-                    {
-                        id: 'youth-hike',
-                        title: 'Youth Hike',
-                        category: 'Outdoor Fellowship',
-                        date: 'May 2026',
-                        time: 'All Day',
-                        location: 'Bunda Mountain',
-                        description: 'An invigorating outdoor hike scaling Bunda Mountain, combining nature exploration with prayer and fellowship.',
-                        googlePhotosLink: 'https://photos.app.goo.gl/7tNa9aDm5qhRbyFc7',
-                        photos: [],
-                        isPopular: true,
-                        rating: 4.8,
-                        ratingsCount: 22,
-                        shoeBox: []
-                    },
-                    {
-                        id: 'youth-picnic',
-                        title: 'Youth Picnic',
-                        category: 'Community Gathering',
-                        date: 'May 2026',
-                        time: 'Afternoon',
-                        location: 'Lilongwe Botanical Garden',
-                        description: 'A relaxing afternoon of food, games, and fellowship surrounded by the beauty of nature at the Lilongwe Botanical Garden.',
-                        googlePhotosLink: 'https://photos.app.goo.gl/HRw1SLxeXyc6V6AUA',
-                        photos: [],
-                        isPopular: false,
-                        rating: 4.7,
-                        ratingsCount: 18,
-                        shoeBox: []
-                    }
-                ],
+  <script>
+    /* =========================================================================
+       INLINE SVG ICONS (LUCIDE-STYLE) — ZERO EXTERNAL DEPENDENCY
+       ========================================================================= */
+    const ICONS = {
+      menu: '<svg viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+      x: '<svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+      home: '<svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      bookOpen: '<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      bookMarked: '<svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><polyline points="10 2 10 10 13 7 16 10 16 2"/></svg>',
+      calendar: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+      mapPin: '<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+      clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      arrowRight: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+      phone: '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      sparkles: '<svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>',
+      user: '<svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      messageCircle: '<svg viewBox="0 0 24 24"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>',
+      checkCircle2: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+      heart: '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+      star: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      send: '<svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+      shieldCheck: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+      search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+      archive: '<svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>'
+    };
 
-                openStudy(study) {
-                    this.selectedStudy = study;
-                    this.studyModalOpen = true;
-                },
-                openEvent(ev) {
-                    this.selectedEvent = ev;
-                    this.eventModalOpen = true;
-                },
-                openRegister(target) {
-                    this.registerTarget = target;
-                    this.registerModalOpen = true;
-                },
-                addShoeBox(type, id) {
-                    if (!this.shoeBoxInput.trim()) return;
-                    const newItem = { id: Date.now(), text: this.shoeBoxInput.trim(), time: 'Just now' };
-                    if (type === 'pastStudy') {
-                        const s = this.pastStudies.find(x => x.id === id);
-                        if (s) { s.shoeBox.unshift(newItem); }
-                        if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy.shoeBox.unshift(newItem); }
-                    } else if (type === 'upcomingStudy') {
-                        const s = this.upcomingStudies.find(x => x.id === id);
-                        if (s) { s.shoeBox.unshift(newItem); }
-                        if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy.shoeBox.unshift(newItem); }
-                    } else if (type === 'event') {
-                        const e = this.pastEvents.find(x => x.id === id);
-                        if (e) { e.shoeBox.unshift(newItem); }
-                        if (this.selectedEvent && this.selectedEvent.id === id) { this.selectedEvent.shoeBox.unshift(newItem); }
-                    }
-                    this.shoeBoxInput = '';
-                },
-                rateItem(type, id, stars) {
-                    if (type === 'pastStudy') {
-                        const s = this.pastStudies.find(x => x.id === id);
-                        if (s) {
-                            s.rating = Number(((s.rating * s.ratingsCount + stars) / (s.ratingsCount + 1)).toFixed(1));
-                            s.ratingsCount += 1;
-                            if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy = Object.assign({}, s); }
-                        }
-                    } else if (type === 'upcomingStudy') {
-                        const s = this.upcomingStudies.find(x => x.id === id);
-                        if (s) {
-                            s.rating = Number(((s.rating * s.ratingsCount + stars) / (s.ratingsCount + 1)).toFixed(1));
-                            s.ratingsCount += 1;
-                            if (this.selectedStudy && this.selectedStudy.id === id) { this.selectedStudy = Object.assign({}, s); }
-                        }
-                    } else if (type === 'event') {
-                        const e = this.pastEvents.find(x => x.id === id);
-                        if (e) {
-                            e.rating = Number(((e.rating * e.ratingsCount + stars) / (e.ratingsCount + 1)).toFixed(1));
-                            e.ratingsCount += 1;
-                            if (this.selectedEvent && this.selectedEvent.id === id) { this.selectedEvent = Object.assign({}, e); }
-                        }
-                    }
-                },
-                submitRegistration(e) {
-                    e.preventDefault();
-                    if (!this.regName.trim() || !this.regPhone.trim()) return;
-                    const message = encodeURIComponent('Hello Maclean, I would like to sign up for the upcoming session: "' + this.registerTarget.title + '". My Name: ' + this.regName + ', Phone: ' + this.regPhone);
-                    window.open('https://wa.me/265998538892?text=' + message, '_blank');
-                    this.registerModalOpen = false;
-                    this.regName = '';
-                    this.regPhone = '';
-                }
-            }
+    function iconHTML(name, filled = false) {
+      return `<span class="icon ${filled ? 'icon-fill' : ''}" aria-hidden="true">${ICONS[name] || ''}</span>`;
+    }
+
+    /* =========================================================================
+       UTILITIES & XSS PROTECTION
+       ========================================================================= */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =========================================================================
+       SEED DATA
+       ========================================================================= */
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Home', icon: 'home' },
+      { id: 'studies', label: 'Bible Studies', icon: 'bookOpen' },
+      { id: 'events', label: 'Events', icon: 'calendar' },
+      { id: 'beliefs', label: 'Our Beliefs', icon: 'heart' },
+      { id: 'about', label: 'About Us', icon: 'user' },
+      { id: 'join', label: 'Join Us', icon: 'messageCircle' }
+    ];
+
+    const DEFAULT_STUDIES = [
+      {
+        id: 'masks-we-wear',
+        title: 'The Masks We Wear',
+        subheading: 'Mental Health Awareness & Faith',
+        topic: 'Mental Health Awareness',
+        ledBy: 'Thokozile Kadango',
+        specialGuests: ['Thokozile Kadango'],
+        date: 'June 27, 2026',
+        time: '12:30 - 4:00 PM',
+        location: 'Lilongwe Central SDA Church Campsite',
+        verses: 'Psalm 34:18, 2 Corinthians 12:9',
+        iceBreaker: 'Share a moment when you felt you had to pretend everything was okay when it wasn\'t.',
+        keyPoints: [
+          'Acknowledging our mental health struggles is not a sign of weak faith.',
+          'God\'s grace is sufficient in our weakness (2 Cor 12:9).',
+          'Creating a safe, judgment-free space for vulnerability within the church community.'
+        ],
+        googlePhotosLink: 'https://photos.app.goo.gl/gHizahap4WZ4oxQJ9',
+        photosCount: 11,
+        isPopular: true,
+        rating: 4.9,
+        ratingsCount: 28,
+        shoeBox: [
+          { id: 1, text: 'How do I support a friend who is isolating due to anxiety?', time: 'Saved note' }
+        ]
+      },
+      {
+        id: 'sex-and-romance',
+        title: 'Sex and Romance',
+        subheading: 'Biblical Guidelines & Cultivating Joy',
+        topic: 'Relationships & Purity',
+        ledBy: 'Maclean Banda',
+        specialGuests: [],
+        date: 'June 6, 2026',
+        time: '2:30 PM',
+        location: 'Lilongwe Central SDA Church Campsite',
+        verses: 'Song of Songs 8:6, 1 Corinthians 6:18-20',
+        iceBreaker: 'What is one healthy boundary you believe is essential in modern dating?',
+        keyPoints: [
+          'Understanding God’s original design and purpose for romance.',
+          'Cultivating joy, patience, and commitment before marriage.',
+          'Practical biblical guidelines for maintaining purity and mutual respect.'
+        ],
+        googlePhotosLink: 'https://photos.app.goo.gl/r3XYzsxnLNT8Sxt8A',
+        photosCount: 10,
+        isPopular: true,
+        rating: 4.8,
+        ratingsCount: 35,
+        shoeBox: []
+      },
+      {
+        id: 'standing-firm',
+        title: 'Standing Firm Without Isolation',
+        subheading: 'Humble Beginnings & Cultural Discernment',
+        topic: 'Faith VS Culture',
+        ledBy: 'Maclean Banda',
+        specialGuests: [],
+        date: 'May 30, 2026',
+        time: '3:00 PM - 5:00 PM',
+        location: 'Lilongwe Central SDA Church Hall',
+        verses: 'Daniel 1:8, Romans 12:2',
+        tag: 'Our First Bible Study',
+        iceBreaker: 'How do you navigate cultural expectations without compromising your Christian values?',
+        keyPoints: [
+          'Standing firm in biblical truth amidst cultural pressures.',
+          'Engaging the world with love and conviction without isolating ourselves.',
+          'Learning from the early foundational steps of our youth fellowship.'
+        ],
+        googlePhotosLink: 'https://photos.app.goo.gl/Nj4cX1Vfdc7iYj4BA',
+        photosCount: 2,
+        isPopular: false,
+        rating: 5.0,
+        ratingsCount: 19,
+        shoeBox: []
+      },
+      {
+        id: 'drugs-substance-abuse',
+        title: 'Drugs & Substance Abuse',
+        subheading: 'Mind, Body, and Spirit Wellness',
+        topic: 'Health & Wholeness',
+        ledBy: 'Dr. H. Sigauke, Nyasha Sigauke & Nyokase Madise',
+        specialGuests: ['Dr. H. Sigauke', 'Nyasha Sigauke', 'Nyokase Madise'],
+        date: 'July 11, 2026',
+        time: '14:00 PM - 16:00 PM',
+        location: 'Lilongwe Central SDA Church Camp Site',
+        verses: '1 Corinthians 3:16-17, Proverbs 20:1',
+        iceBreaker: 'What are some practical ways youth can support friends dealing with peer pressure?',
+        keyPoints: [
+          'Understanding the physiological and spiritual impact of substance abuse.',
+          'Medical insights on mental clarity, addiction, and recovery.',
+          'Building a supportive, Christ-centered community for healing.'
+        ],
+        googlePhotosLink: '',
+        photosCount: 1,
+        isPopular: false,
+        rating: 4.7,
+        ratingsCount: 15,
+        shoeBox: []
+      },
+      {
+        id: 'courtship',
+        title: 'Courtship',
+        subheading: 'Intentional Relationships & Godly Foundations',
+        topic: 'Relationships & Courtship',
+        ledBy: 'Special Guest',
+        specialGuests: ['Invited Special Guest Speaker'],
+        date: 'July 25, 2026',
+        time: '2:00 PM - 4:00 PM',
+        location: 'Lilongwe Central SDA Church Campsite',
+        verses: 'Proverbs 4:23, Amos 3:3',
+        iceBreaker: 'What does intentional relationship-building mean in today\'s generation?',
+        keyPoints: [
+          'The difference between modern dating and biblical courtship.',
+          'Establishing spiritual compatibility and shared values before commitment.',
+          'Involving mentors and community in your relationship journey.'
+        ],
+        googlePhotosLink: 'https://photos.app.goo.gl/gboxLuiSjzyMHcgn7',
+        photosCount: 0,
+        isPopular: true,
+        rating: 5.0,
+        ratingsCount: 12,
+        shoeBox: []
+      }
+    ];
+
+    const DEFAULT_EVENTS = [
+      {
+        id: 'vespers',
+        title: 'Friday Vespers',
+        category: 'Opening Sabbath Worship',
+        date: 'June 5, 2026',
+        time: '5:30 PM - 7:00 PM',
+        location: 'Lilongwe Central Seventh-Day Adventist Church',
+        description: 'Opening Sabbath worship hosted by LCC Youth with special music by Patriarchs.',
+        googlePhotosLink: 'https://photos.google.com/album/AF1QipMtGE0gH-jmP9qKm80bbchHczyFE4jSdWngIwBY',
+        isPopular: true,
+        rating: 4.9,
+        ratingsCount: 31,
+        shoeBox: []
+      },
+      {
+        id: 'youth-hike',
+        title: 'Youth Hike',
+        category: 'Outdoor Fellowship',
+        date: 'May 2026',
+        time: 'All Day',
+        location: 'Bunda Mountain',
+        description: 'An invigorating outdoor hike scaling Bunda Mountain, combining nature exploration with prayer and fellowship.',
+        googlePhotosLink: 'https://photos.app.goo.gl/7tNa9aDm5qhRbyFc7',
+        isPopular: true,
+        rating: 4.8,
+        ratingsCount: 22,
+        shoeBox: []
+      },
+      {
+        id: 'youth-picnic',
+        title: 'Youth Picnic',
+        category: 'Community Gathering',
+        date: 'May 2026',
+        time: 'Afternoon',
+        location: 'Lilongwe Botanical Garden',
+        description: 'A relaxing afternoon of food, games, and fellowship surrounded by the beauty of nature at the Lilongwe Botanical Garden.',
+        googlePhotosLink: 'https://photos.app.goo.gl/HRw1SLxeXyc6V6AUA',
+        isPopular: false,
+        rating: 4.7,
+        ratingsCount: 18,
+        shoeBox: []
+      }
+    ];
+
+    const BELIEFS = [
+      {
+        title: 'The Holy Scriptures',
+        desc: 'We accept the Bible as the inspired word of God, the infallible revelation of His will, and the standard of character.',
+        icon: 'bookMarked'
+      },
+      {
+        title: 'Grace & Salvation',
+        desc: 'Salvation is a free gift of God through Christ, received by faith, transforming our lives for His service.',
+        icon: 'sparkles'
+      },
+      {
+        title: 'Christian Fellowship',
+        desc: 'We believe in fostering a warm, inclusive, and supportive community where young adults grow together in love.',
+        icon: 'user'
+      }
+    ];
+
+    const LEADERS = [
+      {
+        name: 'Maclean Banda',
+        role: 'Chair',
+        phone: '+265 998 538 892',
+        tel: '265998538892',
+        bio: 'Maclean started the youth bible studies initiative, creating a dedicated space for young adults to engage deeply with scripture and real-world issues.',
+        bannerClass: 'leader-banner-blue'
+      },
+      {
+        name: 'Emma Nayeja',
+        role: 'Senior Youth Leader',
+        phone: null,
+        bio: 'Emma brings vibrant energy and thoughtful leadership to our sessions, ensuring every voice is heard and valued in our community discussions.',
+        bannerClass: 'leader-banner-amber'
+      },
+      {
+        name: 'Tiya Numero',
+        role: 'Senior Youth Leader',
+        phone: null,
+        bio: 'With a passion for mentorship, Tiya helps guide our youth programs and fosters a welcoming environment for both new and returning members.',
+        bannerClass: 'leader-banner-emerald'
+      },
+      {
+        name: 'Thokozani Mwenyekonde',
+        role: 'Senior Youth Leader',
+        phone: null,
+        bio: 'Thokozani is dedicated to guiding youth activities, encouraging spiritual growth, and fostering active fellowship within the ministry.',
+        bannerClass: 'leader-banner-purple'
+      }
+    ];
+
+    const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0';
+    const LEADER_WHATSAPP_NUMBER = '265998538892';
+
+    /* =========================================================================
+       LOCALSTORAGE PERSISTENCE LAYER
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      studies: 'ya_ministry_studies_v1',
+      events: 'ya_ministry_events_v1',
+      userRatings: 'ya_ministry_user_ratings_v1'
+    };
+
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        console.warn('localStorage read failed:', err);
+        return fallback;
+      }
+    }
+
+    function safeWriteStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('localStorage write failed:', err);
+      }
+    }
+
+    /**
+     * Merges persisted interactive state (ratings, ratingsCount, shoeBox) into
+     * default seed data so updates to core copy/links remain intact.
+     */
+    function mergePersistedItems(defaults, savedMap) {
+      return defaults.map((item) => {
+        const saved = savedMap && savedMap[item.id];
+        if (!saved) {
+          return { ...item, shoeBox: [...item.shoeBox] };
         }
-    </script>
+        return {
+          ...item,
+          rating: typeof saved.rating === 'number' ? saved.rating : item.rating,
+          ratingsCount: typeof saved.ratingsCount === 'number' ? saved.ratingsCount : item.ratingsCount,
+          shoeBox: Array.isArray(saved.shoeBox) ? saved.shoeBox : [...item.shoeBox]
+        };
+      });
+    }
+
+    function serializeInteractiveMap(items) {
+      const map = {};
+      items.forEach((item) => {
+        map[item.id] = {
+          rating: Number(item.rating),
+          ratingsCount: Number(item.ratingsCount),
+          shoeBox: item.shoeBox || []
+        };
+      });
+      return map;
+    }
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      activeTab: 'home',
+      mobileMenuOpen: false,
+      studyFilter: 'all',
+      studySearch: '',
+      selectedStudyId: null,
+      selectedEventId: null,
+      registerTargetTitle: null,
+      studies: mergePersistedItems(DEFAULT_STUDIES, safeReadStorage(STORAGE_KEYS.studies, null)),
+      events: mergePersistedItems(DEFAULT_EVENTS, safeReadStorage(STORAGE_KEYS.events, null)),
+      userRatings: safeReadStorage(STORAGE_KEYS.userRatings, {})
+    };
+
+    function persistAll() {
+      safeWriteStorage(STORAGE_KEYS.studies, serializeInteractiveMap(state.studies));
+      safeWriteStorage(STORAGE_KEYS.events, serializeInteractiveMap(state.events));
+      safeWriteStorage(STORAGE_KEYS.userRatings, state.userRatings);
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATIONS
+       ========================================================================= */
+    function showToast(message, variant = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${variant}`;
+      const iconName = variant === 'amber' ? 'star' : 'checkCircle2';
+      const iconColor = variant === 'amber' ? 'var(--amber-400)' : 'var(--emerald-400)';
+      toast.innerHTML = `<span style="color:${iconColor}; font-size:1.1rem; display:inline-flex;">${iconHTML(iconName, variant === 'amber')}</span><span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    /* =========================================================================
+       ACTIONS (RATINGS, SHOE BOX, NAVIGATION, MODALS)
+       ========================================================================= */
+    function setActiveTab(tabId, updateHash = true) {
+      const validIds = NAV_ITEMS.map((i) => i.id);
+      const nextTab = validIds.includes(tabId) ? tabId : 'home';
+      state.activeTab = nextTab;
+      state.mobileMenuOpen = false;
+      if (updateHash && window.location.hash !== `#${nextTab}`) {
+        try {
+          window.history.pushState(null, '', `#${nextTab}`);
+        } catch (_) {
+          window.location.hash = nextTab;
+        }
+      }
+      renderNav();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleRate(type, id, stars) {
+      const list = type === 'study' ? state.studies : state.events;
+      const item = list.find((entry) => entry.id === id);
+      if (!item) return;
+
+      const ratingKey = `${type}:${id}`;
+      const previousUserStars = state.userRatings[ratingKey];
+
+      if (previousUserStars) {
+        // Adjust existing rating rather than inflating ratingsCount repeatedly
+        const total = item.rating * item.ratingsCount - previousUserStars + stars;
+        item.rating = Number((total / item.ratingsCount).toFixed(1));
+      } else {
+        const total = item.rating * item.ratingsCount + stars;
+        item.ratingsCount += 1;
+        item.rating = Number((total / item.ratingsCount).toFixed(1));
+      }
+
+      state.userRatings[ratingKey] = stars;
+      persistAll();
+
+      if (type === 'study') {
+        renderStudyModal();
+      } else {
+        renderEventModal();
+      }
+      renderMain();
+      showToast(`You rated "${item.title}" ${stars} out of 5 stars!`, 'amber');
+    }
+
+    function handleAddShoeBox(type, id, rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+
+      const list = type === 'study' ? state.studies : state.events;
+      const item = list.find((entry) => entry.id === id);
+      if (!item) return;
+
+      const timestamp = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      item.shoeBox.unshift({
+        id: Date.now(),
+        text,
+        time: `Just now · ${timestamp}`
+      });
+
+      persistAll();
+      if (type === 'study') {
+        renderStudyModal();
+      } else {
+        renderEventModal();
+      }
+      showToast('Your anonymous note was dropped in The Shoe Box!', 'success');
+    }
+
+    function openStudyModal(id) {
+      state.selectedStudyId = id;
+      state.selectedEventId = null;
+      renderStudyModal();
+      document.getElementById('studyModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStudyModal() {
+      state.selectedStudyId = null;
+      document.getElementById('studyModal').classList.remove('open');
+      syncBodyScroll();
+    }
+
+    function openEventModal(id) {
+      state.selectedEventId = id;
+      state.selectedStudyId = null;
+      renderEventModal();
+      document.getElementById('eventModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEventModal() {
+      state.selectedEventId = null;
+      document.getElementById('eventModal').classList.remove('open');
+      syncBodyScroll();
+    }
+
+    function openRegisterModal(title) {
+      state.registerTargetTitle = title || 'Young Adults Ministry';
+      renderRegisterModal();
+      document.getElementById('registerModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRegisterModal() {
+      state.registerTargetTitle = null;
+      document.getElementById('registerModal').classList.remove('open');
+      syncBodyScroll();
+    }
+
+    function syncBodyScroll() {
+      const anyOpen = state.selectedStudyId || state.selectedEventId || state.registerTargetTitle;
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    /* =========================================================================
+       RENDERERS
+       ========================================================================= */
+    function renderNav() {
+      document.getElementById('brandLogoIcon').innerHTML = iconHTML('bookOpen');
+      document.getElementById('mobileMenuIcon').innerHTML = iconHTML(state.mobileMenuOpen ? 'x' : 'menu');
+      document.getElementById('mobileMenuToggle').setAttribute('aria-expanded', String(state.mobileMenuOpen));
+      document.getElementById('mobileDropdown').classList.toggle('open', state.mobileMenuOpen);
+
+      document.getElementById('desktopNav').innerHTML = NAV_ITEMS.map((item) => `
+        <button type="button" class="nav-btn ${state.activeTab === item.id ? 'active' : ''}" data-nav="${item.id}">
+          ${iconHTML(item.icon)}
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mobileNavList').innerHTML = NAV_ITEMS.map((item) => `
+        <button type="button" class="mobile-nav-btn ${state.activeTab === item.id ? 'active' : ''}" data-nav="${item.id}">
+          ${iconHTML(item.icon)}
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderStudyCard(study) {
+      return `
+        <article class="card card-clickable" data-open-study="${escapeHTML(study.id)}" tabindex="0" role="button" aria-label="View study ${escapeHTML(study.title)}">
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="card-meta-row">
+              <div class="badge-group">
+                <span class="badge badge-amber">${escapeHTML(study.topic)}</span>
+                ${study.tag ? `<span class="badge badge-emerald">${escapeHTML(study.tag)}</span>` : ''}
+                ${study.isPopular ? `<span class="badge badge-rose">Most Popular</span>` : ''}
+              </div>
+              <span class="date-label">${escapeHTML(study.date)}</span>
+            </div>
+
+            <div>
+              <h3 class="card-title">${escapeHTML(study.title)}</h3>
+              ${study.subheading ? `<p class="card-subheading">${escapeHTML(study.subheading)}</p>` : ''}
+              <p class="card-led-by">Led by: ${escapeHTML(study.ledBy)}</p>
+            </div>
+
+            <p class="card-excerpt">Key Verses: ${escapeHTML(study.verses)}</p>
+          </div>
+
+          <div class="card-footer">
+            <div style="display:flex; align-items:center; gap:0.85rem; color:var(--slate-400);">
+              <span>${study.googlePhotosLink ? 'Album Ready' : `${study.photosCount} Photo${study.photosCount === 1 ? '' : 's'}`}</span>
+              <span class="rating-inline">${iconHTML('star', true)} ${Number(study.rating).toFixed(1)} (${study.ratingsCount})</span>
+            </div>
+            <span class="cta-link">View Study &amp; Shoe Box ${iconHTML('arrowRight')}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const recentEventsHTML = state.events.slice(0, 2).map((ev) => `
+        <article class="card card-clickable blue-hover" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}">
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="card-meta-row">
+              <div class="badge-group">
+                <span class="badge badge-pill badge-blue">Recent Event</span>
+                ${ev.isPopular ? `<span class="badge badge-pill badge-rose">Most Popular</span>` : ''}
+              </div>
+              <span class="date-label">${escapeHTML(ev.date)}</span>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:1.4rem;">${escapeHTML(ev.title)}</h3>
+              <p class="card-led-by" style="margin-top:0.2rem;">${escapeHTML(ev.category)}</p>
+            </div>
+            <p class="card-excerpt">${escapeHTML(ev.description)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="modal-meta-item" style="color:var(--slate-400);">
+              <span style="color:var(--amber-400);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
+            </span>
+            <span class="cta-link blue">View Memories ${iconHTML('arrowRight')}</span>
+          </div>
+        </article>
+      `).join('');
+
+      const archivePreviewHTML = state.studies.slice(0, 4).map((study) => `
+        <article class="card card-clickable" data-open-study="${escapeHTML(study.id)}" tabindex="0" role="button">
+          <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            <span class="badge badge-amber" style="width:fit-content;">${escapeHTML(study.topic)}</span>
+            <h3 class="card-title" style="font-size:1.1rem;">${escapeHTML(study.title)}</h3>
+            <p class="card-led-by" style="margin-top:0;">Led by ${escapeHTML(study.ledBy)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="date-label">${escapeHTML(study.date)}</span>
+            <span class="cta-link">Details ${iconHTML('arrowRight')}</span>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <div class="section-stack animate-view">
+          <section class="hero-card">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+              <span class="badge badge-pill badge-amber" style="font-size:0.72rem; padding:0.35rem 0.9rem;">
+                Welcome to our Community
+              </span>
+              <h1 class="hero-title">
+                Grow in Faith.<br />
+                <span class="gradient-amber">Connect in Purpose.</span>
+              </h1>
+              <p class="hero-desc">
+                Join a vibrant community of young adults dedicated to studying the Word, sharing life together, and growing deeper in faith.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-amber" data-nav="studies">
+                  Explore Bible Studies ${iconHTML('arrowRight')}
+                </button>
+                <button type="button" class="btn btn-emerald" data-nav="join">
+                  ${iconHTML('messageCircle')} Join WhatsApp Group
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section style="display:flex; flex-direction:column; gap:1.25rem;">
+            <div class="sub-heading-bar">
+              <div>
+                <h2 style="font-size:1.5rem; font-weight:900; color:#fff;">Sessions &amp; Events</h2>
+                <p class="section-sub">Don't miss our recent gatherings and memories</p>
+              </div>
+              <button type="button" class="cta-link" data-nav="events">
+                View All Events ${iconHTML('arrowRight')}
+              </button>
+            </div>
+            <div class="grid-2">${recentEventsHTML}</div>
+          </section>
+
+          <section style="display:flex; flex-direction:column; gap:1.25rem;">
+            <div class="sub-heading-bar">
+              <div>
+                <h2 style="font-size:1.5rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:0.55rem;">
+                  <span style="color:var(--amber-400);">${iconHTML('archive')}</span> Past Bible Studies Archive
+                </h2>
+                <p class="section-sub">Explore our completed youth discussions, ratings, and anonymous Shoe Box Q&amp;A</p>
+              </div>
+              <button type="button" class="cta-link" data-nav="studies">
+                View All (${state.studies.length}) ${iconHTML('arrowRight')}
+              </button>
+            </div>
+            <div class="grid-4">${archivePreviewHTML}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderStudies() {
+      const filters = [
+        { id: 'all', label: 'All Sessions' },
+        { id: 'popular', label: 'Most Popular' },
+        { id: 'relationships', label: 'Relationships' },
+        { id: 'wellness', label: 'Health & Mental Wellness' },
+        { id: 'faith', label: 'Faith vs Culture' }
+      ];
+
+      const query = state.studySearch.trim().toLowerCase();
+      const filtered = state.studies.filter((study) => {
+        if (state.studyFilter === 'popular' && !study.isPopular) return false;
+        if (state.studyFilter === 'relationships' && !study.topic.toLowerCase().includes('relationship')) return false;
+        if (state.studyFilter === 'wellness' && !(study.topic.toLowerCase().includes('health') || study.topic.toLowerCase().includes('mental'))) return false;
+        if (state.studyFilter === 'faith' && !study.topic.toLowerCase().includes('faith')) return false;
+
+        if (query) {
+          const haystack = `${study.title} ${study.subheading} ${study.topic} ${study.ledBy} ${study.verses}`.toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+
+      return `
+        <div class="section-stack animate-view">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <span style="color:var(--amber-400);">${iconHTML('bookOpen')}</span>
+                Bible Studies Archive
+              </h1>
+              <p class="section-sub">
+                Explore interactive youth bible study sessions, leave anonymous questions in our Shoe Box, and rate sessions.
+              </p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-amber" data-register="Next Youth Bible Study">
+              ${iconHTML('messageCircle')} RSVP for Next Study
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-chips" role="tablist" aria-label="Filter Bible Studies">
+              ${filters.map((f) => `
+                <button type="button" class="filter-chip ${state.studyFilter === f.id ? 'active' : ''}" data-study-filter="${f.id}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="search-box">
+              ${iconHTML('search')}
+              <input
+                type="search"
+                id="studySearchInput"
+                class="search-input"
+                placeholder="Search title, topic, verse, or leader..."
+                value="${escapeHTML(state.studySearch)}"
+                aria-label="Search Bible Studies"
+              />
+            </div>
+          </div>
+
+          <section style="display:flex; flex-direction:column; gap:1.25rem;">
+            <h2 class="sub-heading">
+              <span style="color:var(--amber-400);">${iconHTML('bookMarked')}</span>
+              Past Bible Studies Archive (${filtered.length} ${filtered.length === 1 ? 'Session' : 'Sessions'})
+            </h2>
+
+            ${filtered.length > 0
+              ? `<div class="grid-2">${filtered.map(renderStudyCard).join('')}</div>`
+              : `<div class="panel-box" style="text-align:center; padding:2.5rem; color:var(--slate-400);">
+                   No Bible studies matched your search. Try clearing the search filter.
+                 </div>`
+            }
+          </section>
+        </div>
+      `;
+    }
+
+    function renderEvents() {
+      const cardsHTML = state.events.map((ev) => `
+        <article class="card card-media-flush card-clickable blue-hover" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}">
+          <div>
+            <div class="card-banner event-banner-blue">
+              <span class="card-banner-icon">${iconHTML('calendar')}</span>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="badge badge-blue">${escapeHTML(ev.category)}</span>
+                  ${ev.isPopular ? `<span class="badge badge-rose">Most Popular</span>` : ''}
+                </div>
+                <span class="date-label">${escapeHTML(ev.date)}</span>
+              </div>
+
+              <h3 class="card-title">${escapeHTML(ev.title)}</h3>
+              <p class="card-excerpt" style="-webkit-line-clamp:3;">${escapeHTML(ev.description)}</p>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; font-size:0.78rem; color:var(--slate-400); padding-top:0.4rem;">
+                <span class="modal-meta-item">
+                  <span style="color:var(--amber-400);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
+                </span>
+                <span class="rating-inline">${iconHTML('star', true)} ${Number(ev.rating).toFixed(1)} (${ev.ratingsCount})</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:0 1.5rem 1.4rem; display:flex; align-items:center; justify-content:space-between; font-size:0.78rem;">
+            <span class="cta-link blue">${ev.googlePhotosLink ? 'Album &amp; Shoe Box' : 'View Memories'}</span>
+            <span class="cta-link blue">${iconHTML('arrowRight')}</span>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <div class="section-stack animate-view">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <span style="color:var(--blue-400);">${iconHTML('calendar')}</span>
+                Ministry Events &amp; Gatherings
+              </h1>
+              <p class="section-sub">
+                Explore our past events, hikes, picnics, and worship vespers. Rate events and leave anonymous feedback in the shoe box.
+              </p>
+            </div>
+            <button type="button" class="btn btn-sm btn-emerald" data-register="Upcoming Youth Event">
+              ${iconHTML('messageCircle')} Register via WhatsApp
+            </button>
+          </div>
+
+          <div class="grid-3">${cardsHTML}</div>
+        </div>
+      `;
+    }
+
+    function renderBeliefs() {
+      const cardsHTML = BELIEFS.map((belief) => `
+        <article class="card">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="icon-box icon-box-emerald">${iconHTML(belief.icon)}</div>
+            <h3 class="card-title">${escapeHTML(belief.title)}</h3>
+            <p style="color:var(--slate-400); font-size:0.9rem; line-height:1.65;">${escapeHTML(belief.desc)}</p>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <div class="section-stack animate-view">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <span style="color:var(--emerald-400);">${iconHTML('heart')}</span>
+                Our Beliefs &amp; Values
+              </h1>
+              <p class="section-sub">
+                The foundational principles and doctrines that guide our Seventh-day Adventist young adult ministry.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">${cardsHTML}</div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      const leadersHTML = LEADERS.map((leader) => `
+        <article class="card card-media-flush leader-card">
+          <div>
+            <div class="card-banner ${leader.bannerClass}">
+              <span class="card-banner-icon" style="font-size:3.75rem;">${iconHTML('user')}</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${escapeHTML(leader.name)}</h3>
+                <p class="leader-role">${escapeHTML(leader.role)}</p>
+              </div>
+              <p style="color:var(--slate-400); font-size:0.875rem; line-height:1.6;">${escapeHTML(leader.bio)}</p>
+            </div>
+          </div>
+
+          ${leader.phone ? `
+            <div style="padding:0 1.5rem 1.5rem;">
+              <a href="tel:${escapeHTML(leader.tel)}" class="btn btn-sm btn-outline-amber" style="width:100%;">
+                ${iconHTML('phone')} ${escapeHTML(leader.phone)}
+              </a>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+
+      return `
+        <div class="section-stack animate-view">
+          <section class="hero-card compact">
+            <div class="hero-bg blue"></div>
+            <div class="hero-content">
+              <span class="badge badge-pill badge-blue">Who We Are</span>
+              <h1 class="hero-title" style="font-size:2.6rem;">
+                About <span class="gradient-amber">Young Adults</span>
+              </h1>
+              <p class="hero-desc">
+                We are a passionate group of young people committed to fostering spiritual growth, mental well-being, and a strong sense of community within our local church.
+              </p>
+            </div>
+          </section>
+
+          <section style="display:flex; flex-direction:column; gap:1.75rem;">
+            <div style="text-align:center;">
+              <h2 style="font-size:1.85rem; font-weight:900; color:#fff;">Meet Our Leaders</h2>
+              <p class="section-sub">The dedicated individuals who help guide, organize, and inspire our youth ministry.</p>
+            </div>
+
+            <div class="grid-4">${leadersHTML}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderJoin() {
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(WHATSAPP_GROUP_URL)}`;
+      return `
+        <div class="section-stack join-wrapper animate-view">
+          <div class="section-header" style="justify-content:center; text-align:center;">
+            <div>
+              <h1 class="section-title" style="justify-content:center;">
+                <span style="color:var(--emerald-400);">${iconHTML('messageCircle')}</span>
+                Join Our WhatsApp Community
+              </h1>
+              <p class="section-sub" style="max-width:36rem; margin:0.5rem auto 0;">
+                Connect with our Young Adults ministry group to stay updated on upcoming studies, events, daily fellowship, and prayer requests.
+              </p>
+            </div>
+          </div>
+
+          <section class="join-card">
+            <div class="qr-panel">
+              <div class="qr-inner">
+                <img
+                  src="${qrSrc}"
+                  alt="WhatsApp Community QR Code"
+                  style="width:100%; height:100%; object-fit:contain;"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; color:var(--emerald-950); font-weight:900; font-size:0.75rem; padding:1rem;">
+                  <span style="font-size:2.2rem; color:var(--emerald-600);">${iconHTML('messageCircle')}</span>
+                  <span>YOUNG ADULTS- LCC<br />USE BUTTON TO JOIN</span>
+                </div>
+              </div>
+              <p class="qr-caption">SCAN WITH WHATSAPP CAMERA</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:1.25rem; flex:1;">
+              <div>
+                <span class="badge badge-pill badge-emerald" style="margin-bottom:0.65rem;">Official Group</span>
+                <h2 style="font-size:1.85rem; font-weight:900; color:#fff;">YOUNG ADULTS- LCC</h2>
+                <p style="color:var(--slate-300); font-size:0.92rem; margin-top:0.55rem; line-height:1.65;">
+                  Scan the QR code with your phone camera or click the button below to join our active WhatsApp community instantly.
+                </p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.75rem; padding-top:0.25rem;">
+                <a
+                  href="${WHATSAPP_GROUP_URL}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-emerald-bright"
+                >
+                  ${iconHTML('messageCircle')} Join WhatsApp Group Now ${iconHTML('arrowRight')}
+                </a>
+                <button type="button" class="btn btn-slate" data-register="Young Adults Ministry Inquiry">
+                  Contact Chair (Maclean)
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMain() {
+      const container = document.getElementById('mainContent');
+      switch (state.activeTab) {
+        case 'studies':
+          container.innerHTML = renderStudies();
+          break;
+        case 'events':
+          container.innerHTML = renderEvents();
+          break;
+        case 'beliefs':
+          container.innerHTML = renderBeliefs();
+          break;
+        case 'about':
+          container.innerHTML = renderAbout();
+          break;
+        case 'join':
+          container.innerHTML = renderJoin();
+          break;
+        case 'home':
+        default:
+          container.innerHTML = renderHome();
+          break;
+      }
+
+      // Bind live search input if currently on Bible Studies tab
+      const searchInput = document.getElementById('studySearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const cursorPos = e.target.selectionStart;
+          state.studySearch = e.target.value;
+          renderMain();
+          const refreshed = document.getElementById('studySearchInput');
+          if (refreshed) {
+            refreshed.focus();
+            refreshed.setSelectionRange(cursorPos, cursorPos);
+          }
+        });
+      }
+    }
+
+    function renderStarsWidget(type, item) {
+      const userSelection = state.userRatings[`${type}:${item.id}`] || 0;
+      const titleText = type === 'study' ? 'Rate This Bible Study' : 'Rate This Event';
+
+      return `
+        <div class="panel-box rating-panel">
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <div class="icon-box icon-box-amber">${iconHTML('star', true)}</div>
+            <div>
+              <h4 style="font-weight:800; color:#fff; font-size:0.9rem;">${titleText}</h4>
+              <p style="font-size:0.78rem; color:var(--slate-400);">
+                Average: <strong style="color:var(--amber-400);">${Number(item.rating).toFixed(1)} / 5.0</strong> (${item.ratingsCount} ratings)
+                ${userSelection ? ` · <span style="color:var(--emerald-400);">Your rating: ${userSelection}★</span>` : ''}
+              </p>
+            </div>
+          </div>
+
+          <div class="star-row" role="group" aria-label="${titleText}">
+            ${[1, 2, 3, 4, 5].map((star) => `
+              <button
+                type="button"
+                class="star-btn ${star <= userSelection ? 'filled' : ''}"
+                data-rate-type="${type}"
+                data-rate-id="${escapeHTML(item.id)}"
+                data-rate-stars="${star}"
+                aria-label="Rate ${star} out of 5 stars"
+              >
+                ${iconHTML('star', star <= userSelection)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShoeBoxWidget(type, item) {
+      const placeholder = type === 'study'
+        ? 'Type an anonymous question or comment...'
+        : 'Type an anonymous note or question about this event...';
+
+      const notesHTML = item.shoeBox && item.shoeBox.length > 0
+        ? item.shoeBox.map((note) => `
+            <div class="shoebox-item">
+              <span style="color:var(--slate-300);">🔒 "${escapeHTML(note.text)}"</span>
+              <span class="shoebox-time">${escapeHTML(note.time)}</span>
+            </div>
+          `).join('')
+        : `<p style="font-size:0.78rem; color:var(--slate-500); font-style:italic;">No anonymous notes in the shoe box yet. Be the first to ask!</p>`;
+
+      return `
+        <div class="panel-box" style="display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <div class="icon-box icon-box-purple" style="width:2.6rem; height:2.6rem; font-size:1.2rem;">${iconHTML('shieldCheck')}</div>
+            <div>
+              <h3 style="font-size:1rem; font-weight:800; color:#fff;">The Shoe Box: Anonymous Q&amp;A &amp; Comments</h3>
+              <p style="font-size:0.78rem; color:var(--slate-400);">Leave a question or comment anonymously for the leaders to address. Saved in your browser.</p>
+            </div>
+          </div>
+
+          <form class="shoebox-form" data-shoebox-form="${type}" data-shoebox-id="${escapeHTML(item.id)}">
+            <input
+              type="text"
+              class="text-input"
+              name="note"
+              maxlength="400"
+              placeholder="${placeholder}"
+              required
+            />
+            <button type="submit" class="btn btn-sm btn-purple">
+              ${iconHTML('send')} Submit
+            </button>
+          </form>
+
+          <div class="shoebox-list">${notesHTML}</div>
+        </div>
+      `;
+    }
+
+    function renderStudyModal() {
+      const study = state.studies.find((s) => s.id === state.selectedStudyId);
+      const target = document.getElementById('studyModalContent');
+      if (!study) {
+        target.innerHTML = '';
+        return;
+      }
+
+      target.innerHTML = `
+        <div class="modal-header">
+          <div>
+            <div class="badge-group" style="margin-bottom:0.5rem;">
+              <span class="badge badge-amber">${escapeHTML(study.topic)}</span>
+              ${study.tag ? `<span class="badge badge-emerald">${escapeHTML(study.tag)}</span>` : ''}
+              ${study.isPopular ? `<span class="badge badge-rose">Most Popular</span>` : ''}
+            </div>
+            <h2 class="modal-title" id="studyModalTitle">${escapeHTML(study.title)}</h2>
+            ${study.subheading ? `<p class="card-subheading">${escapeHTML(study.subheading)}</p>` : ''}
+
+            ${study.specialGuests && study.specialGuests.length > 0 ? `
+              <div style="margin-top:0.55rem;">
+                <span class="badge badge-amber-solid">Special Guest(s): ${escapeHTML(study.specialGuests.join(', '))}</span>
+              </div>
+            ` : ''}
+
+            <div class="modal-meta-list">
+              <span class="modal-meta-pill">${iconHTML('user')} Led by: ${escapeHTML(study.ledBy)}</span>
+              <span class="modal-meta-item">${iconHTML('calendar')} ${escapeHTML(study.date)}</span>
+              <span class="modal-meta-item">${iconHTML('clock')} ${escapeHTML(study.time)}</span>
+              <span class="modal-meta-item">${iconHTML('mapPin')} ${escapeHTML(study.location)}</span>
+            </div>
+          </div>
+
+          <button type="button" class="modal-close" data-close-modal="study" aria-label="Close study details">Close</button>
+        </div>
+
+        <div class="modal-body">
+          ${renderStarsWidget('study', study)}
+
+          ${study.googlePhotosLink ? `
+            <div class="album-banner">
+              <div>
+                <h4 style="font-weight:800; color:var(--amber-400); display:inline-flex; align-items:center; gap:0.45rem; font-size:0.95rem;">
+                  ${iconHTML('sparkles')} Official Google Photos Album Available
+                </h4>
+                <p style="font-size:0.78rem; color:var(--slate-300); margin-top:0.3rem;">
+                  Explore and download all high-resolution pictures and moments from this session directly on Google Photos.
+                </p>
+              </div>
+              <a
+                href="${escapeHTML(study.googlePhotosLink)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-amber"
+                style="white-space:nowrap;"
+              >
+                Open Album ${iconHTML('arrowRight')}
+              </a>
+            </div>
+          ` : ''}
+
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:1.25rem;">
+              <div class="panel-box">
+                <h3 style="font-size:0.875rem; font-weight:800; color:var(--amber-400); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
+                  ${iconHTML('bookMarked')} Key Verses
+                </h3>
+                <p style="color:var(--slate-200); font-size:0.9rem; font-style:italic;">"${escapeHTML(study.verses)}"</p>
+              </div>
+
+              <div class="panel-box">
+                <h3 style="font-size:0.875rem; font-weight:800; color:var(--blue-400); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
+                  ${iconHTML('messageCircle')} Ice Breaker
+                </h3>
+                <p style="color:var(--slate-300); font-size:0.875rem;">${escapeHTML(study.iceBreaker)}</p>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <h3 style="font-size:0.875rem; font-weight:800; color:var(--emerald-400); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.85rem;">
+                ${iconHTML('checkCircle2')} Key Points Discussed
+              </h3>
+              <ul class="key-points-list">
+                ${study.keyPoints.map((pt) => `
+                  <li><span class="key-point-dot">&bull;</span><span>${escapeHTML(pt)}</span></li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          ${renderShoeBoxWidget('study', study)}
+        </div>
+      `;
+    }
+
+    function renderEventModal() {
+      const ev = state.events.find((e) => e.id === state.selectedEventId);
+      const target = document.getElementById('eventModalContent');
+      if (!ev) {
+        target.innerHTML = '';
+        return;
+      }
+
+      target.innerHTML = `
+        <div class="modal-header">
+          <div>
+            <div class="badge-group" style="margin-bottom:0.5rem;">
+              <span class="badge badge-blue">${escapeHTML(ev.category)}</span>
+              ${ev.isPopular ? `<span class="badge badge-rose">Most Popular</span>` : ''}
+            </div>
+            <h2 class="modal-title" id="eventModalTitle">${escapeHTML(ev.title)}</h2>
+            <div class="modal-meta-list">
+              <span class="modal-meta-item">${iconHTML('calendar')} ${escapeHTML(ev.date)}</span>
+              <span class="modal-meta-item">${iconHTML('clock')} ${escapeHTML(ev.time)}</span>
+              <span class="modal-meta-item">
+                <span style="color:var(--amber-400);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
+              </span>
+            </div>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="event" aria-label="Close event details">Close</button>
+        </div>
+
+        <div class="modal-body">
+          ${renderStarsWidget('event', ev)}
+
+          ${ev.googlePhotosLink ? `
+            <div class="album-banner">
+              <div>
+                <h4 style="font-weight:800; color:var(--amber-400); display:inline-flex; align-items:center; gap:0.45rem; font-size:0.95rem;">
+                  ${iconHTML('sparkles')} Official Event Google Photos Album
+                </h4>
+                <p style="font-size:0.78rem; color:var(--slate-300); margin-top:0.3rem;">
+                  View and download all pictures from this gathering.
+                </p>
+              </div>
+              <a
+                href="${escapeHTML(ev.googlePhotosLink)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-amber"
+                style="white-space:nowrap;"
+              >
+                Open Album ${iconHTML('arrowRight')}
+              </a>
+            </div>
+          ` : ''}
+
+          <p style="color:var(--slate-300); font-size:0.92rem; line-height:1.65;">${escapeHTML(ev.description)}</p>
+
+          ${renderShoeBoxWidget('event', ev)}
+        </div>
+      `;
+    }
+
+    function renderRegisterModal() {
+      const target = document.getElementById('registerModalContent');
+      if (!state.registerTargetTitle) {
+        target.innerHTML = '';
+        return;
+      }
+
+      target.innerHTML = `
+        <div class="modal-header">
+          <div>
+            <span class="badge badge-amber-solid" style="margin-bottom:0.45rem;">Event Registration</span>
+            <h3 class="modal-title" id="registerModalTitle" style="font-size:1.3rem;">Sign Up for ${escapeHTML(state.registerTargetTitle)}</h3>
+            <p style="font-size:0.78rem; color:var(--slate-400); margin-top:0.35rem;">
+              Your registration will open directly in WhatsApp to Maclean Banda (+265 998 538 892).
+            </p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="register" aria-label="Close registration">Close</button>
+        </div>
+
+        <div class="modal-body">
+          <form id="whatsappRegisterForm" style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="regNameInput">Your Full Name</label>
+              <input
+                type="text"
+                id="regNameInput"
+                class="text-input amber-focus"
+                placeholder="e.g. John Banda"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPhoneInput">Your Phone / WhatsApp Number</label>
+              <input
+                type="tel"
+                id="regPhoneInput"
+                class="text-input amber-focus"
+                placeholder="e.g. +265 99... / 099..."
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-emerald" style="width:100%; margin-top:0.35rem;">
+              ${iconHTML('messageCircle')} Send Registration via WhatsApp ${iconHTML('arrowRight')}
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       GLOBAL EVENT DELEGATION & INITIALIZATION
+       ========================================================================= */
+    function initEvents() {
+      // Brand home click
+      document.getElementById('brandHomeBtn').addEventListener('click', () => setActiveTab('home'));
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+        state.mobileMenuOpen = !state.mobileMenuOpen;
+        renderNav();
+      });
+
+      // Footer quick register
+      document.getElementById('openQuickRegisterBtn').addEventListener('click', () => {
+        openRegisterModal('Young Adults Ministry');
+      });
+
+      // Delegated click handler
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          setActiveTab(navBtn.getAttribute('data-nav'));
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-study-filter]');
+        if (filterBtn) {
+          state.studyFilter = filterBtn.getAttribute('data-study-filter');
+          renderMain();
+          return;
+        }
+
+        const openStudyEl = e.target.closest('[data-open-study]');
+        if (openStudyEl) {
+          openStudyModal(openStudyEl.getAttribute('data-open-study'));
+          return;
+        }
+
+        const openEventEl = e.target.closest('[data-open-event]');
+        if (openEventEl) {
+          openEventModal(openEventEl.getAttribute('data-open-event'));
+          return;
+        }
+
+        const registerBtn = e.target.closest('[data-register]');
+        if (registerBtn) {
+          openRegisterModal(registerBtn.getAttribute('data-register'));
+          return;
+        }
+
+        const rateBtn = e.target.closest('[data-rate-stars]');
+        if (rateBtn) {
+          const type = rateBtn.getAttribute('data-rate-type');
+          const id = rateBtn.getAttribute('data-rate-id');
+          const stars = Number(rateBtn.getAttribute('data-rate-stars'));
+          handleRate(type, id, stars);
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          const modalType = closeBtn.getAttribute('data-close-modal');
+          if (modalType === 'study') closeStudyModal();
+          if (modalType === 'event') closeEventModal();
+          if (modalType === 'register') closeRegisterModal();
+          return;
+        }
+
+        // Backdrop clicks close modals
+        if (e.target.id === 'studyModal') closeStudyModal();
+        if (e.target.id === 'eventModal') closeEventModal();
+        if (e.target.id === 'registerModal') closeRegisterModal();
+      });
+
+      // Keyboard accessibility for clickable cards & Escape to close modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state.registerTargetTitle) closeRegisterModal();
+          else if (state.selectedStudyId) closeStudyModal();
+          else if (state.selectedEventId) closeEventModal();
+          else if (state.mobileMenuOpen) {
+            state.mobileMenuOpen = false;
+            renderNav();
+          }
+          return;
+        }
+
+        if (e.key === 'Enter' || e.key === ' ') {
+          const active = document.activeElement;
+          if (active && active.hasAttribute('data-open-study')) {
+            e.preventDefault();
+            openStudyModal(active.getAttribute('data-open-study'));
+          } else if (active && active.hasAttribute('data-open-event')) {
+            e.preventDefault();
+            openEventModal(active.getAttribute('data-open-event'));
+          }
+        }
+      });
+
+      // Delegated form submit handler (Shoe Box & WhatsApp Registration)
+      document.addEventListener('submit', (e) => {
+        const shoeForm = e.target.closest('[data-shoebox-form]');
+        if (shoeForm) {
+          e.preventDefault();
+          const type = shoeForm.getAttribute('data-shoebox-form');
+          const id = shoeForm.getAttribute('data-shoebox-id');
+          const input = shoeForm.querySelector('input[name="note"]');
+          if (input && input.value.trim()) {
+            handleAddShoeBox(type, id, input.value);
+          }
+          return;
+        }
+
+        if (e.target.id === 'whatsappRegisterForm') {
+          e.preventDefault();
+          const nameInput = document.getElementById('regNameInput');
+          const phoneInput = document.getElementById('regPhoneInput');
+          const name = nameInput ? nameInput.value.trim() : '';
+          const phone = phoneInput ? phoneInput.value.trim() : '';
+          if (!name || !phone) return;
+
+          const message = encodeURIComponent(
+            `Hello Maclean, I would like to sign up for: "${state.registerTargetTitle}". My Name: ${name}, Phone: ${phone}`
+          );
+          window.open(`https://wa.me/${LEADER_WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
+          closeRegisterModal();
+          showToast('Opening WhatsApp to complete your registration!', 'success');
+        }
+      });
+
+      // Support URL hash navigation (e.g., index.html#studies) for GitHub Pages
+      window.addEventListener('hashchange', () => {
+        const hashTab = window.location.hash.replace('#', '');
+        if (hashTab && hashTab !== state.activeTab) {
+          setActiveTab(hashTab, false);
+        }
+      });
+    }
+
+    // Boot application
+    document.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '');
+      if (NAV_ITEMS.some((item) => item.id === initialHash)) {
+        state.activeTab = initialHash;
+      }
+      initEvents();
+      renderNav();
+      renderMain();
+    });
+  </script>
 </body>
 </html>
