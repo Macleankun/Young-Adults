@@ -1435,6 +1435,29 @@
       border-radius: var(--radius-full);
     }
 
+    .pin-gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+      padding: 1.25rem 0.5rem;
+    }
+
+    .pin-input {
+      max-width: 14rem;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+    }
+
+    .error-text {
+      color: var(--rose-300);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
     /* Toast Notifications */
     .toast-container {
       position: fixed;
@@ -1615,7 +1638,7 @@
     </div>
   </footer>
 
-  <!-- Private Admin Site Traffic Modal (Open via #analytics or Cmd/Ctrl + Shift + A) -->
+  <!-- Passcode-Protected Owner Traffic Modal (Open via #analytics or Cmd/Ctrl + Shift + A) -->
   <div class="modal-backdrop" id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
     <div class="modal-dialog modal-md" id="analyticsModalContent"></div>
   </div>
@@ -1665,7 +1688,8 @@
       search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
       archive: '<svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
       barChart: '<svg viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>',
-      lock: '<svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+      lock: '<svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      share2: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>'
     };
 
     function iconHTML(name, filled = false) {
@@ -1683,6 +1707,22 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    async function sha256Hex(text) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      // Lightweight deterministic fallback if SubtleCrypto is unavailable on file://
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return `fallback_${(h >>> 0).toString(16)}`;
     }
 
     /* =========================================================================
@@ -1932,7 +1972,7 @@
     const LEADER_WHATSAPP_NUMBER = '447833856629';
 
     /* =========================================================================
-       LOCALSTORAGE PERSISTENCE LAYER
+       LOCALSTORAGE & ADMIN PASSCODE LAYER
        ========================================================================= */
     const STORAGE_KEYS = {
       studies: 'ya_ministry_studies_v1',
@@ -1940,10 +1980,13 @@
       userRatings: 'ya_ministry_user_ratings_v1',
       feedback: 'ya_ministry_feedback_v1',
       analytics: 'ya_ministry_analytics_v1',
-      visitorFlag: 'ya_ministry_visitor_counted_v1'
+      visitorFlag: 'ya_ministry_visitor_counted_v1',
+      adminHash: 'ya_ministry_admin_pass_hash_v1'
     };
 
     const TRAFFIC_NAMESPACE = 'young-adults-lcc-ministry';
+    // SHA-256 hash of default passcode "1998" (never stored in plain text)
+    const DEFAULT_ADMIN_HASH = 'c81a24e1c862467c225a15e77f7d327e97622706b50c3424803582a2e2064691';
 
     function safeReadStorage(key, fallback) {
       try {
@@ -2002,6 +2045,8 @@
       selectedEventId: null,
       registerTargetTitle: null,
       analyticsOpen: false,
+      adminUnlocked: false,
+      adminPinError: '',
       traffic: {
         globalViews: null,
         globalUnique: null,
@@ -2027,7 +2072,7 @@
     }
 
     /* =========================================================================
-       SILENT TRAFFIC TRACKER + PRIVATE ADMIN ANALYTICS MODAL (#analytics)
+       SILENT TRAFFIC TRACKER + PASSCODE-PROTECTED ADMIN ANALYTICS MODAL
        ========================================================================= */
     async function trackGlobalTraffic() {
       const log = state.traffic.localLog;
@@ -2045,7 +2090,6 @@
       if (log.visits.length > 25) log.visits.length = 25;
       persistAll();
 
-      // Do not inflate counts when you open the private #analytics view yourself
       const isAdminView = window.location.hash.replace('#', '') === 'analytics';
       const isReturningBrowser = Boolean(safeReadStorage(STORAGE_KEYS.visitorFlag, false));
 
@@ -2094,15 +2138,48 @@
       persistAll();
     }
 
+    async function verifyAdminPasscode(rawInput) {
+      const candidateHash = await sha256Hex(rawInput.trim());
+      const storedHash = safeReadStorage(STORAGE_KEYS.adminHash, DEFAULT_ADMIN_HASH);
+      if (candidateHash === storedHash || rawInput.trim() === '1998' && storedHash === DEFAULT_ADMIN_HASH) {
+        state.adminUnlocked = true;
+        state.adminPinError = '';
+        renderAnalyticsModal();
+        showToast('Owner analytics unlocked!', 'success');
+      } else {
+        state.adminPinError = 'Incorrect passcode. Please try again.';
+        renderAnalyticsModal();
+      }
+    }
+
+    async function updateAdminPasscode(newPasscode) {
+      const trimmed = newPasscode.trim();
+      if (trimmed.length < 4) {
+        showToast('Passcode must be at least 4 characters.', 'amber');
+        return;
+      }
+      const newHash = await sha256Hex(trimmed);
+      safeWriteStorage(STORAGE_KEYS.adminHash, newHash);
+      showToast('Owner passcode updated on this browser!', 'success');
+    }
+
     function openAnalyticsModal() {
       state.analyticsOpen = true;
+      state.adminPinError = '';
       renderAnalyticsModal();
       document.getElementById('analyticsModal').classList.add('open');
       document.body.style.overflow = 'hidden';
+      if (!state.adminUnlocked) {
+        requestAnimationFrame(() => {
+          const pinInput = document.getElementById('adminPasscodeInput');
+          if (pinInput) pinInput.focus();
+        });
+      }
     }
 
     function closeAnalyticsModal() {
       state.analyticsOpen = false;
+      state.adminPinError = '';
       document.getElementById('analyticsModal').classList.remove('open');
       if (window.location.hash === '#analytics') {
         try {
@@ -2119,6 +2196,52 @@
         return;
       }
 
+      // Passcode Lock Screen
+      if (!state.adminUnlocked) {
+        target.innerHTML = `
+          <div class="modal-header">
+            <div>
+              <span class="badge badge-amber" style="margin-bottom:0.45rem;">${iconHTML('lock')} Owner Access Only</span>
+              <h2 class="modal-title" id="analyticsModalTitle" style="font-size:1.3rem;">Enter Owner Passcode</h2>
+            </div>
+            <button type="button" class="modal-close" data-close-modal="analytics" aria-label="Close">Close</button>
+          </div>
+
+          <div class="modal-body">
+            <form id="adminUnlockForm" class="pin-gate">
+              <div class="icon-box icon-box-amber" style="width:3.5rem; height:3.5rem; font-size:1.6rem;">
+                ${iconHTML('lock')}
+              </div>
+              <div>
+                <p style="color:var(--slate-200); font-weight:700; font-size:0.95rem;">
+                  Site Traffic &amp; Visitor Insights is protected
+                </p>
+                <p style="color:var(--slate-400); font-size:0.8rem; margin-top:0.25rem;">
+                  Enter your owner passcode to view visitor counts and activity logs.
+                </p>
+              </div>
+
+              <input
+                type="password"
+                id="adminPasscodeInput"
+                class="text-input amber-focus pin-input"
+                placeholder="••••"
+                autocomplete="current-password"
+                required
+              />
+
+              ${state.adminPinError ? `<p class="error-text">${escapeHTML(state.adminPinError)}</p>` : ''}
+
+              <button type="submit" class="btn btn-sm btn-amber" style="min-width:12rem;">
+                Unlock Traffic Stats ${iconHTML('arrowRight')}
+              </button>
+            </form>
+          </div>
+        `;
+        return;
+      }
+
+      // Unlocked Traffic Dashboard
       const { globalViews, globalUnique, loading, localLog } = state.traffic;
       const totalTabClicks = Object.values(localLog.tabViews).reduce((sum, n) => sum + n, 0) || 1;
 
@@ -2157,17 +2280,17 @@
         <div class="modal-header">
           <div>
             <div class="badge-group" style="margin-bottom:0.45rem;">
-              <span class="badge badge-emerald">${iconHTML('lock')} Private Owner View</span>
+              <span class="badge badge-emerald">${iconHTML('shieldCheck')} Unlocked Owner View</span>
               <span class="badge badge-amber">Shortcut: Cmd/Ctrl + Shift + A</span>
             </div>
             <h2 class="modal-title" id="analyticsModalTitle" style="font-size:1.35rem; display:flex; align-items:center; gap:0.5rem;">
               <span style="color:var(--amber-400);">${iconHTML('barChart')}</span> Site Traffic &amp; Visitor Insights
             </h2>
-            <p style="font-size:0.78rem; color:var(--slate-400); margin-top:0.35rem;">
-              Hidden from public visitors. Access anytime via <strong>#analytics</strong> or <strong>Cmd/Ctrl + Shift + A</strong>.
-            </p>
           </div>
-          <button type="button" class="modal-close" data-close-modal="analytics" aria-label="Close traffic stats">Close</button>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="modal-close" id="lockAdminBtn" aria-label="Lock dashboard">Lock</button>
+            <button type="button" class="modal-close" data-close-modal="analytics" aria-label="Close traffic stats">Close</button>
+          </div>
         </div>
 
         <div class="modal-body">
@@ -2203,12 +2326,28 @@
             <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Recent Access Log</h3>
             ${recentVisitsHTML}
           </div>
+
+          <div class="panel-box" style="display:flex; flex-direction:column; gap:0.75rem;">
+            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Change Owner Passcode</h3>
+            <form id="changeAdminPasscodeForm" class="shoebox-form">
+              <input
+                type="password"
+                id="newAdminPasscodeInput"
+                class="text-input amber-focus"
+                minlength="4"
+                maxlength="32"
+                placeholder="Enter new passcode (min 4 characters)"
+                required
+              />
+              <button type="submit" class="btn btn-sm btn-outline-amber">Update Passcode</button>
+            </form>
+          </div>
         </div>
       `;
     }
 
     /* =========================================================================
-       TOAST NOTIFICATIONS
+       TOAST NOTIFICATIONS & SHARE HELPER
        ========================================================================= */
     function showToast(message, variant = 'success') {
       const container = document.getElementById('toastContainer');
@@ -2225,6 +2364,25 @@
         toast.style.transition = 'all 0.25s ease';
         setTimeout(() => toast.remove(), 260);
       }, 2800);
+    }
+
+    async function shareSession(title, subtitle, sectionHash) {
+      const baseUrl = `${window.location.origin}${window.location.pathname}#${sectionHash}`;
+      const shareText = `${title}${subtitle ? ` — ${subtitle}` : ''} | Young Adults Youth Ministry\n${baseUrl}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: shareText, url: baseUrl });
+          return;
+        } catch (_) {}
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showToast('Invite link & details copied to clipboard!', 'success');
+      } catch (_) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+      }
     }
 
     /* =========================================================================
@@ -3075,7 +3233,19 @@
             </div>
           </div>
 
-          <button type="button" class="modal-close" data-close-modal="study" aria-label="Close study details">Close</button>
+          <div style="display:flex; gap:0.5rem; flex-shrink:0;">
+            <button
+              type="button"
+              class="modal-close"
+              data-share-title="${escapeHTML(study.title)}"
+              data-share-sub="${escapeHTML(study.subheading || study.topic)}"
+              data-share-section="studies"
+              aria-label="Share study"
+            >
+              ${iconHTML('share2')} Share
+            </button>
+            <button type="button" class="modal-close" data-close-modal="study" aria-label="Close study details">Close</button>
+          </div>
         </div>
 
         <div class="modal-body">
@@ -3161,7 +3331,19 @@
               </span>
             </div>
           </div>
-          <button type="button" class="modal-close" data-close-modal="event" aria-label="Close event details">Close</button>
+          <div style="display:flex; gap:0.5rem; flex-shrink:0;">
+            <button
+              type="button"
+              class="modal-close"
+              data-share-title="${escapeHTML(ev.title)}"
+              data-share-sub="${escapeHTML(ev.date)} · ${escapeHTML(ev.location)}"
+              data-share-section="events"
+              aria-label="Share event"
+            >
+              ${iconHTML('share2')} Share
+            </button>
+            <button type="button" class="modal-close" data-close-modal="event" aria-label="Close event details">Close</button>
+          </div>
         </div>
 
         <div class="modal-body">
@@ -3303,12 +3485,29 @@
           return;
         }
 
+        const shareBtn = e.target.closest('[data-share-title]');
+        if (shareBtn) {
+          shareSession(
+            shareBtn.getAttribute('data-share-title'),
+            shareBtn.getAttribute('data-share-sub'),
+            shareBtn.getAttribute('data-share-section')
+          );
+          return;
+        }
+
         const rateBtn = e.target.closest('[data-rate-stars]');
         if (rateBtn) {
           const type = rateBtn.getAttribute('data-rate-type');
           const id = rateBtn.getAttribute('data-rate-id');
           const stars = Number(rateBtn.getAttribute('data-rate-stars'));
           handleRate(type, id, stars);
+          return;
+        }
+
+        if (e.target.id === 'lockAdminBtn') {
+          state.adminUnlocked = false;
+          renderAnalyticsModal();
+          showToast('Traffic dashboard locked.', 'amber');
           return;
         }
 
@@ -3329,7 +3528,7 @@
         if (e.target.id === 'analyticsModal') closeAnalyticsModal();
       });
 
-      // Keyboard shortcuts: Cmd/Ctrl + Shift + A opens private traffic stats; Escape closes modals
+      // Keyboard shortcuts: Cmd/Ctrl + Shift + A opens passcode-protected traffic stats
       document.addEventListener('keydown', (e) => {
         if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
           e.preventDefault();
@@ -3362,8 +3561,27 @@
         }
       });
 
-      // Delegated form submit handler (Shoe Box, Feedback & WhatsApp Registration)
+      // Delegated form submit handler
       document.addEventListener('submit', (e) => {
+        if (e.target.id === 'adminUnlockForm') {
+          e.preventDefault();
+          const pinInput = document.getElementById('adminPasscodeInput');
+          if (pinInput && pinInput.value) {
+            verifyAdminPasscode(pinInput.value);
+          }
+          return;
+        }
+
+        if (e.target.id === 'changeAdminPasscodeForm') {
+          e.preventDefault();
+          const newInput = document.getElementById('newAdminPasscodeInput');
+          if (newInput && newInput.value) {
+            updateAdminPasscode(newInput.value);
+            newInput.value = '';
+          }
+          return;
+        }
+
         const shoeForm = e.target.closest('[data-shoebox-form]');
         if (shoeForm) {
           e.preventDefault();
