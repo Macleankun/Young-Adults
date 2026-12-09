@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="sunlit">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Young Adults · Youth Ministry</title>
   <meta name="description" content="Young Adults Youth Ministry — Lilongwe Central SDA Church. Explore Bible studies, ministry events, beliefs, and connect with our community." />
 
-  <!-- Optional Google Font (Inter) with crisp system UI fallbacks for offline use -->
+  <!-- Editorial Font Pairing: Fraunces (Display Serif) + Plus Jakarta Sans (Modern UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Vercel Web Analytics (activates automatically once enabled in Vercel Dashboard) -->
   <script>
@@ -19,52 +19,137 @@
 
   <style>
     /* =========================================================================
-       DESIGN TOKENS & RESET
+       DESIGN TOKENS — SUNLIT EDITORIAL (DEFAULT) & MIDNIGHT FESTIVAL THEME
        ========================================================================= */
-    :root {
-      --slate-950: #020617;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-50: #f8fafc;
+    :root,
+    [data-theme="sunlit"] {
+      --bg-canvas: #FAF6EE;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F4EDE0;
+      --bg-surface-hover: #FFFDF9;
+      --bg-nav: rgba(250, 246, 238, 0.84);
+      --bg-modal: #FFFDF8;
+      --bg-input: #FFFFFF;
 
-      --amber-200: #fde68a;
-      --amber-300: #fcd34d;
-      --amber-400: #fbbf24;
-      --amber-500: #f59e0b;
-      --amber-600: #d97706;
+      --border: #E6DAC7;
+      --border-strong: #D4C3A8;
 
-      --emerald-300: #6ee7b7;
-      --emerald-400: #34d399;
-      --emerald-500: #10b981;
-      --emerald-600: #059669;
-      --emerald-950: #022c22;
+      --ink: #171B26;
+      --ink-secondary: #434B5E;
+      --ink-muted: #6E768A;
 
-      --blue-400: #60a5fa;
-      --blue-500: #3b82f6;
+      --coral: #E8563A;
+      --coral-hover: #D44428;
+      --coral-soft: rgba(232, 86, 58, 0.12);
+      --coral-border: rgba(232, 86, 58, 0.30);
 
-      --purple-400: #c084fc;
-      --purple-500: #a855f7;
-      --purple-600: #9333ea;
+      --marigold: #E5940A;
+      --marigold-bright: #F7B529;
+      --marigold-soft: rgba(229, 148, 10, 0.14);
+      --marigold-border: rgba(229, 148, 10, 0.35);
 
-      --rose-300: #fda4af;
-      --rose-500: #f43f5e;
+      --teal: #0D8A72;
+      --teal-hover: #09725E;
+      --teal-soft: rgba(13, 138, 114, 0.12);
+      --teal-border: rgba(13, 138, 114, 0.30);
 
-      --radius-md: 0.5rem;
-      --radius-lg: 0.75rem;
-      --radius-xl: 1rem;
-      --radius-2xl: 1.25rem;
-      --radius-3xl: 1.5rem;
+      --cobalt: #2358E6;
+      --cobalt-soft: rgba(35, 88, 230, 0.11);
+      --cobalt-border: rgba(35, 88, 230, 0.28);
+
+      --plum: #7C3AED;
+      --plum-hover: #6D28D9;
+      --plum-soft: rgba(124, 58, 237, 0.11);
+      --plum-border: rgba(124, 58, 237, 0.28);
+
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --rose-border: rgba(225, 29, 72, 0.28);
+
+      --hero-bg: linear-gradient(135deg, #FFF7E6 0%, #FDEBD6 48%, #E6F6F1 100%);
+      --hero-border: #E8D5BA;
+      --verse-bg: linear-gradient(135deg, #FFFBF0 0%, #FFF4D9 60%, #F3FBF8 100%);
+      --prayer-bg: linear-gradient(150deg, #E8F8F3 0%, #F7FCF9 55%, #FFFFFF 100%);
+      --feedback-bg: linear-gradient(135deg, #FFF8EE 0%, #FFFFFF 55%, #F4F7FF 100%);
+      --join-bg: linear-gradient(135deg, #E7F9F2 0%, #FFFFFF 55%, #FFF8EB 100%);
+
+      --shadow-sm: 0 4px 12px rgba(23, 27, 38, 0.05);
+      --shadow-card: 0 12px 30px -10px rgba(23, 27, 38, 0.09), 0 2px 6px rgba(23, 27, 38, 0.04);
+      --shadow-lift: 0 22px 44px -12px rgba(23, 27, 38, 0.16), 0 4px 12px rgba(232, 86, 58, 0.08);
+      --shadow-modal: 0 30px 70px -15px rgba(15, 20, 35, 0.35);
+
+      --ticker-bg: #171B26;
+      --ticker-text: #FAF6EE;
+
+      --radius-md: 0.65rem;
+      --radius-lg: 0.9rem;
+      --radius-xl: 1.15rem;
+      --radius-2xl: 1.4rem;
+      --radius-3xl: 1.85rem;
       --radius-full: 9999px;
 
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
-      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    [data-theme="midnight"] {
+      --bg-canvas: #0B1020;
+      --bg-surface: #131B31;
+      --bg-surface-alt: #1A2440;
+      --bg-surface-hover: #1E2A4A;
+      --bg-nav: rgba(11, 16, 32, 0.84);
+      --bg-modal: #131B31;
+      --bg-input: #0D1426;
+
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+
+      --ink: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+
+      --coral: #FF6B4A;
+      --coral-hover: #FF8266;
+      --coral-soft: rgba(255, 107, 74, 0.16);
+      --coral-border: rgba(255, 107, 74, 0.38);
+
+      --marigold: #FBBF24;
+      --marigold-bright: #FCD34D;
+      --marigold-soft: rgba(251, 191, 36, 0.15);
+      --marigold-border: rgba(251, 191, 36, 0.35);
+
+      --teal: #2DD4BF;
+      --teal-hover: #14B8A6;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --teal-border: rgba(45, 212, 191, 0.34);
+
+      --cobalt: #60A5FA;
+      --cobalt-soft: rgba(96, 165, 250, 0.16);
+      --cobalt-border: rgba(96, 165, 250, 0.34);
+
+      --plum: #A78BFA;
+      --plum-hover: #8B5CF6;
+      --plum-soft: rgba(167, 139, 250, 0.16);
+      --plum-border: rgba(167, 139, 250, 0.34);
+
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --rose-border: rgba(251, 113, 133, 0.34);
+
+      --hero-bg: linear-gradient(135deg, #191E3A 0%, #24193A 52%, #102B30 100%);
+      --hero-border: rgba(255, 107, 74, 0.28);
+      --verse-bg: linear-gradient(135deg, rgba(251, 191, 36, 0.11), #131B31 55%, rgba(45, 212, 191, 0.08));
+      --prayer-bg: linear-gradient(150deg, rgba(13, 148, 136, 0.22), #131B31 55%, #0D1426 100%);
+      --feedback-bg: linear-gradient(135deg, rgba(255, 107, 74, 0.10), #131B31 55%, #0E1529 100%);
+      --join-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.18), #131B31 55%, #19223B 100%);
+
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --shadow-card: 0 16px 34px -10px rgba(0, 0, 0, 0.48);
+      --shadow-lift: 0 24px 50px -12px rgba(0, 0, 0, 0.65);
+      --shadow-modal: 0 30px 70px -15px rgba(0, 0, 0, 0.78);
+
+      --ticker-bg: #FF6B4A;
+      --ticker-text: #0B1020;
     }
 
     *, *::before, *::after {
@@ -80,16 +165,66 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--slate-950);
-      color: var(--slate-50);
+      background-color: var(--bg-canvas);
+      color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Ambient floating color backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.34;
+      animation: driftOrb 20s ease-in-out infinite alternate;
+    }
+
+    [data-theme="midnight"] .ambient-orb {
+      opacity: 0.22;
+    }
+
+    .ambient-orb.orb-1 {
+      width: 34rem;
+      height: 34rem;
+      top: -10rem;
+      left: -8rem;
+      background: radial-gradient(circle, rgba(247, 181, 41, 0.55), transparent 70%);
+    }
+
+    .ambient-orb.orb-2 {
+      width: 30rem;
+      height: 30rem;
+      top: 28%;
+      right: -10rem;
+      background: radial-gradient(circle, rgba(232, 86, 58, 0.42), transparent 70%);
+      animation-duration: 24s;
+      animation-delay: -6s;
+    }
+
+    .ambient-orb.orb-3 {
+      width: 28rem;
+      height: 28rem;
+      bottom: -8rem;
+      left: 25%;
+      background: radial-gradient(circle, rgba(13, 138, 114, 0.40), transparent 70%);
+      animation-duration: 28s;
+      animation-delay: -12s;
     }
 
     ::selection {
-      background-color: rgba(245, 158, 11, 0.3);
+      background-color: var(--coral);
       color: #fff;
     }
 
@@ -136,12 +271,18 @@
     }
 
     /* =========================================================================
-       ANIMATIONS
+       MOVING ANIMATIONS & MICRO-INTERACTIONS
        ========================================================================= */
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 24px) scale(1.08); }
+      100% { transform: translate(-25px, 40px) scale(0.95); }
+    }
+
     @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -157,7 +298,7 @@
     @keyframes slideDown {
       from {
         opacity: 0;
-        transform: translateY(-8px);
+        transform: translateY(-10px);
       }
       to {
         opacity: 1;
@@ -165,39 +306,110 @@
       }
     }
 
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     @keyframes pulseGlow {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+        box-shadow: 0 0 0 0 rgba(13, 138, 114, 0.5);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-        transform: scale(1.08);
+        box-shadow: 0 0 0 8px rgba(13, 138, 114, 0);
+        transform: scale(1.12);
       }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     @keyframes floatUpFade {
       0% {
         opacity: 1;
-        transform: translateY(0) scale(0.95);
+        transform: translateY(0) scale(0.9);
       }
       100% {
         opacity: 0;
-        transform: translateY(-28px) scale(1.18);
+        transform: translateY(-34px) scale(1.22);
       }
     }
 
     @keyframes shimmerSweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(220%); }
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(230%); }
+    }
+
+    @keyframes rippleExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.45;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sparklePop {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot));
+      }
     }
 
     .animate-view {
-      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scroll reveal system */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ripple wave inside interactive buttons */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ripple-wave {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: currentColor;
+      pointer-events: none;
+      animation: rippleExpand 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Celebration sparkle particles */
+    .sparkle-particle {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 300;
+      animation: sparklePop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* =========================================================================
-       NAVIGATION HEADER
+       NAVIGATION HEADER + SCROLL PROGRESS LINE
        ========================================================================= */
     .navbar {
       position: fixed;
@@ -205,10 +417,22 @@
       left: 0;
       width: 100%;
       z-index: 50;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--slate-800);
+      background: var(--bg-nav);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--marigold-bright), var(--teal));
+      transition: width 0.08s linear;
+      border-radius: 0 3px 3px 0;
     }
 
     .nav-container {
@@ -219,7 +443,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .brand {
@@ -230,21 +454,22 @@
     }
 
     .brand-logo {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 0.75rem;
-      background: linear-gradient(135deg, var(--amber-400), var(--amber-600));
-      color: var(--slate-900);
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(135deg, var(--coral), var(--marigold-bright));
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.35rem;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
-      transition: transform 0.25s ease;
+      box-shadow: 0 10px 22px rgba(232, 86, 58, 0.28);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
     }
 
     .brand:hover .brand-logo {
-      transform: scale(1.06);
+      transform: scale(1.08) rotate(-4deg);
+      box-shadow: 0 14px 26px rgba(232, 86, 58, 0.36);
     }
 
     .brand-text {
@@ -254,69 +479,108 @@
     }
 
     .brand-title {
+      font-family: var(--font-display);
       font-weight: 900;
-      font-size: 1.25rem;
-      letter-spacing: -0.025em;
-      color: #fff;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       line-height: 1;
     }
 
     .brand-sub {
-      font-size: 0.625rem;
-      font-weight: 700;
-      color: var(--amber-500);
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--coral);
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      margin-top: 0.25rem;
+      margin-top: 0.24rem;
     }
 
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
     }
 
     .nav-btn {
-      padding: 0.55rem 1rem;
+      padding: 0.5rem 0.95rem;
       border-radius: var(--radius-full);
-      font-size: 0.875rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--slate-400);
+      color: var(--ink-secondary);
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      transition: all 0.2s ease;
+      gap: 0.45rem;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       white-space: nowrap;
     }
 
     .nav-btn:hover {
-      color: #fff;
-      background: rgba(30, 41, 59, 0.6);
+      color: var(--ink);
+      background: var(--bg-surface-alt);
+      transform: translateY(-1px);
     }
 
     .nav-btn.active {
-      background: var(--slate-800);
-      color: var(--amber-400);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+      background: var(--ink);
+      color: var(--bg-canvas);
+      box-shadow: 0 6px 14px rgba(23, 27, 38, 0.18);
+    }
+
+    .nav-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 2.55rem;
+      padding: 0 0.85rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--coral);
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle-label {
+      display: none;
     }
 
     .mobile-menu-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.75rem;
-      height: 2.75rem;
+      width: 2.65rem;
+      height: 2.65rem;
       border-radius: var(--radius-lg);
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--slate-800);
-      color: var(--slate-300);
-      font-size: 1.4rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-sm);
       transition: all 0.2s ease;
     }
 
     .mobile-menu-btn:hover {
-      color: #fff;
-      border-color: var(--slate-700);
+      border-color: var(--coral);
+      color: var(--coral);
     }
 
     .mobile-dropdown {
@@ -325,11 +589,11 @@
       top: 5rem;
       left: 0;
       width: 100%;
-      background: var(--slate-900);
-      border-bottom: 1px solid var(--slate-800);
-      box-shadow: var(--shadow-2xl);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-modal);
       padding: 1.25rem 1rem 1.5rem;
-      animation: slideDown 0.2s ease forwards;
+      animation: slideDown 0.22s ease forwards;
     }
 
     .mobile-dropdown.open {
@@ -339,7 +603,7 @@
     .mobile-nav-list {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .mobile-nav-btn {
@@ -347,25 +611,25 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.95rem 1rem;
+      padding: 0.92rem 1rem;
       border-radius: var(--radius-xl);
       text-align: left;
       font-weight: 700;
       font-size: 0.95rem;
-      color: var(--slate-300);
+      color: var(--ink-secondary);
       border: 1px solid transparent;
       transition: all 0.2s ease;
     }
 
     .mobile-nav-btn:hover {
-      background: var(--slate-800);
-      color: #fff;
+      background: var(--bg-surface-alt);
+      color: var(--ink);
     }
 
     .mobile-nav-btn.active {
-      background: rgba(245, 158, 11, 0.1);
-      color: var(--amber-400);
-      border-color: rgba(245, 158, 11, 0.25);
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: var(--coral-border);
     }
 
     /* =========================================================================
@@ -374,7 +638,7 @@
     .main-container {
       max-width: 80rem;
       margin: 0 auto;
-      padding: 7rem 1rem 5rem;
+      padding: 6.75rem 1rem 5rem;
       min-height: calc(100vh - 5rem);
       display: flex;
       flex-direction: column;
@@ -384,12 +648,12 @@
     .section-stack {
       display: flex;
       flex-direction: column;
-      gap: 2.5rem;
+      gap: 2.4rem;
     }
 
     .section-header {
-      border-bottom: 1px solid var(--slate-800);
-      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.15rem;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -398,38 +662,48 @@
     }
 
     .section-title {
-      font-size: 1.75rem;
+      font-family: var(--font-display);
+      font-size: 2rem;
       font-weight: 900;
-      color: #fff;
+      color: var(--ink);
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      letter-spacing: -0.02em;
+      gap: 0.7rem;
+      letter-spacing: -0.025em;
     }
 
     .section-sub {
-      color: var(--slate-400);
-      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
       margin-top: 0.35rem;
     }
 
     .sub-heading-bar {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
     .sub-heading {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #fff;
+      letter-spacing: 0.06em;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 0.5rem;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
     /* =========================================================================
@@ -442,17 +716,17 @@
     }
 
     /* =========================================================================
-       HERO SECTIONS
+       LIVELY EDITORIAL HERO + MOVING MARQUEE TICKER
        ========================================================================= */
     .hero-card {
       position: relative;
       border-radius: var(--radius-3xl);
       overflow: hidden;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
-      box-shadow: var(--shadow-2xl);
-      min-height: 440px;
-      padding: 2.5rem 1.5rem;
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      box-shadow: var(--shadow-card);
+      min-height: 430px;
+      padding: 3rem 1.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -461,237 +735,426 @@
     }
 
     .hero-card.compact {
-      min-height: 290px;
+      min-height: 270px;
     }
 
+    /* Subtle editorial dot-grid pattern inside hero */
     .hero-bg {
       position: absolute;
       inset: 0;
       z-index: 0;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.10), transparent 50%),
-        linear-gradient(180deg, rgba(15, 23, 42, 0.4), rgba(2, 6, 23, 0.92));
+      background-image: radial-gradient(rgba(232, 86, 58, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 88%);
     }
 
-    .hero-bg.blue {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.15), transparent 55%),
-        radial-gradient(circle at 85% 75%, rgba(245, 158, 11, 0.08), transparent 55%),
-        linear-gradient(180deg, rgba(15, 23, 42, 0.5), rgba(2, 6, 23, 0.92));
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      z-index: 0;
+      pointer-events: none;
+      animation: driftOrb 14s ease-in-out infinite alternate;
+    }
+
+    .hero-blob.b1 {
+      width: 22rem;
+      height: 22rem;
+      background: rgba(247, 181, 41, 0.36);
+      top: -6rem;
+      left: -4rem;
+    }
+
+    .hero-blob.b2 {
+      width: 20rem;
+      height: 20rem;
+      background: rgba(232, 86, 58, 0.28);
+      bottom: -6rem;
+      right: -3rem;
+      animation-delay: -5s;
+    }
+
+    .hero-blob.b3 {
+      width: 16rem;
+      height: 16rem;
+      background: rgba(13, 138, 114, 0.24);
+      top: 15%;
+      right: 12%;
+      animation-delay: -9s;
     }
 
     .hero-content {
       position: relative;
       z-index: 1;
-      max-width: 48rem;
+      max-width: 50rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.35rem;
+      gap: 1.3rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 0.42rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-sm);
+      animation: floatBob 4.2s ease-in-out infinite;
     }
 
     .hero-title {
-      font-size: 2.35rem;
+      font-family: var(--font-display);
+      font-size: 2.65rem;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.06;
       letter-spacing: -0.03em;
-      color: #fff;
+      color: var(--ink);
     }
 
-    .gradient-amber {
-      background: linear-gradient(90deg, var(--amber-400), var(--amber-200));
+    .hero-accent-italic {
+      font-style: italic;
+      background: linear-gradient(95deg, var(--coral), var(--marigold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      padding-right: 0.08em;
     }
 
     .hero-desc {
-      color: var(--slate-300);
-      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      font-size: 1.04rem;
       max-width: 40rem;
-      line-height: 1.65;
+      line-height: 1.68;
+      font-weight: 500;
     }
 
     .hero-actions {
       display: flex;
       flex-direction: column;
       width: 100%;
-      max-width: 34rem;
+      max-width: 36rem;
       gap: 0.85rem;
-      padding-top: 0.5rem;
+      padding-top: 0.45rem;
+    }
+
+    .hero-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      backdrop-filter: blur(8px);
+    }
+
+    [data-theme="midnight"] .hero-stat-pill {
+      background: rgba(19, 27, 49, 0.75);
+    }
+
+    /* Moving community marquee ribbon */
+    .marquee-ribbon {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-full);
+      background: var(--ticker-bg);
+      color: var(--ticker-text);
+      padding: 0.72rem 0;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .marquee-ribbon:hover {
+      transform: translateY(-2px);
+    }
+
+    .marquee-ribbon:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      padding-right: 1.65rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      color: var(--marigold-bright);
+      font-size: 0.9rem;
+    }
+
+    [data-theme="midnight"] .marquee-dot {
+      color: #fff;
     }
 
     /* =========================================================================
-       BUTTONS & BADGES
+       TACTILE INTERACTIVE BUTTONS & BADGES
        ========================================================================= */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      padding: 0.95rem 1.75rem;
-      border-radius: var(--radius-xl);
+      padding: 0.92rem 1.7rem;
+      border-radius: var(--radius-full);
       font-weight: 800;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
+      font-size: 0.92rem;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, background-color 0.2s ease, border-color 0.2s ease;
       min-height: 46px;
       text-align: center;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    .btn:active {
+      transform: translateY(0px) scale(0.97);
+    }
+
+    .btn .icon {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn:hover .icon {
+      transform: translateX(2px);
     }
 
     .btn-sm {
-      padding: 0.6rem 1.1rem;
+      padding: 0.58rem 1.15rem;
       font-size: 0.8rem;
       min-height: 38px;
-      border-radius: var(--radius-lg);
     }
 
     .btn-amber {
-      background: var(--amber-500);
-      color: var(--slate-950);
-      font-weight: 900;
-      box-shadow: 0 12px 24px rgba(245, 158, 11, 0.22);
+      background: linear-gradient(135deg, var(--coral), #F07B3F);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(232, 86, 58, 0.28);
     }
 
     .btn-amber:hover {
-      background: var(--amber-400);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--coral-hover), var(--coral));
+      box-shadow: 0 16px 28px rgba(232, 86, 58, 0.36);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F5B52E, #E0910A);
+      color: #171B26;
+      box-shadow: 0 10px 22px rgba(229, 148, 10, 0.28);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 16px 28px rgba(229, 148, 10, 0.4);
     }
 
     .btn-emerald {
-      background: var(--emerald-600);
-      color: #fff;
-      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.25);
+      background: linear-gradient(135deg, #0D9478, #0A7760);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(13, 138, 114, 0.28);
     }
 
     .btn-emerald:hover {
-      background: var(--emerald-500);
-      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(13, 138, 114, 0.36);
     }
 
     .btn-emerald-bright {
-      background: var(--emerald-500);
-      color: var(--slate-950);
-      font-weight: 900;
-      box-shadow: 0 12px 24px rgba(16, 185, 129, 0.25);
-    }
-
-    .btn-emerald-bright:hover {
-      background: var(--emerald-400);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.3);
     }
 
     .btn-slate {
-      background: var(--slate-800);
-      color: #fff;
-      border: 1px solid var(--slate-700);
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
     }
 
     .btn-slate:hover {
-      background: var(--slate-700);
+      border-color: var(--ink);
+      background: var(--bg-surface-alt);
     }
 
     .btn-purple {
-      background: var(--purple-600);
-      color: #fff;
-    }
-
-    .btn-purple:hover {
-      background: var(--purple-500);
+      background: linear-gradient(135deg, #7C3AED, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.26);
     }
 
     .btn-outline-amber {
-      background: rgba(245, 158, 11, 0.1);
-      color: var(--amber-400);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--coral-soft);
+      color: var(--coral);
+      border: 1.5px solid var(--coral-border);
     }
 
     .btn-outline-amber:hover {
-      background: rgba(245, 158, 11, 0.2);
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+    }
+
+    /* Dark gala context overrides for outline/slate buttons */
+    .gala-dark .btn-slate {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFF8EC;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .gala-dark .btn-slate:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #FCD34D;
+    }
+
+    .gala-dark .btn-outline-amber {
+      background: rgba(251, 191, 36, 0.14);
+      color: #FDE68A;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .gala-dark .btn-outline-amber:hover {
+      background: #F5B52E;
+      color: #171B26;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      font-size: 0.65rem;
+      gap: 0.32rem;
+      font-size: 0.67rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.45rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.5rem;
       border: 1px solid transparent;
       white-space: nowrap;
     }
 
     .badge-pill {
       border-radius: var(--radius-full);
-      padding: 0.3rem 0.75rem;
+      padding: 0.32rem 0.8rem;
     }
 
     .badge-amber {
-      background: rgba(245, 158, 11, 0.12);
-      color: var(--amber-400);
-      border-color: rgba(245, 158, 11, 0.3);
+      background: var(--marigold-soft);
+      color: var(--marigold);
+      border-color: var(--marigold-border);
     }
 
     .badge-amber-solid {
-      background: var(--amber-500);
-      color: var(--slate-950);
+      background: linear-gradient(135deg, #F5B52E, #E5940A);
+      color: #171B26;
+    }
+
+    .badge-coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: var(--coral-border);
     }
 
     .badge-emerald {
-      background: rgba(16, 185, 129, 0.16);
-      color: var(--emerald-300);
-      border-color: rgba(16, 185, 129, 0.32);
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
     }
 
     .badge-rose {
-      background: rgba(244, 63, 94, 0.16);
-      color: var(--rose-300);
-      border-color: rgba(244, 63, 94, 0.32);
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: var(--rose-border);
     }
 
     .badge-blue {
-      background: rgba(59, 130, 246, 0.14);
-      color: var(--blue-400);
-      border-color: rgba(59, 130, 246, 0.3);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border-color: var(--cobalt-border);
     }
 
     .badge-purple {
-      background: rgba(168, 85, 247, 0.14);
-      color: var(--purple-400);
-      border-color: rgba(168, 85, 247, 0.3);
+      background: var(--plum-soft);
+      color: var(--plum);
+      border-color: var(--plum-border);
     }
 
     /* =========================================================================
-       CARDS
+       CARDS WITH SPOTLIGHT GLOW & SPRINGY ELEVATION
        ========================================================================= */
     .card {
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-3xl);
-      padding: 1.5rem;
+      padding: 1.55rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
-      box-shadow: var(--shadow-xl);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
     }
 
     .card-clickable {
       cursor: pointer;
     }
 
+    .card-clickable::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 86, 58, 0.08), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card-clickable:hover::after {
+      opacity: 1;
+    }
+
     .card-clickable:hover {
-      border-color: rgba(245, 158, 11, 0.5);
-      background: rgba(30, 41, 59, 0.55);
-      transform: translateY(-2px);
+      border-color: var(--coral);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-5px);
     }
 
     .card-clickable.blue-hover:hover {
-      border-color: rgba(96, 165, 250, 0.5);
+      border-color: var(--cobalt);
     }
 
     .card-media-flush {
@@ -710,14 +1173,15 @@
     }
 
     .card-banner-icon {
-      font-size: 3.25rem;
-      color: var(--slate-700);
-      transition: transform 0.4s ease;
+      font-size: 3.3rem;
+      color: var(--ink-muted);
+      opacity: 0.45;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .card-clickable:hover .card-banner-icon,
     .leader-card:hover .card-banner-icon {
-      transform: scale(1.1);
+      transform: scale(1.16) rotate(-4deg);
     }
 
     .card-body {
@@ -743,44 +1207,46 @@
     }
 
     .date-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--slate-400);
+      color: var(--ink-muted);
       white-space: nowrap;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
       font-weight: 800;
-      color: #fff;
-      line-height: 1.3;
+      color: var(--ink);
+      line-height: 1.24;
       transition: color 0.2s ease;
     }
 
     .card-clickable:hover .card-title {
-      color: var(--amber-400);
+      color: var(--coral);
     }
 
     .card-clickable.blue-hover:hover .card-title {
-      color: var(--blue-400);
+      color: var(--cobalt);
     }
 
     .card-subheading {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: rgba(253, 230, 138, 0.85);
-      margin-top: 0.2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--coral);
+      margin-top: 0.22rem;
     }
 
     .card-led-by {
-      font-size: 0.78rem;
-      color: var(--slate-400);
-      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.42rem;
+      font-weight: 500;
     }
 
     .card-excerpt {
-      font-size: 0.85rem;
-      color: var(--slate-300);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -789,86 +1255,45 @@
 
     .card-footer {
       padding-top: 1rem;
-      border-top: 1px solid rgba(30, 41, 59, 0.9);
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
 
     .rating-inline {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      color: var(--amber-400);
-      font-weight: 700;
+      color: var(--marigold);
+      font-weight: 800;
     }
 
     .cta-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      font-weight: 700;
-      color: var(--amber-400);
-      transition: transform 0.2s ease;
+      gap: 0.35rem;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--coral);
+      transition: transform 0.22s ease, gap 0.22s ease;
     }
 
+    .cta-link:hover,
     .card-clickable:hover .cta-link {
       transform: translateX(3px);
+      gap: 0.5rem;
     }
 
     .cta-link.blue {
-      color: var(--blue-400);
+      color: var(--cobalt);
     }
 
     /* =========================================================================
-       DAILY VERSE (NKJV) CARD
-       ========================================================================= */
-    .daily-verse-card {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.96) 55%, rgba(16, 185, 129, 0.08));
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: var(--radius-3xl);
-      padding: 1.6rem 1.75rem;
-      box-shadow: var(--shadow-xl);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .daily-verse-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .daily-verse-ref {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-
-    .daily-verse-reflection {
-      font-size: 0.95rem;
-      color: var(--slate-200);
-      line-height: 1.65;
-      max-width: 56rem;
-    }
-
-    .daily-verse-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-      padding-top: 0.25rem;
-    }
-
-    /* =========================================================================
-       TOP HOME SPLIT: DAILY VERSE + COMPACT LIVE PRAYER SIDEBAR
+       DAILY VERSE (NKJV) CARD + LIVE PRAYER SIDEBAR
        ========================================================================= */
     .home-top-split {
       display: grid;
@@ -877,18 +1302,82 @@
       align-items: stretch;
     }
 
-    .prayer-side-widget {
+    .daily-verse-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.96) 55%, rgba(2, 6, 23, 0.98));
-      border: 1px solid rgba(16, 185, 129, 0.34);
+      background: var(--verse-bg);
+      border: 1px solid var(--marigold-border);
       border-radius: var(--radius-3xl);
-      padding: 1.35rem 1.45rem;
-      box-shadow: var(--shadow-xl);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 1.1rem;
+    }
+
+    .daily-verse-quote-bg {
+      position: absolute;
+      top: -1.25rem;
+      right: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 8.5rem;
+      line-height: 1;
+      color: var(--marigold);
+      opacity: 0.14;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .daily-verse-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .daily-verse-ref {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .daily-verse-reflection {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+      max-width: 54rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .daily-verse-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prayer-side-widget {
+      position: relative;
+      overflow: hidden;
+      background: var(--prayer-bg);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-3xl);
+      padding: 1.45rem 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
     }
 
     .prayer-side-widget::before {
@@ -896,10 +1385,10 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 45%;
+      width: 40%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.06), transparent);
-      animation: shimmerSweep 6s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(13, 138, 114, 0.08), transparent);
+      animation: shimmerSweep 6.5s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -907,16 +1396,16 @@
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 9999px;
-      background: var(--emerald-400);
+      background: var(--teal);
       display: inline-block;
-      animation: pulseGlow 2.2s infinite;
+      animation: pulseGlow 2.1s infinite;
     }
 
     .prayer-mini-feed {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      max-height: 13.5rem;
+      gap: 0.65rem;
+      max-height: 14rem;
       overflow-y: auto;
       padding-right: 0.2rem;
     }
@@ -926,24 +1415,25 @@
     }
 
     .prayer-mini-feed::-webkit-scrollbar-thumb {
-      background: rgba(16, 185, 129, 0.3);
+      background: var(--teal-border);
       border-radius: 9999px;
     }
 
     .prayer-mini-item {
-      background: rgba(2, 6, 23, 0.72);
-      border: 1px solid rgba(30, 41, 59, 0.95);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 0.75rem 0.9rem;
+      padding: 0.8rem 0.95rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .prayer-mini-item:hover {
-      border-color: rgba(16, 185, 129, 0.42);
-      transform: translateY(-1px);
+      border-color: var(--teal);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
     }
 
     .prayer-mini-form {
@@ -955,24 +1445,27 @@
     .pray-burst {
       position: absolute;
       pointer-events: none;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 900;
-      color: var(--emerald-300);
-      animation: floatUpFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      color: var(--teal);
+      animation: floatUpFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       z-index: 20;
+      white-space: nowrap;
     }
 
     /* =========================================================================
-       UPCOMING EVENT SPOTLIGHT (END OF YEAR YOUTH DINNER)
+       UPCOMING EVENT SPOTLIGHT (END OF YEAR YOUTH DINNER — VELVET BURGUNDY & GOLD)
        ========================================================================= */
     .spotlight-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(88, 12, 20, 0.88), rgba(32, 8, 14, 0.96) 55%, var(--slate-950));
-      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: radial-gradient(circle at 88% 12%, rgba(245, 181, 46, 0.16), transparent 44%),
+                  linear-gradient(135deg, #580C17 0%, #2D060D 56%, #180408 100%);
+      border: 1.5px solid rgba(245, 181, 46, 0.46);
       border-radius: var(--radius-3xl);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-2xl);
+      padding: 1.85rem;
+      box-shadow: 0 26px 56px -14px rgba(58, 8, 16, 0.42);
+      color: #FFF8EC;
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -981,8 +1474,42 @@
     .spotlight-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 1.85rem;
       align-items: start;
+    }
+
+    /* Live Gala Countdown Bar */
+    .countdown-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .countdown-cell {
+      background: rgba(16, 3, 6, 0.62);
+      border: 1px solid rgba(245, 181, 46, 0.32);
+      border-radius: var(--radius-xl);
+      padding: 0.68rem 0.5rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #FDE68A;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-unit {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 248, 236, 0.68);
+      margin-top: 0.2rem;
     }
 
     .media-stage {
@@ -993,8 +1520,8 @@
 
     .media-tabs {
       display: inline-flex;
-      background: rgba(2, 6, 23, 0.72);
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      background: rgba(16, 3, 6, 0.7);
+      border: 1px solid rgba(245, 181, 46, 0.32);
       border-radius: var(--radius-full);
       padding: 0.25rem;
       width: fit-content;
@@ -1006,25 +1533,25 @@
       border-radius: var(--radius-full);
       font-size: 0.76rem;
       font-weight: 800;
-      color: var(--slate-300);
+      color: rgba(255, 248, 236, 0.78);
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
 
     .media-tab-btn.active {
-      background: var(--amber-500);
-      color: var(--slate-950);
+      background: linear-gradient(135deg, #F7C143, #E0910A);
+      color: #1A0408;
     }
 
     .media-frame {
       position: relative;
       border-radius: var(--radius-2xl);
       overflow: hidden;
-      background: #1b0509;
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      box-shadow: var(--shadow-xl);
+      background: #1B0509;
+      border: 1.5px solid rgba(245, 181, 46, 0.38);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.45);
       aspect-ratio: 4 / 5;
       max-height: 520px;
       width: 100%;
@@ -1045,15 +1572,15 @@
       width: 100%;
       height: 100%;
       padding: 1.75rem 1.25rem;
-      background: radial-gradient(circle at 50% 35%, #5c1019, #2b060b 78%);
-      border: 2px solid rgba(251, 191, 36, 0.45);
+      background: radial-gradient(circle at 50% 35%, #65111E, #28060B 78%);
+      border: 2px solid rgba(245, 181, 46, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       gap: 0.85rem;
-      color: var(--amber-200);
+      color: #FDE68A;
     }
 
     .spotlight-details {
@@ -1069,8 +1596,8 @@
     }
 
     .info-tile {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(251, 191, 36, 0.2);
+      background: rgba(16, 3, 6, 0.56);
+      border: 1px solid rgba(245, 181, 46, 0.25);
       border-radius: var(--radius-xl);
       padding: 0.85rem 1rem;
       display: flex;
@@ -1083,34 +1610,38 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--amber-400);
+      color: #FCD34D;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
     }
 
     .info-tile-value {
       font-size: 0.88rem;
       font-weight: 700;
-      color: #fff;
+      color: #FFF8EC;
     }
 
     .payment-box {
-      background: rgba(2, 6, 23, 0.74);
-      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: rgba(16, 3, 6, 0.66);
+      border: 1px solid rgba(245, 181, 46, 0.32);
       border-radius: var(--radius-2xl);
       padding: 1.1rem 1.2rem;
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
+      color: #FFF8EC;
     }
 
     .payment-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 0.75rem;
     }
 
     .payment-item {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--slate-800);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 181, 46, 0.2);
       border-radius: var(--radius-lg);
       padding: 0.7rem 0.85rem;
       display: flex;
@@ -1120,20 +1651,22 @@
     }
 
     .copy-mini-btn {
-      padding: 0.35rem 0.6rem;
-      border-radius: var(--radius-md);
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--amber-300);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: rgba(245, 181, 46, 0.2);
+      color: #FDE68A;
       font-size: 0.7rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      transition: background-color 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .copy-mini-btn:hover {
-      background: rgba(245, 158, 11, 0.28);
+      background: #F5B52E;
+      color: #171B26;
+      transform: scale(1.04);
     }
 
     .event-poster-thumb {
@@ -1141,30 +1674,36 @@
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
+      transition: transform 0.5s ease;
+    }
+
+    .card-clickable:hover .event-poster-thumb {
+      transform: scale(1.06);
     }
 
     /* =========================================================================
-       PRAYER REQUEST & PRAISE WALL
+       PRAYER WALL & FEEDBACK SECTIONS
        ========================================================================= */
     .prayer-section {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), var(--slate-900) 58%, rgba(2, 6, 23, 0.96));
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: var(--prayer-bg);
+      border: 1px solid var(--teal-border);
       border-radius: var(--radius-3xl);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-2xl);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
     }
 
     .prayer-card {
-      background: var(--slate-950);
-      border: 1px solid var(--slate-800);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
       padding: 1.15rem 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .pray-btn {
@@ -1172,44 +1711,35 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.45rem 0.85rem;
+      padding: 0.45rem 0.9rem;
       border-radius: var(--radius-full);
       font-size: 0.76rem;
       font-weight: 800;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-700);
-      color: var(--slate-200);
-      transition: all 0.2s ease;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-strong);
+      color: var(--ink);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       width: fit-content;
     }
 
     .pray-btn:hover {
-      border-color: var(--emerald-400);
-      color: var(--emerald-300);
-      transform: translateY(-1px);
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-2px) scale(1.03);
     }
 
     .pray-btn.prayed {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: var(--emerald-300);
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
-    .pray-btn.prayed {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.48);
-      color: var(--emerald-300);
-    }
-
-    /* =========================================================================
-       FEEDBACK & SUGGESTIONS SECTION
-       ========================================================================= */
     .feedback-section {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.55), var(--slate-900) 60%, rgba(2, 6, 23, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      background: var(--feedback-bg);
+      border: 1px solid var(--border);
       border-radius: var(--radius-3xl);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-2xl);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -1223,13 +1753,14 @@
     }
 
     .feedback-form-card {
-      background: var(--slate-950);
-      border: 1px solid var(--slate-800);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
-      padding: 1.35rem;
+      padding: 1.4rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .feedback-row {
@@ -1238,43 +1769,39 @@
       gap: 0.85rem;
     }
 
-    .textarea-input {
+    .textarea-input,
+    .select-input,
+    .text-input,
+    .search-input {
       width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 0.82rem 1rem;
+      color: var(--ink);
+      font-size: 0.88rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .textarea-input {
       min-height: 105px;
       resize: vertical;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
-      border-radius: var(--radius-xl);
-      padding: 0.85rem 1rem;
-      color: #fff;
-      font-size: 0.875rem;
       line-height: 1.55;
-      transition: border-color 0.2s ease;
     }
 
-    .textarea-input::placeholder {
-      color: var(--slate-500);
+    .textarea-input::placeholder,
+    .text-input::placeholder,
+    .search-input::placeholder {
+      color: var(--ink-muted);
     }
 
-    .textarea-input:focus {
+    .textarea-input:focus,
+    .select-input:focus,
+    .text-input:focus,
+    .search-input:focus {
       outline: none;
-      border-color: var(--amber-500);
-    }
-
-    .select-input {
-      width: 100%;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
-      border-radius: var(--radius-xl);
-      padding: 0.8rem 1rem;
-      color: #fff;
-      font-size: 0.875rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .select-input:focus {
-      outline: none;
-      border-color: var(--amber-500);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px var(--coral-soft);
     }
 
     .feedback-actions {
@@ -1290,13 +1817,14 @@
     }
 
     .feedback-item {
-      background: var(--slate-950);
-      border: 1px solid var(--slate-800);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
-      padding: 1.1rem 1.2rem;
+      padding: 1.15rem 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .feedback-item-header {
@@ -1309,17 +1837,17 @@
 
     .feedback-author {
       font-weight: 800;
-      font-size: 0.85rem;
-      color: #fff;
+      font-size: 0.86rem;
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
     }
 
     .feedback-message {
-      font-size: 0.85rem;
-      color: var(--slate-300);
-      line-height: 1.55;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
     }
 
     /* =========================================================================
@@ -1341,29 +1869,13 @@
       left: 0.95rem;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--slate-500);
+      color: var(--ink-muted);
       font-size: 1rem;
       pointer-events: none;
     }
 
     .search-input {
-      width: 100%;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
-      border-radius: var(--radius-xl);
-      padding: 0.78rem 1rem 0.78rem 2.65rem;
-      color: #fff;
-      font-size: 0.875rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .search-input::placeholder {
-      color: var(--slate-500);
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--amber-500);
+      padding-left: 2.65rem;
     }
 
     .filter-chips {
@@ -1373,33 +1885,35 @@
     }
 
     .filter-chip {
-      padding: 0.45rem 0.9rem;
+      padding: 0.48rem 0.98rem;
       border-radius: var(--radius-full);
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
-      color: var(--slate-400);
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
-      transition: all 0.2s ease;
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .filter-chip:hover {
-      color: #fff;
-      border-color: var(--slate-700);
+      color: var(--ink);
+      border-color: var(--coral);
+      transform: translateY(-2px);
     }
 
     .filter-chip.active {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--amber-400);
-      border-color: rgba(245, 158, 11, 0.4);
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+      box-shadow: 0 8px 18px rgba(232, 86, 58, 0.25);
     }
 
     /* =========================================================================
-       BELIEFS & LEADERS
+       BELIEFS, LEADERS & JOIN US
        ========================================================================= */
     .icon-box {
-      width: 3rem;
-      height: 3rem;
+      width: 3.1rem;
+      height: 3.1rem;
       border-radius: var(--radius-xl);
       display: flex;
       align-items: center;
@@ -1408,31 +1922,31 @@
     }
 
     .icon-box-emerald {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--emerald-400);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
     }
 
     .icon-box-amber {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--amber-400);
+      background: var(--marigold-soft);
+      border: 1px solid var(--marigold-border);
+      color: var(--marigold);
     }
 
     .icon-box-purple {
-      background: rgba(168, 85, 247, 0.12);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      color: var(--purple-400);
+      background: var(--plum-soft);
+      border: 1px solid var(--plum-border);
+      color: var(--plum);
     }
 
-    .leader-banner-blue { background: linear-gradient(180deg, rgba(59, 130, 246, 0.22), var(--slate-900)); }
-    .leader-banner-amber { background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), var(--slate-900)); }
-    .leader-banner-emerald { background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), var(--slate-900)); }
-    .leader-banner-purple { background: linear-gradient(180deg, rgba(168, 85, 247, 0.22), var(--slate-900)); }
-    .event-banner-blue { background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), var(--slate-900)); }
+    .leader-banner-blue { background: linear-gradient(135deg, rgba(35, 88, 230, 0.16), rgba(35, 88, 230, 0.04)); }
+    .leader-banner-amber { background: linear-gradient(135deg, rgba(245, 181, 46, 0.24), rgba(232, 86, 58, 0.06)); }
+    .leader-banner-emerald { background: linear-gradient(135deg, rgba(13, 138, 114, 0.18), rgba(13, 138, 114, 0.04)); }
+    .leader-banner-purple { background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(124, 58, 237, 0.04)); }
+    .event-banner-blue { background: linear-gradient(135deg, rgba(35, 88, 230, 0.14), rgba(13, 138, 114, 0.06)); }
 
     .leader-role {
-      color: var(--amber-400);
+      color: var(--coral);
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -1440,9 +1954,6 @@
       margin-top: 0.25rem;
     }
 
-    /* =========================================================================
-       JOIN US WHATSAPP CARD
-       ========================================================================= */
     .join-wrapper {
       max-width: 56rem;
       margin: 0 auto;
@@ -1450,11 +1961,11 @@
     }
 
     .join-card {
-      background: linear-gradient(135deg, rgba(2, 44, 34, 0.55), var(--slate-900) 55%, var(--slate-900));
-      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: var(--join-bg);
+      border: 1.5px solid var(--teal-border);
       border-radius: var(--radius-3xl);
       padding: 2rem;
-      box-shadow: var(--shadow-2xl);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1462,10 +1973,10 @@
     }
 
     .qr-panel {
-      background: var(--emerald-600);
+      background: linear-gradient(135deg, #0D9478, #076E59);
       padding: 1rem;
       border-radius: var(--radius-3xl);
-      box-shadow: var(--shadow-xl);
+      box-shadow: 0 18px 34px rgba(13, 138, 114, 0.26);
       width: 100%;
       max-width: 16rem;
       display: flex;
@@ -1501,9 +2012,9 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 6, 23, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(15, 20, 35, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1516,8 +2027,8 @@
     }
 
     .modal-dialog {
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
       border-radius: var(--radius-3xl);
       width: 100%;
       max-width: 56rem;
@@ -1525,25 +2036,19 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: var(--shadow-2xl);
-      animation: fadeInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-shadow: var(--shadow-modal);
+      animation: fadeInUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .modal-dialog.modal-sm {
-      max-width: 28rem;
-    }
-
-    .modal-dialog.modal-md {
-      max-width: 48rem;
-    }
+    .modal-dialog.modal-sm { max-width: 28rem; }
+    .modal-dialog.modal-md { max-width: 48rem; }
 
     .modal-header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--slate-800);
+      background: var(--bg-modal);
+      border-bottom: 1px solid var(--border);
       padding: 1.25rem 1.5rem;
       display: flex;
       align-items: flex-start;
@@ -1552,26 +2057,32 @@
     }
 
     .modal-title {
-      font-size: 1.55rem;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
       font-weight: 900;
-      color: #fff;
-      line-height: 1.2;
+      color: var(--ink);
+      line-height: 1.18;
     }
 
     .modal-close {
-      background: var(--slate-800);
-      color: var(--slate-300);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.5rem 0.9rem;
-      border-radius: var(--radius-lg);
+      font-weight: 800;
+      padding: 0.5rem 0.92rem;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       transition: all 0.2s ease;
       flex-shrink: 0;
     }
 
     .modal-close:hover {
-      background: var(--slate-700);
-      color: #fff;
+      background: var(--ink);
+      color: var(--bg-canvas);
+      border-color: var(--ink);
     }
 
     .modal-body {
@@ -1588,19 +2099,20 @@
       align-items: center;
       gap: 0.65rem 1rem;
       margin-top: 0.75rem;
-      font-size: 0.78rem;
-      color: var(--slate-400);
-      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
     }
 
     .modal-meta-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      background: var(--slate-800);
-      color: var(--amber-200);
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.45rem;
+      background: var(--coral-soft);
+      color: var(--coral);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
     }
 
     .modal-meta-item {
@@ -1610,8 +2122,8 @@
     }
 
     .panel-box {
-      background: var(--slate-950);
-      border: 1px solid var(--slate-800);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
       padding: 1.25rem;
     }
@@ -1627,31 +2139,31 @@
     .star-row {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .star-btn {
       padding: 0.35rem;
-      font-size: 1.45rem;
-      color: var(--amber-400);
-      transition: transform 0.15s ease;
+      font-size: 1.5rem;
+      color: var(--marigold);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .star-btn:hover {
-      transform: scale(1.22);
+      transform: scale(1.28) rotate(-6deg);
     }
 
     .star-btn.filled svg,
     .star-btn:hover svg {
-      fill: var(--amber-400);
+      fill: var(--marigold);
     }
 
     .album-banner {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.08), var(--slate-950));
-      border: 1px solid rgba(245, 158, 11, 0.38);
+      background: var(--verse-bg);
+      border: 1.5px solid var(--marigold-border);
       border-radius: var(--radius-2xl);
       padding: 1.25rem;
       display: flex;
@@ -1673,73 +2185,48 @@
       display: flex;
       align-items: flex-start;
       gap: 0.6rem;
-      font-size: 0.875rem;
-      color: var(--slate-300);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
     }
 
     .key-point-dot {
-      color: var(--emerald-500);
+      color: var(--teal);
       font-weight: 900;
       line-height: 1.4;
     }
 
-    /* Shoe Box */
     .shoebox-form {
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
     }
 
-    .text-input {
-      width: 100%;
-      background: var(--slate-900);
-      border: 1px solid var(--slate-800);
-      border-radius: var(--radius-xl);
-      padding: 0.8rem 1rem;
-      color: #fff;
-      font-size: 0.875rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .text-input::placeholder {
-      color: var(--slate-500);
-    }
-
-    .text-input:focus {
-      outline: none;
-      border-color: var(--purple-500);
-    }
-
-    .text-input.amber-focus:focus {
-      border-color: var(--amber-500);
-    }
-
     .shoebox-list {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
       margin-top: 0.75rem;
     }
 
     .shoebox-item {
-      background: var(--slate-900);
-      border: 1px solid rgba(30, 41, 59, 0.9);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 0.8rem 1rem;
+      padding: 0.85rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
     }
 
     .shoebox-time {
-      color: var(--slate-500);
-      font-size: 0.68rem;
+      color: var(--ink-muted);
+      font-size: 0.7rem;
       white-space: nowrap;
     }
 
-    /* Form labels */
     .form-group {
       display: flex;
       flex-direction: column;
@@ -1748,17 +2235,18 @@
 
     .form-label {
       font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--slate-300);
+      font-weight: 800;
+      color: var(--ink);
     }
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--slate-800);
-      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 2.25rem 1rem;
       text-align: center;
-      color: var(--slate-500);
-      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
     }
 
     .footer-inner {
@@ -1767,7 +2255,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
     .footer-links {
@@ -1775,17 +2263,51 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 1rem;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
     }
 
     .footer-link-btn {
-      color: var(--slate-400);
-      font-weight: 600;
+      color: var(--ink-secondary);
+      font-weight: 700;
       transition: color 0.2s ease;
     }
 
     .footer-link-btn:hover {
-      color: var(--amber-400);
+      color: var(--coral);
+    }
+
+    /* Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 1.4rem;
+      left: 1.4rem;
+      z-index: 60;
+      width: 2.9rem;
+      height: 2.9rem;
+      border-radius: var(--radius-full);
+      background: var(--ink);
+      color: var(--bg-canvas);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-lift);
+      opacity: 0;
+      transform: translateY(16px) scale(0.9);
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--coral);
+      color: #fff;
+      transform: translateY(-3px) scale(1.06);
     }
 
     /* Admin Analytics Modal */
@@ -1796,8 +2318,8 @@
     }
 
     .stat-card {
-      background: var(--slate-950);
-      border: 1px solid var(--slate-800);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
       padding: 1.1rem;
       display: flex;
@@ -1806,18 +2328,19 @@
     }
 
     .stat-value {
-      font-size: 1.65rem;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
       font-weight: 900;
-      color: #fff;
+      color: var(--ink);
       line-height: 1.1;
     }
 
     .stat-label {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--slate-400);
+      color: var(--ink-muted);
     }
 
     .bar-row {
@@ -1828,15 +2351,16 @@
 
     .bar-track {
       width: 100%;
-      height: 0.45rem;
-      background: var(--slate-900);
+      height: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-full);
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--amber-500), var(--emerald-400));
+      background: linear-gradient(90deg, var(--coral), var(--marigold-bright), var(--teal));
       border-radius: var(--radius-full);
     }
 
@@ -1858,46 +2382,38 @@
     }
 
     .error-text {
-      color: var(--rose-300);
-      font-size: 0.78rem;
-      font-weight: 700;
+      color: var(--rose);
+      font-size: 0.8rem;
+      font-weight: 800;
     }
 
     /* Toast Notifications */
     .toast-container {
       position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
+      bottom: 1.35rem;
+      right: 1.35rem;
       z-index: 200;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
-      max-width: calc(100vw - 2.5rem);
+      max-width: calc(100vw - 2.7rem);
       pointer-events: none;
     }
 
     .toast {
-      background: var(--slate-900);
-      border: 1px solid var(--slate-700);
-      color: #fff;
-      padding: 0.85rem 1.15rem;
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-2xl);
+      background: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--bg-canvas);
+      padding: 0.88rem 1.2rem;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-modal);
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 0.6rem;
       animation: fadeInUp 0.25s ease forwards;
       pointer-events: auto;
-    }
-
-    .toast.success {
-      border-color: rgba(16, 185, 129, 0.5);
-    }
-
-    .toast.amber {
-      border-color: rgba(245, 158, 11, 0.5);
     }
 
     /* =========================================================================
@@ -1910,11 +2426,11 @@
       }
 
       .hero-card {
-        padding: 3.5rem 2.5rem;
+        padding: 4rem 2.75rem;
       }
 
       .hero-title {
-        font-size: 3.5rem;
+        font-size: 3.75rem;
       }
 
       .hero-actions {
@@ -1923,7 +2439,7 @@
       }
 
       .section-title {
-        font-size: 2rem;
+        font-size: 2.25rem;
       }
 
       .rating-panel, .album-banner {
@@ -1951,6 +2467,10 @@
 
       .search-box {
         max-width: 20rem;
+      }
+
+      .theme-toggle-label {
+        display: inline;
       }
     }
 
@@ -1993,7 +2513,7 @@
       }
 
       .home-top-split {
-        grid-template-columns: 1.28fr 0.72fr;
+        grid-template-columns: 1.26fr 0.74fr;
       }
 
       .feedback-grid {
@@ -2004,9 +2524,24 @@
         grid-template-columns: 0.85fr 1.15fr;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Ambient Floating Sunlit Orbs -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
 
   <!-- Navigation Header -->
   <nav class="navbar" aria-label="Primary Navigation">
@@ -2015,16 +2550,25 @@
         <span class="brand-logo" id="brandLogoIcon"></span>
         <span class="brand-text">
           <span class="brand-title">Young Adults</span>
-          <span class="brand-sub">Youth Ministry</span>
+          <span class="brand-sub">LCC Youth Ministry</span>
         </span>
       </button>
 
       <div class="desktop-nav" id="desktopNav"></div>
 
-      <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
-        <span id="mobileMenuIcon"></span>
-      </button>
+      <div class="nav-right-controls">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch color theme">
+          <span id="themeToggleIcon"></span>
+          <span class="theme-toggle-label" id="themeToggleLabel">Midnight</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span id="mobileMenuIcon"></span>
+        </button>
+      </div>
     </div>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <div class="mobile-dropdown" id="mobileDropdown">
       <div class="mobile-nav-list" id="mobileNavList"></div>
@@ -2037,7 +2581,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <p><strong>Young Adults Youth Ministry</strong> · Lilongwe Central Seventh-day Adventist Church</p>
+      <p style="color:var(--ink);"><strong>Young Adults Youth Ministry</strong> · Lilongwe Central Seventh-day Adventist Church</p>
       <div class="footer-links">
         <button type="button" class="footer-link-btn" data-nav="studies">Bible Studies</button>
         <button type="button" class="footer-link-btn" data-nav="events">Events</button>
@@ -2048,9 +2592,12 @@
         <button type="button" class="footer-link-btn" id="jumpFeedbackBtn">Leave Feedback</button>
         <button type="button" class="footer-link-btn" id="openQuickRegisterBtn">Register / Inquire</button>
       </div>
-      <p style="font-size: 0.72rem; color: var(--slate-600);">Ratings, Prayer Wall, Feedback &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
+      <p style="font-size: 0.72rem; color: var(--ink-muted);">Ratings, Prayer Wall, Feedback &amp; Shoe Box notes are saved locally in your browser via localStorage.</p>
     </div>
   </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top"></button>
 
   <!-- Passcode-Protected Owner Traffic Modal (Open via #analytics or Cmd/Ctrl + Shift + A) -->
   <div class="modal-backdrop" id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
@@ -2089,6 +2636,7 @@
       mapPin: '<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
       clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
       arrowRight: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+      arrowUp: '<svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
       phone: '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
       sparkles: '<svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>',
       user: '<svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
@@ -2109,7 +2657,9 @@
       image: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
       calendarPlus: '<svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>',
       externalLink: '<svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
-      refreshCw: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'
+      refreshCw: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+      sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+      moon: '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
     };
 
     function iconHTML(name, filled = false) {
@@ -2136,13 +2686,63 @@
           return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
         }
       } catch (_) {}
-      // Lightweight deterministic fallback if SubtleCrypto is unavailable on file://
       let h = 2166136261;
       for (let i = 0; i < text.length; i++) {
         h ^= text.charCodeAt(i);
         h = Math.imul(h, 16777619);
       }
       return `fallback_${(h >>> 0).toString(16)}`;
+    }
+
+    // Reliable clipboard copy that works inside both standalone pages and iFrames
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      }
+      ta.remove();
+      return copied;
+    }
+
+    // Tactile sparkle confetti burst for joyful user actions
+    function burstSparkles(x, y) {
+      const colors = ['#E8563A', '#F7B529', '#0D8A72', '#2358E6', '#7C3AED'];
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 36 + Math.random() * 44;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+        el.style.setProperty('--rot', `${Math.round(Math.random() * 240 - 120)}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 780);
+      }
+    }
+
+    // Coordinate-aware button ripple
+    function spawnRipple(btn, clientX, clientY) {
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const wave = document.createElement('span');
+      wave.className = 'ripple-wave';
+      wave.style.left = `${clientX ? clientX - rect.left : rect.width / 2}px`;
+      wave.style.top = `${clientY ? clientY - rect.top : rect.height / 2}px`;
+      btn.appendChild(wave);
+      setTimeout(() => wave.remove(), 650);
     }
 
     /* =========================================================================
@@ -2519,36 +3119,36 @@
         bannerClass: 'leader-banner-purple'
       }
     ];
-    function handleTogglePrayed(prayerId, triggerEl = null) {
-      const item = state.prayerList.find((p) => p.id === prayerId);
-      if (!item) return;
 
-      const adding = !state.prayedIds[prayerId];
-      if (adding) {
-        state.prayedIds[prayerId] = true;
-        item.prayedCount = (Number(item.prayedCount) || 0) + 1;
-      } else {
-        delete state.prayedIds[prayerId];
-        item.prayedCount = Math.max(0, (Number(item.prayedCount) || 1) - 1);
-      }
+    const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0';
+    const LEADER_WHATSAPP_NUMBER = '447833856629';
 
-      persistAll();
-      renderMain();
+    /* =========================================================================
+       LOCALSTORAGE PERSISTENCE & TRAFFIC TRACKING LAYER
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      studies: 'ya_ministry_studies_v1',
+      events: 'ya_ministry_events_v1',
+      userRatings: 'ya_ministry_user_ratings_v1',
+      feedback: 'ya_ministry_feedback_v1',
+      prayers: 'ya_ministry_prayers_v1',
+      prayedIds: 'ya_ministry_prayed_ids_v1',
+      analytics: 'ya_ministry_analytics_v1',
+      visitorFlag: 'ya_ministry_visitor_counted_v1',
+      adminHash: 'ya_ministry_admin_hash_v1'
+    };
 
-      if (adding) {
-        showToast('Marked as prayed! Thank you for lifting them up.', 'success');
-        if (triggerEl && triggerEl.parentElement) {
-          const burst = document.createElement('span');
-          burst.className = 'pray-burst';
-          burst.textContent = '🙏 +1 Prayed';
-          burst.style.left = '0.5rem';
-          burst.style.top = '-0.5rem';
-          const updatedBtn = document.querySelector(`[data-toggle-pray="${CSS.escape(prayerId)}"]`);
-          if (updatedBtn) {
-            updatedBtn.appendChild(burst);
-            setTimeout(() => burst.remove(), 900);
-          }
-        }
+    const TRAFFIC_NAMESPACE = 'macleankun-young-adults-lcc';
+    // Default owner passcode is "1998" (stored as SHA-256 hash so plain text isn't exposed)
+    const DEFAULT_ADMIN_HASH = '1262c6f4271802f8b0485e6c5f5c63a5f32d123d505e0a8d7e9257a7e0e25193';
+
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        console.warn('localStorage read failed:', err);
+        return fallback;
       }
     }
 
@@ -2591,6 +3191,7 @@
        APPLICATION STATE
        ========================================================================= */
     const state = {
+      theme: safeReadStorage('ya_ministry_theme_v1', 'sunlit'),
       activeTab: 'home',
       mobileMenuOpen: false,
       studyFilter: 'all',
@@ -2620,6 +3221,17 @@
       prayerList: safeReadStorage(STORAGE_KEYS.prayers, [...DEFAULT_PRAYERS]),
       prayedIds: safeReadStorage(STORAGE_KEYS.prayedIds, {})
     };
+
+    function applyTheme(themeName) {
+      const next = themeName === 'midnight' ? 'midnight' : 'sunlit';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      safeWriteStorage('ya_ministry_theme_v1', next);
+      const iconEl = document.getElementById('themeToggleIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+      if (iconEl) iconEl.innerHTML = iconHTML(next === 'sunlit' ? 'moon' : 'sun');
+      if (labelEl) labelEl.textContent = next === 'sunlit' ? 'Midnight' : 'Sunlit';
+    }
 
     function persistAll() {
       safeWriteStorage(STORAGE_KEYS.studies, serializeInteractiveMap(state.studies));
@@ -2761,7 +3373,7 @@
           <div class="modal-header">
             <div>
               <span class="badge badge-amber" style="margin-bottom:0.45rem;">${iconHTML('lock')} Owner Access Only</span>
-              <h2 class="modal-title" id="analyticsModalTitle" style="font-size:1.3rem;">Enter Owner Passcode</h2>
+              <h2 class="modal-title" id="analyticsModalTitle" style="font-size:1.35rem;">Enter Owner Passcode</h2>
             </div>
             <button type="button" class="modal-close" data-close-modal="analytics" aria-label="Close">Close</button>
           </div>
@@ -2772,10 +3384,10 @@
                 ${iconHTML('lock')}
               </div>
               <div>
-                <p style="color:var(--slate-200); font-weight:700; font-size:0.95rem;">
+                <p style="color:var(--ink); font-weight:800; font-size:0.96rem;">
                   Site Traffic &amp; Visitor Insights is protected
                 </p>
-                <p style="color:var(--slate-400); font-size:0.8rem; margin-top:0.25rem;">
+                <p style="color:var(--ink-muted); font-size:0.82rem; margin-top:0.25rem;">
                   Enter your owner passcode to view visitor counts and activity logs.
                 </p>
               </div>
@@ -2783,7 +3395,7 @@
               <input
                 type="password"
                 id="adminPasscodeInput"
-                class="text-input amber-focus pin-input"
+                class="text-input pin-input"
                 placeholder="••••"
                 autocomplete="current-password"
                 required
@@ -2809,8 +3421,8 @@
         return `
           <div class="bar-row">
             <div style="display:flex; justify-content:space-between; font-size:0.78rem;">
-              <span style="color:var(--slate-200); font-weight:700;">${escapeHTML(item.label)}</span>
-              <span style="color:var(--slate-400);">${count} views (${pct}%)</span>
+              <span style="color:var(--ink); font-weight:700;">${escapeHTML(item.label)}</span>
+              <span style="color:var(--ink-muted);">${count} views (${pct}%)</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
           </div>
@@ -2821,15 +3433,15 @@
       const topItemsHTML = itemEntries.length > 0
         ? itemEntries.map(([title, count]) => `
             <div class="shoebox-item">
-              <span style="color:var(--slate-200); font-weight:600;">${escapeHTML(title)}</span>
-              <span class="badge badge-amber">${count} open${count === 1 ? '' : 's'}</span>
+              <span style="color:var(--ink); font-weight:700;">${escapeHTML(title)}</span>
+              <span class="badge badge-coral">${count} open${count === 1 ? '' : 's'}</span>
             </div>
           `).join('')
-        : `<p style="font-size:0.78rem; color:var(--slate-500); font-style:italic;">Click any Bible Study or Event card to track session popularity.</p>`;
+        : `<p style="font-size:0.8rem; color:var(--ink-muted); font-style:italic;">Click any Bible Study or Event card to track session popularity.</p>`;
 
       const recentVisitsHTML = localLog.visits.slice(0, 8).map((v) => `
         <div class="shoebox-item">
-          <span style="color:var(--slate-300);">Source: <strong>${escapeHTML(v.referrer)}</strong></span>
+          <span style="color:var(--ink-secondary);">Source: <strong style="color:var(--ink);">${escapeHTML(v.referrer)}</strong></span>
           <span class="shoebox-time">${escapeHTML(v.timestamp)}</span>
         </div>
       `).join('');
@@ -2842,7 +3454,7 @@
               <span class="badge badge-amber">Shortcut: Cmd/Ctrl + Shift + A</span>
             </div>
             <h2 class="modal-title" id="analyticsModalTitle" style="font-size:1.35rem; display:flex; align-items:center; gap:0.5rem;">
-              <span style="color:var(--amber-400);">${iconHTML('barChart')}</span> Site Traffic &amp; Visitor Insights
+              <span style="color:var(--coral);">${iconHTML('barChart')}</span> Site Traffic &amp; Visitor Insights
             </h2>
           </div>
           <div style="display:flex; gap:0.5rem;">
@@ -2855,43 +3467,43 @@
           <div class="stat-grid">
             <div class="stat-card">
               <span class="stat-label">Global Total Views</span>
-              <span class="stat-value" style="color:var(--amber-400);">${loading ? '...' : (typeof globalViews === 'number' ? globalViews.toLocaleString() : '—')}</span>
-              <span style="font-size:0.72rem; color:var(--slate-500);">All visitors across devices</span>
+              <span class="stat-value" style="color:var(--coral);">${loading ? '...' : (typeof globalViews === 'number' ? globalViews.toLocaleString() : '—')}</span>
+              <span style="font-size:0.72rem; color:var(--ink-muted);">All visitors across devices</span>
             </div>
             <div class="stat-card">
               <span class="stat-label">Unique Visitors</span>
-              <span class="stat-value" style="color:var(--emerald-400);">${loading ? '...' : (typeof globalUnique === 'number' ? globalUnique.toLocaleString() : '—')}</span>
-              <span style="font-size:0.72rem; color:var(--slate-500);">Distinct browsers</span>
+              <span class="stat-value" style="color:var(--teal);">${loading ? '...' : (typeof globalUnique === 'number' ? globalUnique.toLocaleString() : '—')}</span>
+              <span style="font-size:0.72rem; color:var(--ink-muted);">Distinct browsers</span>
             </div>
             <div class="stat-card">
               <span class="stat-label">Feedback Notes</span>
               <span class="stat-value">${state.feedbackList.length}</span>
-              <span style="font-size:0.72rem; color:var(--slate-500);">Saved on board</span>
+              <span style="font-size:0.72rem; color:var(--ink-muted);">Saved on board</span>
             </div>
           </div>
 
           <div class="panel-box" style="display:flex; flex-direction:column; gap:0.85rem;">
-            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Section Popularity (This Browser)</h3>
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--ink);">Section Popularity (This Browser)</h3>
             ${tabBarsHTML}
           </div>
 
           <div class="panel-box" style="display:flex; flex-direction:column; gap:0.65rem;">
-            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Most Opened Studies &amp; Events</h3>
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--ink);">Most Opened Studies &amp; Events</h3>
             ${topItemsHTML}
           </div>
 
           <div class="panel-box" style="display:flex; flex-direction:column; gap:0.65rem;">
-            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Recent Access Log</h3>
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--ink);">Recent Access Log</h3>
             ${recentVisitsHTML}
           </div>
 
           <div class="panel-box" style="display:flex; flex-direction:column; gap:0.75rem;">
-            <h3 style="font-size:0.875rem; font-weight:800; color:#fff;">Change Owner Passcode</h3>
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--ink);">Change Owner Passcode</h3>
             <form id="changeAdminPasscodeForm" class="shoebox-form">
               <input
                 type="password"
                 id="newAdminPasscodeInput"
-                class="text-input amber-focus"
+                class="text-input"
                 minlength="4"
                 maxlength="32"
                 placeholder="Enter new passcode (min 4 characters)"
@@ -2905,14 +3517,14 @@
     }
 
     /* =========================================================================
-       TOAST NOTIFICATIONS & SHARE HELPER
+       TOAST NOTIFICATIONS, SHARE & COUNTDOWN ENGINE
        ========================================================================= */
     function showToast(message, variant = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
       toast.className = `toast ${variant}`;
       const iconName = variant === 'amber' ? 'star' : 'checkCircle2';
-      const iconColor = variant === 'amber' ? 'var(--amber-400)' : 'var(--emerald-400)';
+      const iconColor = variant === 'amber' ? '#F7B529' : '#2DD4BF';
       toast.innerHTML = `<span style="color:${iconColor}; font-size:1.1rem; display:inline-flex;">${iconHTML(iconName, variant === 'amber')}</span><span>${escapeHTML(message)}</span>`;
       container.appendChild(toast);
 
@@ -2935,21 +3547,75 @@
         } catch (_) {}
       }
 
-      try {
-        await navigator.clipboard.writeText(shareText);
+      if (copyTextFallback(shareText)) {
         showToast('Invite link & details copied to clipboard!', 'success');
-      } catch (_) {
+      } else {
         window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
       }
     }
 
-    async function copyToClipboard(text, label) {
-      try {
-        await navigator.clipboard.writeText(text);
+    function copyToClipboard(text, label) {
+      if (copyTextFallback(text)) {
         showToast(`${label} copied: ${text}`, 'success');
-      } catch (_) {
+      } else {
         showToast(`${label}: ${text}`, 'amber');
       }
+    }
+
+    // Live countdown ticker for End of Year Youth Dinner (Sat 19 Dec 2026, 6:00 PM CAT / 16:00 UTC)
+    function updateDinnerCountdown() {
+      const el = document.getElementById('dinnerCountdown');
+      if (!el) return;
+      const targetMs = Date.UTC(2026, 11, 19, 16, 0, 0);
+      const diff = Math.max(0, targetMs - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      const dEl = el.querySelector('[data-cd="days"]');
+      const hEl = el.querySelector('[data-cd="hours"]');
+      const mEl = el.querySelector('[data-cd="mins"]');
+      const sEl = el.querySelector('[data-cd="secs"]');
+      if (dEl) dEl.textContent = String(days).padStart(2, '0');
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    // Scroll reveal IntersectionObserver
+    let revealObserver = null;
+    function initScrollReveal() {
+      const nodes = document.querySelectorAll('[data-reveal]');
+      if (!nodes.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach((n) => n.classList.add('revealed'));
+        return;
+      }
+
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+      nodes.forEach((node, index) => {
+        node.style.transitionDelay = `${Math.min(index * 55, 220)}ms`;
+        revealObserver.observe(node);
+      });
+
+      // Fallback safety so elements above or near the fold always reveal
+      setTimeout(() => {
+        nodes.forEach((n) => {
+          const r = n.getBoundingClientRect();
+          if (r.top < window.innerHeight + 60) n.classList.add('revealed');
+        });
+      }, 120);
     }
 
     function getCurrentDailyVerse() {
@@ -3030,21 +3696,39 @@
       showToast('Shared on the Prayer & Praise Wall!', 'success');
     }
 
-    function handleTogglePrayed(prayerId) {
+    function handleTogglePrayed(prayerId, triggerEl = null) {
       const item = state.prayerList.find((p) => p.id === prayerId);
       if (!item) return;
 
-      if (state.prayedIds[prayerId]) {
-        delete state.prayedIds[prayerId];
-        item.prayedCount = Math.max(0, (item.prayedCount || 1) - 1);
-      } else {
+      const adding = !state.prayedIds[prayerId];
+      if (adding) {
         state.prayedIds[prayerId] = true;
-        item.prayedCount = (item.prayedCount || 0) + 1;
-        showToast('Marked as prayed! Thank you for lifting them up.', 'success');
+        item.prayedCount = (Number(item.prayedCount) || 0) + 1;
+      } else {
+        delete state.prayedIds[prayerId];
+        item.prayedCount = Math.max(0, (Number(item.prayedCount) || 1) - 1);
       }
 
       persistAll();
       renderMain();
+
+      if (adding) {
+        showToast('Marked as prayed! Thank you for lifting them up.', 'success');
+        if (triggerEl) {
+          const rect = triggerEl.getBoundingClientRect();
+          burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          const burst = document.createElement('span');
+          burst.className = 'pray-burst';
+          burst.textContent = '🙏 +1 Prayed';
+          burst.style.left = '0.5rem';
+          burst.style.top = '-0.55rem';
+          const updatedBtn = document.querySelector(`[data-toggle-pray="${CSS.escape(prayerId)}"]`);
+          if (updatedBtn) {
+            updatedBtn.appendChild(burst);
+            setTimeout(() => burst.remove(), 920);
+          }
+        }
+      }
     }
 
     /* =========================================================================
@@ -3244,7 +3928,7 @@
 
     function renderStudyCard(study) {
       return `
-        <article class="card card-clickable" data-open-study="${escapeHTML(study.id)}" tabindex="0" role="button" aria-label="View study ${escapeHTML(study.title)}">
+        <article class="card card-clickable" data-reveal data-open-study="${escapeHTML(study.id)}" tabindex="0" role="button" aria-label="View study ${escapeHTML(study.title)}">
           <div style="display:flex; flex-direction:column; gap:0.85rem;">
             <div class="card-meta-row">
               <div class="badge-group">
@@ -3265,7 +3949,7 @@
           </div>
 
           <div class="card-footer">
-            <div style="display:flex; align-items:center; gap:0.85rem; color:var(--slate-400);">
+            <div style="display:flex; align-items:center; gap:0.85rem; color:var(--ink-muted);">
               <span>${study.googlePhotosLink ? 'Album Ready' : `${study.photosCount} Photo${study.photosCount === 1 ? '' : 's'}`}</span>
               <span class="rating-inline">${iconHTML('star', true)} ${Number(study.rating).toFixed(1)} (${study.ratingsCount})</span>
             </div>
@@ -3281,7 +3965,7 @@
           <div class="feedback-item-header">
             <div class="badge-group">
               <span class="feedback-author">${iconHTML('user')} ${escapeHTML(entry.name)}</span>
-              <span class="badge badge-amber">${escapeHTML(entry.category)}</span>
+              <span class="badge badge-coral">${escapeHTML(entry.category)}</span>
             </div>
             <span class="date-label">${escapeHTML(entry.time)}</span>
           </div>
@@ -3290,12 +3974,12 @@
       `).join('');
 
       return `
-        <section id="feedbackSection" class="feedback-section" aria-labelledby="feedbackHeading">
+        <section id="feedbackSection" class="feedback-section" data-reveal aria-labelledby="feedbackHeading">
           <div class="sub-heading-bar">
             <div>
-              <span class="badge badge-pill badge-amber" style="margin-bottom:0.5rem;">Community Voice</span>
-              <h2 id="feedbackHeading" style="font-size:1.5rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:0.55rem;">
-                <span style="color:var(--amber-400);">${iconHTML('messageSquarePlus')}</span> Feedback &amp; Topic Suggestions
+              <span class="badge badge-pill badge-coral" style="margin-bottom:0.55rem;">Community Voice</span>
+              <h2 id="feedbackHeading" class="display-heading" style="display:flex; align-items:center; gap:0.55rem;">
+                <span style="color:var(--coral);">${iconHTML('messageSquarePlus')}</span> Feedback &amp; Topic Suggestions
               </h2>
               <p class="section-sub">
                 Have ideas for future Bible study topics, ministry events, or improvements to this site? Leave a note for Maclean and the leadership team.
@@ -3312,7 +3996,7 @@
                     type="text"
                     id="feedbackNameInput"
                     name="name"
-                    class="text-input amber-focus"
+                    class="text-input"
                     maxlength="80"
                     placeholder="Leave blank to post anonymously"
                   />
@@ -3353,10 +4037,10 @@
 
             <div class="feedback-board">
               <div style="display:flex; align-items:center; justify-content:space-between;">
-                <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-400);">
+                <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">
                   Recent Notes (${state.feedbackList.length})
                 </span>
-                <span style="font-size:0.72rem; color:var(--slate-500);">Saved locally in browser</span>
+                <span style="font-size:0.72rem; color:var(--ink-muted);">Saved locally in browser</span>
               </div>
               ${itemsHTML}
             </div>
@@ -3371,7 +4055,8 @@
       const todayLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
       return `
-        <section class="daily-verse-card" aria-labelledby="dailyVerseHeading">
+        <section class="daily-verse-card" data-reveal aria-labelledby="dailyVerseHeading">
+          <span class="daily-verse-quote-bg" aria-hidden="true">“</span>
           <div class="daily-verse-header">
             <div class="badge-group">
               <span class="badge badge-pill badge-amber">${iconHTML('bookMarked')} Daily Verse</span>
@@ -3381,9 +4066,11 @@
             <span class="date-label">${escapeHTML(todayLabel)}</span>
           </div>
 
-          <div>
-            <h2 id="dailyVerseHeading" class="daily-verse-ref">${escapeHTML(verse.ref)} · <span style="color:var(--amber-400); font-weight:700; font-size:0.95rem;">NKJV</span></h2>
-            <p class="daily-verse-reflection" style="margin-top:0.45rem;">${escapeHTML(verse.reflection)}</p>
+          <div style="position:relative; z-index:1;">
+            <h2 id="dailyVerseHeading" class="daily-verse-ref">
+              ${escapeHTML(verse.ref)} <span style="color:var(--coral); font-family:var(--font-sans); font-weight:800; font-size:0.88rem; vertical-align:middle;">· NKJV</span>
+            </h2>
+            <p class="daily-verse-reflection" style="margin-top:0.5rem;">${escapeHTML(verse.reflection)}</p>
           </div>
 
           <div class="daily-verse-actions">
@@ -3391,7 +4078,7 @@
               href="${nkjvUrl}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-sm btn-amber"
+              class="btn btn-sm btn-gold"
             >
               Read Full Passage (NKJV) ${iconHTML('externalLink')}
             </a>
@@ -3434,16 +4121,16 @@
               />
               <div class="poster-fallback" style="display:none;">
                 <span style="font-size:0.68rem; font-weight:800; letter-spacing:0.18em; text-transform:uppercase;">Lilongwe Central Church Senior Youth</span>
-                <span style="font-size:0.9rem; font-style:italic; color:var(--amber-300);">You are invited to the</span>
-                <h3 style="font-size:1.85rem; font-weight:900; line-height:1.1; color:#fff; letter-spacing:0.04em;">END OF YEAR<br />YOUTH DINNER</h3>
-                <span style="font-size:0.72rem; font-weight:700; letter-spacing:0.14em; color:var(--amber-300);">MUSIC &amp; AWARDS ◆ PURPOSE TALKS</span>
-                <p style="font-style:italic; font-size:0.95rem; color:var(--amber-200); margin-top:0.25rem;">Celebrating treasured moments</p>
+                <span style="font-size:0.9rem; font-style:italic; color:#FCD34D;">You are invited to the</span>
+                <h3 style="font-family:var(--font-display); font-size:1.95rem; font-weight:900; line-height:1.08; color:#fff; letter-spacing:0.03em;">END OF YEAR<br />YOUTH DINNER</h3>
+                <span style="font-size:0.72rem; font-weight:700; letter-spacing:0.14em; color:#FCD34D;">MUSIC &amp; AWARDS ◆ PURPOSE TALKS</span>
+                <p style="font-style:italic; font-size:0.95rem; color:#FDE68A; margin-top:0.25rem;">Celebrating treasured moments</p>
                 <div style="width:100%; border-top:1px solid rgba(251,191,36,0.35); border-bottom:1px solid rgba(251,191,36,0.35); padding:0.75rem 0; font-size:0.78rem; color:#fff; display:flex; justify-content:space-around; gap:0.5rem;">
                   <span><strong>Sat. 19 Dec</strong><br />2026</span>
                   <span><strong>6:00 PM</strong><br />Prompt</span>
                   <span><strong>Edge Water</strong><br />Court</span>
                 </div>
-                <span style="font-size:0.72rem; letter-spacing:0.12em; color:var(--amber-300);">DRESS CODE: BLACK TIE · 40,000 MWK</span>
+                <span style="font-size:0.72rem; letter-spacing:0.12em; color:#FCD34D;">DRESS CODE: BLACK TIE · 40,000 MWK</span>
               </div>
             ` : `
               <video
@@ -3456,9 +4143,9 @@
                 <source src="${escapeHTML(dinner.videoSrc)}" type="video/mp4" />
               </video>
               <div class="poster-fallback" style="display:none;">
-                <span style="font-size:2.2rem; color:var(--amber-400);">${iconHTML('play')}</span>
+                <span style="font-size:2.2rem; color:#FCD34D;">${iconHTML('play')}</span>
                 <h4 style="color:#fff; font-weight:800; font-size:1rem;">Promo Video Ready</h4>
-                <p style="font-size:0.8rem; color:var(--slate-300); max-width:16rem;">
+                <p style="font-size:0.8rem; color:rgba(255,248,236,0.8); max-width:16rem;">
                   Upload <strong>VID-20261128-WA0016.mp4</strong> to your GitHub repo root alongside <strong>index.html</strong> to play the promo video right here.
                 </p>
               </div>
@@ -3477,14 +4164,14 @@
       );
 
       return `
-        <section id="upcomingSpotlight" class="spotlight-card" aria-labelledby="spotlightHeading">
+        <section id="upcomingSpotlight" class="spotlight-card gala-dark" data-reveal aria-labelledby="spotlightHeading">
           <div class="sub-heading-bar">
             <div class="badge-group">
-              <span class="badge badge-pill badge-amber-solid">${iconHTML('sparkles')} Next Up · Upcoming Event</span>
-              <span class="badge badge-pill badge-rose">Dress Code: ${escapeHTML(dinner.dressCode)}</span>
-              <span class="badge badge-pill badge-emerald">${escapeHTML(dinner.contribution)}</span>
+              <span class="badge badge-pill badge-amber-solid">${iconHTML('sparkles')} Next Up · Upcoming Gala</span>
+              <span class="badge badge-pill" style="background:rgba(255,255,255,0.12); color:#FDE68A; border-color:rgba(253,230,138,0.3);">Dress Code: ${escapeHTML(dinner.dressCode)}</span>
+              <span class="badge badge-pill" style="background:rgba(16,185,129,0.2); color:#A7F3D0; border-color:rgba(110,231,183,0.35);">${escapeHTML(dinner.contribution)}</span>
             </div>
-            <button type="button" class="cta-link" data-open-event="${escapeHTML(dinner.id)}">
+            <button type="button" class="cta-link" style="color:#FCD34D;" data-open-event="${escapeHTML(dinner.id)}">
               Full Event Details &amp; Q&amp;A ${iconHTML('arrowRight')}
             </button>
           </div>
@@ -3494,18 +4181,26 @@
 
             <div class="spotlight-details">
               <div>
-                <p style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--amber-300);">
+                <p style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.14em; color:#FCD34D;">
                   Lilongwe Central Church Senior Youth
                 </p>
-                <h2 id="spotlightHeading" style="font-size:2rem; font-weight:900; color:#fff; line-height:1.15; margin-top:0.25rem;">
+                <h2 id="spotlightHeading" style="font-family:var(--font-display); font-size:2.25rem; font-weight:900; color:#FFF8EC; line-height:1.1; margin-top:0.25rem;">
                   ${escapeHTML(dinner.title)}
                 </h2>
-                <p style="font-size:1rem; font-style:italic; color:var(--amber-200); margin-top:0.35rem;">
+                <p style="font-family:var(--font-display); font-size:1.05rem; font-style:italic; color:#FDE68A; margin-top:0.35rem;">
                   Theme: "${escapeHTML(dinner.theme)}" — Music &amp; Awards · Purpose Talks · Food &amp; Good Vibes
                 </p>
-                <p style="color:var(--slate-300); font-size:0.9rem; margin-top:0.65rem; line-height:1.6;">
+                <p style="color:rgba(255,248,236,0.82); font-size:0.9rem; margin-top:0.6rem; line-height:1.6;">
                   Whether you are Senior Youth, a guest, or a friend—you are invited! Bring your people and don't come alone.
                 </p>
+              </div>
+
+              <!-- Live Countdown to Dec 19, 2026 -->
+              <div id="dinnerCountdown" class="countdown-strip" aria-label="Countdown to End of Year Youth Dinner">
+                <div class="countdown-cell"><div class="countdown-num" data-cd="days">--</div><div class="countdown-unit">Days</div></div>
+                <div class="countdown-cell"><div class="countdown-num" data-cd="hours">--</div><div class="countdown-unit">Hours</div></div>
+                <div class="countdown-cell"><div class="countdown-num" data-cd="mins">--</div><div class="countdown-unit">Mins</div></div>
+                <div class="countdown-cell"><div class="countdown-num" data-cd="secs">--</div><div class="countdown-unit">Secs</div></div>
               </div>
 
               <div class="info-pills-grid">
@@ -3528,17 +4223,15 @@
               </div>
 
               <div class="payment-box">
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-                  <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber-400);">
-                    Payment Details · Account Name: ${escapeHTML(dinner.payment.accountName)}
-                  </span>
-                </div>
+                <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:#FCD34D;">
+                  Payment Details · Account Name: ${escapeHTML(dinner.payment.accountName)}
+                </span>
 
                 <div class="payment-grid">
                   <div class="payment-item">
                     <div>
-                      <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Bank Account</div>
-                      <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(dinner.payment.bankAccount)}</div>
+                      <div style="font-size:0.65rem; text-transform:uppercase; color:rgba(255,248,236,0.65); font-weight:700;">Bank Account</div>
+                      <div style="font-size:0.9rem; font-weight:800; color:#fff;">${escapeHTML(dinner.payment.bankAccount)}</div>
                     </div>
                     <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(dinner.payment.bankAccount)}" data-copy-label="Bank Account">
                       ${iconHTML('copy')} Copy
@@ -3547,8 +4240,8 @@
 
                   <div class="payment-item">
                     <div>
-                      <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Airtel Money</div>
-                      <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(dinner.payment.airtelMoney)}</div>
+                      <div style="font-size:0.65rem; text-transform:uppercase; color:rgba(255,248,236,0.65); font-weight:700;">Airtel Money</div>
+                      <div style="font-size:0.9rem; font-weight:800; color:#fff;">${escapeHTML(dinner.payment.airtelMoney)}</div>
                     </div>
                     <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(dinner.payment.airtelMoney)}" data-copy-label="Airtel Money">
                       ${iconHTML('copy')} Copy
@@ -3556,17 +4249,17 @@
                   </div>
                 </div>
 
-                <p style="font-size:0.75rem; color:var(--amber-200); line-height:1.45;">
+                <p style="font-size:0.76rem; color:#FDE68A; line-height:1.45;">
                   <strong>NB:</strong> ${escapeHTML(dinner.payment.note)}
                 </p>
               </div>
 
-              <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <div style="display:flex; flex-wrap:wrap; gap:0.7rem;">
                 <a
                   href="${escapeHTML(dinner.registrationUrl)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-sm btn-amber"
+                  class="btn btn-sm btn-gold"
                 >
                   ${iconHTML('checkCircle2')} Register Now (Sign-Up Form) ${iconHTML('externalLink')}
                 </a>
@@ -3599,7 +4292,7 @@
 
     function renderHome() {
       const recentEventsHTML = state.events.filter((ev) => !ev.isUpcoming).slice(0, 2).map((ev) => `
-        <article class="card card-clickable blue-hover" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}">
+        <article class="card card-clickable blue-hover" data-reveal data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}">
           <div style="display:flex; flex-direction:column; gap:0.85rem;">
             <div class="card-meta-row">
               <div class="badge-group">
@@ -3609,14 +4302,14 @@
               <span class="date-label">${escapeHTML(ev.date)}</span>
             </div>
             <div>
-              <h3 class="card-title" style="font-size:1.4rem;">${escapeHTML(ev.title)}</h3>
+              <h3 class="card-title" style="font-size:1.42rem;">${escapeHTML(ev.title)}</h3>
               <p class="card-led-by" style="margin-top:0.2rem;">${escapeHTML(ev.category)}</p>
             </div>
             <p class="card-excerpt">${escapeHTML(ev.description)}</p>
           </div>
           <div class="card-footer">
-            <span class="modal-meta-item" style="color:var(--slate-400);">
-              <span style="color:var(--amber-400);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
+            <span class="modal-meta-item" style="color:var(--ink-muted);">
+              <span style="color:var(--coral);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
             </span>
             <span class="cta-link blue">View Memories ${iconHTML('arrowRight')}</span>
           </div>
@@ -3624,10 +4317,10 @@
       `).join('');
 
       const archivePreviewHTML = state.studies.slice(0, 4).map((study) => `
-        <article class="card card-clickable" data-open-study="${escapeHTML(study.id)}" tabindex="0" role="button">
+        <article class="card card-clickable" data-reveal data-open-study="${escapeHTML(study.id)}" tabindex="0" role="button">
           <div style="display:flex; flex-direction:column; gap:0.65rem;">
             <span class="badge badge-amber" style="width:fit-content;">${escapeHTML(study.topic)}</span>
-            <h3 class="card-title" style="font-size:1.1rem;">${escapeHTML(study.title)}</h3>
+            <h3 class="card-title" style="font-size:1.15rem;">${escapeHTML(study.title)}</h3>
             <p class="card-led-by" style="margin-top:0;">Led by ${escapeHTML(study.ledBy)}</p>
           </div>
           <div class="card-footer">
@@ -3637,20 +4330,33 @@
         </article>
       `).join('');
 
+      const marqueeContent = `
+        <div class="marquee-group">
+          <span>End of Year Youth Dinner · Dec 19</span><span class="marquee-dot">✦</span>
+          <span>Edge Water Court · Black Tie</span><span class="marquee-dot">✦</span>
+          <span>Lilongwe Central SDA Young Adults</span><span class="marquee-dot">✦</span>
+          <span>Interactive Bible Studies &amp; Shoe Box Q&amp;A</span><span class="marquee-dot">✦</span>
+          <span>Live Prayer &amp; Praise Wall</span><span class="marquee-dot">✦</span>
+        </div>
+      `;
+
       return `
         <div class="section-stack animate-view">
           <section class="hero-card">
-            <div class="hero-bg"></div>
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-blob b1" aria-hidden="true"></div>
+            <div class="hero-blob b2" aria-hidden="true"></div>
+            <div class="hero-blob b3" aria-hidden="true"></div>
             <div class="hero-content">
-              <span class="badge badge-pill badge-amber" style="font-size:0.72rem; padding:0.35rem 0.9rem;">
-                Welcome to our Community
+              <span class="hero-eyebrow">
+                <span class="live-dot"></span> Lilongwe Central SDA · Young Adults Ministry
               </span>
               <h1 class="hero-title">
                 Grow in Faith.<br />
-                <span class="gradient-amber">Connect in Purpose.</span>
+                <span class="hero-accent-italic">Connect in Purpose.</span>
               </h1>
               <p class="hero-desc">
-                Join a vibrant community of young adults dedicated to studying the Word, sharing life together, and growing deeper in faith.
+                A joyful, welcoming community of young adults studying the Word honestly, celebrating treasured moments, and doing life together.
               </p>
               <div class="hero-actions">
                 <button type="button" class="btn btn-amber" data-nav="studies">
@@ -3660,8 +4366,21 @@
                   ${iconHTML('messageCircle')} Join WhatsApp Group
                 </button>
               </div>
+              <div class="hero-stats-strip">
+                <span class="hero-stat-pill">${iconHTML('bookOpen')} ${state.studies.length} Bible Study Archives</span>
+                <span class="hero-stat-pill">${iconHTML('sparkles')} Dec 19 Gala · Registration Open</span>
+                <span class="hero-stat-pill">${iconHTML('heart')} Live Prayer Community</span>
+              </div>
             </div>
           </section>
+
+          <!-- Moving Announcement Ticker -->
+          <div class="marquee-ribbon" id="marqueeJumpBtn" role="button" tabindex="0" aria-label="Jump to Upcoming End of Year Youth Dinner">
+            <div class="marquee-track">
+              ${marqueeContent}
+              ${marqueeContent}
+            </div>
+          </div>
 
           <div class="home-top-split">
             ${renderDailyVerseCard()}
@@ -3670,10 +4389,10 @@
 
           ${renderUpcomingDinnerSpotlight()}
 
-          <section style="display:flex; flex-direction:column; gap:1.25rem;">
+          <section style="display:flex; flex-direction:column; gap:1.25rem;" data-reveal>
             <div class="sub-heading-bar">
               <div>
-                <h2 style="font-size:1.5rem; font-weight:900; color:#fff;">Past Events &amp; Memories</h2>
+                <h2 class="display-heading">Past Events &amp; Memories</h2>
                 <p class="section-sub">Revisit our recent gatherings, vespers, and outdoor fellowships</p>
               </div>
               <button type="button" class="cta-link" data-nav="events">
@@ -3683,11 +4402,11 @@
             <div class="grid-2">${recentEventsHTML}</div>
           </section>
 
-          <section style="display:flex; flex-direction:column; gap:1.25rem;">
+          <section style="display:flex; flex-direction:column; gap:1.25rem;" data-reveal>
             <div class="sub-heading-bar">
               <div>
-                <h2 style="font-size:1.5rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:0.55rem;">
-                  <span style="color:var(--amber-400);">${iconHTML('archive')}</span> Past Bible Studies Archive
+                <h2 class="display-heading" style="display:flex; align-items:center; gap:0.55rem;">
+                  <span style="color:var(--coral);">${iconHTML('archive')}</span> Past Bible Studies Archive
                 </h2>
                 <p class="section-sub">Explore our completed youth discussions, ratings, and anonymous Shoe Box Q&amp;A</p>
               </div>
@@ -3731,7 +4450,7 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">
-                <span style="color:var(--amber-400);">${iconHTML('bookOpen')}</span>
+                <span style="color:var(--coral);">${iconHTML('bookOpen')}</span>
                 Bible Studies Archive
               </h1>
               <p class="section-sub">
@@ -3767,13 +4486,13 @@
 
           <section style="display:flex; flex-direction:column; gap:1.25rem;">
             <h2 class="sub-heading">
-              <span style="color:var(--amber-400);">${iconHTML('bookMarked')}</span>
+              <span style="color:var(--coral);">${iconHTML('bookMarked')}</span>
               Past Bible Studies Archive (${filtered.length} ${filtered.length === 1 ? 'Session' : 'Sessions'})
             </h2>
 
             ${filtered.length > 0
               ? `<div class="grid-2">${filtered.map(renderStudyCard).join('')}</div>`
-              : `<div class="panel-box" style="text-align:center; padding:2.5rem; color:var(--slate-400);">
+              : `<div class="panel-box" style="text-align:center; padding:2.5rem; color:var(--ink-muted);">
                    No Bible studies matched your search. Try clearing the search filter.
                  </div>`
             }
@@ -3784,13 +4503,78 @@
 
     function renderEvents() {
       const cardsHTML = state.events.map((ev) => `
-        <article class="card card-media-flush card-clickable ${ev.isUpcoming ? '' : 'blue-hover'}" data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}" style="${ev.isUpcoming ? 'border-color:rgba(245,158,11,0.45);' : ''}">
+        <article class="card card-media-flush card-clickable ${ev.isUpcoming ? '' : 'blue-hover'}" data-reveal data-open-event="${escapeHTML(ev.id)}" tabindex="0" role="button" aria-label="View event ${escapeHTML(ev.title)}" style="${ev.isUpcoming ? 'border-color:var(--marigold);' : ''}">
           <div>
-            <div class="card-banner event-banner-blue" style="${ev.isUpcoming ? 'background:linear-gradient(135deg, #4c0912, #1c0408);' : ''}">
+            <div class="card-banner event-banner-blue" style="${ev.isUpcoming ? 'background:linear-gradient(135deg, #580C17, #220409);' : ''}">
               ${ev.posterSrc ? `
                 <img
                   src="${escapeHTML(ev.posterSrc)}"
                   alt="${escapeHTML(ev.title)} Poster"
+                  class="event-poster-thumb"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span class="card-banner-icon" style="display:none; color:#FCD34D; opacity:1;">${iconHTML('sparkles')}</span>
+              ` : `
+                <span class="card-banner-icon">${iconHTML('calendar')}</span>
+              `}
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  ${ev.isUpcoming ? `<span class="badge badge-amber-solid">Upcoming Event</span>` : `<span class="badge badge-blue">${escapeHTML(ev.category)}</span>`}
+                  ${ev.dressCode ? `<span class="badge badge-rose">${escapeHTML(ev.dressCode)}</span>` : ''}
+                  ${ev.isPopular && !ev.isUpcoming ? `<span class="badge badge-rose">Most Popular</span>` : ''}
+                </div>
+                <span class="date-label">${escapeHTML(ev.date)}</span>
+              </div>
+
+              <h3 class="card-title">${escapeHTML(ev.title)}</h3>
+              <p class="card-excerpt" style="-webkit-line-clamp:3;">${escapeHTML(ev.description)}</p>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; font-size:0.78rem; color:var(--ink-muted); padding-top:0.4rem;">
+                <span class="modal-meta-item">
+                  <span style="color:var(--coral);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
+                </span>
+                <span class="rating-inline">${iconHTML('star', true)} ${Number(ev.rating).toFixed(1)} (${ev.ratingsCount})</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:0 1.5rem 1.4rem; display:flex; align-items:center; justify-content:space-between; font-size:0.8rem;">
+            <span class="cta-link ${ev.isUpcoming ? '' : 'blue'}">${ev.isUpcoming ? 'Poster, Video &amp; Payment Info' : (ev.googlePhotosLink ? 'Album &amp; Shoe Box' : 'View Memories')}</span>
+            <span class="cta-link ${ev.isUpcoming ? '' : 'blue'}">${iconHTML('arrowRight')}</span>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <div class="section-stack animate-view">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <span style="color:var(--cobalt);">${iconHTML('calendar')}</span>
+                Ministry Events &amp; Gatherings
+              </h1>
+              <p class="section-sub">
+                Explore our upcoming End of Year Youth Dinner, past hikes, picnics, and worship vespers.
+              </p>
+            </div>
+            <a
+              href="${DINNER_SIGNUP_FORM_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-amber"
+            >
+              ${iconHTML('checkCircle2')} Sign Up for Youth Dinner ${iconHTML('externalLink')}
+            </a>
+          </div>
+
+          <div class="grid-3">${cardsHTML}</div>
+        </div>
+      `;
+    }
+
     function renderCompactPrayerSidebar() {
       const totalPrayers = state.prayerList.reduce((acc, p) => acc + (Number(p.prayedCount) || 0), 0);
       const previewItemsHTML = state.prayerList.slice(0, 3).map((entry) => {
@@ -3800,9 +4584,9 @@
           <div class="prayer-mini-item">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
               <span class="badge ${isPraise ? 'badge-amber' : 'badge-emerald'}">${escapeHTML(entry.type)}</span>
-              <span style="font-size:0.68rem; color:var(--slate-400); font-weight:700;">${escapeHTML(entry.name)}</span>
+              <span style="font-size:0.7rem; color:var(--ink-muted); font-weight:700;">${escapeHTML(entry.name)}</span>
             </div>
-            <p style="font-size:0.8rem; color:var(--slate-200); line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+            <p style="font-size:0.82rem; color:var(--ink-secondary); line-height:1.48; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
               "${escapeHTML(entry.message)}"
             </p>
             <button
@@ -3810,7 +4594,7 @@
               class="pray-btn ${hasPrayed ? 'prayed' : ''}"
               data-toggle-pray="${escapeHTML(entry.id)}"
               aria-pressed="${String(hasPrayed)}"
-              style="padding:0.32rem 0.7rem; font-size:0.72rem;"
+              style="padding:0.32rem 0.72rem; font-size:0.73rem;"
             >
               <span>🙏</span>
               <span>${hasPrayed ? 'Prayed' : 'I Prayed'} (${entry.prayedCount || 0})</span>
@@ -3820,21 +4604,21 @@
       }).join('');
 
       return `
-        <aside class="prayer-side-widget" aria-labelledby="quickPrayerHeading">
+        <aside class="prayer-side-widget" data-reveal aria-labelledby="quickPrayerHeading">
           <div style="display:flex; flex-direction:column; gap:0.45rem;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
               <span class="badge badge-pill badge-emerald">
                 <span class="live-dot"></span> Live Prayer Wall
               </span>
-              <span style="font-size:0.72rem; font-weight:800; color:var(--emerald-300);">
-                🙏 ${totalPrayers} Prayers Lifted
+              <span style="font-size:0.74rem; font-weight:800; color:var(--teal);">
+                🙏 ${totalPrayers} Lifted
               </span>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-              <h2 id="quickPrayerHeading" style="font-size:1.1rem; font-weight:900; color:#fff;">
+              <h2 id="quickPrayerHeading" style="font-family:var(--font-display); font-size:1.25rem; font-weight:900; color:var(--ink);">
                 Prayer &amp; Praise
               </h2>
-              <button type="button" class="cta-link" id="openFullPrayerWallBtn" style="font-size:0.75rem; color:var(--emerald-400);">
+              <button type="button" class="cta-link" id="openFullPrayerWallBtn" style="font-size:0.76rem; color:var(--teal);">
                 Full Wall (${state.prayerList.length}) ${iconHTML('arrowRight')}
               </button>
             </div>
@@ -3849,10 +4633,10 @@
               class="text-input"
               maxlength="300"
               placeholder="Drop a quick anonymous prayer..."
-              style="padding:0.65rem 0.85rem; font-size:0.8rem;"
+              style="padding:0.62rem 0.88rem; font-size:0.82rem;"
               required
             />
-            <button type="submit" class="btn btn-sm btn-emerald" aria-label="Post prayer" style="padding:0.6rem 0.85rem;">
+            <button type="submit" class="btn btn-sm btn-emerald" aria-label="Post prayer" style="padding:0.58rem 0.9rem;">
               ${iconHTML('send')}
             </button>
           </form>
@@ -3890,11 +4674,11 @@
       }).join('');
 
       return `
-        <section id="prayerWallSection" class="prayer-section" aria-labelledby="prayerWallHeading">
+        <section id="prayerWallSection" class="prayer-section" data-reveal aria-labelledby="prayerWallHeading">
           <div>
-            <span class="badge badge-pill badge-emerald" style="margin-bottom:0.5rem;">Community Intercession</span>
-            <h2 id="prayerWallHeading" style="font-size:1.55rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:0.55rem;">
-              <span style="color:var(--emerald-400);">${iconHTML('heart')}</span> Prayer Request &amp; Praise Wall
+            <span class="badge badge-pill badge-emerald" style="margin-bottom:0.55rem;">Community Intercession</span>
+            <h2 id="prayerWallHeading" class="display-heading" style="display:flex; align-items:center; gap:0.55rem;">
+              <span style="color:var(--teal);">${iconHTML('heart')}</span> Prayer Request &amp; Praise Wall
             </h2>
             <p class="section-sub">
               Share a prayer need or praise report anonymously or with your name, and tap "I Prayed" to encourage fellow young adults.
@@ -3910,7 +4694,7 @@
                     type="text"
                     id="prayerNameInput"
                     name="name"
-                    class="text-input amber-focus"
+                    class="text-input"
                     maxlength="80"
                     placeholder="Leave blank to stay anonymous"
                   />
@@ -3943,10 +4727,10 @@
 
             <div class="feedback-board">
               <div style="display:flex; align-items:center; justify-content:space-between;">
-                <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-400);">
+                <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">
                   Community Prayers (${state.prayerList.length})
                 </span>
-                <span style="font-size:0.72rem; color:var(--slate-500);">Saved locally in browser</span>
+                <span style="font-size:0.72rem; color:var(--ink-muted);">Saved locally in browser</span>
               </div>
               ${prayersHTML}
             </div>
@@ -3957,11 +4741,11 @@
 
     function renderBeliefs() {
       const cardsHTML = BELIEFS.map((belief) => `
-        <article class="card">
+        <article class="card" data-reveal>
           <div style="display:flex; flex-direction:column; gap:1rem;">
             <div class="icon-box icon-box-emerald">${iconHTML(belief.icon)}</div>
             <h3 class="card-title">${escapeHTML(belief.title)}</h3>
-            <p style="color:var(--slate-400); font-size:0.9rem; line-height:1.65;">${escapeHTML(belief.desc)}</p>
+            <p style="color:var(--ink-secondary); font-size:0.92rem; line-height:1.68;">${escapeHTML(belief.desc)}</p>
           </div>
         </article>
       `).join('');
@@ -3971,7 +4755,7 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">
-                <span style="color:var(--emerald-400);">${iconHTML('heart')}</span>
+                <span style="color:var(--teal);">${iconHTML('heart')}</span>
                 Our Beliefs &amp; Values
               </h1>
               <p class="section-sub">
@@ -3989,7 +4773,7 @@
 
     function renderAbout() {
       const leadersHTML = LEADERS.map((leader) => `
-        <article class="card card-media-flush leader-card">
+        <article class="card card-media-flush leader-card" data-reveal>
           <div>
             <div class="card-banner ${leader.bannerClass}">
               <span class="card-banner-icon" style="font-size:3.75rem;">${iconHTML('user')}</span>
@@ -3999,7 +4783,7 @@
                 <h3 class="card-title">${escapeHTML(leader.name)}</h3>
                 <p class="leader-role">${escapeHTML(leader.role)}</p>
               </div>
-              <p style="color:var(--slate-400); font-size:0.875rem; line-height:1.6;">${escapeHTML(leader.bio)}</p>
+              <p style="color:var(--ink-secondary); font-size:0.88rem; line-height:1.62;">${escapeHTML(leader.bio)}</p>
             </div>
           </div>
 
@@ -4016,11 +4800,13 @@
       return `
         <div class="section-stack animate-view">
           <section class="hero-card compact">
-            <div class="hero-bg blue"></div>
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-blob b1" aria-hidden="true"></div>
+            <div class="hero-blob b3" aria-hidden="true"></div>
             <div class="hero-content">
               <span class="badge badge-pill badge-blue">Who We Are</span>
-              <h1 class="hero-title" style="font-size:2.6rem;">
-                About <span class="gradient-amber">Young Adults</span>
+              <h1 class="hero-title" style="font-size:2.7rem;">
+                About <span class="hero-accent-italic">Young Adults</span>
               </h1>
               <p class="hero-desc">
                 We are a passionate group of young people committed to fostering spiritual growth, mental well-being, and a strong sense of community within our local church.
@@ -4030,7 +4816,7 @@
 
           <section style="display:flex; flex-direction:column; gap:1.75rem;">
             <div style="text-align:center;">
-              <h2 style="font-size:1.85rem; font-weight:900; color:#fff;">Meet Our Leaders</h2>
+              <h2 class="display-heading" style="font-size:2rem;">Meet Our Leaders</h2>
               <p class="section-sub">The dedicated individuals who help guide, organize, and inspire our youth ministry.</p>
             </div>
 
@@ -4047,7 +4833,7 @@
           <div class="section-header" style="justify-content:center; text-align:center;">
             <div>
               <h1 class="section-title" style="justify-content:center;">
-                <span style="color:var(--emerald-400);">${iconHTML('messageCircle')}</span>
+                <span style="color:var(--teal);">${iconHTML('messageCircle')}</span>
                 Join Our WhatsApp Community
               </h1>
               <p class="section-sub" style="max-width:36rem; margin:0.5rem auto 0;">
@@ -4056,7 +4842,7 @@
             </div>
           </div>
 
-          <section class="join-card">
+          <section class="join-card" data-reveal>
             <div class="qr-panel">
               <div class="qr-inner">
                 <img
@@ -4065,8 +4851,8 @@
                   style="width:100%; height:100%; object-fit:contain;"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
-                <div style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; color:var(--emerald-950); font-weight:900; font-size:0.75rem; padding:1rem;">
-                  <span style="font-size:2.2rem; color:var(--emerald-600);">${iconHTML('messageCircle')}</span>
+                <div style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; color:#022C22; font-weight:900; font-size:0.75rem; padding:1rem;">
+                  <span style="font-size:2.2rem; color:#0D8A72;">${iconHTML('messageCircle')}</span>
                   <span>YOUNG ADULTS- LCC<br />USE BUTTON TO JOIN</span>
                 </div>
               </div>
@@ -4076,8 +4862,8 @@
             <div style="display:flex; flex-direction:column; gap:1.25rem; flex:1;">
               <div>
                 <span class="badge badge-pill badge-emerald" style="margin-bottom:0.65rem;">Official Group</span>
-                <h2 style="font-size:1.85rem; font-weight:900; color:#fff;">YOUNG ADULTS- LCC</h2>
-                <p style="color:var(--slate-300); font-size:0.92rem; margin-top:0.55rem; line-height:1.65;">
+                <h2 class="display-heading" style="font-size:1.95rem;">YOUNG ADULTS- LCC</h2>
+                <p style="color:var(--ink-secondary); font-size:0.94rem; margin-top:0.55rem; line-height:1.68;">
                   Scan the QR code with your phone camera or click the button below to join our active WhatsApp community instantly.
                 </p>
               </div>
@@ -4125,6 +4911,9 @@
           break;
       }
 
+      updateDinnerCountdown();
+      initScrollReveal();
+
       const searchInput = document.getElementById('studySearchInput');
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -4149,10 +4938,10 @@
           <div style="display:flex; align-items:center; gap:0.85rem;">
             <div class="icon-box icon-box-amber">${iconHTML('star', true)}</div>
             <div>
-              <h4 style="font-weight:800; color:#fff; font-size:0.9rem;">${titleText}</h4>
-              <p style="font-size:0.78rem; color:var(--slate-400);">
-                Average: <strong style="color:var(--amber-400);">${Number(item.rating).toFixed(1)} / 5.0</strong> (${item.ratingsCount} ratings)
-                ${userSelection ? ` · <span style="color:var(--emerald-400);">Your rating: ${userSelection}★</span>` : ''}
+              <h4 style="font-weight:800; color:var(--ink); font-size:0.92rem;">${titleText}</h4>
+              <p style="font-size:0.78rem; color:var(--ink-muted);">
+                Average: <strong style="color:var(--marigold);">${Number(item.rating).toFixed(1)} / 5.0</strong> (${item.ratingsCount} ratings)
+                ${userSelection ? ` · <span style="color:var(--teal); font-weight:700;">Your rating: ${userSelection}★</span>` : ''}
               </p>
             </div>
           </div>
@@ -4183,19 +4972,19 @@
       const notesHTML = item.shoeBox && item.shoeBox.length > 0
         ? item.shoeBox.map((note) => `
             <div class="shoebox-item">
-              <span style="color:var(--slate-300);">🔒 "${escapeHTML(note.text)}"</span>
+              <span style="color:var(--ink-secondary);">🔒 "${escapeHTML(note.text)}"</span>
               <span class="shoebox-time">${escapeHTML(note.time)}</span>
             </div>
           `).join('')
-        : `<p style="font-size:0.78rem; color:var(--slate-500); font-style:italic;">No anonymous notes in the shoe box yet. Be the first to ask!</p>`;
+        : `<p style="font-size:0.8rem; color:var(--ink-muted); font-style:italic;">No anonymous notes in the shoe box yet. Be the first to ask!</p>`;
 
       return `
         <div class="panel-box" style="display:flex; flex-direction:column; gap:1rem;">
           <div style="display:flex; align-items:center; gap:0.85rem;">
             <div class="icon-box icon-box-purple" style="width:2.6rem; height:2.6rem; font-size:1.2rem;">${iconHTML('shieldCheck')}</div>
             <div>
-              <h3 style="font-size:1rem; font-weight:800; color:#fff;">The Shoe Box: Anonymous Q&amp;A &amp; Comments</h3>
-              <p style="font-size:0.78rem; color:var(--slate-400);">Leave a question or comment anonymously for the leaders to address. Saved in your browser.</p>
+              <h3 style="font-size:1rem; font-weight:800; color:var(--ink);">The Shoe Box: Anonymous Q&amp;A &amp; Comments</h3>
+              <p style="font-size:0.8rem; color:var(--ink-muted);">Leave a question or comment anonymously for the leaders to address. Saved in your browser.</p>
             </div>
           </div>
 
@@ -4272,10 +5061,10 @@
           ${study.googlePhotosLink ? `
             <div class="album-banner">
               <div>
-                <h4 style="font-weight:800; color:var(--amber-400); display:inline-flex; align-items:center; gap:0.45rem; font-size:0.95rem;">
+                <h4 style="font-weight:800; color:var(--marigold); display:inline-flex; align-items:center; gap:0.45rem; font-size:0.95rem;">
                   ${iconHTML('sparkles')} Official Google Photos Album Available
                 </h4>
-                <p style="font-size:0.78rem; color:var(--slate-300); margin-top:0.3rem;">
+                <p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:0.3rem;">
                   Explore and download all high-resolution pictures and moments from this session directly on Google Photos.
                 </p>
               </div>
@@ -4283,7 +5072,7 @@
                 href="${escapeHTML(study.googlePhotosLink)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-sm btn-amber"
+                class="btn btn-sm btn-gold"
                 style="white-space:nowrap;"
               >
                 Open Album ${iconHTML('arrowRight')}
@@ -4294,22 +5083,22 @@
           <div class="grid-2">
             <div style="display:flex; flex-direction:column; gap:1.25rem;">
               <div class="panel-box">
-                <h3 style="font-size:0.875rem; font-weight:800; color:var(--amber-400); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
+                <h3 style="font-size:0.88rem; font-weight:800; color:var(--marigold); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
                   ${iconHTML('bookMarked')} Key Verses
                 </h3>
-                <p style="color:var(--slate-200); font-size:0.9rem; font-style:italic;">"${escapeHTML(study.verses)}"</p>
+                <p style="color:var(--ink); font-family:var(--font-display); font-size:0.98rem; font-style:italic;">"${escapeHTML(study.verses)}"</p>
               </div>
 
               <div class="panel-box">
-                <h3 style="font-size:0.875rem; font-weight:800; color:var(--blue-400); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
+                <h3 style="font-size:0.88rem; font-weight:800; color:var(--cobalt); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
                   ${iconHTML('messageCircle')} Ice Breaker
                 </h3>
-                <p style="color:var(--slate-300); font-size:0.875rem;">${escapeHTML(study.iceBreaker)}</p>
+                <p style="color:var(--ink-secondary); font-size:0.88rem;">${escapeHTML(study.iceBreaker)}</p>
               </div>
             </div>
 
             <div class="panel-box">
-              <h3 style="font-size:0.875rem; font-weight:800; color:var(--emerald-400); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.85rem;">
+              <h3 style="font-size:0.88rem; font-weight:800; color:var(--teal); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.85rem;">
                 ${iconHTML('checkCircle2')} Key Points Discussed
               </h3>
               <ul class="key-points-list">
@@ -4351,7 +5140,7 @@
               <span class="modal-meta-item">${iconHTML('calendar')} ${escapeHTML(ev.date)}</span>
               <span class="modal-meta-item">${iconHTML('clock')} ${escapeHTML(ev.time)}</span>
               <span class="modal-meta-item">
-                <span style="color:var(--amber-400);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
+                <span style="color:var(--coral);">${iconHTML('mapPin')}</span> ${escapeHTML(ev.location)}
               </span>
             </div>
           </div>
@@ -4372,61 +5161,61 @@
 
         <div class="modal-body">
           ${ev.isUpcoming ? `
-            ${renderDinnerMediaStage(ev)}
+            <div class="gala-dark" style="background:linear-gradient(135deg,#580C17,#21040A); border-radius:var(--radius-2xl); padding:1.25rem; display:flex; flex-direction:column; gap:1.15rem;">
+              ${renderDinnerMediaStage(ev)}
 
-            <div class="payment-box">
-              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-                <span style="font-size:0.78rem; font-weight:800; color:var(--amber-400);">
+              <div class="payment-box">
+                <span style="font-size:0.78rem; font-weight:800; color:#FCD34D;">
                   Contribution: ${escapeHTML(ev.contribution)} · Account Name: ${escapeHTML(ev.payment.accountName)}
                 </span>
-              </div>
-              <div class="payment-grid">
-                <div class="payment-item">
-                  <div>
-                    <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Bank Account</div>
-                    <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(ev.payment.bankAccount)}</div>
+                <div class="payment-grid">
+                  <div class="payment-item">
+                    <div>
+                      <div style="font-size:0.65rem; text-transform:uppercase; color:rgba(255,248,236,0.65); font-weight:700;">Bank Account</div>
+                      <div style="font-size:0.9rem; font-weight:800; color:#fff;">${escapeHTML(ev.payment.bankAccount)}</div>
+                    </div>
+                    <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(ev.payment.bankAccount)}" data-copy-label="Bank Account">
+                      ${iconHTML('copy')} Copy
+                    </button>
                   </div>
-                  <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(ev.payment.bankAccount)}" data-copy-label="Bank Account">
-                    ${iconHTML('copy')} Copy
-                  </button>
-                </div>
-                <div class="payment-item">
-                  <div>
-                    <div style="font-size:0.65rem; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Airtel Money</div>
-                    <div style="font-size:0.88rem; font-weight:800; color:#fff;">${escapeHTML(ev.payment.airtelMoney)}</div>
+                  <div class="payment-item">
+                    <div>
+                      <div style="font-size:0.65rem; text-transform:uppercase; color:rgba(255,248,236,0.65); font-weight:700;">Airtel Money</div>
+                      <div style="font-size:0.9rem; font-weight:800; color:#fff;">${escapeHTML(ev.payment.airtelMoney)}</div>
+                    </div>
+                    <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(ev.payment.airtelMoney)}" data-copy-label="Airtel Money">
+                      ${iconHTML('copy')} Copy
+                    </button>
                   </div>
-                  <button type="button" class="copy-mini-btn" data-copy-text="${escapeHTML(ev.payment.airtelMoney)}" data-copy-label="Airtel Money">
-                    ${iconHTML('copy')} Copy
-                  </button>
                 </div>
-              </div>
-              <p style="font-size:0.76rem; color:var(--amber-200);">
-                <strong>NB:</strong> ${escapeHTML(ev.payment.note)}
-              </p>
-              <div style="display:flex; flex-wrap:wrap; gap:0.65rem; padding-top:0.25rem;">
-                ${ev.registrationUrl ? `
+                <p style="font-size:0.76rem; color:#FDE68A;">
+                  <strong>NB:</strong> ${escapeHTML(ev.payment.note)}
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.65rem; padding-top:0.25rem;">
+                  ${ev.registrationUrl ? `
+                    <a
+                      href="${escapeHTML(ev.registrationUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-sm btn-gold"
+                    >
+                      ${iconHTML('checkCircle2')} Register Now (Sign-Up Form) ${iconHTML('externalLink')}
+                    </a>
+                  ` : ''}
                   <a
-                    href="${escapeHTML(ev.registrationUrl)}"
+                    href="https://wa.me/${escapeHTML(ev.rsvpWhatsapp)}?text=${rsvpMsg}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn btn-sm btn-amber"
+                    class="btn btn-sm btn-emerald"
                   >
-                    ${iconHTML('checkCircle2')} Register Now (Sign-Up Form) ${iconHTML('externalLink')}
+                    ${iconHTML('messageCircle')} Send Proof via WhatsApp (${escapeHTML(ev.rsvpPhoneDisplay)})
                   </a>
-                ` : ''}
-                <a
-                  href="https://wa.me/${escapeHTML(ev.rsvpWhatsapp)}?text=${rsvpMsg}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-sm btn-emerald"
-                >
-                  ${iconHTML('messageCircle')} Send Proof via WhatsApp (${escapeHTML(ev.rsvpPhoneDisplay)})
-                </a>
-                ${ev.ics ? `
-                  <button type="button" class="btn btn-sm btn-outline-amber" data-download-ics="${escapeHTML(ev.id)}">
-                    ${iconHTML('calendarPlus')} Add to Calendar (.ics)
-                  </button>
-                ` : ''}
+                  ${ev.ics ? `
+                    <button type="button" class="btn btn-sm btn-outline-amber" data-download-ics="${escapeHTML(ev.id)}">
+                      ${iconHTML('calendarPlus')} Add to Calendar (.ics)
+                    </button>
+                  ` : ''}
+                </div>
               </div>
             </div>
           ` : ''}
@@ -4436,10 +5225,10 @@
           ${ev.googlePhotosLink ? `
             <div class="album-banner">
               <div>
-                <h4 style="font-weight:800; color:var(--amber-400); display:inline-flex; align-items:center; gap:0.45rem; font-size:0.95rem;">
+                <h4 style="font-weight:800; color:var(--marigold); display:inline-flex; align-items:center; gap:0.45rem; font-size:0.95rem;">
                   ${iconHTML('sparkles')} Official Event Google Photos Album
                 </h4>
-                <p style="font-size:0.78rem; color:var(--slate-300); margin-top:0.3rem;">
+                <p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:0.3rem;">
                   View and download all pictures from this gathering.
                 </p>
               </div>
@@ -4447,7 +5236,7 @@
                 href="${escapeHTML(ev.googlePhotosLink)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-sm btn-amber"
+                class="btn btn-sm btn-gold"
                 style="white-space:nowrap;"
               >
                 Open Album ${iconHTML('arrowRight')}
@@ -4455,7 +5244,7 @@
             </div>
           ` : ''}
 
-          <p style="color:var(--slate-300); font-size:0.92rem; line-height:1.65;">${escapeHTML(ev.description)}</p>
+          <p style="color:var(--ink-secondary); font-size:0.94rem; line-height:1.68;">${escapeHTML(ev.description)}</p>
 
           ${renderShoeBoxWidget('event', ev)}
         </div>
@@ -4473,8 +5262,8 @@
         <div class="modal-header">
           <div>
             <span class="badge badge-amber-solid" style="margin-bottom:0.45rem;">Event Registration</span>
-            <h3 class="modal-title" id="registerModalTitle" style="font-size:1.3rem;">Sign Up for ${escapeHTML(state.registerTargetTitle)}</h3>
-            <p style="font-size:0.78rem; color:var(--slate-400); margin-top:0.35rem;">
+            <h3 class="modal-title" id="registerModalTitle" style="font-size:1.35rem;">Sign Up for ${escapeHTML(state.registerTargetTitle)}</h3>
+            <p style="font-size:0.8rem; color:var(--ink-muted); margin-top:0.35rem;">
               Your registration will open directly in WhatsApp to Maclean Banda (+44 7833 856 629).
             </p>
           </div>
@@ -4488,7 +5277,7 @@
               <input
                 type="text"
                 id="regNameInput"
-                class="text-input amber-focus"
+                class="text-input"
                 placeholder="e.g. John Banda"
                 required
               />
@@ -4499,7 +5288,7 @@
               <input
                 type="tel"
                 id="regPhoneInput"
-                class="text-input amber-focus"
+                class="text-input"
                 placeholder="e.g. +44 78... or +265 99..."
                 required
               />
@@ -4520,29 +5309,68 @@
       // Brand home click
       document.getElementById('brandHomeBtn').addEventListener('click', () => setActiveTab('home'));
 
+      // Theme switcher (Sunlit Editorial <-> Midnight Festival)
+      document.getElementById('themeToggleBtn').addEventListener('click', (e) => {
+        spawnRipple(e.currentTarget, e.clientX, e.clientY);
+        applyTheme(state.theme === 'sunlit' ? 'midnight' : 'sunlit');
+      });
+
       // Mobile menu toggle
       document.getElementById('mobileMenuToggle').addEventListener('click', () => {
         state.mobileMenuOpen = !state.mobileMenuOpen;
         renderNav();
       });
 
-      // Footer quick jump to feedback section
+      // Back to top button
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      backToTopBtn.innerHTML = iconHTML('arrowUp');
+      backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Scroll progress bar & floating back-to-top visibility
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        const bar = document.getElementById('scrollProgress');
+        if (bar) bar.style.width = `${pct}%`;
+        backToTopBtn.classList.toggle('visible', scrollTop > 380);
+      }, { passive: true });
+
+      // Mouse-tracking subtle spotlight glow on interactive cards
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.card-clickable');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+
+      // Footer quick jumps
       document.getElementById('jumpFeedbackBtn').addEventListener('click', () => {
         setActiveTab('home', true, 'feedbackSection');
       });
 
-      // Footer quick jump to prayer wall
       document.getElementById('jumpPrayerBtn').addEventListener('click', () => {
         setActiveTab('beliefs', true, 'prayerWallSection');
       });
 
-      // Footer quick register
       document.getElementById('openQuickRegisterBtn').addEventListener('click', () => {
         openRegisterModal('Young Adults Ministry');
       });
 
-      // Delegated click handler
+      // Delegated click handler (with ripple feedback on buttons)
       document.addEventListener('click', (e) => {
+        const rippleBtn = e.target.closest('.btn, .filter-chip');
+        if (rippleBtn) {
+          spawnRipple(rippleBtn, e.clientX, e.clientY);
+        }
+
+        if (e.target.closest('#marqueeJumpBtn')) {
+          const el = document.getElementById('upcomingSpotlight');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
         if (e.target.closest('#openFullPrayerWallBtn')) {
           setActiveTab('beliefs', true, 'prayerWallSection');
           return;
@@ -4632,6 +5460,7 @@
           const type = rateBtn.getAttribute('data-rate-type');
           const id = rateBtn.getAttribute('data-rate-id');
           const stars = Number(rateBtn.getAttribute('data-rate-stars'));
+          if (stars === 5) burstSparkles(e.clientX, e.clientY);
           handleRate(type, id, stars);
           return;
         }
@@ -4683,7 +5512,11 @@
 
         if (e.key === 'Enter' || e.key === ' ') {
           const active = document.activeElement;
-          if (active && active.hasAttribute('data-open-study')) {
+          if (active && active.id === 'marqueeJumpBtn') {
+            e.preventDefault();
+            const el = document.getElementById('upcomingSpotlight');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (active && active.hasAttribute('data-open-study')) {
             e.preventDefault();
             openStudyModal(active.getAttribute('data-open-study'));
           } else if (active && active.hasAttribute('data-open-event')) {
@@ -4735,6 +5568,8 @@
           const sendToWhatsApp = submitter && submitter.value === 'whatsapp';
 
           if (messageInput && messageInput.value.trim()) {
+            const rect = e.target.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + 40);
             handleAddFeedback(
               nameInput ? nameInput.value : '',
               categorySelect ? categorySelect.value : 'General Feedback',
@@ -4751,6 +5586,8 @@
           const typeSelect = e.target.querySelector('select[name="type"]');
           const messageInput = e.target.querySelector('[name="message"]');
           if (messageInput && messageInput.value.trim()) {
+            const rect = e.target.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + 30);
             handleAddPrayer(
               nameInput ? nameInput.value : '',
               typeSelect ? typeSelect.value : 'Prayer Request',
@@ -4792,6 +5629,7 @@
 
     // Boot application
     document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
       const initialHash = window.location.hash.replace('#', '');
       if (NAV_ITEMS.some((item) => item.id === initialHash)) {
         state.activeTab = initialHash;
@@ -4801,6 +5639,7 @@
       renderNav();
       renderMain();
       trackGlobalTraffic();
+      setInterval(updateDinnerCountdown, 1000);
       if (initialHash === 'analytics') {
         openAnalyticsModal();
       }
