@@ -94,6 +94,36 @@ export interface AnalyticsBreakdownItem {
   count: number;
 }
 
+export interface PageVisitRecord {
+  id: string;
+  sessionId: string;
+  path: string;
+  durationSeconds: number;
+  deviceType: string;
+  os: string;
+  browser: string;
+  city: string;
+  country: string;
+  createdAt: string;
+}
+
+export interface VisitorAnalyticsSummary {
+  tableMissing: boolean;
+  totalPageViews: number;
+  uniqueSessions: number;
+  avgDurationSeconds: number;
+  byPage: {
+    path: string;
+    views: number;
+    avgSeconds: number;
+    totalSeconds: number;
+  }[];
+  byDeviceType: { label: string; count: number }[];
+  byDeviceDetail: { label: string; count: number }[];
+  byCity: { city: string; country: string; count: number }[];
+  recentVisits: PageVisitRecord[];
+}
+
 export interface AnalyticsDashboardData {
   backendMode: "supabase" | "local";
   totalClicks: number;
@@ -108,6 +138,7 @@ export interface AnalyticsDashboardData {
   topics: TopicSuggestion[];
   payments: PaymentSubmission[];
   dynamicContent: DynamicContentRecord[];
+  visitorAnalytics: VisitorAnalyticsSummary;
 }
 
 interface LocalStoreShape {
@@ -118,6 +149,7 @@ interface LocalStoreShape {
   topics: TopicSuggestion[];
   payments: PaymentSubmission[];
   dynamicContent: DynamicContentRecord[];
+  pageVisits: PageVisitRecord[];
 }
 
 const LOCAL_STORE_DIR = path.join(process.cwd(), ".local-data");
@@ -157,6 +189,7 @@ function readLocalStore(): LocalStoreShape {
         dynamicContent: Array.isArray(parsed.dynamicContent)
           ? parsed.dynamicContent
           : [],
+        pageVisits: Array.isArray(parsed.pageVisits) ? parsed.pageVisits : [],
       };
       return memoryStore;
     }
@@ -171,6 +204,7 @@ function readLocalStore(): LocalStoreShape {
     topics: [],
     payments: [],
     dynamicContent: [],
+    pageVisits: [],
   };
   return memoryStore;
 }
@@ -1027,6 +1061,66 @@ export async function recordAnalyticsEvent(input: {
   writeLocalStore(store);
 }
 
+export async function recordPageVisit(input: {
+  sessionId: string;
+  path: string;
+  durationSeconds: number;
+  deviceType: string;
+  os: string;
+  browser: string;
+  city: string;
+  country: string;
+}): Promise<void> {
+  const supabase = getSupabaseClient();
+  const cleanSession = input.sessionId.slice(0, 80);
+  const cleanPath = (input.path || "/").slice(0, 180);
+  const cleanDuration = Math.max(
+    0,
+    Math.min(7200, Math.round(input.durationSeconds || 0))
+  );
+  const cleanDevice = input.deviceType.slice(0, 40);
+  const cleanOs = input.os.slice(0, 50);
+  const cleanBrowser = input.browser.slice(0, 50);
+  const cleanCity = input.city.slice(0, 80);
+  const cleanCountry = input.country.slice(0, 16);
+
+  if (supabase) {
+    const { error } = await supabase.from("page_visits").insert({
+      session_id: cleanSession,
+      path: cleanPath,
+      duration_seconds: cleanDuration,
+      device_type: cleanDevice,
+      os: cleanOs,
+      browser: cleanBrowser,
+      city: cleanCity,
+      country: cleanCountry,
+    });
+    if (error) {
+      // Gracefully warn if schema hasn't been updated yet
+      console.warn("[recordPageVisit] warning:", error.message);
+    }
+    return;
+  }
+
+  const store = readLocalStore();
+  store.pageVisits.unshift({
+    id: crypto.randomUUID(),
+    sessionId: cleanSession,
+    path: cleanPath,
+    durationSeconds: cleanDuration,
+    deviceType: cleanDevice,
+    os: cleanOs,
+    browser: cleanBrowser,
+    city: cleanCity,
+    country: cleanCountry,
+    createdAt: new Date().toISOString(),
+  });
+  if (store.pageVisits.length > 5000) {
+    store.pageVisits = store.pageVisits.slice(0, 5000);
+  }
+  writeLocalStore(store);
+}
+
 export async function getAdminDashboardData(
   daysFilter: number | null = null
 ): Promise<AnalyticsDashboardData> {
@@ -1037,6 +1131,8 @@ export async function getAdminDashboardData(
   let topics: TopicSuggestion[] = [];
   let payments: PaymentSubmission[] = [];
   let dynamicContent: DynamicContentRecord[] = [];
+  let pageVisits: PageVisitRecord[] = [];
+  let visitorTableMissing = false;
 
   if (supabase) {
     let evQuery = supabase
@@ -1045,45 +1141,79 @@ export async function getAdminDashboardData(
       .order("created_at", { ascending: false })
       .limit(2000);
 
+    let visitsQuery = supabase
+      .from("page_visits")
+      .select(
+        "id, session_id, path, duration_seconds, device_type, os, browser, city, country, created_at"
+      )
+      .order("created_at", { ascending: false })
+      .limit(2000);
+
     if (daysFilter && daysFilter > 0) {
       const since = new Date(Date.now() - daysFilter * 86400_000).toISOString();
       evQuery = evQuery.gte("created_at", since);
+      visitsQuery = visitsQuery.gte("created_at", since);
     }
 
-    const [evRes, notesRes, prayerRes, topicRes, paymentRes, contentRes] =
-      await Promise.all([
-        evQuery,
-        supabase
-          .from("shoebox_notes")
-          .select("id, target_type, target_id, body, status, leader_reply, created_at")
-          .order("created_at", { ascending: false })
-          .limit(250),
-        supabase
-          .from("prayer_requests")
-          .select("id, author_name, request_text, is_public, prayed_count, status, created_at")
-          .order("created_at", { ascending: false })
-          .limit(200),
-        supabase
-          .from("topic_suggestions")
-          .select("id, topic, details, suggested_by, status, created_at")
-          .order("created_at", { ascending: false })
-          .limit(200),
-        supabase
-          .from("payment_submissions")
-          .select(
-            "id, full_name, phone, tickets_count, payment_method, reference_code, receipt_data_url, notes, status, created_at"
-          )
-          .order("created_at", { ascending: false })
-          .limit(300),
-        supabase
-          .from("dynamic_content")
-          .select("id, content_type, slug, payload, created_at")
-          .order("created_at", { ascending: false })
-          .limit(150),
-      ]);
+    const [
+      evRes,
+      notesRes,
+      prayerRes,
+      topicRes,
+      paymentRes,
+      contentRes,
+      visitsRes,
+    ] = await Promise.all([
+      evQuery,
+      supabase
+        .from("shoebox_notes")
+        .select("id, target_type, target_id, body, status, leader_reply, created_at")
+        .order("created_at", { ascending: false })
+        .limit(250),
+      supabase
+        .from("prayer_requests")
+        .select("id, author_name, request_text, is_public, prayed_count, status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(200),
+      supabase
+        .from("topic_suggestions")
+        .select("id, topic, details, suggested_by, status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(200),
+      supabase
+        .from("payment_submissions")
+        .select(
+          "id, full_name, phone, tickets_count, payment_method, reference_code, receipt_data_url, notes, status, created_at"
+        )
+        .order("created_at", { ascending: false })
+        .limit(300),
+      supabase
+        .from("dynamic_content")
+        .select("id, content_type, slug, payload, created_at")
+        .order("created_at", { ascending: false })
+        .limit(150),
+      visitsQuery,
+    ]);
 
     if (evRes.error) throw evRes.error;
     if (notesRes.error) throw notesRes.error;
+
+    if (visitsRes.error) {
+      visitorTableMissing = true;
+    } else {
+      pageVisits = (visitsRes.data || []).map((row) => ({
+        id: row.id,
+        sessionId: row.session_id,
+        path: row.path,
+        durationSeconds: Number(row.duration_seconds || 0),
+        deviceType: row.device_type || "Unknown",
+        os: row.os || "Unknown OS",
+        browser: row.browser || "Browser",
+        city: row.city || "Unknown",
+        country: row.country || "",
+        createdAt: row.created_at,
+      }));
+    }
 
     events = (evRes.data || []).map((row) => ({
       id: row.id,
@@ -1165,6 +1295,9 @@ export async function getAdminDashboardData(
     dynamicContent = [...store.dynamicContent].sort((a, b) =>
       b.createdAt.localeCompare(a.createdAt)
     );
+    pageVisits = store.pageVisits.filter(
+      (v) => !cutoff || new Date(v.createdAt).getTime() >= cutoff
+    );
   }
 
   const now = Date.now();
@@ -1220,6 +1353,64 @@ export async function getAdminDashboardData(
 
   const ratingsSummary = await getAllRatingsMap();
 
+  // Aggregate Visitor Analytics (Device, City, Time-on-Tab)
+  const uniqueSessionsSet = new Set<string>();
+  const pageStatsMap = new Map<string, { views: number; totalSeconds: number }>();
+  const deviceTypeMap = new Map<string, number>();
+  const deviceDetailMap = new Map<string, number>();
+  const cityMap = new Map<string, { city: string; country: string; count: number }>();
+  let totalDuration = 0;
+
+  for (const v of pageVisits) {
+    uniqueSessionsSet.add(v.sessionId);
+    totalDuration += v.durationSeconds;
+
+    const pStat = pageStatsMap.get(v.path) || { views: 0, totalSeconds: 0 };
+    pStat.views += 1;
+    pStat.totalSeconds += v.durationSeconds;
+    pageStatsMap.set(v.path, pStat);
+
+    deviceTypeMap.set(v.deviceType, (deviceTypeMap.get(v.deviceType) || 0) + 1);
+    const detailKey = `${v.os} · ${v.browser}`;
+    deviceDetailMap.set(detailKey, (deviceDetailMap.get(detailKey) || 0) + 1);
+
+    const cityKey = `${v.city}|${v.country}`;
+    const cStat = cityMap.get(cityKey) || {
+      city: v.city,
+      country: v.country,
+      count: 0,
+    };
+    cStat.count += 1;
+    cityMap.set(cityKey, cStat);
+  }
+
+  const visitorAnalytics: VisitorAnalyticsSummary = {
+    tableMissing: visitorTableMissing,
+    totalPageViews: pageVisits.length,
+    uniqueSessions: uniqueSessionsSet.size,
+    avgDurationSeconds:
+      pageVisits.length > 0 ? Math.round(totalDuration / pageVisits.length) : 0,
+    byPage: Array.from(pageStatsMap.entries())
+      .map(([p, stat]) => ({
+        path: p,
+        views: stat.views,
+        avgSeconds: Math.round(stat.totalSeconds / stat.views),
+        totalSeconds: stat.totalSeconds,
+      }))
+      .sort((a, b) => b.views - a.views),
+    byDeviceType: Array.from(deviceTypeMap.entries())
+      .map(([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count),
+    byDeviceDetail: Array.from(deviceDetailMap.entries())
+      .map(([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 12),
+    byCity: Array.from(cityMap.values())
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 15),
+    recentVisits: pageVisits.slice(0, 50),
+  };
+
   return {
     backendMode: getStorageMode(),
     totalClicks: events.length,
@@ -1234,5 +1425,6 @@ export async function getAdminDashboardData(
     topics,
     payments,
     dynamicContent,
+    visitorAnalytics,
   };
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Footer, Navbar } from "@/components/Navbar";
+import { PageVisitTracker } from "@/components/PageVisitTracker";
 import { UIProvider } from "@/components/ToastProvider";
 import { EVENTS, isEventUpcoming } from "@/data/events";
 import { SITE_CONFIG } from "@/data/site";
@@ -68,6 +69,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-dvh flex-col bg-slate-950 pb-[calc(4.85rem+env(safe-area-inset-bottom,0px))] font-sans text-slate-50 antialiased selection:bg-amber-500/30 selection:text-white md:pb-0">
         <UIProvider>
+          <PageVisitTracker />
           <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
           <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-7 px-3.5 pb-12 pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:px-6 md:gap-10 md:pt-28">
             {children}

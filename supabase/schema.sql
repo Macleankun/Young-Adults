@@ -105,6 +105,26 @@ create table if not exists public.dynamic_content (
 create index if not exists idx_dynamic_content_type
   on public.dynamic_content (content_type, created_at desc);
 
+-- 8. Page Visits, Device, City & Active Time-on-Tab Analytics
+create table if not exists public.page_visits (
+  id uuid primary key default gen_random_uuid(),
+  session_id text not null,
+  path text not null,
+  duration_seconds integer not null default 0 check (duration_seconds between 0 and 7200),
+  device_type text not null default 'Unknown',
+  os text not null default 'Unknown OS',
+  browser text not null default 'Browser',
+  city text not null default 'Unknown',
+  country text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_page_visits_created
+  on public.page_visits (created_at desc);
+
+create index if not exists idx_page_visits_path
+  on public.page_visits (path, created_at desc);
+
 -- Lock down direct anonymous client access (all reads/writes go through Next.js API routes using service_role)
 alter table public.shoebox_notes enable row level security;
 alter table public.ratings enable row level security;
@@ -113,3 +133,4 @@ alter table public.prayer_requests enable row level security;
 alter table public.topic_suggestions enable row level security;
 alter table public.payment_submissions enable row level security;
 alter table public.dynamic_content enable row level security;
+alter table public.page_visits enable row level security;

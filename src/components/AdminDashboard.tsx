@@ -6,20 +6,27 @@ import {
   AlertTriangle,
   BarChart3,
   CheckCircle2,
+  Clock,
+  Copy,
   Database,
   Eye,
   EyeOff,
+  Globe,
   HandHeart,
   Image as ImageIcon,
   Lightbulb,
   Lock,
   LogOut,
+  MapPin,
   MessageSquare,
+  Monitor,
   PlusCircle,
   Receipt,
   RefreshCw,
   ShieldAlert,
+  Smartphone,
   Star,
+  Tablet,
   Trash2,
   X,
 } from "lucide-react";
@@ -39,12 +46,62 @@ interface AdminDashboardProps {
 
 type AdminTab =
   | "analytics"
+  | "visitors"
   | "payments"
   | "shoebox"
   | "prayers"
   | "topics"
   | "publish"
   | "ratings";
+
+const PAGE_LABELS: Record<string, string> = {
+  "/": "Home",
+  "/dinner": "Year-End Dinner",
+  "/studies": "Bible Studies Archive",
+  "/events": "Events",
+  "/prayer": "Prayer Wall",
+  "/beliefs": "Our Beliefs",
+  "/about": "About Us",
+  "/join": "Join WhatsApp",
+};
+
+function formatPageLabel(p: string): string {
+  if (PAGE_LABELS[p]) return `${PAGE_LABELS[p]} (${p})`;
+  if (p.startsWith("/studies/")) {
+    return `Study: ${p.replace("/studies/", "")}`;
+  }
+  if (p.startsWith("/events/")) {
+    return `Event: ${p.replace("/events/", "")}`;
+  }
+  return p;
+}
+
+function formatDuration(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  if (s < 60) return `${s}s`;
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  if (mins < 60) return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
+  const hrs = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return `${hrs}h ${remMins}m`;
+}
+
+const PAGE_VISITS_SQL = `create table if not exists public.page_visits (
+  id uuid primary key default gen_random_uuid(),
+  session_id text not null,
+  path text not null,
+  duration_seconds integer not null default 0 check (duration_seconds between 0 and 7200),
+  device_type text not null default 'Unknown',
+  os text not null default 'Unknown OS',
+  browser text not null default 'Browser',
+  city text not null default 'Unknown',
+  country text not null default '',
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_page_visits_created on public.page_visits (created_at desc);
+create index if not exists idx_page_visits_path on public.page_visits (path, created_at desc);
+alter table public.page_visits enable row level security;`;
 
 export function AdminDashboard({
   initialAuthenticated,
@@ -448,6 +505,11 @@ export function AdminDashboard({
           {[
             { id: "analytics", label: "Clicks & Usage", icon: BarChart3 },
             {
+              id: "visitors",
+              label: `Visitors & Time (${data?.visitorAnalytics?.totalPageViews || 0})`,
+              icon: Globe,
+            },
+            {
               id: "payments",
               label: `Dinner Payments (${payments.length})`,
               icon: Receipt,
@@ -498,7 +560,7 @@ export function AdminDashboard({
           })}
         </div>
 
-        {tab === "analytics" && (
+        {(tab === "analytics" || tab === "visitors") && (
           <div className="flex items-center gap-1.5">
             {[
               { days: 0, label: "All Time" },
@@ -636,6 +698,325 @@ export function AdminDashboard({
               </div>
             </section>
           </div>
+        </div>
+      )}
+
+      {/* TAB 2: VISITORS, DEVICES, CITIES & TIME ON TAB */}
+      {tab === "visitors" && (
+        <div className="space-y-6">
+          {data?.visitorAnalytics?.tableMissing && (
+            <div className="space-y-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-100">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <strong className="text-sm font-black text-amber-300">
+                  One Quick SQL Step Needed in Supabase
+                </strong>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(PAGE_VISITS_SQL);
+                    showToast("page_visits SQL copied! Paste into Supabase SQL Editor.", "amber");
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-black text-slate-950 hover:bg-amber-400"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  Copy SQL
+                </button>
+              </div>
+              <p className="text-amber-200/90">
+                Run the new <code className="font-mono">page_visits</code> table snippet in
+                Supabase → <strong>SQL Editor → New Query</strong> so device, city, and
+                time-on-tab visits start recording immediately.
+              </p>
+            </div>
+          )}
+
+          {/* Visitor KPI Cards */}
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Page / Tab Views
+              </div>
+              <div className="mt-1.5 text-3xl font-black text-white">
+                {data?.visitorAnalytics?.totalPageViews ?? 0}
+              </div>
+              <div className="mt-1 text-xs text-slate-500">
+                Across public pages
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                Unique Sessions
+              </div>
+              <div className="mt-1.5 text-3xl font-black text-white">
+                {data?.visitorAnalytics?.uniqueSessions ?? 0}
+              </div>
+              <div className="mt-1 text-xs text-slate-500">
+                Browser visits recorded
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                Avg Time per Tab
+              </div>
+              <div className="mt-1.5 text-3xl font-black text-white">
+                {formatDuration(data?.visitorAnalytics?.avgDurationSeconds ?? 0)}
+              </div>
+              <div className="mt-1 text-xs text-slate-500">
+                Active visible screen time
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-400">
+                Top City
+              </div>
+              <div className="mt-1.5 truncate text-2xl font-black text-white">
+                {data?.visitorAnalytics?.byCity?.[0]
+                  ? data.visitorAnalytics.byCity[0].city
+                  : "—"}
+              </div>
+              <div className="mt-1 text-xs text-slate-500">
+                {data?.visitorAnalytics?.byCity?.[0]
+                  ? `${data.visitorAnalytics.byCity[0].count} visits${
+                      data.visitorAnalytics.byCity[0].country
+                        ? ` · ${data.visitorAnalytics.byCity[0].country}`
+                        : ""
+                    }`
+                  : "No city data yet"}
+              </div>
+            </div>
+          </div>
+
+          {/* Time Spent by Tab / Page */}
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+            <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
+              <Clock className="h-4 w-4 text-amber-400" />
+              Time Spent by Page / Tab
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-400">
+              Measures active visible time (pauses automatically when someone locks their phone or switches tabs).
+            </p>
+
+            {!data?.visitorAnalytics?.byPage?.length ? (
+              <p className="mt-4 text-xs italic text-slate-500">
+                No page visit durations recorded yet. Visit a few tabs on the site and hit Refresh!
+              </p>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                      <th className="py-2 pr-4">Tab / Page</th>
+                      <th className="py-2 pr-4 text-right">Views</th>
+                      <th className="py-2 pr-4 text-right">Avg Time</th>
+                      <th className="py-2 text-right">Total Time</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70">
+                    {data.visitorAnalytics.byPage.map((row) => (
+                      <tr key={row.path}>
+                        <td className="py-2.5 pr-4 font-bold text-slate-200">
+                          {formatPageLabel(row.path)}
+                        </td>
+                        <td className="py-2.5 pr-4 text-right font-semibold text-slate-300">
+                          {row.views}
+                        </td>
+                        <td className="py-2.5 pr-4 text-right font-black text-amber-400">
+                          {formatDuration(row.avgSeconds)}
+                        </td>
+                        <td className="py-2.5 text-right text-slate-400">
+                          {formatDuration(row.totalSeconds)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          {/* Devices & Cities Side by Side */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
+                <Smartphone className="h-4 w-4 text-emerald-400" />
+                Devices &amp; Browsers
+              </h2>
+
+              <div className="mt-4 grid grid-cols-3 gap-2.5">
+                {(["Mobile", "Desktop", "Tablet"] as const).map((dtype) => {
+                  const found = data?.visitorAnalytics?.byDeviceType.find(
+                    (d) => d.label === dtype
+                  );
+                  const count = found?.count || 0;
+                  const total = Math.max(
+                    1,
+                    data?.visitorAnalytics?.totalPageViews || 0
+                  );
+                  const pct = data?.visitorAnalytics?.totalPageViews
+                    ? Math.round((count / total) * 100)
+                    : 0;
+                  const DevIcon =
+                    dtype === "Mobile"
+                      ? Smartphone
+                      : dtype === "Tablet"
+                      ? Tablet
+                      : Monitor;
+                  return (
+                    <div
+                      key={dtype}
+                      className="rounded-xl border border-slate-800 bg-slate-950 p-3 text-center"
+                    >
+                      <DevIcon className="mx-auto h-4 w-4 text-amber-400" />
+                      <div className="mt-1 text-lg font-black text-white">
+                        {pct}%
+                      </div>
+                      <div className="text-[11px] font-bold text-slate-400">
+                        {dtype} ({count})
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 space-y-2">
+                {(data?.visitorAnalytics?.byDeviceDetail || []).map((item) => {
+                  const maxD = Math.max(
+                    1,
+                    ...(data?.visitorAnalytics?.byDeviceDetail.map((x) => x.count) || [1])
+                  );
+                  return (
+                    <div key={item.label} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-slate-200">
+                          {item.label}
+                        </span>
+                        <span className="font-black text-emerald-400">
+                          {item.count}
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-950">
+                        <div
+                          className="h-full rounded-full bg-emerald-500"
+                          style={{
+                            width: `${Math.max(8, Math.round((item.count / maxD) * 100))}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
+                <MapPin className="h-4 w-4 text-blue-400" />
+                Cities Accessing the Site
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                Detected automatically via Vercel edge geolocation (no IP addresses stored).
+              </p>
+
+              {!data?.visitorAnalytics?.byCity?.length ? (
+                <p className="mt-4 text-xs italic text-slate-500">
+                  No city visits recorded yet.
+                </p>
+              ) : (
+                <div className="mt-4 space-y-2.5">
+                  {data.visitorAnalytics.byCity.map((c) => {
+                    const maxC = Math.max(
+                      1,
+                      ...(data.visitorAnalytics.byCity.map((x) => x.count) || [1])
+                    );
+                    return (
+                      <div key={`${c.city}-${c.country}`} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-slate-200">
+                            {c.city}
+                            {c.country ? (
+                              <span className="ml-1.5 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-400">
+                                {c.country}
+                              </span>
+                            ) : null}
+                          </span>
+                          <span className="font-black text-blue-400">
+                            {c.count}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-950">
+                          <div
+                            className="h-full rounded-full bg-blue-500"
+                            style={{
+                              width: `${Math.max(8, Math.round((c.count / maxC) * 100))}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </div>
+
+          {/* Recent Individual Visits */}
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+              Recent Page Visits Log
+            </h2>
+            {!data?.visitorAnalytics?.recentVisits?.length ? (
+              <p className="mt-3 text-xs italic text-slate-500">
+                No recent page visits yet.
+              </p>
+            ) : (
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                      <th className="py-2 pr-3">Page / Tab</th>
+                      <th className="py-2 pr-3">Time Stayed</th>
+                      <th className="py-2 pr-3">Device</th>
+                      <th className="py-2 pr-3">City</th>
+                      <th className="py-2 text-right">When</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70">
+                    {data.visitorAnalytics.recentVisits.map((v) => (
+                      <tr key={v.id}>
+                        <td className="py-2.5 pr-3 font-bold text-slate-200">
+                          {formatPageLabel(v.path)}
+                        </td>
+                        <td className="py-2.5 pr-3 font-black text-amber-400">
+                          {formatDuration(v.durationSeconds)}
+                        </td>
+                        <td className="py-2.5 pr-3 text-slate-300">
+                          <span className="font-semibold text-white">
+                            {v.deviceType}
+                          </span>{" "}
+                          · {v.os} ({v.browser})
+                        </td>
+                        <td className="py-2.5 pr-3 text-slate-300">
+                          {v.city}
+                          {v.country ? `, ${v.country}` : ""}
+                        </td>
+                        <td className="whitespace-nowrap py-2.5 text-right text-slate-500">
+                          {new Date(v.createdAt).toLocaleString(undefined, {
+                            month: "short",
+                            day: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
         </div>
       )}
 
