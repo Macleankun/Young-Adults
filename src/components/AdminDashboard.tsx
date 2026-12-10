@@ -845,8 +845,15 @@ export function AdminDashboard({
                 Devices &amp; Browsers
               </h2>
 
-              <div className="mt-4 grid grid-cols-3 gap-2.5">
-                {(["Mobile", "Desktop", "Tablet"] as const).map((dtype) => {
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {(
+                  [
+                    { key: "iOS", color: "text-sky-400", Icon: Smartphone },
+                    { key: "Android", color: "text-emerald-400", Icon: Smartphone },
+                    { key: "Desktop", color: "text-amber-400", Icon: Monitor },
+                    { key: "Tablet", color: "text-purple-400", Icon: Tablet },
+                  ] as const
+                ).map(({ key: dtype, color, Icon: DevIcon }) => {
                   const found = data?.visitorAnalytics?.byDeviceType.find(
                     (d) => d.label === dtype
                   );
@@ -858,18 +865,12 @@ export function AdminDashboard({
                   const pct = data?.visitorAnalytics?.totalPageViews
                     ? Math.round((count / total) * 100)
                     : 0;
-                  const DevIcon =
-                    dtype === "Mobile"
-                      ? Smartphone
-                      : dtype === "Tablet"
-                      ? Tablet
-                      : Monitor;
                   return (
                     <div
                       key={dtype}
                       className="rounded-xl border border-slate-800 bg-slate-950 p-3 text-center"
                     >
-                      <DevIcon className="mx-auto h-4 w-4 text-amber-400" />
+                      <DevIcon className={`mx-auto h-4 w-4 ${color}`} />
                       <div className="mt-1 text-lg font-black text-white">
                         {pct}%
                       </div>

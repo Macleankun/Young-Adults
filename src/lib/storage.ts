@@ -1362,6 +1362,18 @@ export async function getAdminDashboardData(
   let totalDuration = 0;
 
   for (const v of pageVisits) {
+    // Normalize any earlier rows saved as generic "Mobile" into iOS or Android
+    if (v.deviceType === "Mobile") {
+      const osLower = v.os.toLowerCase();
+      if (osLower.includes("ios") || osLower.includes("iphone") || osLower.includes("ipad")) {
+        v.deviceType = "iOS";
+      } else if (osLower.includes("android")) {
+        v.deviceType = "Android";
+      } else {
+        v.deviceType = "Other Mobile";
+      }
+    }
+
     uniqueSessionsSet.add(v.sessionId);
     totalDuration += v.durationSeconds;
 

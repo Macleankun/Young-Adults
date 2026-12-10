@@ -1,5 +1,7 @@
+export type DeviceCategory = "iOS" | "Android" | "Desktop" | "Tablet" | "Other Mobile";
+
 export interface ParsedVisitorInfo {
-  deviceType: "Mobile" | "Tablet" | "Desktop";
+  deviceType: DeviceCategory;
   os: string;
   browser: string;
   city: string;
@@ -7,34 +9,34 @@ export interface ParsedVisitorInfo {
 }
 
 export function parseUserAgent(uaRaw: string | null): {
-  deviceType: "Mobile" | "Tablet" | "Desktop";
+  deviceType: DeviceCategory;
   os: string;
   browser: string;
 } {
   const ua = uaRaw || "";
   const lower = ua.toLowerCase();
 
-  // Device type
-  let deviceType: "Mobile" | "Tablet" | "Desktop" = "Desktop";
-  if (/ipad|tablet|playbook|silk|(android(?!.*mobi))/i.test(ua)) {
-    deviceType = "Tablet";
-  } else if (
-    /mobi|iphone|ipod|android.*mobile|windows phone|blackberry|opera mini/i.test(
-      ua
-    )
-  ) {
-    deviceType = "Mobile";
-  }
-
   // OS
   let os = "Unknown OS";
   if (/iphone|ipod/i.test(ua)) os = "iPhone (iOS)";
-  else if (/ipad/i.test(ua)) os = "iPadOS";
+  else if (/ipad/i.test(ua)) os = "iPad (iPadOS)";
   else if (/android/i.test(ua)) os = "Android";
   else if (/mac os x|macintosh/i.test(ua)) os = "macOS";
   else if (/windows/i.test(ua)) os = "Windows";
   else if (/cros/i.test(ua)) os = "ChromeOS";
   else if (/linux/i.test(ua)) os = "Linux";
+
+  // Device category (splits Mobile into iOS and Android)
+  let deviceType: DeviceCategory = "Desktop";
+  if (/iphone|ipod/i.test(ua)) {
+    deviceType = "iOS";
+  } else if (/ipad|tablet|playbook|silk|(android(?!.*mobi))/i.test(ua)) {
+    deviceType = "Tablet";
+  } else if (/android/i.test(ua)) {
+    deviceType = "Android";
+  } else if (/mobi|windows phone|blackberry|opera mini/i.test(ua)) {
+    deviceType = "Other Mobile";
+  }
 
   // Browser
   let browser = "Browser";
