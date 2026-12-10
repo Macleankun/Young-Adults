@@ -31,6 +31,7 @@ import {
   X,
 } from "lucide-react";
 import { useUI } from "@/components/ToastProvider";
+import { VERCEL_BASELINE } from "@/data/vercelBaseline";
 import type {
   AnalyticsDashboardData,
   DynamicContentType,
@@ -115,6 +116,7 @@ export function AdminDashboard({
 
   const [tab, setTab] = useState<AdminTab>("analytics");
   const [daysFilter, setDaysFilter] = useState<number>(0);
+  const [includeVercelBaseline, setIncludeVercelBaseline] = useState<boolean>(true);
   const [data, setData] = useState<AnalyticsDashboardData | null>(null);
   const [loading, setLoading] = useState(false);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
@@ -506,7 +508,12 @@ export function AdminDashboard({
             { id: "analytics", label: "Clicks & Usage", icon: BarChart3 },
             {
               id: "visitors",
-              label: `Visitors & Time (${data?.visitorAnalytics?.totalPageViews || 0})`,
+              label: `Visitors & Time (${
+                (data?.visitorAnalytics?.totalPageViews || 0) +
+                (includeVercelBaseline && daysFilter !== 1
+                  ? VERCEL_BASELINE.totalPageviews
+                  : 0)
+              })`,
               icon: Globe,
             },
             {
@@ -702,9 +709,114 @@ export function AdminDashboard({
       )}
 
       {/* TAB 2: VISITORS, DEVICES, CITIES & TIME ON TAB */}
-      {tab === "visitors" && (
+      {tab === "visitors" && (() => {
+        const live = data?.visitorAnalytics;
+        const mergeBaseline = includeVercelBaseline && daysFilter !== 1;
+
+        const totalPageViews =
+          (live?.totalPageViews ?? 0) +
+          (mergeBaseline ? VERCEL_BASELINE.totalPageviews : 0);
+        const uniqueSessions =
+          (live?.uniqueSessions ?? 0) +
+          (mergeBaseline ? VERCEL_BASELINE.totalVisitors : 0);
+
+        // Merge device category counts
+        const mergedDeviceCounts: Record<string, number> = {};
+        for (const d of live?.byDeviceType || []) {
+          mergedDeviceCounts[d.label] = (mergedDeviceCounts[d.label] || 0) + d.count;
+        }
+        if (mergeBaseline) {
+          for (const b of VERCEL_BASELINE.byDeviceType) {
+            mergedDeviceCounts[b.label] =
+              (mergedDeviceCounts[b.label] || 0) + b.pageviews;
+          }
+        }
+
+        // Merge OS / Browser detail counts
+        const mergedDetailMap = new Map<string, number>();
+        for (const d of live?.byDeviceDetail || []) {
+          mergedDetailMap.set(d.label, (mergedDetailMap.get(d.label) || 0) + d.count);
+        }
+        if (mergeBaseline) {
+          for (const b of VERCEL_BASELINE.byDeviceDetail) {
+            mergedDetailMap.set(b.label, (mergedDetailMap.get(b.label) || 0) + b.count);
+          }
+        }
+        const mergedDeviceDetail = Array.from(mergedDetailMap.entries())
+          .map(([label, count]) => ({ label, count }))
+          .sort((a, b) => b.count - a.count)
+          .slice(0, 12);
+
+        // Merge Cities / Countries
+        const mergedCities = [
+          ...(live?.byCity || []),
+          ...(mergeBaseline
+            ? VERCEL_BASELINE.byCountry.map((c) => ({
+                city: c.city,
+                country: c.country,
+                count: c.pageviews,
+              }))
+            : []),
+        ].sort((a, b) => b.count - a.count);
+
+        // Merge Page Views for "/"
+        const mergedPageMap = new Map<
+          string,
+          { path: string; views: number; avgSeconds: number; totalSeconds: number; hasDuration: boolean }
+        >();
+        for (const row of live?.byPage || []) {
+          mergedPageMap.set(row.path, { ...row, hasDuration: true });
+        }
+        if (mergeBaseline) {
+          const existingHome = mergedPageMap.get("/");
+          if (existingHome) {
+            existingHome.views += VERCEL_BASELINE.totalPageviews;
+          } else {
+            mergedPageMap.set("/", {
+              path: "/",
+              views: VERCEL_BASELINE.totalPageviews,
+              avgSeconds: 0,
+              totalSeconds: 0,
+              hasDuration: false,
+            });
+          }
+        }
+        const mergedPages = Array.from(mergedPageMap.values()).sort(
+          (a, b) => b.views - a.views
+        );
+
+        return (
         <div className="space-y-6">
-          {data?.visitorAnalytics?.tableMissing && (
+          {/* Historical Vercel Baseline Toggle Banner */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-xs">
+            <div className="text-blue-100">
+              <strong className="font-extrabold text-blue-300">
+                Vercel Historical Analytics Synced:
+              </strong>{" "}
+              {VERCEL_BASELINE.totalVisitors} visitors ·{" "}
+              {VERCEL_BASELINE.totalPageviews} pageviews ({VERCEL_BASELINE.periodLabel})
+              {daysFilter === 1
+                ? " · Hidden in 24h view."
+                : "."}
+            </div>
+            {daysFilter !== 1 && (
+              <button
+                type="button"
+                onClick={() => setIncludeVercelBaseline((v) => !v)}
+                className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                  includeVercelBaseline
+                    ? "bg-blue-500 text-slate-950"
+                    : "border border-slate-700 bg-slate-900 text-slate-300"
+                }`}
+              >
+                {includeVercelBaseline
+                  ? "Showing Combined (Vercel + Live)"
+                  : "Live Tracker Only — Click to Include Vercel"}
+              </button>
+            )}
+          </div>
+
+          {live?.tableMissing && (
             <div className="space-y-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-100">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <strong className="text-sm font-black text-amber-300">
@@ -724,7 +836,7 @@ export function AdminDashboard({
               </div>
               <p className="text-amber-200/90">
                 Run the new <code className="font-mono">page_visits</code> table snippet in
-                Supabase → <strong>SQL Editor → New Query</strong> so device, city, and
+                Supabase → <strong>SQL Editor → New Query</strong> so live device, city, and
                 time-on-tab visits start recording immediately.
               </p>
             </div>
@@ -737,22 +849,26 @@ export function AdminDashboard({
                 Page / Tab Views
               </div>
               <div className="mt-1.5 text-3xl font-black text-white">
-                {data?.visitorAnalytics?.totalPageViews ?? 0}
+                {totalPageViews}
               </div>
               <div className="mt-1 text-xs text-slate-500">
-                Across public pages
+                {mergeBaseline
+                  ? `${VERCEL_BASELINE.totalPageviews} Vercel + ${live?.totalPageViews ?? 0} live`
+                  : "Live tracker views"}
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
               <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                Unique Sessions
+                Unique Visitors / Sessions
               </div>
               <div className="mt-1.5 text-3xl font-black text-white">
-                {data?.visitorAnalytics?.uniqueSessions ?? 0}
+                {uniqueSessions}
               </div>
               <div className="mt-1 text-xs text-slate-500">
-                Browser visits recorded
+                {mergeBaseline
+                  ? `${VERCEL_BASELINE.totalVisitors} Vercel + ${live?.uniqueSessions ?? 0} live`
+                  : "Live browser sessions"}
               </div>
             </div>
 
@@ -761,30 +877,28 @@ export function AdminDashboard({
                 Avg Time per Tab
               </div>
               <div className="mt-1.5 text-3xl font-black text-white">
-                {formatDuration(data?.visitorAnalytics?.avgDurationSeconds ?? 0)}
+                {live?.totalPageViews
+                  ? formatDuration(live.avgDurationSeconds)
+                  : "—"}
               </div>
               <div className="mt-1 text-xs text-slate-500">
-                Active visible screen time
+                Active visible time (live tracker)
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
               <div className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                Top City
+                Top Location
               </div>
-              <div className="mt-1.5 truncate text-2xl font-black text-white">
-                {data?.visitorAnalytics?.byCity?.[0]
-                  ? data.visitorAnalytics.byCity[0].city
-                  : "—"}
+              <div className="mt-1.5 truncate text-xl font-black text-white">
+                {mergedCities[0] ? mergedCities[0].city.replace(" (Vercel Historical)", "") : "—"}
               </div>
               <div className="mt-1 text-xs text-slate-500">
-                {data?.visitorAnalytics?.byCity?.[0]
-                  ? `${data.visitorAnalytics.byCity[0].count} visits${
-                      data.visitorAnalytics.byCity[0].country
-                        ? ` · ${data.visitorAnalytics.byCity[0].country}`
-                        : ""
+                {mergedCities[0]
+                  ? `${mergedCities[0].count} views${
+                      mergedCities[0].country ? ` · ${mergedCities[0].country}` : ""
                     }`
-                  : "No city data yet"}
+                  : "No location data yet"}
               </div>
             </div>
           </div>
@@ -799,7 +913,7 @@ export function AdminDashboard({
               Measures active visible time (pauses automatically when someone locks their phone or switches tabs).
             </p>
 
-            {!data?.visitorAnalytics?.byPage?.length ? (
+            {mergedPages.length === 0 ? (
               <p className="mt-4 text-xs italic text-slate-500">
                 No page visit durations recorded yet. Visit a few tabs on the site and hit Refresh!
               </p>
@@ -815,7 +929,7 @@ export function AdminDashboard({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/70">
-                    {data.visitorAnalytics.byPage.map((row) => (
+                    {mergedPages.map((row) => (
                       <tr key={row.path}>
                         <td className="py-2.5 pr-4 font-bold text-slate-200">
                           {formatPageLabel(row.path)}
@@ -824,10 +938,10 @@ export function AdminDashboard({
                           {row.views}
                         </td>
                         <td className="py-2.5 pr-4 text-right font-black text-amber-400">
-                          {formatDuration(row.avgSeconds)}
+                          {row.hasDuration ? formatDuration(row.avgSeconds) : "—"}
                         </td>
                         <td className="py-2.5 text-right text-slate-400">
-                          {formatDuration(row.totalSeconds)}
+                          {row.hasDuration ? formatDuration(row.totalSeconds) : "—"}
                         </td>
                       </tr>
                     ))}
@@ -854,17 +968,9 @@ export function AdminDashboard({
                     { key: "Tablet", color: "text-purple-400", Icon: Tablet },
                   ] as const
                 ).map(({ key: dtype, color, Icon: DevIcon }) => {
-                  const found = data?.visitorAnalytics?.byDeviceType.find(
-                    (d) => d.label === dtype
-                  );
-                  const count = found?.count || 0;
-                  const total = Math.max(
-                    1,
-                    data?.visitorAnalytics?.totalPageViews || 0
-                  );
-                  const pct = data?.visitorAnalytics?.totalPageViews
-                    ? Math.round((count / total) * 100)
-                    : 0;
+                  const count = mergedDeviceCounts[dtype] || 0;
+                  const total = Math.max(1, totalPageViews);
+                  const pct = totalPageViews ? Math.round((count / total) * 100) : 0;
                   return (
                     <div
                       key={dtype}
@@ -883,10 +989,10 @@ export function AdminDashboard({
               </div>
 
               <div className="mt-4 space-y-2">
-                {(data?.visitorAnalytics?.byDeviceDetail || []).map((item) => {
+                {mergedDeviceDetail.map((item) => {
                   const maxD = Math.max(
                     1,
-                    ...(data?.visitorAnalytics?.byDeviceDetail.map((x) => x.count) || [1])
+                    ...mergedDeviceDetail.map((x) => x.count)
                   );
                   return (
                     <div key={item.label} className="space-y-1">
@@ -915,23 +1021,20 @@ export function AdminDashboard({
             <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
               <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
                 <MapPin className="h-4 w-4 text-blue-400" />
-                Cities Accessing the Site
+                Cities &amp; Countries Accessing the Site
               </h2>
               <p className="mt-0.5 text-xs text-slate-400">
-                Detected automatically via Vercel edge geolocation (no IP addresses stored).
+                Live visits show exact city via Vercel edge headers; Dec 9–10 Vercel baseline shows country-level totals.
               </p>
 
-              {!data?.visitorAnalytics?.byCity?.length ? (
+              {mergedCities.length === 0 ? (
                 <p className="mt-4 text-xs italic text-slate-500">
                   No city visits recorded yet.
                 </p>
               ) : (
                 <div className="mt-4 space-y-2.5">
-                  {data.visitorAnalytics.byCity.map((c) => {
-                    const maxC = Math.max(
-                      1,
-                      ...(data.visitorAnalytics.byCity.map((x) => x.count) || [1])
-                    );
+                  {mergedCities.map((c) => {
+                    const maxC = Math.max(1, ...mergedCities.map((x) => x.count));
                     return (
                       <div key={`${c.city}-${c.country}`} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
@@ -966,11 +1069,11 @@ export function AdminDashboard({
           {/* Recent Individual Visits */}
           <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
-              Recent Page Visits Log
+              Recent Live Page Visits Log
             </h2>
-            {!data?.visitorAnalytics?.recentVisits?.length ? (
+            {!live?.recentVisits?.length ? (
               <p className="mt-3 text-xs italic text-slate-500">
-                No recent page visits yet.
+                No live page visits recorded yet since the tracker upgrade.
               </p>
             ) : (
               <div className="mt-3 overflow-x-auto">
@@ -985,7 +1088,7 @@ export function AdminDashboard({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/70">
-                    {data.visitorAnalytics.recentVisits.map((v) => (
+                    {live.recentVisits.map((v) => (
                       <tr key={v.id}>
                         <td className="py-2.5 pr-3 font-bold text-slate-200">
                           {formatPageLabel(v.path)}
@@ -1019,7 +1122,8 @@ export function AdminDashboard({
             )}
           </section>
         </div>
-      )}
+        );
+      })()}
 
       {/* TAB 2: DINNER PAYMENTS & TICKET CHECKLIST */}
       {tab === "payments" && (
