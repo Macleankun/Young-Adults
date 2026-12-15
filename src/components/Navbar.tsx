@@ -69,16 +69,16 @@ export function Navbar({
         className="fixed left-0 top-0 z-40 w-full border-b border-slate-800 bg-slate-950/92 pt-[var(--safe-top)] backdrop-blur-lg"
         aria-label="Primary Navigation"
       >
-        <div className="mx-auto flex h-[4.35rem] max-w-7xl items-center justify-between gap-3 px-3.5 sm:px-6 md:h-20">
-          <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-500/55 bg-black p-0.5 shadow-md">
+        <div className="mx-auto flex h-[4.35rem] max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 md:h-20">
+          <Link href="/" className="flex min-w-0 items-center gap-2">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-500/55 bg-black p-0.5 shadow-md sm:h-10 sm:w-10">
               <AyEmblem logoSrc={logoSrc} />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-lg font-black leading-none tracking-tight text-white">
+              <span className="whitespace-nowrap text-base font-black leading-none tracking-tight text-white sm:text-lg">
                 {SITE_CONFIG.brandName}
               </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.13em] text-amber-500">
+              <span className="mt-0.5 whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-amber-500 sm:mt-1 sm:text-[10px]">
                 {SITE_CONFIG.brandSub}
               </span>
             </span>
@@ -107,13 +107,13 @@ export function Navbar({
           </div>
 
           {/* Mobile & Tablet Actions */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
             {isDinnerUpcoming && (
               <Link
                 href="/dinner"
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-500 to-amber-400 px-3 py-1.5 text-xs font-black text-slate-950 shadow-md shadow-amber-500/20"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-500 to-amber-400 px-2.5 py-1.5 text-[11px] font-black text-slate-950 shadow-md shadow-amber-500/20 sm:px-3 sm:text-xs"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 Dinner Dec 19
               </Link>
             )}

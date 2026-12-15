@@ -125,7 +125,7 @@ function PosterVisual({
         alt={poster.fullTitle}
         className={
           expanded
-            ? "mx-auto block max-h-[56dvh] w-auto max-w-full rounded-[14px] object-contain md:max-h-[76dvh]"
+            ? "mx-auto block max-h-[50dvh] w-auto max-w-full rounded-[14px] object-contain md:max-h-[76dvh]"
             : "block h-auto w-full rounded-[14px] object-contain"
         }
       />
@@ -358,8 +358,8 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
               if (e.target === e.currentTarget) setSelectedId(null);
             }}
           >
-            <div className="animate-fade-up flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-amber-500/60 bg-[#090806] shadow-2xl">
-              <div className="flex items-center justify-between gap-3 border-b border-amber-500/25 bg-[#120f0a] px-4 py-3 sm:px-5">
+            <div className="animate-fade-up flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-amber-500/60 bg-[#090806] shadow-2xl">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-amber-500/25 bg-[#120f0a] px-4 py-3 sm:px-5">
                 <div className="min-w-0">
                   <span className="inline-flex rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950">
                     Poster {selectedIndex + 1} of {GUEST_POSTERS.length}
@@ -381,7 +381,8 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 overflow-y-auto p-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-5 sm:p-5">
+              <div className="min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-5">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-5">
                 {/* Full Poster Visual */}
                 <div
                   className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#d9b366]/70 ${
@@ -504,6 +505,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                       </button>
                     </div>
                   </div>
+                </div>
                 </div>
               </div>
             </div>

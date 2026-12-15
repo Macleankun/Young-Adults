@@ -16,11 +16,12 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background:
-            "radial-gradient(circle at 18% 20%, rgba(245,158,11,0.22), transparent 52%), radial-gradient(circle at 85% 82%, rgba(16,185,129,0.18), transparent 50%), #020617",
+          backgroundColor: "#020617",
+          backgroundImage:
+            "linear-gradient(135deg, #171208 0%, #020617 52%, #04221a 100%)",
           color: "#f8fafc",
           fontFamily: "sans-serif",
-          border: "8px solid rgba(245,158,11,0.35)",
+          border: "8px solid rgba(245, 158, 11, 0.45)",
         }}
       >
         <div
@@ -28,6 +29,7 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            width: "100%",
           }}
         >
           <div
@@ -42,7 +44,7 @@ export default function OpenGraphImage() {
                 width: "68px",
                 height: "68px",
                 borderRadius: "18px",
-                background: "#000000",
+                backgroundColor: "#000000",
                 border: "2px solid #f59e0b",
                 display: "flex",
                 alignItems: "center",
@@ -74,8 +76,9 @@ export default function OpenGraphImage() {
 
           <div
             style={{
-              background: "rgba(245,158,11,0.16)",
-              border: "1px solid rgba(245,158,11,0.45)",
+              display: "flex",
+              backgroundColor: "rgba(245, 158, 11, 0.16)",
+              border: "1px solid rgba(245, 158, 11, 0.55)",
               color: "#fcd34d",
               borderRadius: "999px",
               padding: "10px 22px",
@@ -90,25 +93,29 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "68px",
+              display: "flex",
+              flexWrap: "wrap",
+              fontSize: "66px",
               fontWeight: 900,
               lineHeight: 1.08,
               letterSpacing: "-0.03em",
             }}
           >
-            Grow in Faith.{" "}
+            <span>Grow in Faith.&nbsp;</span>
             <span style={{ color: "#fbbf24" }}>Connect in Purpose.</span>
           </div>
           <div
             style={{
-              fontSize: "26px",
+              display: "flex",
+              fontSize: "25px",
               color: "#cbd5e1",
-              maxWidth: "900px",
+              maxWidth: "940px",
               lineHeight: 1.45,
             }}
           >
-            Bible studies, ministry events, anonymous Shoe Box Q&amp;A, and the
-            End of Year Youth Dinner at Edge Water Court, Area 47.
+            Bible studies, ministry events, Prayer Wall, anonymous Shoe Box
+            Q&amp;A, and the End of Year Youth Dinner at Edge Water Court, Area
+            47.
           </div>
         </div>
 
@@ -117,7 +124,8 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(148,163,184,0.25)",
+            width: "100%",
+            borderTop: "1px solid rgba(148, 163, 184, 0.25)",
             paddingTop: "24px",
             fontSize: "20px",
             color: "#94a3b8",

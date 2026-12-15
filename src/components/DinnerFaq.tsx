@@ -95,7 +95,7 @@ export function DinnerFaq() {
           Frequently Asked Questions
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          Quick answers about tickets, dress code, guests, and payments.
+          Quick answers about tickets, guests, and payments.
         </p>
 
         <div className="mt-4 space-y-2">
