@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Lock, Send, ShieldCheck, Star } from "lucide-react";
+import { Lock, Send, Star } from "lucide-react";
 import type { RatingSummary, ShoeBoxNote, TargetType } from "@/lib/storage";
 import { useUI } from "./ToastProvider";
 
@@ -116,7 +116,12 @@ export function InteractiveEngagement({
       const res = await fetch("/api/shoebox", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetType, targetId, text: trimmed, body: trimmed }),
+        body: JSON.stringify({
+          targetType,
+          targetId,
+          text: trimmed,
+          body: trimmed,
+        }),
       });
       if (!res.ok) throw new Error("Shoe Box request failed");
       const data = await res.json();
@@ -129,7 +134,10 @@ export function InteractiveEngagement({
         "success"
       );
     } catch {
-      showToast("Could not submit your note right now. Please try again.", "amber");
+      showToast(
+        "Could not submit your note right now. Please try again.",
+        "amber"
+      );
     } finally {
       setSubmittingNote(false);
     }
@@ -138,37 +146,35 @@ export function InteractiveEngagement({
   return (
     <div className="space-y-5">
       {showRatings && (
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950 p-5 text-center sm:flex-row sm:text-left">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/15 text-amber-400">
-              <Star className="h-5 w-5 fill-amber-400" />
-            </div>
-            <div>
-              <h3 className="text-sm font-extrabold text-white">
-                {targetType === "study"
-                  ? "Rate This Bible Study"
-                  : "Rate This Event"}
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-400">
-                {rating.count > 0 ? (
-                  <>
-                    Community Average:{" "}
-                    <strong className="text-amber-400">
-                      {rating.average.toFixed(1)} / 5.0
-                    </strong>{" "}
-                    ({rating.count} {rating.count === 1 ? "rating" : "ratings"})
-                  </>
-                ) : (
-                  "No ratings yet — be the first to share feedback!"
-                )}
-                {userStars > 0 && (
-                  <span className="text-emerald-400">
-                    {" "}
-                    · Your rating: {userStars}★
-                  </span>
-                )}
-              </p>
-            </div>
+        <div className="editorial-card flex flex-col items-center justify-between gap-4 p-6 text-center sm:flex-row sm:text-left">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+              Session Feedback
+            </p>
+            <h3 className="mt-1 text-base font-bold text-ink">
+              {targetType === "study"
+                ? "Rate This Bible Study"
+                : "Rate This Event"}
+            </h3>
+            <p className="mt-0.5 text-xs text-[#5A5D66]">
+              {rating.count > 0 ? (
+                <>
+                  Community Average:{" "}
+                  <strong className="font-mono font-bold text-ink">
+                    {rating.average.toFixed(1)} / 5.0
+                  </strong>{" "}
+                  ({rating.count} {rating.count === 1 ? "rating" : "ratings"})
+                </>
+              ) : (
+                "No ratings yet — be the first to share feedback."
+              )}
+              {userStars > 0 && (
+                <span className="font-semibold text-emerald-700">
+                  {" "}
+                  · Your rating: {userStars}★
+                </span>
+              )}
+            </p>
           </div>
 
           <div
@@ -183,11 +189,11 @@ export function InteractiveEngagement({
                 disabled={submittingStar}
                 onClick={() => handleRate(star)}
                 aria-label={`Rate ${star} out of 5 stars`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-amber-400 transition hover:scale-110 hover:bg-amber-500/10 disabled:opacity-60"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gold transition hover:bg-well disabled:opacity-60"
               >
                 <Star
-                  className={`h-6 w-6 ${
-                    star <= userStars ? "fill-amber-400" : ""
+                  className={`h-5 w-5 ${
+                    star <= userStars ? "fill-gold" : ""
                   }`}
                 />
               </button>
@@ -197,20 +203,18 @@ export function InteractiveEngagement({
       )}
 
       {/* The Shoe Box */}
-      <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950 p-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/15 text-purple-400">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-sm font-extrabold text-white sm:text-base">
-              The Shoe Box: Anonymous Q&amp;A &amp; Comments
-            </h3>
-            <p className="text-xs text-slate-400">
-              Drop a question or comment anonymously — ministry leaders receive it
-              directly in the Leader Hub.
-            </p>
-          </div>
+      <div className="editorial-card space-y-4 p-6">
+        <div className="border-b border-hairline pb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
+            Anonymous Q&amp;A
+          </p>
+          <h3 className="mt-1 text-lg font-bold tracking-[-0.02em] text-ink">
+            The Shoe Box
+          </h3>
+          <p className="mt-0.5 text-xs text-[#5A5D66]">
+            Drop a question or reflection anonymously — ministry leaders receive
+            it directly in the Leader Hub.
+          </p>
         </div>
 
         <form
@@ -230,15 +234,15 @@ export function InteractiveEngagement({
                 : "Type an anonymous question or note about this event..."
             }
             aria-label="Anonymous Shoe Box question"
-            className="w-full flex-1 rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
+            className="w-full flex-1 rounded-xl border border-hairline bg-paper px-4 py-3 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={submittingNote}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-purple-500 disabled:opacity-60"
+            className="btn-ink inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
-            <Send className="h-4 w-4" />
-            {submittingNote ? "Sending..." : "Submit"}
+            <Send className="h-3.5 w-3.5" />
+            <span>{submittingNote ? "Sending..." : "Submit"}</span>
           </button>
         </form>
 
@@ -247,28 +251,30 @@ export function InteractiveEngagement({
             notes.map((note) => (
               <div
                 key={note.id}
-                className="rounded-xl border border-slate-800/90 bg-slate-900 px-4 py-3 text-sm"
+                className="rounded-xl border border-hairline bg-paper px-4 py-3.5 text-sm"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="flex items-start gap-2 text-slate-200">
-                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-purple-400" />
+                  <p className="flex items-start gap-2 text-ink">
+                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7A7E87]" />
                     <span>&ldquo;{note.body}&rdquo;</span>
                   </p>
-                  <span className="shrink-0 whitespace-nowrap text-[11px] text-slate-500">
+                  <span className="shrink-0 whitespace-nowrap font-mono text-[11px] text-[#7A7E87]">
                     {formatDate(note.createdAt)}
                   </span>
                 </div>
                 {note.leaderReply && (
-                  <div className="mt-2.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
-                    <strong className="text-emerald-300">Leader Reply: </strong>
+                  <div className="mt-2.5 rounded-lg border border-emerald-700/20 bg-emerald-50 px-3 py-2 text-xs text-emerald-950">
+                    <strong className="font-semibold text-emerald-800">
+                      Leader Reply:{" "}
+                    </strong>
                     {note.leaderReply}
                   </div>
                 )}
               </div>
             ))
           ) : (
-            <p className="text-xs italic text-slate-500">
-              No anonymous notes in the shoe box yet. Be the first to ask!
+            <p className="text-xs italic text-[#7A7E87]">
+              No anonymous notes in the shoe box yet. Be the first to ask.
             </p>
           )}
         </div>

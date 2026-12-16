@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import {
   ArrowRight,
-  BookMarked,
   CalendarPlus,
-  CheckCircle2,
   Download,
   MapPin,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 import { DinnerCountdown } from "@/components/DinnerCountdown";
 import { DinnerFaq } from "@/components/DinnerFaq";
@@ -51,22 +48,22 @@ export const metadata: Metadata = {
 
 const HIGHLIGHTS = [
   {
-    title: "Guest Speech · Pastor Dingani Mfune",
+    num: "01",
+    label: "Guest Speech",
+    title: "Pastor Dingani Mfune",
     desc: "We are honoured to welcome Pastor Dingani Mfune as he shares a powerful word to close the year in style.",
-    icon: "bookMarked" as const,
-    accent: "border-amber-500/30 bg-amber-500/10 text-amber-400",
   },
   {
-    title: "Purpose Talk · Samuel Chiwanda",
+    num: "02",
+    label: "Purpose Talk",
+    title: "Samuel Chiwanda",
     desc: "Get ready for a real, powerful, and inspiring Purpose Talk that will challenge you and set you up for the new year.",
-    icon: "sparkles" as const,
-    accent: "border-purple-500/30 bg-purple-500/10 text-purple-400",
   },
   {
-    title: "Food, Music, Awards & Good Vibes",
+    num: "03",
+    label: "Evening Experience",
+    title: "Food, Music, Awards & Fellowship",
     desc: "Dress Code: Black Tie at Edge Water Court, Area 47. Enjoy gourmet dinner, live music, awards, and unforgettable fellowship.",
-    icon: "check" as const,
-    accent: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
   },
 ];
 
@@ -83,16 +80,21 @@ export default async function DinnerPage() {
   ]);
 
   return (
-    <div className="animate-fade-up flex flex-col gap-7 md:gap-9">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-4">
+    <div className="animate-fade-up flex flex-col gap-10 md:gap-12">
+      {/* Page Header */}
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <h1 className="flex items-center gap-2.5 text-2xl font-black tracking-tight text-white sm:text-3xl">
-            <Sparkles className="h-6 w-6 text-amber-400 sm:h-7 sm:w-7" />
-            <span>{DINNER_META.title}</span>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+            {DINNER_META.presenter}
+          </p>
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl">
+            {DINNER_META.title}
           </h1>
-          <p className="mt-1.5 text-sm text-slate-400">
-            {DINNER_META.presenter} presents:{" "}
-            <em className="text-amber-200">{DINNER_META.theme}</em>
+          <p className="mt-1 text-sm text-[#5A5D66]">
+            Theme:{" "}
+            <span className="font-serif text-base italic text-[#7A1624]">
+              &ldquo;{DINNER_META.theme}&rdquo;
+            </span>
           </p>
         </div>
 
@@ -105,71 +107,69 @@ export default async function DinnerPage() {
         />
       </header>
 
-      {/* Gala Hero + Live Countdown + Action CTAs */}
-      <section className="rounded-2xl border border-amber-500/45 bg-gradient-to-br from-[#0b0a08] via-[#17130b] to-[#090d16] p-5 shadow-2xl sm:p-7">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-amber-500 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-950">
-                Special Guests Lineup
-              </span>
-              <span className="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+      {/* Gala Hero Stage — Intentional Obsidian Formal Card */}
+      <section className="rounded-2xl bg-obsidian p-6 text-white shadow-xl sm:rounded-3xl sm:p-9">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
+              <span className="text-gold-light">Special Guests Lineup</span>
+              <span className="text-white/25">·</span>
+              <span className="text-emerald-400">
                 {upcoming ? "Registration & Payments Open" : "Event Archive"}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-amber-400">
-                {DINNER_META.presenter} Presents
-              </p>
-              <h2 className="mt-1 text-2xl font-black leading-tight text-white sm:text-4xl">
-                End of Year <span className="gradient-amber">Youth Dinner</span>
+              <h2 className="text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] text-white sm:text-4xl">
+                End of Year{" "}
+                <span className="font-serif font-normal italic text-gold-light">
+                  Youth Dinner
+                </span>
               </h2>
-              <p className="mt-1 text-base italic text-amber-200">
-                &ldquo;{DINNER_META.theme}&rdquo;
+              <p className="mt-3 text-sm leading-relaxed text-neutral-300 sm:text-[15px]">
+                We are honoured to welcome our Special Guests for the night:{" "}
+                <strong className="font-semibold text-white">
+                  Pastor Dingani Mfune
+                </strong>{" "}
+                (<em>Guest Speech</em>) and{" "}
+                <strong className="font-semibold text-white">
+                  Samuel Chiwanda
+                </strong>{" "}
+                (<em>Purpose Talk</em>). Join us for a powerful word, inspiring
+                talks, dinner, live music, and awards to close the year in style.
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-200">
-              We are honoured to welcome our Special Guests for the night:{" "}
-              <strong className="text-amber-400">PASTOR DINGANI MFUNE</strong> (
-              <em>Guest Speech</em>) and{" "}
-              <strong className="text-amber-400">SAMUEL CHIWANDA</strong> (
-              <em>Purpose Talk</em>). Join us for a powerful word, inspiring
-              talks, Food, Music, Awards, and good vibes to close the year in
-              style.
-            </p>
-
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl border border-amber-500/25 bg-slate-950/80 p-3">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
                   Date
                 </div>
-                <div className="mt-0.5 text-sm font-extrabold text-white">
+                <div className="mt-1 text-sm font-bold text-white">
                   {DINNER_META.dateDisplay}
                 </div>
               </div>
-              <div className="rounded-xl border border-amber-500/25 bg-slate-950/80 p-3">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
                   Time
                 </div>
-                <div className="mt-0.5 text-sm font-extrabold text-white">
+                <div className="mt-1 text-sm font-bold text-white">
                   {DINNER_META.timeDisplay}
                 </div>
               </div>
-              <div className="rounded-xl border border-amber-500/25 bg-slate-950/80 p-3">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
                   Venue
                 </div>
-                <div className="mt-0.5 text-sm font-extrabold text-white">
+                <div className="mt-1 text-sm font-bold text-white">
                   {DINNER_META.venue}
                 </div>
               </div>
-              <div className="rounded-xl border border-amber-500/25 bg-slate-950/80 p-3">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
                   Dress Code &amp; Ticket
                 </div>
-                <div className="mt-0.5 text-sm font-extrabold text-white">
+                <div className="mt-1 text-sm font-bold text-white">
                   {DINNER_META.dressCode} · {DINNER_META.fee}
                 </div>
               </div>
@@ -181,9 +181,8 @@ export default async function DinnerPage() {
                 eventName="dinner_google_form"
                 targetId="dinner-hero"
                 label="Dinner Google Form (Dinner Page)"
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
+                className="btn-gold inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold"
               >
-                <Sparkles className="h-4 w-4" />
                 <span>Register on Google Form</span>
                 <ArrowRight className="h-4 w-4" />
               </TrackedExternalLink>
@@ -191,7 +190,7 @@ export default async function DinnerPage() {
               <WhatsAppTriggerButton
                 mode="dinner"
                 subject={`${DINNER_META.title} (${DINNER_META.dateDisplay} - ${DINNER_META.fee})`}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-500"
+                className="btn-wa inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>
@@ -202,11 +201,11 @@ export default async function DinnerPage() {
           </div>
 
           {/* Right column: Countdown + Directions + Save the Date */}
-          <div className="flex flex-col gap-4 rounded-2xl border border-amber-500/30 bg-slate-950/75 p-5">
+          <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#14151A] p-5">
             <DinnerCountdown />
 
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs leading-relaxed text-slate-200">
-              <strong className="text-emerald-300">
+            <div className="rounded-xl border border-white/10 bg-black/35 p-3.5 text-xs leading-relaxed text-neutral-300">
+              <strong className="font-semibold text-white">
                 Direct RSVP &amp; Payments:
               </strong>{" "}
               {DINNER_PAYMENT.accountName} ·{" "}
@@ -215,14 +214,14 @@ export default async function DinnerPage() {
                 eventName="call_rsvp_phone"
                 targetId="dinner-hero-call"
                 label={`Called Dinner RSVP (${DINNER_PAYMENT.accountName})`}
-                className="font-extrabold text-amber-300 hover:underline"
+                className="font-mono font-semibold text-gold-light hover:underline"
               >
                 {DINNER_PAYMENT.rsvpPhoneDisplay}
               </TrackedExternalLink>
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
                 Directions &amp; Save the Date
               </div>
               <TrackedExternalLink
@@ -230,9 +229,9 @@ export default async function DinnerPage() {
                 eventName="open_directions"
                 targetId="edge-water-court"
                 label="Google Maps: Edge Water Court, Area 47"
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/20"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-gold-light hover:text-gold-light"
               >
-                <MapPin className="h-4 w-4" />
+                <MapPin className="h-4 w-4 text-gold-light" />
                 <span>Get Directions · {VENUES.dinner.name}</span>
               </TrackedExternalLink>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -241,9 +240,9 @@ export default async function DinnerPage() {
                   eventName="add_to_calendar"
                   targetId="google-calendar"
                   label="Added Dinner to Google Calendar"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-100 transition hover:border-amber-500/40 hover:text-amber-300"
+                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-2 text-xs font-medium text-neutral-200 transition hover:border-white/35 hover:text-white"
                 >
-                  <CalendarPlus className="h-4 w-4 text-amber-400" />
+                  <CalendarPlus className="h-3.5 w-3.5 text-gold-light" />
                   <span>Google Calendar</span>
                 </TrackedExternalLink>
                 <TrackedExternalLink
@@ -251,9 +250,9 @@ export default async function DinnerPage() {
                   eventName="add_to_calendar"
                   targetId="ics-download"
                   label="Downloaded Dinner .ics Calendar File"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-100 transition hover:border-amber-500/40 hover:text-amber-300"
+                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-2 text-xs font-medium text-neutral-200 transition hover:border-white/35 hover:text-white"
                 >
-                  <Download className="h-4 w-4 text-amber-400" />
+                  <Download className="h-3.5 w-3.5 text-gold-light" />
                   <span>Apple / .ics File</span>
                 </TrackedExternalLink>
               </div>
@@ -268,46 +267,49 @@ export default async function DinnerPage() {
       {/* Submit Proof of Payment (feeds directly into Gift's Admin Ticket Checklist) */}
       <PaymentProofForm />
 
-      {/* Official Posters */}
-      <section className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-extrabold uppercase tracking-wider text-amber-400">
-            Official Event &amp; Special Guest Posters
-          </h2>
-          <span className="text-xs text-slate-400">
-            Tap any poster to open full-size
+      {/* Official Posters in Obsidian Showcase */}
+      <section className="rounded-2xl bg-obsidian p-6 text-white sm:rounded-3xl sm:p-8">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-white/10 pb-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+              Event Artwork
+            </p>
+            <h2 className="mt-1 text-xl font-bold tracking-[-0.025em] text-white">
+              Official Event &amp; Special Guest Posters
+            </h2>
+          </div>
+          <span className="text-xs text-neutral-400">
+            Tap any poster to expand full-size
           </span>
         </div>
         <PosterGallery logoSrc={assets.logo} posterSrcs={assets.posters} />
       </section>
 
       {/* What to Expect */}
-      <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
-          <Sparkles className="h-4 w-4 text-amber-400" />
-          <span>What to Expect on the Night</span>
-        </h2>
+      <section className="flex flex-col gap-5">
+        <div className="border-b border-hairline pb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
+            Highlights
+          </p>
+          <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink">
+            What to Expect on the Night
+          </h2>
+        </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {HIGHLIGHTS.map((item) => (
-            <article
-              key={item.title}
-              className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-xl"
-            >
-              <div
-                className={`flex h-11 w-11 items-center justify-center rounded-xl border ${item.accent}`}
-              >
-                {item.icon === "bookMarked" ? (
-                  <BookMarked className="h-5 w-5" />
-                ) : item.icon === "sparkles" ? (
-                  <Sparkles className="h-5 w-5" />
-                ) : (
-                  <CheckCircle2 className="h-5 w-5" />
-                )}
+            <article key={item.title} className="editorial-card flex flex-col gap-3 p-6">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-mono font-semibold text-[#8A8E96]">
+                  {item.num}
+                </span>
+                <span className="font-semibold uppercase tracking-[0.12em] text-gold">
+                  {item.label}
+                </span>
               </div>
-              <h3 className="text-base font-extrabold text-white">
+              <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="text-sm leading-relaxed text-[#5A5D66]">
                 {item.desc}
               </p>
             </article>
@@ -318,7 +320,7 @@ export default async function DinnerPage() {
       {/* Evening Program & Frequently Asked Questions */}
       <DinnerFaq />
 
-      {/* Real Shoe Box Q&A (Ratings automatically unlock after the event concludes!) */}
+      {/* Real Shoe Box Q&A */}
       <InteractiveEngagement
         targetType="event"
         targetId={DINNER_META.id}

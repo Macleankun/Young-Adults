@@ -156,7 +156,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
       {/* WhatsApp RSVP / Inquiry Modal */}
       {modal.open && (
         <div
-          className="fixed inset-0 z-[140] flex items-end justify-center bg-slate-950/90 p-2 backdrop-blur-md sm:items-center sm:p-5"
+          className="fixed inset-0 z-[140] flex items-end justify-center bg-black/60 p-2 backdrop-blur-sm sm:items-center sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="wa-modal-title"
@@ -164,37 +164,33 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
-          <div className="animate-fade-up w-full max-w-md overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-800 bg-slate-900/95 px-5 py-4">
+          <div className="animate-fade-up w-full max-w-md overflow-hidden rounded-2xl border border-hairline bg-white shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-hairline bg-paper px-5 py-4">
               <div>
-                <span
-                  className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                    modal.mode === "dinner"
-                      ? "bg-amber-500 text-slate-950"
-                      : "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                  }`}
-                >
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold">
                   {modal.mode === "dinner"
                     ? "Direct Dinner RSVP"
                     : "General Ministry Inquiry"}
                 </span>
                 <h2
                   id="wa-modal-title"
-                  className="mt-1.5 text-lg font-black leading-snug text-white"
+                  className="mt-1 text-lg font-bold leading-snug tracking-[-0.02em] text-ink"
                 >
                   {modal.subject}
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#5A5D66]">
                   Sends directly via WhatsApp to{" "}
-                  <strong className="text-slate-200">{recipient.name}</strong> (
-                  {recipient.phoneDisplay}).
+                  <strong className="font-semibold text-ink">
+                    {recipient.name}
+                  </strong>{" "}
+                  ({recipient.phoneDisplay}).
                 </p>
               </div>
               <button
                 type="button"
                 onClick={closeModal}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-white text-[#5A5D66] transition hover:bg-well hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -204,7 +200,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
               <div>
                 <label
                   htmlFor="wa-name"
-                  className="mb-1.5 block text-xs font-bold text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold text-ink"
                 >
                   Your Full Name
                 </label>
@@ -216,14 +212,14 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. John Banda"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="wa-phone"
-                  className="mb-1.5 block text-xs font-bold text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold text-ink"
                 >
                   Your Phone / WhatsApp Number
                 </label>
@@ -234,14 +230,14 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. +265 99... / 099..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="wa-note"
-                  className="mb-1.5 block text-xs font-bold text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold text-ink"
                 >
                   {modal.mode === "dinner"
                     ? "Number of Seats / Payment Note (Optional)"
@@ -258,16 +254,16 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                       ? "e.g. 2 tickets, paying via Airtel Money"
                       : "e.g. I'd like to join the next Bible study"
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-950/50 transition hover:bg-emerald-500"
+                className="btn-wa inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
-                Send via WhatsApp to {recipient.name.split(" ")[0]}
+                <span>Send via WhatsApp to {recipient.name.split(" ")[0]}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>
@@ -283,14 +279,10 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`animate-fade-up pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-2xl ${
-              toast.variant === "amber"
-                ? "border-amber-500/50"
-                : "border-emerald-500/50"
-            }`}
+            className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-xs font-medium text-white shadow-2xl"
           >
             {toast.variant === "amber" ? (
-              <Star className="h-4 w-4 shrink-0 fill-amber-400 text-amber-400" />
+              <Star className="h-4 w-4 shrink-0 fill-gold-light text-gold-light" />
             ) : (
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             )}

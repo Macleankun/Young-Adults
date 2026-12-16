@@ -17,9 +17,11 @@ export default async function AdminPage() {
   const usingDefaultPassword = isUsingDefaultAdminPassword();
 
   return (
-    <AdminDashboard
-      initialAuthenticated={authenticated}
-      usingDefaultPassword={usingDefaultPassword}
-    />
+    <div className="rounded-2xl bg-slate-950 p-4 text-slate-50 shadow-xl ring-1 ring-black/10 sm:rounded-3xl sm:p-7">
+      <AdminDashboard
+        initialAuthenticated={authenticated}
+        usingDefaultPassword={usingDefaultPassword}
+      />
+    </div>
   );
 }

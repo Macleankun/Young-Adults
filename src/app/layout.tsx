@@ -9,7 +9,7 @@ import { getResolvedAssets } from "@/lib/assets";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#0C0D10",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: SITE_CONFIG.brandName,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
   icons: {
     apple: "/images/logo.png",
@@ -63,15 +63,15 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="flex min-h-dvh flex-col bg-slate-950 pb-[calc(4.85rem+env(safe-area-inset-bottom,0px))] font-sans text-slate-50 antialiased selection:bg-amber-500/30 selection:text-white md:pb-0">
+      <body className="flex min-h-dvh flex-col bg-paper pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] font-sans text-ink antialiased md:pb-0">
         <UIProvider>
           <PageVisitTracker />
           <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
-          <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-7 px-3.5 pb-12 pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:px-6 md:gap-10 md:pt-28">
+          <main className="mx-auto flex w-full max-w-[1220px] flex-1 flex-col gap-10 px-4 pb-16 pt-6 sm:px-6 md:gap-14 md:pt-10">
             {children}
           </main>
           <Footer />

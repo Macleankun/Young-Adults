@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Phone, Sparkles } from "lucide-react";
+import { Check, Copy, Phone } from "lucide-react";
 import { CONTACTS, DINNER_PAYMENT } from "@/data/site";
 import { trackClick } from "@/lib/track";
 import { useUI } from "./ToastProvider";
@@ -42,15 +42,17 @@ export function PaymentDetailsCard() {
   return (
     <section
       id="payments"
-      className="scroll-mt-24 rounded-2xl border border-amber-500/40 bg-slate-900 p-5 shadow-xl sm:p-6"
+      className="editorial-card scroll-mt-28 p-6 sm:p-8"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-amber-400">
-            <Sparkles className="h-4 w-4" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+            Direct Ticket Payment
+          </p>
+          <h2 className="mt-1 text-xl font-bold tracking-[-0.025em] text-ink">
             Payment &amp; RSVP Details
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-400 sm:text-sm">
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#5A5D66] sm:text-sm">
             {DINNER_PAYMENT.note}
           </p>
         </div>
@@ -63,33 +65,38 @@ export function PaymentDetailsCard() {
               targetId: "payment-card",
             })
           }
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/20"
+          className="btn-outline inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
         >
-          <Phone className="h-3.5 w-3.5" />
-          RSVP: {CONTACTS.dinnerRsvp.phoneDisplay}
+          <Phone className="h-3.5 w-3.5 text-gold" />
+          <span>RSVP: {CONTACTS.dinnerRsvp.phoneDisplay}</span>
         </a>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="flex flex-col gap-1 rounded-xl border border-amber-500/30 bg-slate-950/85 p-4">
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+      <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <div className="flex flex-col justify-between gap-1.5 rounded-xl border border-hairline bg-paper p-4">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7A7E87]">
             Account Name
           </span>
-          <span className="text-base font-black text-white">
+          <span className="text-lg font-bold tracking-[-0.02em] text-ink">
             {DINNER_PAYMENT.accountName}
           </span>
-          <span className="text-xs text-slate-400">
-            Official Dinner Treasurer · Ticket: {DINNER_PAYMENT.ticketFee}
+          <span className="text-xs text-[#5A5D66]">
+            Official Dinner Treasurer · Ticket:{" "}
+            <strong className="font-semibold text-ink">
+              {DINNER_PAYMENT.ticketFee}
+            </strong>
           </span>
         </div>
 
-        <div className="flex flex-col gap-1.5 rounded-xl border border-amber-500/30 bg-slate-950/85 p-4">
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
-            Bank Account Number
-          </span>
-          <span className="font-mono text-base font-black tracking-wide text-white">
-            {DINNER_PAYMENT.bankAccount}
-          </span>
+        <div className="flex flex-col justify-between gap-2 rounded-xl border border-hairline bg-paper p-4">
+          <div>
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7A7E87]">
+              Bank Account Number
+            </span>
+            <div className="mt-1 font-mono text-lg font-bold tracking-wide text-ink">
+              {DINNER_PAYMENT.bankAccount}
+            </div>
+          </div>
           <button
             type="button"
             onClick={() =>
@@ -99,29 +106,31 @@ export function PaymentDetailsCard() {
                 "copy_bank_account"
               )
             }
-            className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/25"
+            className="btn-outline inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
             {copiedKey === "copy_bank_account" ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-                Copied!
+                <Check className="h-3.5 w-3.5 text-emerald-700" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
-                Copy Account Number
+                <Copy className="h-3.5 w-3.5 text-[#5A5D66]" />
+                <span>Copy Account Number</span>
               </>
             )}
           </button>
         </div>
 
-        <div className="flex flex-col gap-1.5 rounded-xl border border-amber-500/30 bg-slate-950/85 p-4">
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
-            Airtel Money Number
-          </span>
-          <span className="font-mono text-base font-black tracking-wide text-white">
-            {DINNER_PAYMENT.airtelMoney}
-          </span>
+        <div className="flex flex-col justify-between gap-2 rounded-xl border border-hairline bg-paper p-4">
+          <div>
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7A7E87]">
+              Airtel Money Number
+            </span>
+            <div className="mt-1 font-mono text-lg font-bold tracking-wide text-ink">
+              {DINNER_PAYMENT.airtelMoney}
+            </div>
+          </div>
           <button
             type="button"
             onClick={() =>
@@ -131,17 +140,17 @@ export function PaymentDetailsCard() {
                 "copy_airtel_money"
               )
             }
-            className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/25"
+            className="btn-outline inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
             {copiedKey === "copy_airtel_money" ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-                Copied!
+                <Check className="h-3.5 w-3.5 text-emerald-700" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
-                Copy Airtel Money
+                <Copy className="h-3.5 w-3.5 text-[#5A5D66]" />
+                <span>Copy Airtel Money</span>
               </>
             )}
           </button>

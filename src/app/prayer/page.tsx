@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { HandHeart } from "lucide-react";
 import { PrayerWall } from "@/components/PrayerWall";
 import { ShareWhatsAppButton } from "@/components/ShareWhatsAppButton";
 import { listPublicPrayers } from "@/lib/storage";
@@ -16,14 +15,17 @@ export default async function PrayerPage() {
   const initialPrayers = await listPublicPrayers();
 
   return (
-    <div className="animate-fade-up flex flex-col gap-7">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-4">
+    <div className="animate-fade-up flex flex-col gap-9">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <h1 className="flex items-center gap-2.5 text-2xl font-black tracking-tight text-white sm:text-3xl">
-            <HandHeart className="h-6 w-6 text-purple-400" />
-            Prayer Request Wall
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+            Community Care
+          </p>
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl">
+            Prayer Request{" "}
+            <span className="font-serif font-normal italic">Wall</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#5A5D66]">
             Lift one another up in prayer — post anonymously to the wall or send
             a private request straight to our leaders.
           </p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Globe, HandHeart, Lock, Send, Sparkles } from "lucide-react";
+import { Globe, HandHeart, Lock, Send } from "lucide-react";
 import type { PrayerRequest } from "@/lib/storage";
 import { useUI } from "./ToastProvider";
 
@@ -101,25 +101,23 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   }
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-10">
       {/* Submit Prayer Form */}
-      <section className="rounded-2xl border border-purple-500/35 bg-gradient-to-br from-purple-950/35 via-slate-900 to-slate-900 p-5 shadow-xl sm:p-6">
-        <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-500/35 bg-purple-500/15 text-purple-300">
-            <HandHeart className="h-5 w-5" />
-          </div>
-          <div>
-            <h2 className="text-lg font-black text-white">
-              Share a Prayer Request
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-300">
-              Post publicly so the whole Young Adults family can pray with you,
-              or send privately straight to our youth leaders.
-            </p>
-          </div>
+      <section className="editorial-card p-6 sm:p-8">
+        <div className="border-b border-hairline pb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+            Intercession
+          </p>
+          <h2 className="mt-1 text-xl font-bold tracking-[-0.025em] text-ink">
+            Share a Prayer Request
+          </h2>
+          <p className="mt-1 text-xs text-[#5A5D66] sm:text-sm">
+            Post publicly so the whole Young Adults family can pray with you, or
+            send privately straight to our youth leaders.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <input
               type="text"
@@ -127,7 +125,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               placeholder="Your first name (leave blank to stay Anonymous)"
-              className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-purple-500 focus:outline-none"
+              className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
             />
 
             <div
@@ -138,26 +136,26 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               <button
                 type="button"
                 onClick={() => setIsPublic(true)}
-                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-extrabold transition ${
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${
                   isPublic
-                    ? "border-purple-500/60 bg-purple-500/20 text-purple-200"
-                    : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
+                    ? "border-ink bg-ink text-white"
+                    : "border-hairline bg-paper text-[#5A5D66] hover:text-ink"
                 }`}
               >
                 <Globe className="h-3.5 w-3.5" />
-                Public Wall
+                <span>Public Wall</span>
               </button>
               <button
                 type="button"
                 onClick={() => setIsPublic(false)}
-                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-extrabold transition ${
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${
                   !isPublic
-                    ? "border-emerald-500/60 bg-emerald-500/20 text-emerald-200"
-                    : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
+                    ? "border-ink bg-ink text-white"
+                    : "border-hairline bg-paper text-[#5A5D66] hover:text-ink"
                 }`}
               >
                 <Lock className="h-3.5 w-3.5" />
-                Leaders Only
+                <span>Leaders Only</span>
               </button>
             </div>
           </div>
@@ -169,11 +167,11 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
             value={requestText}
             onChange={(e) => setRequestText(e.target.value)}
             placeholder="How can we pray for you today? (Exams, family, health, guidance, gratitude...)"
-            className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder:text-slate-500 focus:border-purple-500 focus:outline-none"
+            className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-3 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[#6B707A]">
               {isPublic
                 ? "Visible on the community Prayer Wall so others can pray with you."
                 : "Private — only ministry leaders signed into /admin can read this."}
@@ -181,9 +179,9 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-purple-500 disabled:opacity-60"
+              className="btn-ink inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-60"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-3.5 w-3.5" />
               <span>
                 {submitting
                   ? "Submitting..."
@@ -198,17 +196,21 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
 
       {/* Public Prayer Cards */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
-          <Sparkles className="h-4 w-4 text-purple-400" />
-          Community Prayer Requests ({prayers.length})
-        </h2>
+        <div className="flex items-center justify-between border-b border-hairline pb-3">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
+            Community Prayer Requests
+          </h2>
+          <span className="font-mono text-xs text-[#7A7E87]">
+            {prayers.length} active
+          </span>
+        </div>
 
         {prayers.length === 0 ? (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
-            <p className="text-sm font-bold text-slate-300">
+          <div className="editorial-card p-10 text-center">
+            <p className="text-sm font-semibold text-ink">
               No public prayer requests yet.
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1.5 font-serif text-base italic text-[#5A5D66]">
               &ldquo;Bear one another&apos;s burdens, and so fulfill the law of
               Christ.&rdquo; — Galatians 6:2
             </p>
@@ -220,14 +222,14 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               return (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-xl"
+                  className="editorial-card flex flex-col justify-between gap-4 p-6"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-extrabold text-purple-300">
+                      <span className="font-bold text-ink">
                         {item.authorName || "Anonymous"}
                       </span>
-                      <span className="text-slate-500">
+                      <span className="font-mono text-[11px] text-[#7A7E87]">
                         {new Date(item.createdAt).toLocaleDateString(undefined, {
                           month: "short",
                           day: "numeric",
@@ -235,13 +237,13 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                         })}
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed text-slate-200">
+                    <p className="text-sm leading-relaxed text-[#3F434C]">
                       {item.requestText}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-slate-800 pt-3">
-                    <span className="text-xs text-slate-400">
+                  <div className="flex items-center justify-between border-t border-hairline pt-3.5">
+                    <span className="text-xs text-[#6B707A]">
                       {item.prayedCount === 0
                         ? "Be the first to pray"
                         : `${item.prayedCount} ${
@@ -252,10 +254,10 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                       type="button"
                       disabled={hasPrayed}
                       onClick={() => void handlePray(item.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                         hasPrayed
-                          ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                          : "border border-purple-500/40 bg-purple-500/15 text-purple-200 hover:bg-purple-500/30"
+                          ? "border-emerald-700/25 bg-emerald-50 text-emerald-800"
+                          : "border-hairline bg-paper text-ink hover:border-ink hover:bg-well"
                       }`}
                     >
                       <HandHeart className="h-3.5 w-3.5" />
