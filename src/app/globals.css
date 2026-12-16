@@ -5,18 +5,15 @@
 :root {
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-instrument: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --paper: #f8f7f4;
+  --paper: #f9f8f5;
   --surface: #ffffff;
-  --well: #f1efe9;
-  --ink: #111214;
-  --ink-muted: #5a5d66;
-  --hairline: #e6e3dc;
-  --obsidian: #0c0d10;
+  --well: #f1efea;
+  --ink: #141518;
+  --ink-muted: #575b64;
+  --hairline: #e4e1da;
 }
 
 @layer base {
@@ -28,6 +25,7 @@
   body {
     background-color: var(--paper);
     color: var(--ink);
+    font-family: var(--font-body);
     min-height: 100dvh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -35,76 +33,84 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
   ::selection {
-    background-color: rgba(180, 123, 23, 0.18);
-    color: #111214;
+    background-color: rgba(122, 22, 36, 0.14);
+    color: #141518;
   }
 }
 
 @layer components {
   .editorial-card {
     background-color: #ffffff;
-    border: 1px solid #e6e3dc;
-    border-radius: 1rem;
-    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    border: 1px solid #e4e1da;
+    border-radius: 0.75rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
   }
 
   .editorial-card-interactive:hover {
-    border-color: #c8c3b8;
-    box-shadow: 0 10px 28px rgba(17, 18, 20, 0.06);
-    transform: translateY(-1px);
+    border-color: #c5c0b5;
+    box-shadow: 0 6px 20px rgba(20, 21, 24, 0.05);
   }
 
   .btn-ink {
-    background-color: #111214;
+    background-color: #141518;
     color: #ffffff;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(17, 18, 20, 0.14);
-    transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
+    border: 1px solid #141518;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .btn-ink:hover {
-    background-color: #24262b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(17, 18, 20, 0.18);
+    background-color: #292c32;
+    border-color: #292c32;
   }
 
-  .btn-gold {
-    background-color: #e4b655;
-    color: #111214;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.22);
-    transition: background-color 160ms ease, transform 140ms ease;
+  .btn-crimson {
+    background-color: #7a1624;
+    color: #ffffff;
+    border: 1px solid #7a1624;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
-  .btn-gold:hover {
-    background-color: #ecc36b;
+  .btn-crimson:hover {
+    background-color: #62111d;
+    border-color: #62111d;
   }
 
   .btn-outline {
     background-color: #ffffff;
-    color: #111214;
-    border: 1px solid #d6d2c9;
-    transition: border-color 160ms ease, background-color 160ms ease;
+    color: #141518;
+    border: 1px solid #d5d0c6;
+    transition: border-color 150ms ease, background-color 150ms ease;
   }
 
   .btn-outline:hover {
-    background-color: #f1efe9;
-    border-color: #111214;
+    background-color: #f1efea;
+    border-color: #141518;
   }
 
   .btn-wa {
     background-color: #15803d;
     color: #ffffff;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(21, 128, 61, 0.18);
-    transition: background-color 160ms ease;
+    border: 1px solid #15803d;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .btn-wa:hover {
     background-color: #166534;
+    border-color: #166534;
   }
 }
 
 @layer utilities {
   .animate-fade-up {
-    animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .no-scrollbar {
@@ -128,7 +134,7 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;

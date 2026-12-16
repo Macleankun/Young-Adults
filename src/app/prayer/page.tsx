@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Prayer Request Wall",
   description:
-    "Share an anonymous or named prayer request with Lilongwe Central SDA Young Adults — publicly on the Prayer Wall or privately to our ministry leaders.",
+    "Share an anonymous or named prayer request with Lilongwe Central SDA Young Adults publicly on the Prayer Wall or privately to ministry leaders.",
 };
 
 export default async function PrayerPage() {
@@ -18,16 +18,12 @@ export default async function PrayerPage() {
     <div className="animate-fade-up flex flex-col gap-9">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
-            Community Care
-          </p>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl">
-            Prayer Request{" "}
-            <span className="font-serif font-normal italic">Wall</span>
+          <h1 className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            Prayer Request Wall
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#5A5D66]">
-            Lift one another up in prayer — post anonymously to the wall or send
-            a private request straight to our leaders.
+          <p className="mt-1.5 max-w-2xl text-sm text-[#575B64]">
+            Share a prayer request publicly so the group can pray with you, or
+            send it privately to our ministry leaders.
           </p>
         </div>
         <ShareWhatsAppButton

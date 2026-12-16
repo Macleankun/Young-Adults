@@ -130,39 +130,36 @@ export function PaymentProofForm() {
   return (
     <section
       id="submit-payment"
-      className="editorial-card scroll-mt-28 p-6 sm:p-8"
+      className="editorial-card scroll-mt-28 p-6 sm:p-7"
     >
       <div className="border-b border-hairline pb-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-          Ticket Verification
-        </p>
-        <h2 className="mt-1 text-xl font-bold tracking-[-0.025em] text-ink">
+        <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
           Submit Proof of Payment
         </h2>
-        <p className="mt-1 text-xs text-[#5A5D66] sm:text-sm">
-          Already transferred? Log your transaction reference (and optional
-          screenshot) directly into Gift&apos;s Dinner Ticket Checklist.
+        <p className="mt-1 text-sm text-[#575B64]">
+          Already transferred? Enter your transaction reference (and optional
+          receipt screenshot) so Gift can confirm your seat.
         </p>
       </div>
 
       {submittedSummary ? (
-        <div className="mt-5 space-y-3 rounded-xl border border-emerald-700/25 bg-emerald-50 p-5">
+        <div className="mt-5 space-y-3 rounded-lg border border-emerald-700/25 bg-emerald-50 p-5">
           <div className="flex items-center gap-2 text-sm font-bold text-emerald-900">
             <CheckCircle2 className="h-5 w-5 text-emerald-700" />
             <span>Payment Proof Received</span>
           </div>
-          <p className="text-xs leading-relaxed text-emerald-950/80 sm:text-sm">
-            Thank you, <strong>{submittedSummary.fullName}</strong>! Your proof
+          <p className="text-sm leading-relaxed text-emerald-950/80">
+            Thank you, <strong>{submittedSummary.fullName}</strong>. Your proof
             for{" "}
             <strong>
               {submittedSummary.ticketsCount} ticket
               {submittedSummary.ticketsCount === 1 ? "" : "s"}
             </strong>{" "}
             (Ref:{" "}
-            <code className="font-mono font-semibold">
+            <strong className="tabular-nums">
               {submittedSummary.referenceCode}
-            </code>
-            ) is now in the Treasurer&apos;s checklist for verification.
+            </strong>
+            ) has been added to the checklist for verification.
           </p>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <a
@@ -171,15 +168,15 @@ export function PaymentProofForm() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-wa inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
+              className="btn-wa inline-flex min-h-[42px] items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Also Notify Gift on WhatsApp</span>
+              <span>Notify Gift on WhatsApp</span>
             </a>
             <button
               type="button"
               onClick={() => setSubmittedSummary(null)}
-              className="btn-outline inline-flex min-h-[42px] items-center rounded-full px-4 py-2 text-xs font-semibold"
+              className="btn-outline inline-flex min-h-[42px] items-center rounded-lg px-4 py-2 text-xs font-semibold"
             >
               Submit Another Payment
             </button>
@@ -199,13 +196,13 @@ export function PaymentProofForm() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Chifundo Banda"
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="payPhone" className="text-xs font-semibold text-ink">
-                Phone / WhatsApp Number
+                Phone or WhatsApp Number
               </label>
               <input
                 id="payPhone"
@@ -214,7 +211,7 @@ export function PaymentProofForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +265 99..."
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -231,7 +228,7 @@ export function PaymentProofForm() {
                 id="payTickets"
                 value={ticketsCount}
                 onChange={(e) => setTicketsCount(Number(e.target.value))}
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
               >
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>
@@ -256,7 +253,7 @@ export function PaymentProofForm() {
                     e.target.value as "bank" | "airtel_money" | "cash"
                   )
                 }
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
               >
                 <option value="airtel_money">Airtel Money (0984347819)</option>
                 <option value="bank">Bank Transfer (1009606536)</option>
@@ -266,7 +263,7 @@ export function PaymentProofForm() {
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="payRef" className="text-xs font-semibold text-ink">
-                Transaction / Receipt Ref
+                Transaction Reference
               </label>
               <input
                 id="payRef"
@@ -275,7 +272,7 @@ export function PaymentProofForm() {
                 value={referenceCode}
                 onChange={(e) => setReferenceCode(e.target.value)}
                 placeholder="e.g. MP261210.1422..."
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -290,8 +287,8 @@ export function PaymentProofForm() {
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="e.g. Paid for myself + Mercy Phiri"
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                placeholder="e.g. Paid for myself and Mercy Phiri"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -300,9 +297,9 @@ export function PaymentProofForm() {
                 Receipt Screenshot (Optional)
               </span>
               {receiptDataUrl ? (
-                <div className="flex min-h-[42px] items-center justify-between gap-2 rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                <div className="flex min-h-[42px] items-center justify-between gap-2 rounded-lg border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
                   <span className="truncate font-semibold">
-                    Screenshot attached (ready)
+                    Screenshot attached
                   </span>
                   <button
                     type="button"
@@ -314,9 +311,9 @@ export function PaymentProofForm() {
                   </button>
                 </div>
               ) : (
-                <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#C8C3B8] bg-paper px-3 py-2 text-xs font-semibold text-[#5A5D66] transition hover:border-ink hover:text-ink">
+                <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#C5C0B5] bg-paper px-3 py-2 text-xs font-semibold text-[#575B64] transition hover:border-ink hover:text-ink">
                   <ImagePlus className="h-4 w-4" />
-                  <span>Attach Screenshot (JPG / PNG)</span>
+                  <span>Attach Screenshot (JPG or PNG)</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -331,11 +328,11 @@ export function PaymentProofForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="btn-ink inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold disabled:opacity-60 sm:w-auto"
+            className="btn-ink inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-60 sm:w-auto"
           >
             <Send className="h-4 w-4" />
             <span>
-              {submitting ? "Submitting Proof..." : "Submit Proof of Payment"}
+              {submitting ? "Submitting..." : "Submit Proof of Payment"}
             </span>
           </button>
         </form>

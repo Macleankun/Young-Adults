@@ -36,34 +36,31 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "End of Year Youth Dinner (Dec 19, 2026)",
+  title: "End of Year Youth Dinner (19 Dec 2026)",
   description:
-    "Celebrating Treasured Moments — Sat, 19th Dec 2026 at Edge Water Court, Area 47. Guest Speech by Pastor Dingani Mfune & Purpose Talk by Samuel Chiwanda. Black Tie · K40,000.",
+    "Celebrating Treasured Moments on Sat, 19 Dec 2026 at Edge Water Court, Area 47. Guest Speech by Pastor Dingani Mfune and Purpose Talk by Samuel Chiwanda. Black Tie, K40,000.",
   openGraph: {
-    title: "End of Year Youth Dinner · Sat, 19th Dec 2026",
+    title: "End of Year Youth Dinner, Sat 19 Dec 2026",
     description:
-      'Lilongwe Central Church Senior Youth presents "Celebrating Treasured Moments" — Edge Water Court, Area 47 · 6:00 PM – 11:00 PM · Black Tie · K40,000.',
+      'Lilongwe Central Church Senior Youth presents "Celebrating Treasured Moments" at Edge Water Court, Area 47 (6:00 PM to 11:00 PM, Black Tie, K40,000).',
   },
 };
 
 const HIGHLIGHTS = [
   {
-    num: "01",
     label: "Guest Speech",
     title: "Pastor Dingani Mfune",
-    desc: "We are honoured to welcome Pastor Dingani Mfune as he shares a powerful word to close the year in style.",
+    desc: "We are glad to welcome Pastor Dingani Mfune as he shares a closing message for the year.",
   },
   {
-    num: "02",
     label: "Purpose Talk",
     title: "Samuel Chiwanda",
-    desc: "Get ready for a real, powerful, and inspiring Purpose Talk that will challenge you and set you up for the new year.",
+    desc: "A practical, honest Purpose Talk to challenge you and help set your direction for 2027.",
   },
   {
-    num: "03",
-    label: "Evening Experience",
-    title: "Food, Music, Awards & Fellowship",
-    desc: "Dress Code: Black Tie at Edge Water Court, Area 47. Enjoy gourmet dinner, live music, awards, and unforgettable fellowship.",
+    label: "Dinner & Fellowship",
+    title: "Food, Music & Youth Awards",
+    desc: "Black Tie evening at Edge Water Court, Area 47 with dinner, live music, awards, and fellowship.",
   },
 ];
 
@@ -84,22 +81,19 @@ export default async function DinnerPage() {
       {/* Page Header */}
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+          <p className="text-sm font-semibold text-crimson">
             {DINNER_META.presenter}
           </p>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl">
+          <h1 className="font-heading mt-1 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
             {DINNER_META.title}
           </h1>
-          <p className="mt-1 text-sm text-[#5A5D66]">
-            Theme:{" "}
-            <span className="font-serif text-base italic text-[#7A1624]">
-              &ldquo;{DINNER_META.theme}&rdquo;
-            </span>
+          <p className="mt-1 text-sm text-[#575B64]">
+            Theme: &ldquo;{DINNER_META.theme}&rdquo;
           </p>
         </div>
 
         <ShareWhatsAppButton
-          message={`You're invited to the ${DINNER_META.title} ("${DINNER_META.theme}") — ${DINNER_META.dateLong} at ${DINNER_META.venue} (6:00 PM – 11:00 PM · Black Tie · ${DINNER_META.fee}). Register & view details:`}
+          message={`You're invited to the ${DINNER_META.title} ("${DINNER_META.theme}") on ${DINNER_META.dateLong} at ${DINNER_META.venue} (6:00 PM to 11:00 PM, Black Tie, ${DINNER_META.fee}). Register and view details:`}
           path="/dinner"
           targetId="dinner-header-share"
           trackLabel="Shared Year-End Dinner (Dinner Page)"
@@ -107,70 +101,62 @@ export default async function DinnerPage() {
         />
       </header>
 
-      {/* Cohesive Editorial Gala Overview Card */}
-      <section className="editorial-card p-6 sm:p-9">
+      {/* Gala Overview Card */}
+      <section className="editorial-card p-6 sm:p-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
-              <span className="text-gold">Special Guests Lineup</span>
-              <span className="text-[#C8C3B8]">·</span>
-              <span className="text-emerald-700">
-                {upcoming ? "Registration & Payments Open" : "Event Archive"}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className="rounded-full bg-well px-3 py-1 text-ink">
+                Special Guests Lineup
+              </span>
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-800">
+                {upcoming ? "Registration Open" : "Event Archive"}
               </span>
             </div>
 
             <div>
-              <h2 className="text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-4xl">
-                End of Year{" "}
-                <span className="font-serif font-normal italic text-[#7A1624]">
-                  Youth Dinner
-                </span>
+              <h2 className="font-heading text-2xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-3xl">
+                Celebrating Treasured Moments
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#464A54] sm:text-[15px]">
-                We are honoured to welcome our Special Guests for the night:{" "}
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4E525C] sm:text-[15px]">
+                Join us with our special guests{" "}
                 <strong className="font-semibold text-ink">
                   Pastor Dingani Mfune
                 </strong>{" "}
-                (<em>Guest Speech</em>) and{" "}
+                (Guest Speech) and{" "}
                 <strong className="font-semibold text-ink">
                   Samuel Chiwanda
                 </strong>{" "}
-                (<em>Purpose Talk</em>). Join us for a powerful word, inspiring
-                talks, dinner, live music, and awards to close the year in style.
+                (Purpose Talk) for dinner, live music, youth awards, and a great
+                evening closing out the year together.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl border border-hairline bg-paper p-3.5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-                  Date
-                </div>
-                <div className="mt-1 text-sm font-bold text-ink">
+              <div className="rounded-lg border border-hairline bg-paper p-3.5">
+                <div className="text-xs font-medium text-[#6B707A]">Date</div>
+                <div className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.dateDisplay}
                 </div>
               </div>
-              <div className="rounded-xl border border-hairline bg-paper p-3.5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-                  Time
-                </div>
-                <div className="mt-1 text-sm font-bold text-ink">
+              <div className="rounded-lg border border-hairline bg-paper p-3.5">
+                <div className="text-xs font-medium text-[#6B707A]">Time</div>
+                <div className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.timeDisplay}
                 </div>
               </div>
-              <div className="rounded-xl border border-hairline bg-paper p-3.5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-                  Venue
-                </div>
-                <div className="mt-1 text-sm font-bold text-ink">
+              <div className="rounded-lg border border-hairline bg-paper p-3.5">
+                <div className="text-xs font-medium text-[#6B707A]">Venue</div>
+                <div className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.venue}
                 </div>
               </div>
-              <div className="rounded-xl border border-hairline bg-paper p-3.5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
+              <div className="rounded-lg border border-hairline bg-paper p-3.5">
+                <div className="text-xs font-medium text-[#6B707A]">
                   Dress Code &amp; Ticket
                 </div>
-                <div className="mt-1 text-sm font-bold text-ink">
-                  {DINNER_META.dressCode} · {DINNER_META.fee}
+                <div className="mt-0.5 text-sm font-bold text-ink">
+                  {DINNER_META.dressCode}, {DINNER_META.fee}
                 </div>
               </div>
             </div>
@@ -181,7 +167,7 @@ export default async function DinnerPage() {
                 eventName="dinner_google_form"
                 targetId="dinner-hero"
                 label="Dinner Google Form (Dinner Page)"
-                className="btn-ink inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                className="btn-ink inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
               >
                 <span>Register on Google Form</span>
                 <ArrowRight className="h-4 w-4" />
@@ -189,8 +175,8 @@ export default async function DinnerPage() {
 
               <WhatsAppTriggerButton
                 mode="dinner"
-                subject={`${DINNER_META.title} (${DINNER_META.dateDisplay} - ${DINNER_META.fee})`}
-                className="btn-wa inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                subject={`${DINNER_META.title} (${DINNER_META.dateDisplay}, ${DINNER_META.fee})`}
+                className="btn-wa inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>
@@ -201,38 +187,39 @@ export default async function DinnerPage() {
           </div>
 
           {/* Right column: Countdown + Directions + Save the Date */}
-          <div className="flex flex-col gap-4 rounded-2xl border border-hairline bg-paper p-5">
+          <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-paper p-5">
             <DinnerCountdown />
 
-            <div className="rounded-xl border border-hairline bg-white p-3.5 text-xs leading-relaxed text-[#464A54]">
+            <div className="rounded-lg border border-hairline bg-white p-3.5 text-xs leading-relaxed text-[#4E525C]">
               <strong className="font-semibold text-ink">
-                Direct RSVP &amp; Payments:
+                RSVP &amp; Payments:
               </strong>{" "}
-              {DINNER_PAYMENT.accountName} ·{" "}
+              {DINNER_PAYMENT.accountName} (
               <TrackedExternalLink
                 href={`tel:${DINNER_PAYMENT.rsvpPhoneHref}`}
                 eventName="call_rsvp_phone"
                 targetId="dinner-hero-call"
                 label={`Called Dinner RSVP (${DINNER_PAYMENT.accountName})`}
-                className="font-mono font-semibold text-[#7A1624] hover:underline"
+                className="font-semibold tabular-nums text-crimson hover:underline"
               >
                 {DINNER_PAYMENT.rsvpPhoneDisplay}
               </TrackedExternalLink>
+              )
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-                Directions &amp; Save the Date
+              <div className="text-xs font-semibold text-[#575B64]">
+                Directions &amp; Calendar
               </div>
               <TrackedExternalLink
                 href={VENUES.dinner.mapsUrl}
                 eventName="open_directions"
                 targetId="edge-water-court"
                 label="Google Maps: Edge Water Court, Area 47"
-                className="btn-outline inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
+                className="btn-outline inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 <MapPin className="h-4 w-4 text-gold" />
-                <span>Get Directions · {VENUES.dinner.name}</span>
+                <span>Directions to {VENUES.dinner.name}</span>
               </TrackedExternalLink>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <TrackedExternalLink
@@ -240,7 +227,7 @@ export default async function DinnerPage() {
                   eventName="add_to_calendar"
                   targetId="google-calendar"
                   label="Added Dinner to Google Calendar"
-                  className="btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold"
+                  className="btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
                 >
                   <CalendarPlus className="h-3.5 w-3.5 text-gold" />
                   <span>Google Calendar</span>
@@ -250,7 +237,7 @@ export default async function DinnerPage() {
                   eventName="add_to_calendar"
                   targetId="ics-download"
                   label="Downloaded Dinner .ics Calendar File"
-                  className="btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold"
+                  className="btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
                 >
                   <Download className="h-3.5 w-3.5 text-gold" />
                   <span>Apple / .ics File</span>
@@ -264,52 +251,42 @@ export default async function DinnerPage() {
       {/* Directly Visible Payment & RSVP Details */}
       <PaymentDetailsCard />
 
-      {/* Submit Proof of Payment (feeds directly into Gift's Admin Ticket Checklist) */}
+      {/* Submit Proof of Payment */}
       <PaymentProofForm />
 
-      {/* Official Posters in Cohesive Editorial Section */}
+      {/* Official Posters */}
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-hairline pb-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
-              Event Artwork
-            </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink">
-              Official Event &amp; Special Guest Posters
+            <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink">
+              Event &amp; Guest Posters
             </h2>
+            <p className="mt-1 text-sm text-[#575B64]">
+              Tap any poster to expand full size.
+            </p>
           </div>
-          <span className="text-xs text-[#6B707A]">
-            Tap any poster to expand full-size
-          </span>
         </div>
         <PosterGallery logoSrc={assets.logo} posterSrcs={assets.posters} />
       </section>
 
-      {/* What to Expect */}
-      <section className="flex flex-col gap-5">
-        <div className="border-b border-hairline pb-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-            Highlights
-          </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink">
-            What to Expect on the Night
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {/* What to Expect: Open Editorial Columns */}
+      <section className="flex flex-col gap-6">
+        <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink">
+          What to Expect on the Night
+        </h2>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {HIGHLIGHTS.map((item) => (
-            <article key={item.title} className="editorial-card flex flex-col gap-3 p-6">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-mono font-semibold text-[#8A8E96]">
-                  {item.num}
-                </span>
-                <span className="font-semibold uppercase tracking-[0.12em] text-gold">
-                  {item.label}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
+            <article
+              key={item.title}
+              className="flex flex-col gap-2 border-t-2 border-ink/15 pt-5"
+            >
+              <span className="text-xs font-semibold text-gold">
+                {item.label}
+              </span>
+              <h3 className="font-heading text-lg font-bold text-ink">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#5A5D66]">
+              <p className="text-sm leading-relaxed text-[#575B64]">
                 {item.desc}
               </p>
             </article>
@@ -317,10 +294,10 @@ export default async function DinnerPage() {
         </div>
       </section>
 
-      {/* Evening Program & Frequently Asked Questions */}
+      {/* Evening Program & FAQ */}
       <DinnerFaq />
 
-      {/* Real Shoe Box Q&A */}
+      {/* Shoe Box Q&A */}
       <InteractiveEngagement
         targetType="event"
         targetId={DINNER_META.id}

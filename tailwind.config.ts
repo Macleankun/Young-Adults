@@ -9,33 +9,32 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['var(--font-instrument)', 'Georgia', 'serif'],
-        script: ['var(--font-cormorant)', 'Georgia', 'serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['var(--font-body)', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['var(--font-heading)', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Georgia', 'Times New Roman', 'serif'],
+        script: ['Georgia', 'serif'],
       },
       colors: {
-        paper: '#F8F7F4',
-        well: '#F1EFE9',
-        ink: '#111214',
-        obsidian: '#0C0D10',
+        paper: '#F9F8F5',
+        well: '#F1EFEA',
+        ink: '#141518',
         gold: {
-          DEFAULT: '#B47B17',
-          light: '#E4B655',
-          soft: '#FBF5E8',
+          DEFAULT: '#A66F12',
+          light: '#D9A441',
+          soft: '#FBF6EA',
         },
         crimson: '#7A1624',
-        hairline: '#E6E3DC',
+        hairline: '#E4E1DA',
         slate: {
           950: '#020617',
         },
       },
       animation: {
-        'fade-in-up': 'fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'fade-in-up': 'fadeInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
       keyframes: {
         fadeInUp: {
-          from: { opacity: '0', transform: 'translateY(8px)' },
+          from: { opacity: '0', transform: 'translateY(6px)' },
           to: { opacity: '1', transform: 'none' },
         },
       },

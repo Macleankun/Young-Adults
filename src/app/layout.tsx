@@ -9,7 +9,7 @@ import { getResolvedAssets } from "@/lib/assets";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#F8F7F4",
+  themeColor: "#F9F8F5",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
     default: SITE_CONFIG.title,
-    template: "%s | Young Adults · Lilongwe Central SDA",
+    template: "%s | Young Adults, Lilongwe Central SDA",
   },
   description: SITE_CONFIG.description,
   appleWebApp: {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Young Adults · Lilongwe Central SDA",
+    siteName: "Young Adults, Lilongwe Central SDA",
     title: SITE_CONFIG.title,
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.siteUrl,
@@ -63,7 +63,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -71,7 +71,7 @@ export default function RootLayout({
         <UIProvider>
           <PageVisitTracker />
           <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
-          <main className="mx-auto flex w-full max-w-[1220px] flex-1 flex-col gap-10 px-4 pb-16 pt-6 sm:px-6 md:gap-14 md:pt-10">
+          <main className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-12 px-4 pb-16 pt-6 sm:px-6 md:gap-16 md:pt-10">
             {children}
           </main>
           <Footer />

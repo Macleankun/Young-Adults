@@ -43,23 +43,22 @@ export function DinnerCountdown() {
 
   if (!timeLeft) {
     return (
-      <div className="h-[78px] animate-pulse rounded-xl border border-hairline bg-well" />
+      <div className="h-[78px] animate-pulse rounded-lg border border-hairline bg-well" />
     );
   }
 
   if (timeLeft.status === "ended") {
     return (
-      <div className="rounded-xl border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
-        Thank you for celebrating with us! Check back soon for the official photo
-        album.
+      <div className="rounded-lg border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
+        Thank you for celebrating with us. Check back soon for the photo album.
       </div>
     );
   }
 
   if (timeLeft.status === "live") {
     return (
-      <div className="rounded-xl border border-[#7A1624]/25 bg-[#7A1624]/5 px-4 py-3 text-sm font-bold text-[#7A1624]">
-        Happening Tonight at Edge Water Court, Area 47
+      <div className="rounded-lg border border-crimson/25 bg-crimson/5 px-4 py-3 text-sm font-bold text-crimson">
+        Happening tonight at Edge Water Court, Area 47
       </div>
     );
   }
@@ -72,21 +71,21 @@ export function DinnerCountdown() {
   ];
 
   return (
-    <div className="rounded-xl border border-hairline bg-white p-3.5">
-      <div className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A1624]">
+    <div className="rounded-lg border border-hairline bg-white p-3.5">
+      <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-crimson">
         <Clock className="h-3.5 w-3.5" />
-        <span>Countdown · 6:00 PM CAT</span>
+        <span>Starts at 6:00 PM CAT</span>
       </div>
       <div className="grid grid-cols-4 gap-2">
         {blocks.map((b) => (
           <div
             key={b.label}
-            className="rounded-lg border border-hairline bg-paper py-2 text-center"
+            className="rounded-md border border-hairline bg-paper py-2 text-center"
           >
-            <div className="font-mono text-lg font-bold tabular-nums text-ink sm:text-xl">
+            <div className="font-heading text-lg font-bold tabular-nums text-ink sm:text-xl">
               {String(b.value).padStart(2, "0")}
             </div>
-            <div className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#7A7E87]">
+            <div className="text-[11px] font-medium text-[#6B707A]">
               {b.label}
             </div>
           </div>

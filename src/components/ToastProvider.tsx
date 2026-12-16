@@ -74,7 +74,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
         subject:
           subject ||
           (mode === "dinner"
-            ? "End of Year Youth Dinner (Dec 19, 2026 - K40,000)"
+            ? "End of Year Youth Dinner (19 Dec 2026, K40,000)"
             : "Young Adults Ministry Inquiry"),
       });
     },
@@ -156,7 +156,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
       {/* WhatsApp RSVP / Inquiry Modal */}
       {modal.open && (
         <div
-          className="fixed inset-0 z-[140] flex items-end justify-center bg-black/60 p-2 backdrop-blur-sm sm:items-center sm:p-5"
+          className="fixed inset-0 z-[140] flex items-end justify-center bg-black/55 p-2 backdrop-blur-sm sm:items-center sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="wa-modal-title"
@@ -164,22 +164,22 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
-          <div className="animate-fade-up w-full max-w-md overflow-hidden rounded-2xl border border-hairline bg-white shadow-2xl">
+          <div className="animate-fade-up w-full max-w-md overflow-hidden rounded-xl border border-hairline bg-white shadow-2xl">
             <div className="flex items-start justify-between gap-3 border-b border-hairline bg-paper px-5 py-4">
               <div>
-                <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold">
+                <span className="text-xs font-semibold text-crimson">
                   {modal.mode === "dinner"
                     ? "Direct Dinner RSVP"
-                    : "General Ministry Inquiry"}
+                    : "General Inquiry"}
                 </span>
                 <h2
                   id="wa-modal-title"
-                  className="mt-1 text-lg font-bold leading-snug tracking-[-0.02em] text-ink"
+                  className="font-heading mt-0.5 text-lg font-bold leading-snug text-ink"
                 >
                   {modal.subject}
                 </h2>
-                <p className="mt-1 text-xs text-[#5A5D66]">
-                  Sends directly via WhatsApp to{" "}
+                <p className="mt-1 text-xs text-[#575B64]">
+                  Sends via WhatsApp to{" "}
                   <strong className="font-semibold text-ink">
                     {recipient.name}
                   </strong>{" "}
@@ -190,7 +190,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close modal"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-white text-[#5A5D66] transition hover:bg-well hover:text-ink"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-white text-[#575B64] transition hover:bg-well hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -212,7 +212,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. John Banda"
-                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -221,7 +221,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                   htmlFor="wa-phone"
                   className="mb-1.5 block text-xs font-semibold text-ink"
                 >
-                  Your Phone / WhatsApp Number
+                  Your Phone or WhatsApp Number
                 </label>
                 <input
                   id="wa-phone"
@@ -229,8 +229,8 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="e.g. +265 99... / 099..."
-                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                  placeholder="e.g. +265 99..."
+                  className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -240,7 +240,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                   className="mb-1.5 block text-xs font-semibold text-ink"
                 >
                   {modal.mode === "dinner"
-                    ? "Number of Seats / Payment Note (Optional)"
+                    ? "Number of Seats or Payment Note (Optional)"
                     : "How can we help? (Optional)"}
                 </label>
                 <input
@@ -254,16 +254,16 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
                       ? "e.g. 2 tickets, paying via Airtel Money"
                       : "e.g. I'd like to join the next Bible study"
                   }
-                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="btn-wa inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                className="btn-wa inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Send via WhatsApp to {recipient.name.split(" ")[0]}</span>
+                <span>Send on WhatsApp to {recipient.name.split(" ")[0]}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>
@@ -279,7 +279,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border border-hairline bg-white px-4 py-3 text-xs font-semibold text-ink shadow-lg"
+            className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-lg border border-hairline bg-white px-4 py-3 text-xs font-semibold text-ink shadow-lg"
           >
             {toast.variant === "amber" ? (
               <Star className="h-4 w-4 shrink-0 fill-gold text-gold" />

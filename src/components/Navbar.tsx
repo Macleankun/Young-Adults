@@ -80,51 +80,51 @@ export function Navbar({
   return (
     <>
       <header className="sticky top-0 z-40 w-full">
-        {/* Tier 1: Cohesive Warm Stone Announcement Strip */}
+        {/* Top Utility Strip */}
         <div className="border-b border-hairline bg-well pt-[var(--safe-top)] text-ink">
-          <div className="mx-auto flex min-h-[34px] max-w-[1220px] items-center justify-between gap-3 px-4 py-1.5 text-[11px] sm:px-6">
-            <span className="truncate font-medium tracking-[0.02em] text-[#5A5D66]">
-              {SITE_CONFIG.shortChurchName} · Area 14, Lilongwe
+          <div className="mx-auto flex min-h-[34px] max-w-[1180px] items-center justify-between gap-3 px-4 py-1.5 text-xs sm:px-6">
+            <span className="truncate font-medium text-[#575B64]">
+              {SITE_CONFIG.shortChurchName}, Area 14, Lilongwe
             </span>
             {isDinnerUpcoming ? (
               <Link
                 href="/dinner"
-                className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#7A1624] transition hover:text-ink"
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-crimson transition hover:text-ink"
               >
                 <span className="hidden sm:inline">
-                  Year-End Youth Dinner · {DINNER_META.dateDisplay} ·{" "}
+                  Year-End Dinner on {DINNER_META.dateDisplay} at{" "}
                   {DINNER_META.venue}
                 </span>
-                <span className="sm:hidden">Dinner · Dec 19</span>
-                <ArrowUpRight className="h-3 w-3" />
+                <span className="sm:hidden">Dinner, 19 Dec</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             ) : (
               <Link
                 href="/join"
-                className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#7A1624] transition hover:text-ink"
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-crimson transition hover:text-ink"
               >
                 <span>Weekly Sabbath Fellowship</span>
-                <ArrowUpRight className="h-3 w-3" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             )}
           </div>
         </div>
 
-        {/* Tier 2: Crisp Editorial Navigation Bar */}
+        {/* Main Navigation Bar */}
         <nav
           className="border-b border-hairline bg-white/95 backdrop-blur-md"
           aria-label="Primary Navigation"
         >
-          <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-6">
             <Link href="/" className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-hairline bg-white p-0.5 sm:h-10 sm:w-10">
                 <AyEmblem logoSrc={logoSrc} />
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="whitespace-nowrap text-[15px] font-extrabold leading-none tracking-[-0.025em] text-ink sm:text-[17px]">
+                <span className="font-heading whitespace-nowrap text-[15px] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[17px]">
                   {SITE_CONFIG.brandName}
                 </span>
-                <span className="mt-1 whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
+                <span className="mt-1 whitespace-nowrap text-[11px] font-medium leading-none text-[#6B707A]">
                   {SITE_CONFIG.brandSub}
                 </span>
               </span>
@@ -138,10 +138,10 @@ export function Navbar({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.01em] transition ${
+                    className={`whitespace-nowrap rounded-lg px-3 py-2 text-[14px] font-medium transition ${
                       active
                         ? "bg-well font-semibold text-ink"
-                        : "text-[#5A5D66] hover:bg-well/70 hover:text-ink"
+                        : "text-[#575B64] hover:bg-well/70 hover:text-ink"
                     }`}
                   >
                     {item.label}
@@ -151,12 +151,12 @@ export function Navbar({
             </div>
 
             {/* Desktop Right CTA */}
-            <div className="hidden items-center gap-2.5 lg:flex">
+            <div className="hidden items-center lg:flex">
               <Link
                 href="/join"
-                className="btn-ink inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold"
+                className="btn-ink inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-[13.5px] font-semibold"
               >
-                <span>Join Community</span>
+                <span>Join WhatsApp</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -166,9 +166,9 @@ export function Navbar({
               {isDinnerUpcoming && (
                 <Link
                   href="/dinner"
-                  className="btn-ink inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[11.5px] font-semibold"
+                  className="btn-ink inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
                 >
-                  <span>Dinner Dec 19</span>
+                  Dinner 19 Dec
                 </Link>
               )}
               <button
@@ -198,7 +198,7 @@ export function Navbar({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-[13px] font-semibold transition ${
+                      className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-[13.5px] font-medium transition ${
                         active
                           ? "border-ink bg-ink text-white"
                           : "border-hairline bg-paper text-ink hover:bg-well"
@@ -215,10 +215,10 @@ export function Navbar({
                     setMobileMenuOpen(false);
                     openWhatsAppModal("general", "Young Adults Ministry Inquiry");
                   }}
-                  className="flex items-center gap-2.5 rounded-xl border border-emerald-700/25 bg-emerald-50 px-3.5 py-3 text-left text-[13px] font-semibold text-emerald-900"
+                  className="flex items-center gap-2.5 rounded-lg border border-emerald-700/25 bg-emerald-50 px-3.5 py-2.5 text-left text-[13.5px] font-semibold text-emerald-900"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-emerald-700" />
-                  <span>Inquire (Maclean)</span>
+                  <span>Ask Maclean</span>
                 </button>
               </div>
             </div>
@@ -238,8 +238,8 @@ export function Navbar({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-h-[46px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[10px] font-semibold transition ${
-                active ? "bg-well text-ink" : "text-[#6B707A] hover:text-ink"
+              className={`flex min-h-[46px] flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[10.5px] font-medium transition ${
+                active ? "bg-well font-semibold text-ink" : "text-[#6B707A] hover:text-ink"
               }`}
             >
               <Icon
@@ -260,57 +260,55 @@ export function Footer() {
   const { openWhatsAppModal } = useUI();
 
   return (
-    <footer className="mt-16 border-t border-hairline bg-well text-[#5A5D66]">
-      <div className="mx-auto max-w-[1220px] px-4 pb-[calc(6rem+var(--safe-bottom))] pt-12 sm:px-6 md:pb-12">
+    <footer className="mt-16 border-t border-hairline bg-well text-[#575B64]">
+      <div className="mx-auto max-w-[1180px] px-4 pb-[calc(6rem+var(--safe-bottom))] pt-12 sm:px-6 md:pb-12">
         <div className="grid grid-cols-1 gap-10 border-b border-hairline pb-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* Brand Summary */}
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             <div>
-              <p className="text-lg font-extrabold tracking-[-0.02em] text-ink">
+              <p className="font-heading text-lg font-bold tracking-[-0.02em] text-ink">
                 {SITE_CONFIG.brandName}
               </p>
-              <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+              <p className="mt-0.5 text-xs font-medium text-[#6B707A]">
                 {SITE_CONFIG.churchName}
               </p>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#5A5D66]">
-              A young adults community in Lilongwe dedicated to honest Bible
-              study, meaningful fellowship, prayer, and purposeful living.
+            <p className="max-w-sm text-sm leading-relaxed text-[#575B64]">
+              Young adults at Lilongwe Central SDA gathering each week for Bible
+              study, prayer, and genuine fellowship.
             </p>
             <a
               href={VENUES.church.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink transition hover:text-[#7A1624]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink transition hover:text-crimson"
             >
               <MapPin className="h-3.5 w-3.5 text-gold" />
-              <span>Area 14, Lilongwe · Open in Google Maps</span>
+              <span>Area 14, Lilongwe (Google Maps)</span>
             </a>
           </div>
 
           {/* Column 1: Ministry */}
           <div className="space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-              Ministry
-            </h3>
+            <h3 className="text-xs font-semibold text-ink">Ministry</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="text-[#464A54] transition hover:text-ink">
+                <Link href="/" className="text-[#4E525C] transition hover:text-ink">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-[#464A54] transition hover:text-ink">
+                <Link href="/about" className="text-[#4E525C] transition hover:text-ink">
                   About &amp; Leadership
                 </Link>
               </li>
               <li>
-                <Link href="/beliefs" className="text-[#464A54] transition hover:text-ink">
+                <Link href="/beliefs" className="text-[#4E525C] transition hover:text-ink">
                   Our Beliefs
                 </Link>
               </li>
               <li>
-                <Link href="/prayer" className="text-[#464A54] transition hover:text-ink">
+                <Link href="/prayer" className="text-[#4E525C] transition hover:text-ink">
                   Prayer Request Wall
                 </Link>
               </li>
@@ -319,31 +317,29 @@ export function Footer() {
 
           {/* Column 2: Gatherings */}
           <div className="space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-              Gatherings
-            </h3>
+            <h3 className="text-xs font-semibold text-ink">Gatherings</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
                   href="/dinner"
-                  className="font-semibold text-[#7A1624] transition hover:text-ink"
+                  className="font-semibold text-crimson transition hover:text-ink"
                 >
                   Year-End Youth Dinner
                 </Link>
               </li>
               <li>
-                <Link href="/studies" className="text-[#464A54] transition hover:text-ink">
-                  Bible Studies Archive
+                <Link href="/studies" className="text-[#4E525C] transition hover:text-ink">
+                  Bible Studies
                 </Link>
               </li>
               <li>
-                <Link href="/events" className="text-[#464A54] transition hover:text-ink">
-                  Events &amp; Memories
+                <Link href="/events" className="text-[#4E525C] transition hover:text-ink">
+                  Events &amp; Photos
                 </Link>
               </li>
               <li>
-                <Link href="/join" className="text-[#464A54] transition hover:text-ink">
-                  WhatsApp Community
+                <Link href="/join" className="text-[#4E525C] transition hover:text-ink">
+                  WhatsApp Group
                 </Link>
               </li>
             </ul>
@@ -351,17 +347,15 @@ export function Footer() {
 
           {/* Column 3: Direct Contact & Leaders */}
           <div className="space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-              Contact &amp; Hub
-            </h3>
+            <h3 className="text-xs font-semibold text-ink">Contact</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <button
                   type="button"
                   onClick={() => openWhatsAppModal("dinner", DINNER_META.title)}
-                  className="text-left text-[#464A54] transition hover:text-ink"
+                  className="text-left text-[#4E525C] transition hover:text-ink"
                 >
-                  Dinner RSVP · {CONTACTS.dinnerRsvp.name}
+                  Dinner RSVP ({CONTACTS.dinnerRsvp.name})
                 </button>
               </li>
               <li>
@@ -370,15 +364,15 @@ export function Footer() {
                   onClick={() =>
                     openWhatsAppModal("general", "Young Adults Ministry Inquiry")
                   }
-                  className="text-left text-[#464A54] transition hover:text-ink"
+                  className="text-left text-[#4E525C] transition hover:text-ink"
                 >
-                  General Inquiries · {CONTACTS.generalInquiries.name}
+                  General Inquiries ({CONTACTS.generalInquiries.name})
                 </button>
               </li>
               <li className="pt-1">
                 <Link
                   href="/admin"
-                  className="btn-outline inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+                  className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
                 >
                   <BarChart3 className="h-3.5 w-3.5 text-gold" />
                   <span>Leader Hub</span>
@@ -388,14 +382,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-2 pt-6 text-xs text-[#7A7E87] sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-2 pt-6 text-xs text-[#6B707A] sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Young Adults Youth Ministry ·{" "}
+            © {new Date().getFullYear()} Young Adults Youth Ministry,{" "}
             {SITE_CONFIG.shortChurchName}
           </p>
           <p>
-            Anonymous Shoe Box notes &amp; session feedback go directly to
-            ministry leaders.
+            Anonymous Shoe Box notes and ratings go directly to ministry leaders.
           </p>
         </div>
       </div>

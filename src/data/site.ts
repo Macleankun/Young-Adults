@@ -1,11 +1,11 @@
 export const SITE_CONFIG = {
   brandName: "Young Adults",
-  brandSub: "Youth Ministry",
+  brandSub: "Lilongwe Central SDA",
   churchName: "Lilongwe Central Seventh-day Adventist Church",
   shortChurchName: "Lilongwe Central SDA",
-  title: "Young Adults · Youth Ministry | Lilongwe Central SDA",
+  title: "Young Adults Youth Ministry | Lilongwe Central SDA",
   description:
-    "Young Adults Youth Ministry — Lilongwe Central SDA Church. Explore the End of Year Youth Dinner, Bible studies, ministry events, prayer wall, beliefs, and connect with our community.",
+    "Young Adults Youth Ministry at Lilongwe Central SDA Church in Area 14, Lilongwe. End of Year Youth Dinner, Bible studies, events, prayer wall, and WhatsApp community.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://young-adults-six.vercel.app",
   whatsappGroupUrl:
     "https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0",
@@ -22,7 +22,7 @@ export const VENUES = {
   },
   church: {
     name: "Lilongwe Central Seventh-day Adventist Church",
-    city: "Lilongwe, Malawi",
+    city: "Area 14, Lilongwe, Malawi",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Lilongwe+Central+Seventh-day+Adventist+Church+Malawi",
   },
@@ -38,7 +38,7 @@ export const CONTACTS = {
   },
   generalInquiries: {
     name: "Maclean Banda",
-    role: "Ministry Communications & Bible Studies",
+    role: "Bible Studies & Communications",
     phoneDisplay: "+265 998 538 892",
     phoneHref: "+265998538892",
     whatsappNumber: "265998538892",
@@ -52,7 +52,7 @@ export const DINNER_PAYMENT = {
   ticketFee: "K40,000",
   rsvpPhoneDisplay: CONTACTS.dinnerRsvp.phoneDisplay,
   rsvpPhoneHref: CONTACTS.dinnerRsvp.phoneHref,
-  note: "NB: Kindly send proof of payment along with the applicable withdrawal fee after making the payment.",
+  note: "Please send proof of payment along with the applicable withdrawal fee after making your transfer.",
 };
 
 export const DINNER_META = {
@@ -60,9 +60,9 @@ export const DINNER_META = {
   title: "End of Year Youth Dinner",
   presenter: "Lilongwe Central Church Senior Youth",
   theme: "Celebrating Treasured Moments",
-  dateDisplay: "Sat, 19th Dec 2026",
-  dateLong: "Saturday, 19th December 2026",
-  timeDisplay: "6:00 PM – 11:00 PM",
+  dateDisplay: "Sat, 19 Dec 2026",
+  dateLong: "Saturday, 19 December 2026",
+  timeDisplay: "6:00 PM to 11:00 PM",
   venue: "Edge Water Court, Area 47",
   dressCode: "Black Tie",
   fee: "K40,000",

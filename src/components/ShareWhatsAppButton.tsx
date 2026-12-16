@@ -48,7 +48,7 @@ export function ShareWhatsAppButton({
       onClick={handleShare}
       className={
         className ||
-        "btn-outline inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
+        "btn-outline inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
       }
     >
       <Share2

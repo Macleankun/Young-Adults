@@ -148,30 +148,27 @@ export function InteractiveEngagement({
       {showRatings && (
         <div className="editorial-card flex flex-col items-center justify-between gap-4 p-6 text-center sm:flex-row sm:text-left">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
-              Session Feedback
-            </p>
-            <h3 className="mt-1 text-base font-bold text-ink">
+            <h3 className="font-heading text-base font-bold text-ink">
               {targetType === "study"
                 ? "Rate This Bible Study"
                 : "Rate This Event"}
             </h3>
-            <p className="mt-0.5 text-xs text-[#5A5D66]">
+            <p className="mt-0.5 text-sm text-[#575B64]">
               {rating.count > 0 ? (
                 <>
-                  Community Average:{" "}
-                  <strong className="font-mono font-bold text-ink">
+                  Average:{" "}
+                  <strong className="font-bold tabular-nums text-ink">
                     {rating.average.toFixed(1)} / 5.0
                   </strong>{" "}
                   ({rating.count} {rating.count === 1 ? "rating" : "ratings"})
                 </>
               ) : (
-                "No ratings yet — be the first to share feedback."
+                "No ratings yet. Be the first to share feedback."
               )}
               {userStars > 0 && (
                 <span className="font-semibold text-emerald-700">
                   {" "}
-                  · Your rating: {userStars}★
+                  (Your rating: {userStars}★)
                 </span>
               )}
             </p>
@@ -205,15 +202,12 @@ export function InteractiveEngagement({
       {/* The Shoe Box */}
       <div className="editorial-card space-y-4 p-6">
         <div className="border-b border-hairline pb-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7E87]">
-            Anonymous Q&amp;A
-          </p>
-          <h3 className="mt-1 text-lg font-bold tracking-[-0.02em] text-ink">
-            The Shoe Box
+          <h3 className="font-heading text-lg font-bold tracking-[-0.02em] text-ink">
+            The Shoe Box (Anonymous Q&amp;A)
           </h3>
-          <p className="mt-0.5 text-xs text-[#5A5D66]">
-            Drop a question or reflection anonymously — ministry leaders receive
-            it directly in the Leader Hub.
+          <p className="mt-1 text-sm text-[#575B64]">
+            Leave a question or comment anonymously. Ministry leaders read and
+            reply to notes in the Leader Hub.
           </p>
         </div>
 
@@ -234,12 +228,12 @@ export function InteractiveEngagement({
                 : "Type an anonymous question or note about this event..."
             }
             aria-label="Anonymous Shoe Box question"
-            className="w-full flex-1 rounded-xl border border-hairline bg-paper px-4 py-3 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+            className="w-full flex-1 rounded-lg border border-hairline bg-paper px-4 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={submittingNote}
-            className="btn-ink inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-60"
+            className="btn-ink inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             <Send className="h-3.5 w-3.5" />
             <span>{submittingNote ? "Sending..." : "Submit"}</span>
@@ -251,19 +245,19 @@ export function InteractiveEngagement({
             notes.map((note) => (
               <div
                 key={note.id}
-                className="rounded-xl border border-hairline bg-paper px-4 py-3.5 text-sm"
+                className="rounded-lg border border-hairline bg-paper px-4 py-3.5 text-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="flex items-start gap-2 text-ink">
                     <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7A7E87]" />
                     <span>&ldquo;{note.body}&rdquo;</span>
                   </p>
-                  <span className="shrink-0 whitespace-nowrap font-mono text-[11px] text-[#7A7E87]">
+                  <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-[#7A7E87]">
                     {formatDate(note.createdAt)}
                   </span>
                 </div>
                 {note.leaderReply && (
-                  <div className="mt-2.5 rounded-lg border border-emerald-700/20 bg-emerald-50 px-3 py-2 text-xs text-emerald-950">
+                  <div className="mt-2.5 rounded-md border border-emerald-700/20 bg-emerald-50 px-3 py-2 text-xs text-emerald-950">
                     <strong className="font-semibold text-emerald-800">
                       Leader Reply:{" "}
                     </strong>
@@ -273,7 +267,7 @@ export function InteractiveEngagement({
               </div>
             ))
           ) : (
-            <p className="text-xs italic text-[#7A7E87]">
+            <p className="text-xs text-[#6B707A]">
               No anonymous notes in the shoe box yet. Be the first to ask.
             </p>
           )}
