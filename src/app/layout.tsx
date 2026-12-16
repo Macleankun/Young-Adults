@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Footer, Navbar } from "@/components/Navbar";
 import { PageVisitTracker } from "@/components/PageVisitTracker";
+import { SnowfallCanvas } from "@/components/SnowfallCanvas";
 import { UIProvider } from "@/components/ToastProvider";
 import { EVENTS, isEventUpcoming } from "@/data/events";
 import { SITE_CONFIG } from "@/data/site";
@@ -9,7 +10,7 @@ import { getResolvedAssets } from "@/lib/assets";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#F9F8F5",
+  themeColor: "#EBF1F6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -63,15 +64,16 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,SOFT,wght@9..144,50,500;9..144,50,600;9..144,50,700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="flex min-h-dvh flex-col bg-paper pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] font-sans text-ink antialiased md:pb-0">
+      <body className="relative flex min-h-dvh flex-col bg-paper pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] font-sans text-ink antialiased md:pb-0">
+        <SnowfallCanvas />
         <UIProvider>
           <PageVisitTracker />
           <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
-          <main className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-12 px-4 pb-16 pt-6 sm:px-6 md:gap-16 md:pt-10">
+          <main className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-14 px-4 pb-20 pt-8 sm:px-6 md:gap-20 md:pt-12">
             {children}
           </main>
           <Footer />

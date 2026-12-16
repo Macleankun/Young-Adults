@@ -27,7 +27,7 @@ export default async function StudiesPage() {
           <h1 className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
             Bible Studies
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#575B64]">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#466070]">
             Browse past youth Bible study sessions, tap any verse to read it in
             full, leave an anonymous Shoe Box question, or suggest a 2027 topic.
           </p>

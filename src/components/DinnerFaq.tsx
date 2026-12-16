@@ -64,10 +64,10 @@ export function DinnerFaq() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Evening Program Timeline */}
       <section className="editorial-card p-6 sm:p-7">
-        <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
+        <h2 className="font-heading text-xl font-semibold text-ink">
           Evening Program Guide
         </h2>
-        <p className="mt-1 text-sm text-[#575B64]">
+        <p className="mt-1 text-sm text-[#466070]">
           Doors open at 6:00 PM prompt. Times may shift slightly on the night.
         </p>
 
@@ -76,15 +76,15 @@ export function DinnerFaq() {
             <li key={step.time} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-ink"
+                className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-copper"
               />
-              <div className="text-xs font-semibold tabular-nums text-gold">
+              <div className="text-xs font-semibold tabular-nums text-copper">
                 {step.time}
               </div>
-              <div className="mt-0.5 font-heading text-sm font-bold text-ink">
+              <div className="font-heading mt-0.5 text-base font-semibold text-ink">
                 {step.title}
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#575B64]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[#466070]">
                 {step.detail}
               </p>
             </li>
@@ -94,10 +94,10 @@ export function DinnerFaq() {
 
       {/* Collapsible FAQ Accordion */}
       <section className="editorial-card p-6 sm:p-7">
-        <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
+        <h2 className="font-heading text-xl font-semibold text-ink">
           Frequently Asked Questions
         </h2>
-        <p className="mt-1 text-sm text-[#575B64]">
+        <p className="mt-1 text-sm text-[#466070]">
           Quick answers about tickets, guests, and payments.
         </p>
 
@@ -110,17 +110,17 @@ export function DinnerFaq() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-3 py-3.5 text-left text-sm font-semibold text-ink transition hover:text-crimson"
+                  className="flex w-full items-center justify-between gap-3 py-3.5 text-left text-sm font-semibold text-ink transition hover:text-copper"
                 >
                   <span>{item.q}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#7A7E87] transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-[#546E7E] transition-transform ${
                       isOpen ? "rotate-180 text-ink" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="pb-4 pr-4 text-sm leading-relaxed text-[#575B64]">
+                  <div className="pb-4 pr-4 text-sm leading-relaxed text-[#466070]">
                     {item.a}
                   </div>
                 )}

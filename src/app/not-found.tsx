@@ -8,7 +8,7 @@ export default function NotFound() {
       <h1 className="font-heading text-2xl font-bold text-ink">
         Page Not Found
       </h1>
-      <p className="text-sm text-[#575B64]">
+      <p className="text-sm text-[#466070]">
         We couldn&apos;t find that page. Head back to the Young Adults homepage.
       </p>
       <Link

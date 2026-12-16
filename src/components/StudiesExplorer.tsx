@@ -70,7 +70,7 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
                 className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
                     ? "border-ink bg-ink text-white"
-                    : "border-hairline bg-white text-[#575B64] hover:border-ink hover:text-ink"
+                    : "border-hairline bg-white text-[#466070] hover:border-ink hover:text-ink"
                 }`}
               >
                 {f.id === "all" ? `All (${studies.length})` : f.label}
@@ -80,20 +80,20 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
         </div>
 
         <div className="relative w-full sm:max-w-xs">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8E96]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6C8494]" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search title, leader, or verse..."
             aria-label="Search Bible studies"
-            className="w-full rounded-lg border border-hairline bg-white py-2 pl-10 pr-4 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:outline-none"
+            className="w-full rounded-lg border border-hairline bg-white py-2 pl-10 pr-4 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
           />
         </div>
       </div>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between text-xs font-medium text-[#6B707A]">
+        <div className="flex items-center justify-between text-xs font-medium text-[#546E7E]">
           <span>Showing {filtered.length} sessions</span>
         </div>
 
@@ -112,7 +112,7 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
                       <span className="font-semibold text-gold">
                         {study.topic}
                       </span>
-                      <span className="tabular-nums text-[#6B707A]">
+                      <span className="tabular-nums text-[#546E7E]">
                         {study.date}
                       </span>
                     </div>
@@ -121,15 +121,15 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
                       <h3 className="font-heading text-lg font-bold leading-snug tracking-[-0.015em] text-ink transition group-hover:text-crimson">
                         {study.title}
                       </h3>
-                      <p className="mt-0.5 text-sm text-[#575B64]">
+                      <p className="mt-0.5 text-sm text-[#466070]">
                         {study.subheading}
                       </p>
-                      <p className="mt-1.5 text-xs text-[#6B707A]">
+                      <p className="mt-1.5 text-xs text-[#546E7E]">
                         Led by {study.ledBy}
                       </p>
                     </div>
 
-                    <p className="line-clamp-2 rounded-lg bg-paper px-3 py-2 text-xs text-[#575B64]">
+                    <p className="line-clamp-2 rounded-lg bg-paper px-3 py-2 text-xs text-[#466070]">
                       <strong className="font-semibold text-ink">
                         Key Verses:
                       </strong>{" "}
@@ -138,7 +138,7 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3.5 text-xs">
-                    <div className="flex items-center gap-3 text-[#6B707A]">
+                    <div className="flex items-center gap-3 text-[#546E7E]">
                       <span>
                         {study.googlePhotosLink ? "Photos available" : "Study notes"}
                       </span>

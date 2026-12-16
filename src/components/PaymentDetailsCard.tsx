@@ -42,14 +42,14 @@ export function PaymentDetailsCard() {
   return (
     <section
       id="payments"
-      className="editorial-card scroll-mt-28 p-6 sm:p-7"
+      className="editorial-card scroll-mt-28 p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
+          <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink">
             Payment &amp; RSVP Details
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#575B64]">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#466070]">
             {DINNER_PAYMENT.note}
           </p>
         </div>
@@ -64,20 +64,20 @@ export function PaymentDetailsCard() {
           }
           className="btn-outline inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold tabular-nums"
         >
-          <Phone className="h-3.5 w-3.5 text-gold" />
+          <Phone className="h-3.5 w-3.5 text-copper" />
           <span>RSVP: {CONTACTS.dinnerRsvp.phoneDisplay}</span>
         </a>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-        <div className="flex flex-col justify-between gap-1.5 rounded-lg border border-hairline bg-paper p-4">
-          <span className="text-xs font-medium text-[#6B707A]">
+      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:divide-x sm:divide-hairline">
+        <div className="flex flex-col justify-between gap-1.5">
+          <span className="text-xs font-medium text-[#546E7E]">
             Account Name
           </span>
-          <span className="font-heading text-lg font-bold text-ink">
+          <span className="font-heading text-xl font-semibold text-ink">
             {DINNER_PAYMENT.accountName}
           </span>
-          <span className="text-xs text-[#575B64]">
+          <span className="text-xs text-[#466070]">
             Dinner Treasurer (Ticket:{" "}
             <strong className="font-semibold text-ink">
               {DINNER_PAYMENT.ticketFee}
@@ -86,12 +86,12 @@ export function PaymentDetailsCard() {
           </span>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 rounded-lg border border-hairline bg-paper p-4">
+        <div className="flex flex-col justify-between gap-2.5 sm:pl-6">
           <div>
-            <span className="text-xs font-medium text-[#6B707A]">
+            <span className="text-xs font-medium text-[#546E7E]">
               Bank Account Number
             </span>
-            <div className="mt-1 font-heading text-lg font-bold tracking-wide tabular-nums text-ink">
+            <div className="font-heading mt-1 text-xl font-semibold tracking-wide tabular-nums text-ink">
               {DINNER_PAYMENT.bankAccount}
             </div>
           </div>
@@ -113,19 +113,19 @@ export function PaymentDetailsCard() {
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-[#575B64]" />
+                <Copy className="h-3.5 w-3.5 text-[#466070]" />
                 <span>Copy Account Number</span>
               </>
             )}
           </button>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 rounded-lg border border-hairline bg-paper p-4">
+        <div className="flex flex-col justify-between gap-2.5 sm:pl-6">
           <div>
-            <span className="text-xs font-medium text-[#6B707A]">
+            <span className="text-xs font-medium text-[#546E7E]">
               Airtel Money Number
             </span>
-            <div className="mt-1 font-heading text-lg font-bold tracking-wide tabular-nums text-ink">
+            <div className="font-heading mt-1 text-xl font-semibold tracking-wide tabular-nums text-ink">
               {DINNER_PAYMENT.airtelMoney}
             </div>
           </div>
@@ -147,7 +147,7 @@ export function PaymentDetailsCard() {
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-[#575B64]" />
+                <Copy className="h-3.5 w-3.5 text-[#466070]" />
                 <span>Copy Airtel Money</span>
               </>
             )}

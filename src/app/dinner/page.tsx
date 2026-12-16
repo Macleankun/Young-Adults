@@ -77,17 +77,17 @@ export default async function DinnerPage() {
   ]);
 
   return (
-    <div className="animate-fade-up flex flex-col gap-10 md:gap-12">
+    <div className="animate-fade-up flex flex-col gap-12 md:gap-14">
       {/* Page Header */}
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <p className="text-sm font-semibold text-crimson">
+          <p className="text-sm font-semibold text-copper">
             {DINNER_META.presenter}
           </p>
-          <h1 className="font-heading mt-1 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+          <h1 className="font-heading mt-1 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.65rem]">
             {DINNER_META.title}
           </h1>
-          <p className="mt-1 text-sm text-[#575B64]">
+          <p className="mt-1 text-sm text-[#466070]">
             Theme: &ldquo;{DINNER_META.theme}&rdquo;
           </p>
         </div>
@@ -101,24 +101,15 @@ export default async function DinnerPage() {
         />
       </header>
 
-      {/* Gala Overview Card */}
-      <section className="editorial-card p-6 sm:p-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="rounded-full bg-well px-3 py-1 text-ink">
-                Special Guests Lineup
-              </span>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-800">
-                {upcoming ? "Registration Open" : "Event Archive"}
-              </span>
-            </div>
-
+      {/* Gala Overview: Clean Surface Grouping (No Nested Box-Inside-Box Borders) */}
+      <section className="editorial-card p-6 sm:p-9">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          <div className="flex flex-col gap-6">
             <div>
-              <h2 className="font-heading text-2xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-3xl">
+              <h2 className="font-heading text-2xl font-semibold leading-tight text-ink sm:text-3xl">
                 Celebrating Treasured Moments
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#4E525C] sm:text-[15px]">
+              <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-[#3C5565] sm:text-[15.5px]">
                 Join us with our special guests{" "}
                 <strong className="font-semibold text-ink">
                   Pastor Dingani Mfune
@@ -132,42 +123,42 @@ export default async function DinnerPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-lg border border-hairline bg-paper p-3.5">
-                <div className="text-xs font-medium text-[#6B707A]">Date</div>
-                <div className="mt-0.5 text-sm font-bold text-ink">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-hairline py-5">
+              <div>
+                <dt className="text-xs font-medium text-[#546E7E]">Date</dt>
+                <dd className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.dateDisplay}
-                </div>
+                </dd>
               </div>
-              <div className="rounded-lg border border-hairline bg-paper p-3.5">
-                <div className="text-xs font-medium text-[#6B707A]">Time</div>
-                <div className="mt-0.5 text-sm font-bold text-ink">
+              <div>
+                <dt className="text-xs font-medium text-[#546E7E]">Time</dt>
+                <dd className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.timeDisplay}
-                </div>
+                </dd>
               </div>
-              <div className="rounded-lg border border-hairline bg-paper p-3.5">
-                <div className="text-xs font-medium text-[#6B707A]">Venue</div>
-                <div className="mt-0.5 text-sm font-bold text-ink">
+              <div>
+                <dt className="text-xs font-medium text-[#546E7E]">Venue</dt>
+                <dd className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.venue}
-                </div>
+                </dd>
               </div>
-              <div className="rounded-lg border border-hairline bg-paper p-3.5">
-                <div className="text-xs font-medium text-[#6B707A]">
+              <div>
+                <dt className="text-xs font-medium text-[#546E7E]">
                   Dress Code &amp; Ticket
-                </div>
-                <div className="mt-0.5 text-sm font-bold text-ink">
+                </dt>
+                <dd className="mt-0.5 text-sm font-bold text-ink">
                   {DINNER_META.dressCode}, {DINNER_META.fee}
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
+            <div className="flex flex-col gap-2.5 sm:flex-row">
               <TrackedExternalLink
                 href={SITE_CONFIG.dinnerFormUrl}
                 eventName="dinner_google_form"
                 targetId="dinner-hero"
                 label="Dinner Google Form (Dinner Page)"
-                className="btn-ink inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
+                className="btn-copper inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
               >
                 <span>Register on Google Form</span>
                 <ArrowRight className="h-4 w-4" />
@@ -186,11 +177,11 @@ export default async function DinnerPage() {
             </div>
           </div>
 
-          {/* Right column: Countdown + Directions + Save the Date */}
-          <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-paper p-5">
+          {/* Right column: Soft Paper Panel (No Heavy Border Stack) */}
+          <div className="flex flex-col gap-5 rounded-xl bg-paper p-5">
             <DinnerCountdown />
 
-            <div className="rounded-lg border border-hairline bg-white p-3.5 text-xs leading-relaxed text-[#4E525C]">
+            <div className="border-t border-hairline pt-4 text-xs leading-relaxed text-[#3C5565]">
               <strong className="font-semibold text-ink">
                 RSVP &amp; Payments:
               </strong>{" "}
@@ -200,7 +191,7 @@ export default async function DinnerPage() {
                 eventName="call_rsvp_phone"
                 targetId="dinner-hero-call"
                 label={`Called Dinner RSVP (${DINNER_PAYMENT.accountName})`}
-                className="font-semibold tabular-nums text-crimson hover:underline"
+                className="font-semibold tabular-nums text-copper hover:underline"
               >
                 {DINNER_PAYMENT.rsvpPhoneDisplay}
               </TrackedExternalLink>
@@ -208,9 +199,6 @@ export default async function DinnerPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="text-xs font-semibold text-[#575B64]">
-                Directions &amp; Calendar
-              </div>
               <TrackedExternalLink
                 href={VENUES.dinner.mapsUrl}
                 eventName="open_directions"
@@ -218,7 +206,7 @@ export default async function DinnerPage() {
                 label="Google Maps: Edge Water Court, Area 47"
                 className="btn-outline inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
               >
-                <MapPin className="h-4 w-4 text-gold" />
+                <MapPin className="h-4 w-4 text-copper" />
                 <span>Directions to {VENUES.dinner.name}</span>
               </TrackedExternalLink>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -229,7 +217,7 @@ export default async function DinnerPage() {
                   label="Added Dinner to Google Calendar"
                   className="btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
                 >
-                  <CalendarPlus className="h-3.5 w-3.5 text-gold" />
+                  <CalendarPlus className="h-3.5 w-3.5 text-copper" />
                   <span>Google Calendar</span>
                 </TrackedExternalLink>
                 <TrackedExternalLink
@@ -239,7 +227,7 @@ export default async function DinnerPage() {
                   label="Downloaded Dinner .ics Calendar File"
                   className="btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
                 >
-                  <Download className="h-3.5 w-3.5 text-gold" />
+                  <Download className="h-3.5 w-3.5 text-copper" />
                   <span>Apple / .ics File</span>
                 </TrackedExternalLink>
               </div>
@@ -256,37 +244,43 @@ export default async function DinnerPage() {
 
       {/* Official Posters */}
       <section className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-hairline pb-4">
-          <div>
-            <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink">
-              Event &amp; Guest Posters
-            </h2>
-            <p className="mt-1 text-sm text-[#575B64]">
-              Tap any poster to expand full size.
-            </p>
-          </div>
+        <div className="border-b border-hairline pb-4">
+          <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink">
+            Event &amp; Guest Posters
+          </h2>
+          <p className="mt-1 text-sm text-[#466070]">
+            Select any poster to expand full size.
+          </p>
         </div>
         <PosterGallery logoSrc={assets.logo} posterSrcs={assets.posters} />
       </section>
 
-      {/* What to Expect: Open Editorial Columns */}
-      <section className="flex flex-col gap-6">
-        <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink">
-          What to Expect on the Night
-        </h2>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {HIGHLIGHTS.map((item) => (
+      {/* What to Expect: Swiss Left/Right Editorial Split */}
+      <section className="grid grid-cols-1 gap-8 border-t border-hairline pt-10 lg:grid-cols-[0.34fr_0.66fr]">
+        <div>
+          <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink">
+            What to Expect on the Night
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#466070]">
+            An evening of good food, music, awards, and honest conversation to
+            close out the year.
+          </p>
+        </div>
+        <div className="divide-y divide-hairline">
+          {HIGHLIGHTS.map((item, idx) => (
             <article
               key={item.title}
-              className="flex flex-col gap-2 border-t-2 border-ink/15 pt-5"
+              className={`flex flex-col gap-1.5 ${
+                idx === 0 ? "pb-5" : "py-5"
+              }`}
             >
-              <span className="text-xs font-semibold text-gold">
+              <span className="text-xs font-semibold text-copper">
                 {item.label}
               </span>
-              <h3 className="font-heading text-lg font-bold text-ink">
+              <h3 className="font-heading text-xl font-semibold text-ink">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#575B64]">
+              <p className="max-w-[58ch] text-sm leading-relaxed text-[#466070]">
                 {item.desc}
               </p>
             </article>

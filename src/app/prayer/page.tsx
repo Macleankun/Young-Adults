@@ -21,7 +21,7 @@ export default async function PrayerPage() {
           <h1 className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
             Prayer Request Wall
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#575B64]">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#466070]">
             Share a prayer request publicly so the group can pray with you, or
             send it privately to our ministry leaders.
           </p>

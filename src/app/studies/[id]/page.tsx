@@ -64,7 +64,7 @@ export default async function StudyDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/studies"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#575B64] transition hover:text-ink"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#466070] transition hover:text-ink"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Bible Studies</span>
@@ -84,7 +84,7 @@ export default async function StudyDetailPage({
             {study.topic}
           </span>
           {study.tag && (
-            <span className="rounded-full bg-paper px-3 py-0.5 text-[#575B64]">
+            <span className="rounded-full bg-paper px-3 py-0.5 text-[#466070]">
               {study.tag}
             </span>
           )}
@@ -99,22 +99,22 @@ export default async function StudyDetailPage({
           {study.title}
         </h1>
         {study.subheading && (
-          <p className="mt-1.5 text-base text-[#575B64] sm:text-lg">
+          <p className="mt-1.5 text-base text-[#466070] sm:text-lg">
             {study.subheading}
           </p>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 text-xs text-[#575B64]">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 text-xs text-[#466070]">
           <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
             <User className="h-3.5 w-3.5 text-gold" />
             Led by {study.ledBy}
           </span>
           <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Calendar className="h-3.5 w-3.5 text-[#7A7E87]" />
+            <Calendar className="h-3.5 w-3.5 text-[#5E7888]" />
             {study.date}
           </span>
           <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Clock className="h-3.5 w-3.5 text-[#7A7E87]" />
+            <Clock className="h-3.5 w-3.5 text-[#5E7888]" />
             {study.time}
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -130,7 +130,7 @@ export default async function StudyDetailPage({
             <h2 className="font-heading text-base font-bold text-ink">
               Session Photo Album
             </h2>
-            <p className="mt-0.5 text-sm text-[#575B64]">
+            <p className="mt-0.5 text-sm text-[#466070]">
               View and download pictures from this session on Google Photos.
             </p>
           </div>
@@ -164,7 +164,7 @@ export default async function StudyDetailPage({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-ink hover:bg-well"
                 >
                   <span>{v.reference}</span>
-                  <ExternalLink className="h-3 w-3 text-[#7A7E87]" />
+                  <ExternalLink className="h-3 w-3 text-[#5E7888]" />
                 </TrackedExternalLink>
               ))}
             </div>
@@ -174,7 +174,7 @@ export default async function StudyDetailPage({
             <h2 className="font-heading text-base font-bold text-ink">
               Ice Breaker
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#464A54]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#3C5565]">
               {study.iceBreaker}
             </p>
           </div>
@@ -188,7 +188,7 @@ export default async function StudyDetailPage({
             {study.keyPoints.map((pt, i) => (
               <li
                 key={i}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3F434C]"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#2C4657]"
               >
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                 <span>{pt}</span>

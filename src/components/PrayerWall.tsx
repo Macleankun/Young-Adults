@@ -108,7 +108,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
           <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
             Share a Prayer Request
           </h2>
-          <p className="mt-1 text-sm text-[#575B64]">
+          <p className="mt-1 text-sm text-[#466070]">
             Post publicly so the Young Adults family can pray with you, or send
             it privately straight to our leaders.
           </p>
@@ -122,7 +122,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               placeholder="Your first name (leave blank to stay anonymous)"
-              className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
             />
 
             <div
@@ -136,7 +136,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                 className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition ${
                   isPublic
                     ? "border-ink bg-ink text-white"
-                    : "border-hairline bg-paper text-[#575B64] hover:text-ink"
+                    : "border-hairline bg-paper text-[#466070] hover:text-ink"
                 }`}
               >
                 <Globe className="h-3.5 w-3.5" />
@@ -148,7 +148,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                 className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition ${
                   !isPublic
                     ? "border-ink bg-ink text-white"
-                    : "border-hairline bg-paper text-[#575B64] hover:text-ink"
+                    : "border-hairline bg-paper text-[#466070] hover:text-ink"
                 }`}
               >
                 <Lock className="h-3.5 w-3.5" />
@@ -164,11 +164,11 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
             value={requestText}
             onChange={(e) => setRequestText(e.target.value)}
             placeholder="How can we pray for you today? (Exams, family, health, guidance, gratitude...)"
-            className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-3 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-3 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-[#6B707A]">
+            <span className="text-xs text-[#546E7E]">
               {isPublic
                 ? "Visible on the community Prayer Wall so others can pray with you."
                 : "Private: only ministry leaders signed into /admin can read this."}
@@ -197,7 +197,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
           <h2 className="font-heading text-lg font-bold text-ink">
             Community Requests
           </h2>
-          <span className="text-xs font-medium tabular-nums text-[#6B707A]">
+          <span className="text-xs font-medium tabular-nums text-[#546E7E]">
             {prayers.length} active
           </span>
         </div>
@@ -207,7 +207,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
             <p className="text-sm font-semibold text-ink">
               No public prayer requests yet.
             </p>
-            <p className="mt-1.5 text-sm italic text-[#575B64]">
+            <p className="mt-1.5 text-sm italic text-[#466070]">
               &ldquo;Bear one another&apos;s burdens, and so fulfill the law of
               Christ.&rdquo; (Galatians 6:2)
             </p>
@@ -226,7 +226,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                       <span className="font-bold text-ink">
                         {item.authorName || "Anonymous"}
                       </span>
-                      <span className="tabular-nums text-[#7A7E87]">
+                      <span className="tabular-nums text-[#5E7888]">
                         {new Date(item.createdAt).toLocaleDateString(undefined, {
                           month: "short",
                           day: "numeric",
@@ -234,13 +234,13 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                         })}
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#3F434C]">
+                    <p className="text-sm leading-relaxed text-[#2C4657]">
                       {item.requestText}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between border-t border-hairline pt-3.5">
-                    <span className="text-xs text-[#6B707A]">
+                    <span className="text-xs text-[#546E7E]">
                       {item.prayedCount === 0
                         ? "Be the first to pray"
                         : `${item.prayedCount} ${

@@ -50,59 +50,10 @@ function GuestPortraitSVG({ variant }: { variant: "mfune" | "chiwanda" }) {
             <stop offset="0%" stopColor="#27272a" />
             <stop offset="100%" stopColor="#09090b" />
           </linearGradient>
-          <linearGradient id={`mfuneSuit_${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#71717a" />
-            <stop offset="50%" stopColor="#52525b" />
-            <stop offset="100%" stopColor="#27272a" />
-          </linearGradient>
-          <linearGradient id={`mfuneSkin_${uid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a1a1aa" />
-            <stop offset="100%" stopColor="#52525b" />
-          </linearGradient>
         </defs>
         <rect width="180" height="245" fill={`url(#mfuneBg_${uid})`} />
-        <path
-          d="M12 245 C14 166, 40 132, 90 132 C140 132, 166 166, 168 245 Z"
-          fill={`url(#mfuneSuit_${uid})`}
-        />
-        <polygon points="90,136 66,144 74,218 90,224 106,218 114,144" fill="#3f3f46" />
-        <polygon points="90,136 74,140 82,188 90,196 98,188 106,140" fill="#f4f4f5" />
-        <polygon points="90,144 85,152 83,194 90,204 97,194 95,152" fill="#27272a" />
-        <rect x="75" y="112" width="30" height="26" rx="10" fill={`url(#mfuneSkin_${uid})`} />
-        <ellipse cx="90" cy="82" rx="33" ry="40" fill={`url(#mfuneSkin_${uid})`} />
-        <path
-          d="M62 94 C66 116, 114 116, 118 94 C112 106, 68 106, 62 94 Z"
-          fill="#27272a"
-          opacity="0.85"
-        />
-        <rect
-          x="65"
-          y="72"
-          width="21"
-          height="12"
-          rx="3"
-          stroke="#18181b"
-          strokeWidth="2.5"
-          fill="rgba(255,255,255,0.12)"
-        />
-        <rect
-          x="94"
-          y="72"
-          width="21"
-          height="12"
-          rx="3"
-          stroke="#18181b"
-          strokeWidth="2.5"
-          fill="rgba(255,255,255,0.12)"
-        />
-        <line x1="86" y1="77" x2="94" y2="77" stroke="#18181b" strokeWidth="2.5" />
-        <path
-          d="M80 99 Q90 105 100 99"
-          stroke="#18181b"
-          strokeWidth="2.2"
-          fill="none"
-          strokeLinecap="round"
-        />
+        <circle cx="90" cy="85" r="34" fill="#a1a1aa" />
+        <path d="M18 245 C22 166, 46 134, 90 134 C134 134, 158 166, 162 245 Z" fill="#52525b" />
       </svg>
     );
   }
@@ -119,23 +70,10 @@ function GuestPortraitSVG({ variant }: { variant: "mfune" | "chiwanda" }) {
           <stop offset="0%" stopColor="#2e2412" />
           <stop offset="100%" stopColor="#090806" />
         </linearGradient>
-        <linearGradient id={`chiSuit_${uid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#3f3f46" />
-          <stop offset="55%" stopColor="#27272a" />
-          <stop offset="100%" stopColor="#18181b" />
-        </linearGradient>
-        <linearGradient id={`chiSkin_${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#a8643b" />
-          <stop offset="100%" stopColor="#6b381b" />
-        </linearGradient>
       </defs>
       <rect width="180" height="245" fill={`url(#chiBg_${uid})`} />
-      <path
-        d="M18 245 C20 166, 44 132, 88 132 C132 132, 156 166, 158 245 Z"
-        fill={`url(#chiSuit_${uid})`}
-      />
-      <rect x="74" y="110" width="28" height="26" rx="10" fill={`url(#chiSkin_${uid})`} />
-      <ellipse cx="88" cy="80" rx="31" ry="39" fill={`url(#chiSkin_${uid})`} />
+      <circle cx="88" cy="82" r="32" fill="#8b5230" />
+      <path d="M18 245 C22 166, 46 134, 88 134 C130 134, 154 166, 158 245 Z" fill="#27272a" />
     </svg>
   );
 }
@@ -145,11 +83,13 @@ function PosterVisual({
   src,
   logoSrc,
   expanded = false,
+  compact = false,
 }: {
   poster: PosterItem;
   src: string | null;
   logoSrc: string | null;
   expanded?: boolean;
+  compact?: boolean;
 }) {
   if (src) {
     return (
@@ -158,8 +98,10 @@ function PosterVisual({
         alt={`${poster.fullTitle}, ${poster.talkType}`}
         className={
           expanded
-            ? "mx-auto block max-h-[50dvh] w-auto max-w-full rounded-md object-contain shadow-sm md:max-h-[76dvh]"
-            : "block h-auto w-full rounded-md object-contain transition duration-300 group-hover:scale-[1.01]"
+            ? "mx-auto block max-h-[50dvh] w-auto max-w-full rounded-lg object-contain shadow-sm md:max-h-[76dvh]"
+            : compact
+            ? "block h-full w-full rounded-lg object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+            : "block h-auto w-full rounded-lg object-contain transition duration-300 group-hover:scale-[1.01]"
         }
       />
     );
@@ -167,53 +109,26 @@ function PosterVisual({
 
   if (poster.styleVariant === "invite") {
     return (
-      <div className="relative flex flex-1 flex-col items-center justify-between gap-2.5 p-4 text-center">
+      <div className="poster-crimson-bg relative flex min-h-[340px] flex-1 flex-col items-center justify-between gap-2.5 rounded-lg p-5 text-center text-white">
         <div className="flex w-full items-center justify-between">
           <SdaFlameEmblem />
           <span className="inline-flex h-7 w-7 items-center justify-center">
             <AyEmblem logoSrc={logoSrc} />
           </span>
         </div>
-
-        <div className="flex flex-col items-center gap-1">
-          <span className="text-[10px] font-bold text-[#f3da96]">
-            LILONGWE CENTRAL CHURCH SENIOR YOUTH
-          </span>
-          <span className="text-xl font-bold text-white">
-            END OF YEAR YOUTH DINNER
-          </span>
-        </div>
-
-        <div className="grid w-full grid-cols-3 gap-1 border-y border-[#e6c882]/40 py-2 text-[10px] text-neutral-100">
-          <div>
-            <div className="text-[8px] font-bold text-[#e6c882]">ACCOUNT</div>
-            <strong>Gift Tchukambiri</strong>
-          </div>
-          <div>
-            <div className="text-[8px] font-bold text-[#e6c882]">BANK</div>
-            <strong>{DINNER_PAYMENT.bankAccount}</strong>
-          </div>
-          <div>
-            <div className="text-[8px] font-bold text-[#e6c882]">AIRTEL</div>
-            <strong>{DINNER_PAYMENT.airtelMoney}</strong>
-          </div>
-        </div>
+        <span className="font-heading text-2xl font-semibold">
+          End of Year Youth Dinner
+        </span>
+        <span className="text-xs text-[#f3da96]">
+          Sat, 19 Dec 2026 at Edge Water Court
+        </span>
       </div>
     );
   }
 
   return (
-    <div className="relative flex flex-1 flex-col justify-between p-4 text-left">
-      <div className="my-3 grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
-        <div className="aspect-[3/4.1] overflow-hidden rounded-lg border border-[#d9b366]/60 bg-black/80">
-          <GuestPortraitSVG variant={poster.styleVariant} />
-        </div>
-        <div className="flex flex-col items-end gap-1 text-right">
-          <span className="text-sm text-neutral-100">Special Guest</span>
-          <span className="text-lg font-bold text-white">{poster.name}</span>
-          <span className="text-xs text-[#e4c377]">{poster.talkType}</span>
-        </div>
-      </div>
+    <div className="poster-gold-bg flex h-full min-h-[160px] items-center justify-center rounded-lg p-3">
+      <GuestPortraitSVG variant={poster.styleVariant} />
     </div>
   );
 }
@@ -262,51 +177,92 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
     });
   };
 
+  const leadPoster = GUEST_POSTERS[0];
+  const guestPosters = GUEST_POSTERS.slice(1);
+
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GUEST_POSTERS.map((poster) => {
-          const src = posterSrcs[poster.id];
-          const isInvite = poster.styleVariant === "invite";
-          return (
+      {/* Asymmetric Editorial Spread: Lead Invitation + Stacked Special Guest Features */}
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        {/* Left Feature: Main Invitation Poster */}
+        <button
+          type="button"
+          onClick={() => handleOpenPoster(leadPoster)}
+          aria-label={`View ${leadPoster.fullTitle} poster`}
+          className="editorial-card editorial-card-interactive group flex flex-col justify-between overflow-hidden p-4 text-left sm:p-5 lg:col-span-6"
+        >
+          <div className="w-full overflow-hidden rounded-lg bg-[#27060b]">
+            <PosterVisual
+              poster={leadPoster}
+              src={posterSrcs[leadPoster.id]}
+              logoSrc={logoSrc}
+            />
+          </div>
+
+          <div className="mt-4 flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-copper">
+                {leadPoster.talkType}
+              </div>
+              <div className="font-heading mt-0.5 text-xl font-semibold text-ink">
+                {leadPoster.fullTitle}
+              </div>
+              <p className="mt-1 text-xs text-[#466070]">
+                {leadPoster.dateLine} at {leadPoster.venueLine}
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition group-hover:bg-ink group-hover:text-white">
+              <Maximize2 className="h-3.5 w-3.5" />
+              <span>Full Poster</span>
+            </span>
+          </div>
+        </button>
+
+        {/* Right Stack: Two Horizontal Special Guest Feature Cards */}
+        <div className="flex flex-col gap-5 lg:col-span-6">
+          {guestPosters.map((poster) => (
             <button
               key={poster.id}
               type="button"
               onClick={() => handleOpenPoster(poster)}
               aria-label={`View ${poster.fullTitle} poster`}
-              className={`editorial-card editorial-card-interactive group flex w-full flex-col overflow-hidden text-left ${
-                !src ? "min-h-[380px]" : ""
-              }`}
+              className="editorial-card editorial-card-interactive group flex flex-1 flex-col gap-4 p-4 text-left sm:flex-row sm:items-center sm:p-5"
             >
-              <div
-                className={`relative w-full overflow-hidden p-2.5 ${
-                  !src
-                    ? `flex flex-1 flex-col ${
-                        isInvite ? "poster-crimson-bg" : "poster-gold-bg"
-                      }`
-                    : "bg-well"
-                }`}
-              >
-                <PosterVisual poster={poster} src={src} logoSrc={logoSrc} />
+              <div className="aspect-[4/5] w-full shrink-0 overflow-hidden rounded-lg bg-[#12100c] sm:h-full sm:w-44">
+                <PosterVisual
+                  poster={poster}
+                  src={posterSrcs[poster.id]}
+                  logoSrc={logoSrc}
+                  compact
+                />
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-hairline bg-white px-4 py-3.5">
-                <div className="min-w-0">
-                  <div className="font-heading truncate text-sm font-bold text-ink">
-                    {poster.fullTitle}
-                  </div>
-                  <div className="mt-0.5 text-xs text-[#6B707A]">
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 py-1">
+                <div>
+                  <span className="text-xs font-semibold text-copper">
                     {poster.talkType}
-                  </div>
+                  </span>
+                  <h3 className="font-heading mt-1 text-2xl font-semibold leading-snug text-ink transition group-hover:text-copper">
+                    {poster.fullTitle}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#466070]">
+                    {poster.description}
+                  </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-hairline bg-paper px-2.5 py-1 text-xs font-semibold text-ink transition group-hover:border-ink group-hover:bg-ink group-hover:text-white">
-                  <Maximize2 className="h-3 w-3" />
-                  <span>View</span>
-                </span>
+
+                <div className="flex items-center justify-between pt-2 text-xs">
+                  <span className="font-medium text-[#546E7E]">
+                    {poster.dateLine}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-ink transition group-hover:text-copper">
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    <span>Open poster</span>
+                  </span>
+                </div>
               </div>
             </button>
-          );
-        })}
+          ))}
+        </div>
       </div>
 
       {/* Lightbox Modal */}
@@ -314,7 +270,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/55 p-3 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-[#091822]/60 p-3 backdrop-blur-sm sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="poster-lightbox-title"
@@ -322,15 +278,15 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
               if (e.target === e.currentTarget) setSelectedId(null);
             }}
           >
-            <div className="animate-fade-up flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-hairline bg-white text-ink shadow-2xl">
+            <div className="animate-fade-up flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white text-ink shadow-2xl">
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline bg-paper px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
-                  <span className="text-xs font-medium text-[#6B707A]">
+                  <span className="text-xs font-medium text-[#466070]">
                     Poster {selectedIndex + 1} of {GUEST_POSTERS.length}
                   </span>
                   <h2
                     id="poster-lightbox-title"
-                    className="font-heading truncate text-base font-bold text-ink"
+                    className="font-heading truncate text-lg font-semibold text-ink"
                   >
                     {activePoster.fullTitle} ({activePoster.talkType})
                   </h2>
@@ -339,25 +295,15 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                   type="button"
                   onClick={() => setSelectedId(null)}
                   aria-label="Close poster view"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-white text-[#575B64] transition hover:bg-well hover:text-ink"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#466070] transition hover:bg-well hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-5">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-6">
-                  <div
-                    className={`relative flex items-center justify-center overflow-hidden rounded-lg border border-hairline ${
-                      posterSrcs[activePoster.id]
-                        ? "bg-well p-2.5"
-                        : `min-h-[420px] flex-col ${
-                            activePoster.styleVariant === "invite"
-                              ? "poster-crimson-bg"
-                              : "poster-gold-bg"
-                          }`
-                    }`}
-                  >
+              <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-7">
+                  <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-paper p-3">
                     <PosterVisual
                       poster={activePoster}
                       src={posterSrcs[activePoster.id]}
@@ -366,7 +312,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-3.5">
+                  <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
@@ -399,15 +345,15 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                       </button>
                     </div>
 
-                    <div className="space-y-3 rounded-lg border border-hairline bg-paper p-4">
-                      <p className="text-sm leading-relaxed text-[#464A54]">
+                    <div className="space-y-3.5 rounded-xl bg-paper p-4">
+                      <p className="text-sm leading-relaxed text-[#2C4657]">
                         {activePoster.description}
                       </p>
-                      <p className="text-xs font-semibold text-crimson">
+                      <p className="text-xs font-semibold text-copper">
                         {activePoster.dateLine} at {activePoster.venueLine} (
                         {activePoster.timeAndFee})
                       </p>
-                      <div className="space-y-1.5 rounded-lg border border-hairline bg-white p-3.5 text-xs text-[#464A54]">
+                      <div className="space-y-1.5 rounded-lg bg-white p-3.5 text-xs text-[#3C5565]">
                         <div>
                           <strong className="font-semibold text-ink">
                             Bank:
@@ -437,7 +383,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                                 targetId: "dinner-lightbox",
                               })
                             }
-                            className="font-semibold tabular-nums text-crimson underline-offset-2 hover:underline"
+                            className="font-semibold tabular-nums text-copper underline-offset-2 hover:underline"
                           >
                             {CONTACTS.dinnerRsvp.phoneDisplay}
                           </a>
@@ -455,7 +401,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                               targetId: activePoster.id,
                             })
                           }
-                          className="btn-ink inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-semibold"
+                          className="btn-copper inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-semibold"
                         >
                           <span>Register on Google Form</span>
                           <ArrowRight className="h-3.5 w-3.5" />

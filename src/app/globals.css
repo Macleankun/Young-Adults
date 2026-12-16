@@ -5,15 +5,16 @@
 :root {
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --paper: #f9f8f5;
+  --paper: #ebf1f6;
   --surface: #ffffff;
-  --well: #f1efea;
-  --ink: #141518;
-  --ink-muted: #575b64;
-  --hairline: #e4e1da;
+  --well: #dee8f0;
+  --ink: #102a3a;
+  --ink-muted: #466070;
+  --hairline: #d2dfe8;
+  --copper: #c2562b;
 }
 
 @layer base {
@@ -38,61 +39,62 @@
   h3,
   h4 {
     font-family: var(--font-heading);
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
   }
 
   ::selection {
-    background-color: rgba(122, 22, 36, 0.14);
-    color: #141518;
+    background-color: rgba(194, 86, 43, 0.16);
+    color: #102a3a;
   }
 }
 
 @layer components {
+  /* Soft surface grouping without heavy borders around everything */
   .editorial-card {
     background-color: #ffffff;
-    border: 1px solid #e4e1da;
     border-radius: 0.75rem;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 1px 2px rgba(16, 42, 58, 0.05), 0 8px 24px -12px rgba(16, 42, 58, 0.08);
+    transition: box-shadow 180ms ease, transform 180ms ease;
   }
 
   .editorial-card-interactive:hover {
-    border-color: #c5c0b5;
-    box-shadow: 0 6px 20px rgba(20, 21, 24, 0.05);
+    box-shadow: 0 2px 6px rgba(16, 42, 58, 0.08), 0 14px 32px -12px rgba(16, 42, 58, 0.14);
   }
 
   .btn-ink {
-    background-color: #141518;
+    background-color: #102c3d;
     color: #ffffff;
-    border: 1px solid #141518;
+    border: 1px solid #102c3d;
     transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .btn-ink:hover {
-    background-color: #292c32;
-    border-color: #292c32;
+    background-color: #1a3e54;
+    border-color: #1a3e54;
   }
 
-  .btn-crimson {
-    background-color: #7a1624;
+  .btn-copper {
+    background-color: #c2562b;
     color: #ffffff;
-    border: 1px solid #7a1624;
+    border: 1px solid #c2562b;
     transition: background-color 150ms ease, border-color 150ms ease;
   }
 
-  .btn-crimson:hover {
-    background-color: #62111d;
-    border-color: #62111d;
+  .btn-copper:hover {
+    background-color: #a74721;
+    border-color: #a74721;
   }
 
   .btn-outline {
     background-color: #ffffff;
-    color: #141518;
-    border: 1px solid #d5d0c6;
+    color: #102a3a;
+    border: 1px solid #c2d3df;
     transition: border-color 150ms ease, background-color 150ms ease;
   }
 
   .btn-outline:hover {
-    background-color: #f1efea;
-    border-color: #141518;
+    background-color: #e2ebf1;
+    border-color: #102c3d;
   }
 
   .btn-wa {

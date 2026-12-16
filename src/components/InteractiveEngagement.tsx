@@ -153,7 +153,7 @@ export function InteractiveEngagement({
                 ? "Rate This Bible Study"
                 : "Rate This Event"}
             </h3>
-            <p className="mt-0.5 text-sm text-[#575B64]">
+            <p className="mt-0.5 text-sm text-[#466070]">
               {rating.count > 0 ? (
                 <>
                   Average:{" "}
@@ -205,7 +205,7 @@ export function InteractiveEngagement({
           <h3 className="font-heading text-lg font-bold tracking-[-0.02em] text-ink">
             The Shoe Box (Anonymous Q&amp;A)
           </h3>
-          <p className="mt-1 text-sm text-[#575B64]">
+          <p className="mt-1 text-sm text-[#466070]">
             Leave a question or comment anonymously. Ministry leaders read and
             reply to notes in the Leader Hub.
           </p>
@@ -228,7 +228,7 @@ export function InteractiveEngagement({
                 : "Type an anonymous question or note about this event..."
             }
             aria-label="Anonymous Shoe Box question"
-            className="w-full flex-1 rounded-lg border border-hairline bg-paper px-4 py-2.5 text-sm text-ink placeholder-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+            className="w-full flex-1 rounded-lg border border-hairline bg-paper px-4 py-2.5 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
@@ -249,10 +249,10 @@ export function InteractiveEngagement({
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="flex items-start gap-2 text-ink">
-                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7A7E87]" />
+                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5E7888]" />
                     <span>&ldquo;{note.body}&rdquo;</span>
                   </p>
-                  <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-[#7A7E87]">
+                  <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-[#5E7888]">
                     {formatDate(note.createdAt)}
                   </span>
                 </div>
@@ -267,7 +267,7 @@ export function InteractiveEngagement({
               </div>
             ))
           ) : (
-            <p className="text-xs text-[#6B707A]">
+            <p className="text-xs text-[#546E7E]">
               No anonymous notes in the shoe box yet. Be the first to ask.
             </p>
           )}

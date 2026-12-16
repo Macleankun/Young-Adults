@@ -46,7 +46,7 @@ export function TopicSuggestionBox() {
         <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
           Suggest a 2027 Bible Study Topic
         </h2>
-        <p className="mt-1 text-sm text-[#575B64]">
+        <p className="mt-1 text-sm text-[#466070]">
           Have a question or topic you want us to study next year? Send it with
           your name or leave it anonymous.
         </p>
@@ -61,7 +61,7 @@ export function TopicSuggestionBox() {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="Topic idea (e.g. Career Pressure & Faith)"
-            className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
           />
           <input
             type="text"
@@ -69,7 +69,7 @@ export function TopicSuggestionBox() {
             value={suggestedBy}
             onChange={(e) => setSuggestedBy(e.target.value)}
             placeholder="Your name (optional, leave blank to stay anonymous)"
-            className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
           />
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -79,7 +79,7 @@ export function TopicSuggestionBox() {
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="Optional scriptures or specific questions you want covered..."
-            className="flex-1 rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+            className="flex-1 rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
           />
           <button
             type="submit"

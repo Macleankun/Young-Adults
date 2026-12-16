@@ -53,7 +53,7 @@ export default async function EventDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/events"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#575B64] transition hover:text-ink"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#466070] transition hover:text-ink"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Events</span>
@@ -83,13 +83,13 @@ export default async function EventDetailPage({
           {ev.title}
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-3.5 text-xs text-[#575B64]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-3.5 text-xs text-[#466070]">
           <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Calendar className="h-3.5 w-3.5 text-[#7A7E87]" />
+            <Calendar className="h-3.5 w-3.5 text-[#5E7888]" />
             {ev.date}
           </span>
           <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Clock className="h-3.5 w-3.5 text-[#7A7E87]" />
+            <Clock className="h-3.5 w-3.5 text-[#5E7888]" />
             {ev.time}
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -98,7 +98,7 @@ export default async function EventDetailPage({
           </span>
         </div>
 
-        <p className="mt-5 text-sm leading-relaxed text-[#3F434C] sm:text-base">
+        <p className="mt-5 text-sm leading-relaxed text-[#2C4657] sm:text-base">
           {ev.description}
         </p>
       </section>
@@ -109,7 +109,7 @@ export default async function EventDetailPage({
             <h2 className="font-heading text-base font-bold text-ink">
               Event Google Photos Album
             </h2>
-            <p className="mt-0.5 text-sm text-[#575B64]">
+            <p className="mt-0.5 text-sm text-[#466070]">
               View and download all pictures from this gathering.
             </p>
           </div>

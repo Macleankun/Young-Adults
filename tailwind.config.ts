@@ -10,21 +10,31 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-body)', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['var(--font-heading)', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['Georgia', 'Times New Roman', 'serif'],
-        script: ['Georgia', 'serif'],
+        heading: ['var(--font-heading)', 'Georgia', 'serif'],
+        serif: ['var(--font-heading)', 'Georgia', 'serif'],
+        script: ['var(--font-heading)', 'Georgia', 'serif'],
       },
       colors: {
-        paper: '#F9F8F5',
-        well: '#F1EFEA',
-        ink: '#141518',
-        gold: {
-          DEFAULT: '#A66F12',
-          light: '#D9A441',
-          soft: '#FBF6EA',
+        paper: '#EBF1F6',
+        well: '#DEE8F0',
+        ink: '#102A3A',
+        spruce: {
+          DEFAULT: '#102C3D',
+          hover: '#1A3E54',
+          soft: '#DDE8EF',
         },
-        crimson: '#7A1624',
-        hairline: '#E4E1DA',
+        copper: {
+          DEFAULT: '#C2562B',
+          hover: '#A74721',
+          soft: '#FBF0EA',
+        },
+        gold: {
+          DEFAULT: '#B85A2A',
+          light: '#E39A6D',
+          soft: '#FBF0EA',
+        },
+        crimson: '#C2562B',
+        hairline: '#D2DFE8',
         slate: {
           950: '#020617',
         },

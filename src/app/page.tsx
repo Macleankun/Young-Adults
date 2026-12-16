@@ -36,6 +36,8 @@ export default async function HomePage() {
     getAllStudies(),
   ]);
 
+  const leadUpdate = updates[0];
+  const sideUpdates = updates.slice(1, 4);
   const featuredEvents = events.slice(0, 2);
   const featuredStudies = studies.slice(0, 5);
 
@@ -44,29 +46,29 @@ export default async function HomePage() {
   const chiwandaSrc = assets.posters["samuel-chiwanda"];
 
   return (
-    <div className="animate-fade-up flex flex-col gap-16 md:gap-20">
-      {/* Split Hero */}
-      <section className="grid grid-cols-1 items-center gap-8 pt-2 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-        <div className="flex flex-col items-start gap-5">
-          <p className="text-sm font-semibold text-crimson">
+    <div className="animate-fade-up flex flex-col gap-20 md:gap-24">
+      {/* Asymmetric Editorial Split Hero (No Box Around the Visual) */}
+      <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+        <div className="flex flex-col items-start gap-6">
+          <p className="text-sm font-semibold text-copper">
             {SITE_CONFIG.shortChurchName}, Area 14
           </p>
 
-          <h1 className="font-heading text-[2.45rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[3.25rem] lg:text-[3.65rem]">
+          <h1 className="font-heading text-[2.65rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-[3.5rem] lg:text-[4rem]">
             Grow in Faith.
             <br />
             Connect in Purpose.
           </h1>
 
-          <p className="max-w-lg text-[15.5px] leading-[1.65] text-[#4E525C] sm:text-[17px]">
+          <p className="max-w-[50ch] text-[16px] leading-[1.65] text-[#3C5565] sm:text-[17.5px]">
             Young adults at Lilongwe Central SDA gathering every Sabbath for
             honest Bible study, prayer, and real community.
           </p>
 
-          <div className="flex w-full flex-col gap-2.5 pt-1 sm:w-auto sm:flex-row">
+          <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row">
             <Link
               href="/dinner"
-              className="btn-ink inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
+              className="btn-copper inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
             >
               <span>Year-End Youth Dinner</span>
               <ArrowRight className="h-4 w-4" />
@@ -80,34 +82,36 @@ export default async function HomePage() {
           </div>
 
           {/* Grounded Practical Info Row */}
-          <dl className="mt-3 grid w-full grid-cols-3 gap-4 border-t border-hairline pt-5 sm:max-w-lg">
+          <dl className="mt-2 grid w-full grid-cols-3 gap-6 border-t border-hairline pt-6 sm:max-w-lg">
             <div>
-              <dt className="text-xs font-medium text-[#6B707A]">Next Dinner</dt>
-              <dd className="mt-0.5 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
+              <dt className="text-xs font-medium text-[#546E7E]">Next Dinner</dt>
+              <dd className="mt-1 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
                 Sat, 19 Dec
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#6B707A]">Church</dt>
-              <dd className="mt-0.5 text-sm font-bold text-ink sm:text-[15px]">
+              <dt className="text-xs font-medium text-[#546E7E]">Church</dt>
+              <dd className="mt-1 text-sm font-bold text-ink sm:text-[15px]">
                 Area 14
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#6B707A]">Bible Studies</dt>
-              <dd className="mt-0.5 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
+              <dt className="text-xs font-medium text-[#546E7E]">
+                Bible Studies
+              </dt>
+              <dd className="mt-1 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
                 {studies.length} Sessions
               </dd>
             </div>
           </dl>
         </div>
 
-        {/* Right Column: Clean Framed Poster Collage (Zero Cropping) */}
-        <div className="editorial-card p-3 sm:p-3.5">
-          <div className="grid grid-cols-[1.24fr_0.76fr] gap-2.5">
+        {/* Right Column: Borderless Floating Editorial Collage Directly on Mist Canvas */}
+        <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-[1.24fr_0.76fr] gap-3">
             <Link
               href="/dinner"
-              className="group relative flex items-center justify-center overflow-hidden rounded-lg bg-[#27060b]"
+              className="group relative flex items-center justify-center overflow-hidden rounded-xl bg-[#27060b] shadow-[0_14px_34px_-12px_rgba(16,42,58,0.28)]"
             >
               {inviteSrc ? (
                 <img
@@ -116,16 +120,18 @@ export default async function HomePage() {
                   className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.015]"
                 />
               ) : (
-                <div className="poster-crimson-bg flex aspect-[4/5] w-full flex-col items-center justify-center p-5 text-center text-white">
-                  <span className="text-xl font-bold">End of Year Dinner</span>
+                <div className="poster-crimson-bg flex aspect-[4/5] w-full items-center justify-center p-5 text-white">
+                  <span className="font-heading text-xl font-semibold">
+                    End of Year Dinner
+                  </span>
                 </div>
               )}
             </Link>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-3">
               <Link
                 href="/dinner"
-                className="group relative flex-1 overflow-hidden rounded-lg bg-[#12100c]"
+                className="group relative flex-1 overflow-hidden rounded-xl bg-[#12100c] shadow-[0_12px_28px_-12px_rgba(16,42,58,0.24)]"
               >
                 {mfuneSrc ? (
                   <img
@@ -134,14 +140,14 @@ export default async function HomePage() {
                     className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
                   />
                 ) : (
-                  <div className="poster-gold-bg flex h-full items-center justify-center p-3 text-center text-xs font-bold text-gold-light">
+                  <div className="poster-gold-bg flex h-full items-center justify-center p-3 text-center text-xs font-bold text-white">
                     Pastor Dingani Mfune
                   </div>
                 )}
               </Link>
               <Link
                 href="/dinner"
-                className="group relative flex-1 overflow-hidden rounded-lg bg-[#12100c]"
+                className="group relative flex-1 overflow-hidden rounded-xl bg-[#12100c] shadow-[0_12px_28px_-12px_rgba(16,42,58,0.24)]"
               >
                 {chiwandaSrc ? (
                   <img
@@ -150,7 +156,7 @@ export default async function HomePage() {
                     className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
                   />
                 ) : (
-                  <div className="poster-gold-bg flex h-full items-center justify-center p-3 text-center text-xs font-bold text-gold-light">
+                  <div className="poster-gold-bg flex h-full items-center justify-center p-3 text-center text-xs font-bold text-white">
                     Samuel Chiwanda
                   </div>
                 )}
@@ -160,33 +166,33 @@ export default async function HomePage() {
 
           <Link
             href="/dinner"
-            className="mt-2.5 flex items-center justify-between gap-3 rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-ink transition hover:border-[#C5C0B5] hover:bg-well"
+            className="editorial-card editorial-card-interactive flex items-center justify-between gap-3 px-4 py-3 text-ink"
           >
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-crimson">
+              <div className="text-xs font-semibold text-copper">
                 End of Year Youth Dinner ({DINNER_META.fee})
               </div>
-              <div className="mt-0.5 truncate text-xs text-[#575B64]">
+              <div className="mt-0.5 truncate text-xs text-[#466070]">
                 {DINNER_META.dateDisplay} at {DINNER_META.venue}
               </div>
             </div>
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-hairline bg-white text-ink">
-              <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-paper text-ink">
+              <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>
         </div>
       </section>
 
-      {/* Posters Gallery Section */}
-      <section className="flex flex-col gap-5">
+      {/* Posters Editorial Spread */}
+      <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
           <div>
-            <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
+            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
               End of Year Dinner &amp; Special Guests
             </h2>
-            <p className="mt-1 text-sm text-[#575B64]">
+            <p className="mt-1 text-sm text-[#466070]">
               {DINNER_META.dateDisplay} at {DINNER_META.venue} (
-              {DINNER_META.timeDisplay}). Tap any poster to view full size.
+              {DINNER_META.timeDisplay}). Select any poster to view full details.
             </p>
           </div>
           <Link
@@ -228,14 +234,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Latest Updates: Open Top-Ruled Editorial Columns (No Boxed Card Monotony) */}
+      {/* Latest Updates: Asymmetric Front-Page Magazine Split (No 3 Identical Boxes) */}
       <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
           <div>
-            <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
+            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
               Latest Updates
             </h2>
-            <p className="mt-1 text-sm text-[#575B64]">
+            <p className="mt-1 text-sm text-[#466070]">
               Announcements, leadership news, and ticket updates from the team.
             </p>
           </div>
@@ -248,44 +254,76 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {updates.slice(0, 6).map((upd) => (
-            <article
-              key={upd.id}
-              className="flex flex-col justify-between gap-4 border-t-2 border-ink/15 pt-5"
-            >
-              <div className="flex flex-col gap-2.5">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.28fr_0.72fr] lg:items-start">
+          {/* Lead Featured Announcement */}
+          {leadUpdate && (
+            <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-8">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-gold">{upd.badge}</span>
-                  <span className="tabular-nums text-[#6B707A]">{upd.date}</span>
+                  <span className="font-semibold text-copper">
+                    {leadUpdate.badge}
+                  </span>
+                  <span className="tabular-nums text-[#546E7E]">
+                    {leadUpdate.date}
+                  </span>
                 </div>
-                <h3 className="font-heading text-[18px] font-bold leading-snug tracking-[-0.015em] text-ink">
-                  {upd.title}
+                <h3 className="font-heading text-2xl font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[1.75rem]">
+                  {leadUpdate.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#575B64]">
-                  {upd.summary}
+                <p className="max-w-[58ch] text-[15px] leading-relaxed text-[#3C5565]">
+                  {leadUpdate.summary}
                 </p>
               </div>
               <Link
-                href={upd.href}
-                className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-ink transition hover:text-crimson"
+                href={leadUpdate.href}
+                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink transition hover:text-copper"
               >
-                <span>{upd.ctaLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>{leadUpdate.ctaLabel}</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </article>
-          ))}
+          )}
+
+          {/* Secondary Stacked Marginalia Column (Directly on Mist Canvas) */}
+          <div className="flex flex-col divide-y divide-hairline">
+            {sideUpdates.map((upd, idx) => (
+              <article
+                key={upd.id}
+                className={`flex flex-col gap-2.5 ${
+                  idx === 0 ? "pb-6" : "py-6"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-copper">{upd.badge}</span>
+                  <span className="tabular-nums text-[#546E7E]">{upd.date}</span>
+                </div>
+                <h3 className="font-heading text-lg font-semibold leading-snug text-ink">
+                  {upd.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#466070]">
+                  {upd.summary}
+                </p>
+                <Link
+                  href={upd.href}
+                  className="mt-1 inline-flex w-fit items-center gap-1 text-xs font-semibold text-ink transition hover:text-copper"
+                >
+                  <span>{upd.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Sessions & Events: Structured Two-Column Event Cards */}
-      <section className="flex flex-col gap-5">
+      {/* Events & Gatherings: Asymmetric 7/5 Split */}
+      <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
           <div>
-            <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
+            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
               Events &amp; Gatherings
             </h2>
-            <p className="mt-1 text-sm text-[#575B64]">
+            <p className="mt-1 text-sm text-[#466070]">
               Upcoming fellowship gatherings and recent church outings.
             </p>
           </div>
@@ -298,8 +336,8 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {featuredEvents.map((ev) => {
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {featuredEvents.map((ev, idx) => {
             const upcoming = isEventUpcoming(ev);
             const href = ev.isDinner ? "/dinner" : `/events/${ev.id}`;
             const dp = parseDateParts(ev.date);
@@ -307,17 +345,19 @@ export default async function HomePage() {
               <Link
                 key={ev.id}
                 href={href}
-                className="editorial-card editorial-card-interactive group flex flex-col justify-between gap-5 p-5 sm:p-6"
+                className={`editorial-card editorial-card-interactive group flex flex-col justify-between gap-5 p-6 ${
+                  idx === 0 ? "lg:col-span-7" : "lg:col-span-5"
+                }`}
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg border text-center ${
+                    className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg text-center ${
                       upcoming
-                        ? "border-crimson/25 bg-crimson/[0.06] text-crimson"
-                        : "border-hairline bg-well text-ink"
+                        ? "bg-copper/12 text-copper"
+                        : "bg-paper text-ink"
                     }`}
                   >
-                    <span className="font-heading text-lg font-bold leading-none tabular-nums">
+                    <span className="font-heading text-lg font-semibold leading-none tabular-nums">
                       {dp.top}
                     </span>
                     <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide">
@@ -325,28 +365,26 @@ export default async function HomePage() {
                     </span>
                   </div>
 
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span
-                        className={`font-semibold ${
-                          upcoming ? "text-crimson" : "text-[#6B707A]"
-                        }`}
-                      >
-                        {upcoming ? "Upcoming Event" : ev.category}
-                      </span>
-                    </div>
-                    <h3 className="font-heading text-lg font-bold tracking-[-0.015em] text-ink transition group-hover:text-crimson">
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <span
+                      className={`text-xs font-semibold ${
+                        upcoming ? "text-copper" : "text-[#546E7E]"
+                      }`}
+                    >
+                      {upcoming ? "Upcoming Event" : ev.category}
+                    </span>
+                    <h3 className="font-heading text-xl font-semibold text-ink transition group-hover:text-copper">
                       {ev.title}
                     </h3>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-[#575B64]">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-[#466070]">
                       {ev.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-hairline pt-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-[#575B64]">
-                    <MapPin className="h-3.5 w-3.5 text-gold" />
+                <div className="flex items-center justify-between gap-2 border-t border-hairline pt-4 text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-[#466070]">
+                    <MapPin className="h-3.5 w-3.5 text-copper" />
                     {ev.location}
                   </span>
                   <span className="inline-flex items-center gap-1 font-semibold text-ink">
@@ -360,53 +398,51 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Recent Bible Studies: Crisp Scannable Reading List */}
-      <section className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
-              Recent Bible Studies
-            </h2>
-            <p className="mt-1 text-sm text-[#575B64]">
-              Session notes, clickable scriptures, and anonymous Shoe Box
-              questions.
-            </p>
-          </div>
+      {/* Recent Bible Studies: Swiss 35/65 Split Open Reading Ledger */}
+      <section className="grid grid-cols-1 gap-8 border-t border-hairline pt-12 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
+        <div className="space-y-3">
+          <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
+            Recent Bible Studies
+          </h2>
+          <p className="text-sm leading-relaxed text-[#466070]">
+            Revisit key scriptures, discussion notes, photo albums, and
+            anonymous Shoe Box questions from our Sabbath sessions.
+          </p>
           <Link
             href="/studies"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+            className="inline-flex items-center gap-1 pt-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
           >
             <span>View all {studies.length} studies</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="editorial-card divide-y divide-hairline overflow-hidden">
+        <div className="divide-y divide-hairline border-t border-hairline lg:border-t-0">
           {featuredStudies.map((study) => (
             <Link
               key={study.id}
               href={`/studies/${study.id}`}
-              className="group flex flex-col gap-2 px-5 py-4 transition hover:bg-paper sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+              className="group flex flex-col gap-2 py-4 transition first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-heading text-[16px] font-bold text-ink transition group-hover:text-crimson">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="font-heading text-lg font-semibold text-ink transition group-hover:text-copper">
                     {study.title}
                   </h3>
-                  <span className="rounded-full bg-well px-2.5 py-0.5 text-[11px] font-medium text-[#575B64]">
+                  <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#466070]">
                     {study.topic}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-[#6B707A]">
+                <p className="mt-0.5 text-xs text-[#546E7E]">
                   Led by {study.ledBy}
                 </p>
               </div>
 
               <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
-                <span className="text-xs font-medium tabular-nums text-[#6B707A]">
+                <span className="text-xs font-medium tabular-nums text-[#546E7E]">
                   {study.date}
                 </span>
-                <ChevronRight className="h-4 w-4 text-[#8A8E96] transition group-hover:translate-x-0.5 group-hover:text-ink" />
+                <ChevronRight className="h-4 w-4 text-[#6C8494] transition group-hover:translate-x-0.5 group-hover:text-ink" />
               </div>
             </Link>
           ))}

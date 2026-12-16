@@ -383,23 +383,23 @@ export function AdminDashboard({
     return (
       <div className="mx-auto w-full max-w-md rounded-3xl border border-hairline bg-white p-6 shadow-lg sm:p-8">
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5C98B] bg-[#FBF5E8] text-[#B47B17]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E4BEA9] bg-[#FBF0EA] text-[#C2562B]">
             <Lock className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-xl font-black text-ink">Leader Hub Login</h1>
-            <p className="text-xs text-[#6B707A]">
+            <p className="text-xs text-[#546E7E]">
               Analytics, Dinner Ticket Checklist, Prayers, Shoe Box &amp; Publishing
             </p>
           </div>
         </div>
 
         {usingDefaultPassword && (
-          <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#E5C98B] bg-[#FBF5E8] p-3 text-xs text-[#8A5A0B]">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#B47B17]" />
+          <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#E4BEA9] bg-[#FBF0EA] p-3 text-xs text-[#9A421F]">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#C2562B]" />
             <span>
               Using default dev password (
-              <code className="font-mono font-bold text-[#9A630D]">
+              <code className="font-mono font-bold text-[#A74721]">
                 changeme-lcc-ya-2026
               </code>
               ). Set <code className="font-mono">ADMIN_PASSWORD</code> in Vercel
@@ -412,7 +412,7 @@ export function AdminDashboard({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="adminPassword"
-              className="text-xs font-bold text-[#464A54]"
+              className="text-xs font-bold text-[#3C5565]"
             >
               Leader Password
             </label>
@@ -423,7 +423,7 @@ export function AdminDashboard({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter admin password..."
-              className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
+              className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:outline-none"
             />
           </div>
 
@@ -434,7 +434,7 @@ export function AdminDashboard({
           <button
             type="submit"
             disabled={authLoading}
-            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-ink px-5 py-3 text-sm font-black text-white transition hover:bg-[#24262B] disabled:opacity-60"
+            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-ink px-5 py-3 text-sm font-black text-white transition hover:bg-[#1A3E54] disabled:opacity-60"
           >
             {authLoading ? "Signing in..." : "Sign In to Leader Hub"}
           </button>
@@ -461,15 +461,15 @@ export function AdminDashboard({
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl font-black text-ink sm:text-3xl">
-            <BarChart3 className="h-6 w-6 text-[#B47B17]" />
+            <BarChart3 className="h-6 w-6 text-[#C2562B]" />
             Leader Hub
           </h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#6B707A]">
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#546E7E]">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-bold ${
                 data?.backendMode === "supabase"
                   ? "border-emerald-700/25 bg-emerald-50 text-emerald-800"
-                  : "border-[#E5C98B] bg-[#FBF5E8] text-[#9A630D]"
+                  : "border-[#E4BEA9] bg-[#FBF0EA] text-[#A74721]"
               }`}
             >
               <Database className="h-3 w-3" />
@@ -485,7 +485,7 @@ export function AdminDashboard({
             type="button"
             onClick={() => void loadDashboard(daysFilter)}
             disabled={loading}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D6D2C9] bg-well px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-[#E6E3DC]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#C2D3DF] bg-well px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-[#D2DFE8]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -493,7 +493,7 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-700/25 bg-rose-50 px-3.5 py-2 text-xs font-bold text-[#7A1624] transition hover:bg-rose-100"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-700/25 bg-rose-50 px-3.5 py-2 text-xs font-bold text-[#C2562B] transition hover:bg-rose-100"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
@@ -557,7 +557,7 @@ export function AdminDashboard({
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition ${
                   active
                     ? "bg-ink text-white"
-                    : "border border-hairline bg-white text-[#464A54] hover:text-ink"
+                    : "border border-hairline bg-white text-[#3C5565] hover:text-ink"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -581,8 +581,8 @@ export function AdminDashboard({
                 onClick={() => setDaysFilter(opt.days)}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                   daysFilter === opt.days
-                    ? "bg-well text-[#B47B17]"
-                    : "text-[#6B707A] hover:text-ink"
+                    ? "bg-well text-[#C2562B]"
+                    : "text-[#546E7E] hover:text-ink"
                 }`}
               >
                 {opt.label}
@@ -597,25 +597,25 @@ export function AdminDashboard({
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-hairline bg-white p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#6B707A]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#546E7E]">
                 Tracked Link &amp; Service Uses
               </div>
               <div className="mt-1.5 text-3xl font-black text-ink">
                 {data?.totalClicks ?? 0}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 {daysFilter > 0 ? `In last ${daysFilter} day(s)` : "All recorded time"}
               </div>
             </div>
 
             <div className="rounded-2xl border border-hairline bg-white p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#B47B17]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#C2562B]">
                 Last 7 Days
               </div>
               <div className="mt-1.5 text-3xl font-black text-ink">
                 {data?.clicksLast7Days ?? 0}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 Clicks, shares, RSVPs &amp; submissions
               </div>
             </div>
@@ -627,7 +627,7 @@ export function AdminDashboard({
               <div className="mt-1.5 text-3xl font-black text-ink">
                 {data?.clicksToday ?? 0}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 Since midnight local server time
               </div>
             </div>
@@ -650,7 +650,7 @@ export function AdminDashboard({
                         <span className="font-semibold text-ink">
                           {item.title}
                         </span>
-                        <span className="font-black text-[#B47B17]">
+                        <span className="font-black text-[#C2562B]">
                           {item.count}
                         </span>
                       </div>
@@ -672,7 +672,7 @@ export function AdminDashboard({
               </h2>
               <div className="mt-4 max-h-[30rem] space-y-2 overflow-y-auto pr-1">
                 {!data || data.recentEvents.length === 0 ? (
-                  <p className="text-xs italic text-[#7A7E87]">
+                  <p className="text-xs italic text-[#5E7888]">
                     No clicks recorded yet. Try clicking links on the site and
                     refresh!
                   </p>
@@ -686,12 +686,12 @@ export function AdminDashboard({
                         <div className="truncate font-bold text-ink">
                           {ev.label || ev.eventName}
                         </div>
-                        <div className="truncate text-[11px] text-[#7A7E87]">
+                        <div className="truncate text-[11px] text-[#5E7888]">
                           {ev.path || "/"}
                           {ev.targetId ? ` · ${ev.targetId}` : ""}
                         </div>
                       </div>
-                      <span className="shrink-0 text-[11px] text-[#7A7E87]">
+                      <span className="shrink-0 text-[11px] text-[#5E7888]">
                         {new Date(ev.createdAt).toLocaleString(undefined, {
                           month: "short",
                           day: "numeric",
@@ -806,7 +806,7 @@ export function AdminDashboard({
                 className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
                   includeVercelBaseline
                     ? "bg-ink text-white"
-                    : "border border-[#D6D2C9] bg-white text-[#464A54]"
+                    : "border border-[#C2D3DF] bg-white text-[#3C5565]"
                 }`}
               >
                 {includeVercelBaseline
@@ -817,9 +817,9 @@ export function AdminDashboard({
           </div>
 
           {live?.tableMissing && (
-            <div className="space-y-2.5 rounded-2xl border border-[#E5C98B] bg-[#FBF5E8] p-4 text-xs text-[#7A4F09]">
+            <div className="space-y-2.5 rounded-2xl border border-[#E4BEA9] bg-[#FBF0EA] p-4 text-xs text-[#89391A]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong className="text-sm font-black text-[#9A630D]">
+                <strong className="text-sm font-black text-[#A74721]">
                   One Quick SQL Step Needed in Supabase
                 </strong>
                 <button
@@ -828,13 +828,13 @@ export function AdminDashboard({
                     void navigator.clipboard?.writeText(PAGE_VISITS_SQL);
                     showToast("page_visits SQL copied! Paste into Supabase SQL Editor.", "amber");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-black text-white hover:bg-[#24262B]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-black text-white hover:bg-[#1A3E54]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Copy SQL
                 </button>
               </div>
-              <p className="text-[#8A5A0B]">
+              <p className="text-[#9A421F]">
                 Run the new <code className="font-mono">page_visits</code> table snippet in
                 Supabase → <strong>SQL Editor → New Query</strong> so live device, city, and
                 time-on-tab visits start recording immediately.
@@ -845,13 +845,13 @@ export function AdminDashboard({
           {/* Visitor KPI Cards */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div className="rounded-2xl border border-hairline bg-white p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#6B707A]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#546E7E]">
                 Page / Tab Views
               </div>
               <div className="mt-1.5 text-3xl font-black text-ink">
                 {totalPageViews}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 {mergeBaseline
                   ? `${VERCEL_BASELINE.totalPageviews} Vercel + ${live?.totalPageViews ?? 0} live`
                   : "Live tracker views"}
@@ -865,7 +865,7 @@ export function AdminDashboard({
               <div className="mt-1.5 text-3xl font-black text-ink">
                 {uniqueSessions}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 {mergeBaseline
                   ? `${VERCEL_BASELINE.totalVisitors} Vercel + ${live?.uniqueSessions ?? 0} live`
                   : "Live browser sessions"}
@@ -873,7 +873,7 @@ export function AdminDashboard({
             </div>
 
             <div className="rounded-2xl border border-hairline bg-white p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#B47B17]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#C2562B]">
                 Avg Time per Tab
               </div>
               <div className="mt-1.5 text-3xl font-black text-ink">
@@ -881,7 +881,7 @@ export function AdminDashboard({
                   ? formatDuration(live.avgDurationSeconds)
                   : "—"}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 Active visible time (live tracker)
               </div>
             </div>
@@ -893,7 +893,7 @@ export function AdminDashboard({
               <div className="mt-1.5 truncate text-xl font-black text-ink">
                 {mergedCities[0] ? mergedCities[0].city.replace(" (Vercel Historical)", "") : "—"}
               </div>
-              <div className="mt-1 text-xs text-[#7A7E87]">
+              <div className="mt-1 text-xs text-[#5E7888]">
                 {mergedCities[0]
                   ? `${mergedCities[0].count} views${
                       mergedCities[0].country ? ` · ${mergedCities[0].country}` : ""
@@ -906,22 +906,22 @@ export function AdminDashboard({
           {/* Time Spent by Tab / Page */}
           <section className="rounded-2xl border border-hairline bg-white p-5">
             <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-ink">
-              <Clock className="h-4 w-4 text-[#B47B17]" />
+              <Clock className="h-4 w-4 text-[#C2562B]" />
               Time Spent by Page / Tab
             </h2>
-            <p className="mt-0.5 text-xs text-[#6B707A]">
+            <p className="mt-0.5 text-xs text-[#546E7E]">
               Measures active visible time (pauses automatically when someone locks their phone or switches tabs).
             </p>
 
             {mergedPages.length === 0 ? (
-              <p className="mt-4 text-xs italic text-[#7A7E87]">
+              <p className="mt-4 text-xs italic text-[#5E7888]">
                 No page visit durations recorded yet. Visit a few tabs on the site and hit Refresh!
               </p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-[#6B707A]">
+                    <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-[#546E7E]">
                       <th className="py-2 pr-4">Tab / Page</th>
                       <th className="py-2 pr-4 text-right">Views</th>
                       <th className="py-2 pr-4 text-right">Avg Time</th>
@@ -934,13 +934,13 @@ export function AdminDashboard({
                         <td className="py-2.5 pr-4 font-bold text-ink">
                           {formatPageLabel(row.path)}
                         </td>
-                        <td className="py-2.5 pr-4 text-right font-semibold text-[#464A54]">
+                        <td className="py-2.5 pr-4 text-right font-semibold text-[#3C5565]">
                           {row.views}
                         </td>
-                        <td className="py-2.5 pr-4 text-right font-black text-[#B47B17]">
+                        <td className="py-2.5 pr-4 text-right font-black text-[#C2562B]">
                           {row.hasDuration ? formatDuration(row.avgSeconds) : "—"}
                         </td>
-                        <td className="py-2.5 text-right text-[#6B707A]">
+                        <td className="py-2.5 text-right text-[#546E7E]">
                           {row.hasDuration ? formatDuration(row.totalSeconds) : "—"}
                         </td>
                       </tr>
@@ -964,7 +964,7 @@ export function AdminDashboard({
                   [
                     { key: "iOS", color: "text-sky-700", Icon: Smartphone },
                     { key: "Android", color: "text-emerald-700", Icon: Smartphone },
-                    { key: "Desktop", color: "text-[#B47B17]", Icon: Monitor },
+                    { key: "Desktop", color: "text-[#C2562B]", Icon: Monitor },
                     { key: "Tablet", color: "text-purple-700", Icon: Tablet },
                   ] as const
                 ).map(({ key: dtype, color, Icon: DevIcon }) => {
@@ -980,7 +980,7 @@ export function AdminDashboard({
                       <div className="mt-1 text-lg font-black text-ink">
                         {pct}%
                       </div>
-                      <div className="text-[11px] font-bold text-[#6B707A]">
+                      <div className="text-[11px] font-bold text-[#546E7E]">
                         {dtype} ({count})
                       </div>
                     </div>
@@ -1023,12 +1023,12 @@ export function AdminDashboard({
                 <MapPin className="h-4 w-4 text-blue-700" />
                 Cities &amp; Countries Accessing the Site
               </h2>
-              <p className="mt-0.5 text-xs text-[#6B707A]">
+              <p className="mt-0.5 text-xs text-[#546E7E]">
                 Live visits show exact city via Vercel edge headers; Dec 9–10 Vercel baseline shows country-level totals.
               </p>
 
               {mergedCities.length === 0 ? (
-                <p className="mt-4 text-xs italic text-[#7A7E87]">
+                <p className="mt-4 text-xs italic text-[#5E7888]">
                   No city visits recorded yet.
                 </p>
               ) : (
@@ -1041,7 +1041,7 @@ export function AdminDashboard({
                           <span className="font-semibold text-ink">
                             {c.city}
                             {c.country ? (
-                              <span className="ml-1.5 rounded bg-well px-1.5 py-0.5 text-[10px] font-bold text-[#6B707A]">
+                              <span className="ml-1.5 rounded bg-well px-1.5 py-0.5 text-[10px] font-bold text-[#546E7E]">
                                 {c.country}
                               </span>
                             ) : null}
@@ -1072,14 +1072,14 @@ export function AdminDashboard({
               Recent Live Page Visits Log
             </h2>
             {!live?.recentVisits?.length ? (
-              <p className="mt-3 text-xs italic text-[#7A7E87]">
+              <p className="mt-3 text-xs italic text-[#5E7888]">
                 No live page visits recorded yet since the tracker upgrade.
               </p>
             ) : (
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-[#6B707A]">
+                    <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-[#546E7E]">
                       <th className="py-2 pr-3">Page / Tab</th>
                       <th className="py-2 pr-3">Time Stayed</th>
                       <th className="py-2 pr-3">Device</th>
@@ -1093,20 +1093,20 @@ export function AdminDashboard({
                         <td className="py-2.5 pr-3 font-bold text-ink">
                           {formatPageLabel(v.path)}
                         </td>
-                        <td className="py-2.5 pr-3 font-black text-[#B47B17]">
+                        <td className="py-2.5 pr-3 font-black text-[#C2562B]">
                           {formatDuration(v.durationSeconds)}
                         </td>
-                        <td className="py-2.5 pr-3 text-[#464A54]">
+                        <td className="py-2.5 pr-3 text-[#3C5565]">
                           <span className="font-semibold text-ink">
                             {v.deviceType}
                           </span>{" "}
                           · {v.os} ({v.browser})
                         </td>
-                        <td className="py-2.5 pr-3 text-[#464A54]">
+                        <td className="py-2.5 pr-3 text-[#3C5565]">
                           {v.city}
                           {v.country ? `, ${v.country}` : ""}
                         </td>
-                        <td className="whitespace-nowrap py-2.5 text-right text-[#7A7E87]">
+                        <td className="whitespace-nowrap py-2.5 text-right text-[#5E7888]">
                           {new Date(v.createdAt).toLocaleString(undefined, {
                             month: "short",
                             day: "numeric",
@@ -1136,36 +1136,36 @@ export function AdminDashboard({
               <div className="mt-1 text-3xl font-black text-ink">
                 {verifiedTickets}
               </div>
-              <div className="text-xs text-[#6B707A]">
+              <div className="text-xs text-[#546E7E]">
                 K{(verifiedTickets * 40000).toLocaleString()} confirmed
               </div>
             </div>
-            <div className="rounded-2xl border border-[#E5C98B] bg-white p-4">
-              <div className="text-xs font-bold uppercase text-[#B47B17]">
+            <div className="rounded-2xl border border-[#E4BEA9] bg-white p-4">
+              <div className="text-xs font-bold uppercase text-[#C2562B]">
                 Pending Verification
               </div>
               <div className="mt-1 text-3xl font-black text-ink">
                 {pendingTickets}
               </div>
-              <div className="text-xs text-[#6B707A]">
+              <div className="text-xs text-[#546E7E]">
                 Awaiting treasurer check
               </div>
             </div>
             <div className="rounded-2xl border border-hairline bg-white p-4">
-              <div className="text-xs font-bold uppercase text-[#6B707A]">
+              <div className="text-xs font-bold uppercase text-[#546E7E]">
                 Total Submissions
               </div>
               <div className="mt-1 text-3xl font-black text-ink">
                 {payments.length}
               </div>
-              <div className="text-xs text-[#6B707A]">
+              <div className="text-xs text-[#546E7E]">
                 Across bank, Airtel Money &amp; cash
               </div>
             </div>
           </div>
 
           {payments.length === 0 ? (
-            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#546E7E]">
               No Dinner payment proofs have been submitted yet.
             </div>
           ) : (
@@ -1181,7 +1181,7 @@ export function AdminDashboard({
                         <h3 className="text-base font-black text-ink">
                           {p.fullName}
                         </h3>
-                        <span className="rounded-md bg-[#FBF5E8] px-2 py-0.5 text-xs font-extrabold text-[#9A630D]">
+                        <span className="rounded-md bg-[#FBF0EA] px-2 py-0.5 text-xs font-extrabold text-[#A74721]">
                           {p.ticketsCount} Ticket{p.ticketsCount === 1 ? "" : "s"}{" "}
                           (K{(p.ticketsCount * 40000).toLocaleString()})
                         </span>
@@ -1190,26 +1190,26 @@ export function AdminDashboard({
                             p.status === "verified"
                               ? "bg-emerald-100/80 text-emerald-800"
                               : p.status === "flagged"
-                              ? "bg-rose-100/80 text-[#7A1624]"
-                              : "bg-well text-[#9A630D]"
+                              ? "bg-rose-100/80 text-[#C2562B]"
+                              : "bg-well text-[#A74721]"
                           }`}
                         >
                           {p.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#6B707A]">
+                      <p className="mt-1 text-xs text-[#546E7E]">
                         Phone: <strong className="text-ink">{p.phone}</strong> ·
                         Method:{" "}
                         <strong className="uppercase text-ink">
                           {p.paymentMethod.replace("_", " ")}
                         </strong>{" "}
                         · Ref:{" "}
-                        <code className="font-mono text-[#8A5A0B]">
+                        <code className="font-mono text-[#9A421F]">
                           {p.referenceCode}
                         </code>
                       </p>
                       {p.notes && (
-                        <p className="mt-1 text-xs text-[#464A54]">
+                        <p className="mt-1 text-xs text-[#3C5565]">
                           Notes: {p.notes}
                         </p>
                       )}
@@ -1242,7 +1242,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => void updatePayment(p.id, "flagged")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E5C98B] bg-[#FBF5E8] px-2.5 py-1.5 text-xs font-bold text-[#9A630D] hover:bg-[#F3E2BA]"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E4BEA9] bg-[#FBF0EA] px-2.5 py-1.5 text-xs font-bold text-[#A74721] hover:bg-[#EED4C4]"
                       >
                         <AlertTriangle className="h-3.5 w-3.5" />
                         Flag
@@ -1250,7 +1250,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => void deletePayment(p.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#7A1624] hover:bg-rose-100"
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#C2562B] hover:bg-rose-100"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1267,7 +1267,7 @@ export function AdminDashboard({
       {tab === "shoebox" && (
         <div className="space-y-4">
           {!data || data.shoeboxNotes.length === 0 ? (
-            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#546E7E]">
               No anonymous Shoe Box questions have been submitted yet.
             </div>
           ) : (
@@ -1284,15 +1284,15 @@ export function AdminDashboard({
                     <span
                       className={`rounded-md px-2 py-0.5 font-bold uppercase ${
                         note.status === "hidden"
-                          ? "bg-well text-[#6B707A]"
+                          ? "bg-well text-[#546E7E]"
                           : note.status === "answered"
                           ? "bg-emerald-50 text-emerald-800"
-                          : "bg-[#FBF5E8] text-[#9A630D]"
+                          : "bg-[#FBF0EA] text-[#A74721]"
                       }`}
                     >
                       {note.status}
                     </span>
-                    <span className="text-[#7A7E87]">
+                    <span className="text-[#5E7888]">
                       {new Date(note.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -1305,7 +1305,7 @@ export function AdminDashboard({
                           status: note.status === "hidden" ? "visible" : "hidden",
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#D6D2C9] bg-well px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-[#E6E3DC]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#C2D3DF] bg-well px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-[#D2DFE8]"
                     >
                       {note.status === "hidden" ? (
                         <>
@@ -1320,7 +1320,7 @@ export function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => void deleteNote(note.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#7A1624] hover:bg-rose-100"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#C2562B] hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
@@ -1342,7 +1342,7 @@ export function AdminDashboard({
                       }))
                     }
                     placeholder="Write an optional leader reply (shown publicly under this question)..."
-                    className="flex-1 rounded-xl border border-hairline bg-paper px-3.5 py-2 text-xs text-ink placeholder:text-[#8A8E96] focus:border-emerald-500 focus:outline-none"
+                    className="flex-1 rounded-xl border border-hairline bg-paper px-3.5 py-2 text-xs text-ink placeholder:text-[#6C8494] focus:border-emerald-500 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1370,7 +1370,7 @@ export function AdminDashboard({
       {tab === "prayers" && (
         <div className="space-y-4">
           {!data || data.prayers.length === 0 ? (
-            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#546E7E]">
               No prayer requests submitted yet.
             </div>
           ) : (
@@ -1394,11 +1394,11 @@ export function AdminDashboard({
                       {pr.isPublic ? "Public Wall" : "Private · Leaders Only"}
                     </span>
                     {pr.isPublic && (
-                      <span className="text-[#6B707A]">
+                      <span className="text-[#546E7E]">
                         {pr.prayedCount} prayed
                       </span>
                     )}
-                    <span className="text-[#7A7E87]">
+                    <span className="text-[#5E7888]">
                       {new Date(pr.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -1413,7 +1413,7 @@ export function AdminDashboard({
                             pr.status === "hidden" ? "visible" : "hidden"
                           )
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#D6D2C9] bg-well px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-[#E6E3DC]"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#C2D3DF] bg-well px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-[#D2DFE8]"
                       >
                         {pr.status === "hidden" ? "Show" : "Hide"}
                       </button>
@@ -1421,7 +1421,7 @@ export function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => void deletePrayer(pr.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#7A1624] hover:bg-rose-100"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#C2562B] hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1440,7 +1440,7 @@ export function AdminDashboard({
       {tab === "topics" && (
         <div className="space-y-3">
           {!data || data.topics.length === 0 ? (
-            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#546E7E]">
               No Bible study topic suggestions yet.
             </div>
           ) : (
@@ -1459,17 +1459,17 @@ export function AdminDashboard({
                         t.status === "planned"
                           ? "bg-emerald-100/80 text-emerald-800"
                           : t.status === "archived"
-                          ? "bg-well text-[#6B707A]"
-                          : "bg-[#F6E9CB] text-[#9A630D]"
+                          ? "bg-well text-[#546E7E]"
+                          : "bg-[#F5E1D5] text-[#A74721]"
                       }`}
                     >
                       {t.status}
                     </span>
                   </div>
                   {t.details && (
-                    <p className="text-xs text-[#464A54]">{t.details}</p>
+                    <p className="text-xs text-[#3C5565]">{t.details}</p>
                   )}
-                  <p className="text-[11px] text-[#7A7E87]">
+                  <p className="text-[11px] text-[#5E7888]">
                     Suggested by {t.suggestedBy || "Anonymous"} ·{" "}
                     {new Date(t.createdAt).toLocaleDateString()}
                   </p>
@@ -1486,14 +1486,14 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => void updateTopic(t.id, "archived")}
-                    className="rounded-lg border border-[#D6D2C9] bg-well px-2.5 py-1.5 text-xs font-bold text-[#464A54] hover:bg-[#E6E3DC]"
+                    className="rounded-lg border border-[#C2D3DF] bg-well px-2.5 py-1.5 text-xs font-bold text-[#3C5565] hover:bg-[#D2DFE8]"
                   >
                     Archive
                   </button>
                   <button
                     type="button"
                     onClick={() => void deleteTopic(t.id)}
-                    className="rounded-lg border border-rose-700/25 bg-rose-50 p-1.5 text-[#7A1624] hover:bg-rose-100"
+                    className="rounded-lg border border-rose-700/25 bg-rose-50 p-1.5 text-[#C2562B] hover:bg-rose-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1524,7 +1524,7 @@ export function AdminDashboard({
                     className={`rounded-lg px-3 py-1.5 text-xs font-extrabold capitalize ${
                       publishType === ct
                         ? "bg-ink text-white"
-                        : "border border-hairline bg-paper text-[#6B707A]"
+                        : "border border-hairline bg-paper text-[#546E7E]"
                     }`}
                   >
                     {ct === "update"
@@ -1552,7 +1552,7 @@ export function AdminDashboard({
                     ? "Bible Study Title"
                     : "Event Title"
                 }
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:outline-none"
               />
               <input
                 type="text"
@@ -1561,7 +1561,7 @@ export function AdminDashboard({
                   setPubForm({ ...pubForm, date: e.target.value })
                 }
                 placeholder="Display Date (e.g. Jan 16, 2027)"
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:outline-none"
               />
             </div>
 
@@ -1604,7 +1604,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, summary: e.target.value })
                   }
                   placeholder="Write the announcement summary..."
-                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:outline-none"
                 />
               </>
             )}
@@ -1747,7 +1747,7 @@ export function AdminDashboard({
             <button
               type="submit"
               disabled={publishing}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-black text-white transition hover:bg-[#24262B] disabled:opacity-60"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-black text-white transition hover:bg-[#1A3E54] disabled:opacity-60"
             >
               <PlusCircle className="h-4 w-4" />
               <span>{publishing ? "Publishing..." : "Publish Live Now"}</span>
@@ -1758,13 +1758,13 @@ export function AdminDashboard({
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
               Published via Admin ({data?.dynamicContent.length || 0})
             </h2>
-            <p className="mt-0.5 text-xs text-[#6B707A]">
+            <p className="mt-0.5 text-xs text-[#546E7E]">
               Items published here appear immediately on the live site alongside
               your base ministry content.
             </p>
             <div className="mt-4 space-y-2.5">
               {!data || data.dynamicContent.length === 0 ? (
-                <p className="text-xs italic text-[#7A7E87]">
+                <p className="text-xs italic text-[#5E7888]">
                   No items published via Admin yet.
                 </p>
               ) : (
@@ -1774,7 +1774,7 @@ export function AdminDashboard({
                     className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <span className="rounded bg-[#FBF5E8] px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#9A630D]">
+                      <span className="rounded bg-[#FBF0EA] px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#A74721]">
                         {item.contentType}
                       </span>
                       <div className="mt-1 truncate font-bold text-ink">
@@ -1784,7 +1784,7 @@ export function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => void deletePublishedContent(item.id)}
-                      className="shrink-0 rounded-lg border border-rose-700/25 bg-rose-50 p-1.5 text-[#7A1624] hover:bg-rose-100"
+                      className="shrink-0 rounded-lg border border-rose-700/25 bg-rose-50 p-1.5 text-[#C2562B] hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1800,7 +1800,7 @@ export function AdminDashboard({
       {tab === "ratings" && (
         <div className="rounded-2xl border border-hairline bg-white p-5">
           {ratingEntries.length === 0 ? (
-            <p className="text-sm text-[#6B707A]">
+            <p className="text-sm text-[#546E7E]">
               No community star ratings have been submitted yet.
             </p>
           ) : (
@@ -1811,7 +1811,7 @@ export function AdminDashboard({
                   className="flex items-center justify-between rounded-xl border border-hairline bg-paper px-4 py-3"
                 >
                   <div>
-                    <div className="text-xs font-bold uppercase text-[#6B707A]">
+                    <div className="text-xs font-bold uppercase text-[#546E7E]">
                       {key.split(":")[0]}
                     </div>
                     <div className="text-sm font-extrabold text-ink">
@@ -1819,11 +1819,11 @@ export function AdminDashboard({
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="inline-flex items-center gap-1 text-sm font-black text-[#B47B17]">
+                    <div className="inline-flex items-center gap-1 text-sm font-black text-[#C2562B]">
                       <Star className="h-4 w-4 fill-amber-400" />
                       {summary.average.toFixed(1)}
                     </div>
-                    <div className="text-[11px] text-[#7A7E87]">
+                    <div className="text-[11px] text-[#5E7888]">
                       {summary.count} {summary.count === 1 ? "vote" : "votes"}
                     </div>
                   </div>
@@ -1846,7 +1846,7 @@ export function AdminDashboard({
               if (e.target === e.currentTarget) setReceiptPreview(null);
             }}
           >
-            <div className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#D6D2C9] bg-white shadow-lg">
+            <div className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#C2D3DF] bg-white shadow-lg">
               <div className="flex items-center justify-between border-b border-hairline px-4 py-3">
                 <h3 className="text-sm font-black text-ink">
                   Payment Receipt — {receiptPreview.name}
@@ -1854,7 +1854,7 @@ export function AdminDashboard({
                 <button
                   type="button"
                   onClick={() => setReceiptPreview(null)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-well text-ink hover:bg-[#E6E3DC]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-well text-ink hover:bg-[#D2DFE8]"
                 >
                   <X className="h-4 w-4" />
                 </button>

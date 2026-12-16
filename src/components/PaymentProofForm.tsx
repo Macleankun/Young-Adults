@@ -136,7 +136,7 @@ export function PaymentProofForm() {
         <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-ink">
           Submit Proof of Payment
         </h2>
-        <p className="mt-1 text-sm text-[#575B64]">
+        <p className="mt-1 text-sm text-[#466070]">
           Already transferred? Enter your transaction reference (and optional
           receipt screenshot) so Gift can confirm your seat.
         </p>
@@ -196,7 +196,7 @@ export function PaymentProofForm() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Chifundo Banda"
-                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -211,7 +211,7 @@ export function PaymentProofForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +265 99..."
-                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -272,7 +272,7 @@ export function PaymentProofForm() {
                 value={referenceCode}
                 onChange={(e) => setReferenceCode(e.target.value)}
                 placeholder="e.g. MP261210.1422..."
-                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -288,7 +288,7 @@ export function PaymentProofForm() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Paid for myself and Mercy Phiri"
-                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -311,7 +311,7 @@ export function PaymentProofForm() {
                   </button>
                 </div>
               ) : (
-                <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#C5C0B5] bg-paper px-3 py-2 text-xs font-semibold text-[#575B64] transition hover:border-ink hover:text-ink">
+                <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#B3C7D6] bg-paper px-3 py-2 text-xs font-semibold text-[#466070] transition hover:border-ink hover:text-ink">
                   <ImagePlus className="h-4 w-4" />
                   <span>Attach Screenshot (JPG or PNG)</span>
                   <input

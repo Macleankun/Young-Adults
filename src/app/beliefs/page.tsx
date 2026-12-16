@@ -9,32 +9,33 @@ export const metadata: Metadata = {
 
 export default function BeliefsPage() {
   return (
-    <div className="animate-fade-up flex flex-col gap-9">
-      <header className="border-b border-hairline pb-5">
-        <h1 className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+    <div className="animate-fade-up grid grid-cols-1 gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:items-start">
+      <header className="space-y-3 lg:sticky lg:top-32">
+        <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.5rem]">
           Our Beliefs &amp; Values
         </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#575B64]">
-          The core Seventh-day Adventist principles that guide our young adults
-          ministry at Lilongwe Central SDA Church.
+        <p className="text-sm leading-relaxed text-[#466070]">
+          The core Seventh-day Adventist principles that shape our Bible
+          studies, fellowship, and community life at Lilongwe Central SDA
+          Church.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-        {BELIEFS.map((belief) => (
+      <div className="divide-y divide-hairline border-t border-hairline lg:border-t-0">
+        {BELIEFS.map((belief, idx) => (
           <article
             key={belief.title}
-            className="flex flex-col gap-3 border-t-2 border-ink/15 pt-5"
+            className={`flex flex-col gap-3 ${idx === 0 ? "pb-8" : "py-8"}`}
           >
-            <h2 className="font-heading text-xl font-bold tracking-[-0.015em] text-ink">
-              {belief.title}
-            </h2>
-            <p className="text-sm leading-relaxed text-[#575B64]">
-              {belief.desc}
-            </p>
-            <span className="mt-auto pt-2 text-xs font-semibold text-gold">
+            <span className="text-xs font-semibold text-copper">
               {belief.verse}
             </span>
+            <h2 className="font-heading text-2xl font-semibold text-ink">
+              {belief.title}
+            </h2>
+            <p className="max-w-[58ch] text-[15px] leading-relaxed text-[#3C5565]">
+              {belief.desc}
+            </p>
           </article>
         ))}
       </div>
