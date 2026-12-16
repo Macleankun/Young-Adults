@@ -221,8 +221,8 @@ function PosterVisual({
         alt={poster.fullTitle}
         className={
           expanded
-            ? "mx-auto block max-h-[50dvh] w-auto max-w-full rounded-xl object-contain md:max-h-[76dvh]"
-            : "block h-auto w-full rounded-xl object-contain transition duration-300 group-hover:scale-[1.015]"
+            ? "mx-auto block max-h-[50dvh] w-auto max-w-full rounded-lg object-contain shadow-sm md:max-h-[76dvh]"
+            : "block h-auto w-full rounded-lg object-contain transition duration-300 group-hover:scale-[1.015]"
         }
       />
     );
@@ -408,7 +408,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
               type="button"
               onClick={() => handleOpenPoster(poster)}
               aria-label={`View ${poster.fullTitle} closer`}
-              className={`group flex w-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#15161B] text-left transition duration-200 hover:-translate-y-0.5 hover:border-gold-light/60 ${
+              className={`editorial-card editorial-card-interactive group flex w-full flex-col overflow-hidden text-left ${
                 !src ? "min-h-[380px]" : ""
               }`}
             >
@@ -418,22 +418,22 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                     ? `flex flex-1 flex-col ${
                         isInvite ? "poster-crimson-bg" : "poster-gold-bg"
                       }`
-                    : "bg-[#09090B]"
+                    : "bg-well"
                 }`}
               >
                 <PosterVisual poster={poster} src={src} logoSrc={logoSrc} />
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 border-t border-hairline bg-white px-4 py-3.5">
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold text-white">
+                  <div className="truncate text-[13px] font-bold text-ink">
                     {poster.fullTitle}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-neutral-400">
+                  <div className="mt-0.5 text-[11px] font-medium text-[#6B707A]">
                     {poster.talkType}
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-gold-light transition group-hover:border-gold-light group-hover:bg-gold-light group-hover:text-ink">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline bg-paper px-2.5 py-1 text-[11px] font-semibold text-ink transition group-hover:border-ink group-hover:bg-ink group-hover:text-white">
                   <Maximize2 className="h-3 w-3" />
                   <span>Expand</span>
                 </span>
@@ -443,12 +443,12 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
         })}
       </div>
 
-      {/* Lightbox Modal (portaled directly to document.body so it always centers cleanly) */}
+      {/* Cohesive Editorial Lightbox Modal */}
       {activePoster &&
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/55 p-3 backdrop-blur-sm sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="poster-lightbox-title"
@@ -456,15 +456,15 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
               if (e.target === e.currentTarget) setSelectedId(null);
             }}
           >
-            <div className="animate-fade-up flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-obsidian text-white shadow-2xl">
-              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#131419] px-4 py-3 sm:px-5">
+            <div className="animate-fade-up flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-hairline bg-white text-ink shadow-2xl">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline bg-paper px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
-                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold">
                     Poster {selectedIndex + 1} of {GUEST_POSTERS.length}
                   </span>
                   <h2
                     id="poster-lightbox-title"
-                    className="mt-0.5 truncate text-sm font-bold text-white sm:text-base"
+                    className="mt-0.5 truncate text-sm font-bold text-ink sm:text-base"
                   >
                     {activePoster.fullTitle}
                   </h2>
@@ -473,19 +473,19 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                   type="button"
                   onClick={() => setSelectedId(null)}
                   aria-label="Close poster view"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-neutral-200 transition hover:bg-white/15 hover:text-white"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-white text-[#5A5D66] transition hover:bg-well hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-5">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-5">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-6">
                   {/* Full Poster Visual */}
                   <div
-                    className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-white/15 ${
+                    className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-hairline ${
                       posterSrcs[activePoster.id]
-                        ? "bg-black p-2"
+                        ? "bg-well p-2.5"
                         : `min-h-[420px] flex-col ${
                             activePoster.styleVariant === "invite"
                               ? "poster-crimson-bg"
@@ -514,7 +514,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                             ].id
                           )
                         }
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+                        className="btn-outline inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" />
                         Prev Poster
@@ -528,37 +528,43 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                             ].id
                           )
                         }
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+                        className="btn-outline inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold"
                       >
                         Next Poster
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
-                    <div className="space-y-3 rounded-xl border border-white/10 bg-[#131419] p-4">
-                      <p className="text-sm leading-relaxed text-neutral-200">
+                    <div className="space-y-3 rounded-xl border border-hairline bg-paper p-4">
+                      <p className="text-sm leading-relaxed text-[#3F434C]">
                         {activePoster.description}
                       </p>
-                      <p className="font-mono text-xs font-medium text-gold-light">
+                      <p className="font-mono text-xs font-semibold text-[#7A1624]">
                         {activePoster.dateLine} · {activePoster.timeAndFee} ·{" "}
                         {activePoster.venueLine}
                       </p>
-                      <div className="space-y-1 rounded-lg border border-white/10 bg-black/40 p-3 text-xs text-neutral-300">
+                      <div className="space-y-1.5 rounded-lg border border-hairline bg-white p-3.5 text-xs text-[#464A54]">
                         <div>
-                          <strong className="text-white">Bank:</strong>{" "}
-                          <span className="font-mono">
+                          <strong className="font-semibold text-ink">
+                            Bank:
+                          </strong>{" "}
+                          <span className="font-mono font-semibold text-ink">
                             {DINNER_PAYMENT.bankAccount}
                           </span>{" "}
                           ({DINNER_PAYMENT.accountName})
                         </div>
                         <div>
-                          <strong className="text-white">Airtel Money:</strong>{" "}
-                          <span className="font-mono">
+                          <strong className="font-semibold text-ink">
+                            Airtel Money:
+                          </strong>{" "}
+                          <span className="font-mono font-semibold text-ink">
                             {DINNER_PAYMENT.airtelMoney}
                           </span>
                         </div>
                         <div>
-                          <strong className="text-white">RSVP:</strong>{" "}
+                          <strong className="font-semibold text-ink">
+                            RSVP:
+                          </strong>{" "}
                           <a
                             href={`tel:${CONTACTS.dinnerRsvp.phoneHref}`}
                             onClick={() =>
@@ -567,14 +573,14 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                                 targetId: "dinner-lightbox",
                               })
                             }
-                            className="font-semibold text-gold-light underline-offset-2 hover:underline"
+                            className="font-mono font-semibold text-[#7A1624] underline-offset-2 hover:underline"
                           >
                             {CONTACTS.dinnerRsvp.phoneDisplay}
                           </a>
                         </div>
                       </div>
 
-                      <div className="flex flex-col gap-2">
+                      <div className="flex flex-col gap-2 pt-0.5">
                         <a
                           href={SITE_CONFIG.dinnerFormUrl}
                           target="_blank"
@@ -585,7 +591,7 @@ export function PosterGallery({ logoSrc, posterSrcs }: PosterGalleryProps) {
                               targetId: activePoster.id,
                             })
                           }
-                          className="btn-gold inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold"
+                          className="btn-ink inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
                         >
                           <span>Register on Google Form</span>
                           <ArrowRight className="h-3.5 w-3.5" />

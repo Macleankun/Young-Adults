@@ -279,12 +279,12 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-xs font-medium text-white shadow-2xl"
+            className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border border-hairline bg-white px-4 py-3 text-xs font-semibold text-ink shadow-lg"
           >
             {toast.variant === "amber" ? (
-              <Star className="h-4 w-4 shrink-0 fill-gold-light text-gold-light" />
+              <Star className="h-4 w-4 shrink-0 fill-gold text-gold" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
             )}
             <span>{toast.message}</span>
           </div>

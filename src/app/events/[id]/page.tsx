@@ -103,15 +103,15 @@ export default async function EventDetailPage({
       </section>
 
       {ev.googlePhotosLink && (
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-obsidian p-6 text-center text-white sm:flex-row sm:text-left">
+        <div className="editorial-card flex flex-col items-center justify-between gap-4 bg-paper p-6 text-center sm:flex-row sm:text-left">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
               Photo Archive
             </p>
-            <h2 className="mt-1 text-base font-bold text-white">
+            <h2 className="mt-1 text-base font-bold text-ink">
               Official Event Google Photos Album
             </h2>
-            <p className="mt-0.5 text-xs text-neutral-400">
+            <p className="mt-0.5 text-xs text-[#5A5D66]">
               View and download all pictures from this gathering.
             </p>
           </div>
@@ -120,7 +120,7 @@ export default async function EventDetailPage({
             eventName="open_photo_album"
             label={`Photo Album: ${ev.title}`}
             targetId={ev.id}
-            className="btn-gold inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold"
+            className="btn-ink inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold"
           >
             <span>Open Album</span>
             <ArrowRight className="h-3.5 w-3.5" />

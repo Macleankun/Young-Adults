@@ -125,15 +125,15 @@ export default async function StudyDetailPage({
       </section>
 
       {study.googlePhotosLink && (
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-obsidian p-6 text-center text-white sm:flex-row sm:text-left">
+        <div className="editorial-card flex flex-col items-center justify-between gap-4 bg-paper p-6 text-center sm:flex-row sm:text-left">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
               Session Gallery
             </p>
-            <h2 className="mt-1 text-base font-bold text-white">
+            <h2 className="mt-1 text-base font-bold text-ink">
               Official Google Photos Album Available
             </h2>
-            <p className="mt-0.5 text-xs text-neutral-400">
+            <p className="mt-0.5 text-xs text-[#5A5D66]">
               Explore and download pictures and moments from this session on
               Google Photos.
             </p>
@@ -143,7 +143,7 @@ export default async function StudyDetailPage({
             eventName="open_photo_album"
             label={`Photo Album: ${study.title}`}
             targetId={study.id}
-            className="btn-gold inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold"
+            className="btn-ink inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold"
           >
             <span>Open Album</span>
             <ArrowRight className="h-3.5 w-3.5" />

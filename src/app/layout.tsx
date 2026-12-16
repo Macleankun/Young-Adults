@@ -9,7 +9,7 @@ import { getResolvedAssets } from "@/lib/assets";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0C0D10",
+  themeColor: "#F8F7F4",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

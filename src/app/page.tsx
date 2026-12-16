@@ -13,7 +13,10 @@ export const dynamic = "force-dynamic";
 function parseDateParts(dateStr: string): { top: string; bottom: string } {
   const match = dateStr.match(/(\d{1,2})\w*\s+([A-Za-z]{3,9})/);
   if (match) {
-    return { top: match[1].padStart(2, "0"), bottom: match[2].slice(0, 3).toUpperCase() };
+    return {
+      top: match[1].padStart(2, "0"),
+      bottom: match[2].slice(0, 3).toUpperCase(),
+    };
   }
   const monthMatch = dateStr.match(/([A-Za-z]{3,9})\s+(\d{1,2})/);
   if (monthMatch) {
@@ -111,11 +114,11 @@ export default async function HomePage() {
         </div>
 
         {/* Right Column: Live Editorial Showcase of Real Event Artwork */}
-        <div className="rounded-2xl border border-hairline bg-white p-3 shadow-[0_12px_40px_rgba(17,18,20,0.06)] sm:p-4">
+        <div className="editorial-card p-3 shadow-[0_12px_36px_rgba(17,18,20,0.05)] sm:p-4">
           <div className="grid grid-cols-[1.28fr_0.72fr] gap-2.5 sm:gap-3">
             <Link
               href="/dinner"
-              className="group relative block overflow-hidden rounded-xl bg-obsidian"
+              className="group relative block overflow-hidden rounded-xl bg-well"
             >
               {inviteSrc ? (
                 <img
@@ -138,7 +141,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-2.5 sm:gap-3">
               <Link
                 href="/dinner"
-                className="group relative flex-1 overflow-hidden rounded-xl bg-obsidian"
+                className="group relative flex-1 overflow-hidden rounded-xl bg-well"
               >
                 {mfuneSrc ? (
                   <img
@@ -154,7 +157,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/dinner"
-                className="group relative flex-1 overflow-hidden rounded-xl bg-obsidian"
+                className="group relative flex-1 overflow-hidden rounded-xl bg-well"
               >
                 {chiwandaSrc ? (
                   <img
@@ -173,68 +176,66 @@ export default async function HomePage() {
 
           <Link
             href="/dinner"
-            className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-obsidian px-4 py-3 text-white transition hover:bg-[#1a1c22]"
+            className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-4 py-3 text-ink transition hover:border-[#C8C3B8] hover:bg-well"
           >
             <div className="min-w-0">
-              <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A1624]">
                 Next Flagship Event · {DINNER_META.fee}
               </div>
-              <div className="mt-0.5 truncate text-xs font-semibold text-neutral-100 sm:text-[13px]">
+              <div className="mt-0.5 truncate text-xs font-semibold text-ink sm:text-[13px]">
                 {DINNER_META.dateDisplay} · {DINNER_META.venue}
               </div>
             </div>
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-gold-light">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline bg-white text-ink">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>
         </div>
       </section>
 
-      {/* Dark Obsidian Gala Showcase Band */}
-      <section className="rounded-2xl bg-obsidian px-5 py-8 text-white shadow-xl sm:rounded-3xl sm:px-9 sm:py-11">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+      {/* Cohesive Editorial Poster Showcase Section */}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-light">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
               Official Posters · {DINNER_META.dateDisplay}
             </p>
-            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl">
+            <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
               End of Year Dinner &amp;{" "}
-              <span className="font-serif font-normal italic text-gold-light">
+              <span className="font-serif font-normal italic text-[#7A1624]">
                 Special Guests
               </span>
             </h2>
-            <p className="mt-1.5 text-xs text-neutral-400 sm:text-sm">
+            <p className="mt-1 text-xs text-[#5A5D66] sm:text-sm">
               Tap any poster to inspect full details · {DINNER_META.venue} ·{" "}
               {DINNER_META.timeDisplay}
             </p>
           </div>
           <Link
             href="/dinner"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light transition hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
           >
             <span>Full Dinner Info &amp; Payments</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-6">
-          <PosterGallery logoSrc={assets.logo} posterSrcs={assets.posters} />
-        </div>
+        <PosterGallery logoSrc={assets.logo} posterSrcs={assets.posters} />
 
-        <div className="mt-7 flex flex-col gap-2.5 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap">
+        <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
           <TrackedExternalLink
             href={SITE_CONFIG.dinnerFormUrl}
             eventName="dinner_google_form"
             label="Dinner Google Form (Home Page)"
             targetId="home-dinner-cta"
-            className="btn-gold inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 text-sm font-bold"
+            className="btn-ink inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold"
           >
             <span>Register on Google Form</span>
             <ArrowRight className="h-4 w-4" />
           </TrackedExternalLink>
           <Link
             href="/dinner#payments"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
+            className="btn-outline inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold"
           >
             View Payment &amp; RSVP Details
           </Link>
@@ -292,7 +293,7 @@ export default async function HomePage() {
               <div className="border-t border-hairline pt-3.5">
                 <Link
                   href={upd.href}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-ink transition hover:text-gold"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-ink transition hover:text-[#7A1624]"
                 >
                   <span>{upd.ctaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -335,11 +336,11 @@ export default async function HomePage() {
                 className="editorial-card editorial-card-interactive group flex flex-col justify-between gap-5 p-6"
               >
                 <div className="flex items-start gap-4">
-                  {/* Real Typographic Date Block */}
+                  {/* Cohesive Typographic Date Block */}
                   <div
                     className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border text-center ${
                       upcoming
-                        ? "border-obsidian bg-obsidian text-white"
+                        ? "border-[#7A1624]/25 bg-[#7A1624]/[0.06] text-[#7A1624]"
                         : "border-hairline bg-well text-ink"
                     }`}
                   >
@@ -348,7 +349,7 @@ export default async function HomePage() {
                     </span>
                     <span
                       className={`mt-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] ${
-                        upcoming ? "text-gold-light" : "text-[#6B707A]"
+                        upcoming ? "text-[#7A1624]" : "text-[#6B707A]"
                       }`}
                     >
                       {dp.bottom}
@@ -434,7 +435,7 @@ export default async function HomePage() {
                     {study.topic}
                   </span>
                 </div>
-                <h3 className="text-[16px] font-bold leading-snug tracking-[-0.018em] text-ink transition group-hover:text-gold">
+                <h3 className="text-[16px] font-bold leading-snug tracking-[-0.018em] text-ink transition group-hover:text-[#7A1624]">
                   {study.title}
                 </h3>
                 <p className="text-xs text-[#5A5D66]">Led by {study.ledBy}</p>

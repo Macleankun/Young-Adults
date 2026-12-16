@@ -381,25 +381,25 @@ export function AdminDashboard({
 
   if (!authed) {
     return (
-      <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl sm:p-8">
+      <div className="mx-auto w-full max-w-md rounded-3xl border border-hairline bg-white p-6 shadow-lg sm:p-8">
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 text-amber-400">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5C98B] bg-[#FBF5E8] text-[#B47B17]">
             <Lock className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-white">Leader Hub Login</h1>
-            <p className="text-xs text-slate-400">
+            <h1 className="text-xl font-black text-ink">Leader Hub Login</h1>
+            <p className="text-xs text-[#6B707A]">
               Analytics, Dinner Ticket Checklist, Prayers, Shoe Box &amp; Publishing
             </p>
           </div>
         </div>
 
         {usingDefaultPassword && (
-          <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-200">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#E5C98B] bg-[#FBF5E8] p-3 text-xs text-[#8A5A0B]">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#B47B17]" />
             <span>
               Using default dev password (
-              <code className="font-mono font-bold text-amber-300">
+              <code className="font-mono font-bold text-[#9A630D]">
                 changeme-lcc-ya-2026
               </code>
               ). Set <code className="font-mono">ADMIN_PASSWORD</code> in Vercel
@@ -412,7 +412,7 @@ export function AdminDashboard({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="adminPassword"
-              className="text-xs font-bold text-slate-300"
+              className="text-xs font-bold text-[#464A54]"
             >
               Leader Password
             </label>
@@ -423,18 +423,18 @@ export function AdminDashboard({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter admin password..."
-              className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
             />
           </div>
 
           {authError && (
-            <p className="text-xs font-bold text-rose-400">{authError}</p>
+            <p className="text-xs font-bold text-[#9B1C2E]">{authError}</p>
           )}
 
           <button
             type="submit"
             disabled={authLoading}
-            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-400 disabled:opacity-60"
+            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-ink px-5 py-3 text-sm font-black text-white transition hover:bg-[#24262B] disabled:opacity-60"
           >
             {authLoading ? "Signing in..." : "Sign In to Leader Hub"}
           </button>
@@ -458,18 +458,18 @@ export function AdminDashboard({
 
   return (
     <div className="animate-fade-up flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
         <div>
-          <h1 className="flex items-center gap-2.5 text-2xl font-black text-white sm:text-3xl">
-            <BarChart3 className="h-6 w-6 text-amber-400" />
+          <h1 className="flex items-center gap-2.5 text-2xl font-black text-ink sm:text-3xl">
+            <BarChart3 className="h-6 w-6 text-[#B47B17]" />
             Leader Hub
           </h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#6B707A]">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-bold ${
                 data?.backendMode === "supabase"
-                  ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-300"
-                  : "border-amber-500/35 bg-amber-500/15 text-amber-300"
+                  ? "border-emerald-700/25 bg-emerald-50 text-emerald-800"
+                  : "border-[#E5C98B] bg-[#FBF5E8] text-[#9A630D]"
               }`}
             >
               <Database className="h-3 w-3" />
@@ -485,7 +485,7 @@ export function AdminDashboard({
             type="button"
             onClick={() => void loadDashboard(daysFilter)}
             disabled={loading}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D6D2C9] bg-well px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-[#E6E3DC]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -493,7 +493,7 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-700/25 bg-rose-50 px-3.5 py-2 text-xs font-bold text-[#7A1624] transition hover:bg-rose-100"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
@@ -556,8 +556,8 @@ export function AdminDashboard({
                 onClick={() => setTab(t.id as AdminTab)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition ${
                   active
-                    ? "bg-amber-500 text-slate-950"
-                    : "border border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
+                    ? "bg-ink text-white"
+                    : "border border-hairline bg-white text-[#464A54] hover:text-ink"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -581,8 +581,8 @@ export function AdminDashboard({
                 onClick={() => setDaysFilter(opt.days)}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                   daysFilter === opt.days
-                    ? "bg-slate-800 text-amber-400"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-well text-[#B47B17]"
+                    : "text-[#6B707A] hover:text-ink"
                 }`}
               >
                 {opt.label}
@@ -596,46 +596,46 @@ export function AdminDashboard({
       {tab === "analytics" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#6B707A]">
                 Tracked Link &amp; Service Uses
               </div>
-              <div className="mt-1.5 text-3xl font-black text-white">
+              <div className="mt-1.5 text-3xl font-black text-ink">
                 {data?.totalClicks ?? 0}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 {daysFilter > 0 ? `In last ${daysFilter} day(s)` : "All recorded time"}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#B47B17]">
                 Last 7 Days
               </div>
-              <div className="mt-1.5 text-3xl font-black text-white">
+              <div className="mt-1.5 text-3xl font-black text-ink">
                 {data?.clicksLast7Days ?? 0}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 Clicks, shares, RSVPs &amp; submissions
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                 Today
               </div>
-              <div className="mt-1.5 text-3xl font-black text-white">
+              <div className="mt-1.5 text-3xl font-black text-ink">
                 {data?.clicksToday ?? 0}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 Since midnight local server time
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+            <section className="rounded-2xl border border-hairline bg-white p-5">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
                 Usage by Service / Button
               </h2>
               <div className="mt-4 space-y-3">
@@ -647,14 +647,14 @@ export function AdminDashboard({
                   return (
                     <div key={item.eventName} className="space-y-1">
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-slate-200">
+                        <span className="font-semibold text-ink">
                           {item.title}
                         </span>
-                        <span className="font-black text-amber-400">
+                        <span className="font-black text-[#B47B17]">
                           {item.count}
                         </span>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-950">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-paper">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all"
                           style={{ width: `${pct}%` }}
@@ -666,13 +666,13 @@ export function AdminDashboard({
               </div>
             </section>
 
-            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+            <section className="rounded-2xl border border-hairline bg-white p-5">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
                 Recent Click &amp; Action Log
               </h2>
               <div className="mt-4 max-h-[30rem] space-y-2 overflow-y-auto pr-1">
                 {!data || data.recentEvents.length === 0 ? (
-                  <p className="text-xs italic text-slate-500">
+                  <p className="text-xs italic text-[#7A7E87]">
                     No clicks recorded yet. Try clicking links on the site and
                     refresh!
                   </p>
@@ -680,18 +680,18 @@ export function AdminDashboard({
                   data.recentEvents.map((ev) => (
                     <div
                       key={ev.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-xs"
                     >
                       <div className="min-w-0">
-                        <div className="truncate font-bold text-slate-200">
+                        <div className="truncate font-bold text-ink">
                           {ev.label || ev.eventName}
                         </div>
-                        <div className="truncate text-[11px] text-slate-500">
+                        <div className="truncate text-[11px] text-[#7A7E87]">
                           {ev.path || "/"}
                           {ev.targetId ? ` · ${ev.targetId}` : ""}
                         </div>
                       </div>
-                      <span className="shrink-0 text-[11px] text-slate-500">
+                      <span className="shrink-0 text-[11px] text-[#7A7E87]">
                         {new Date(ev.createdAt).toLocaleString(undefined, {
                           month: "short",
                           day: "numeric",
@@ -788,9 +788,9 @@ export function AdminDashboard({
         return (
         <div className="space-y-6">
           {/* Historical Vercel Baseline Toggle Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-xs">
-            <div className="text-blue-100">
-              <strong className="font-extrabold text-blue-300">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-700/20 bg-blue-50 px-4 py-3 text-xs">
+            <div className="text-blue-900">
+              <strong className="font-extrabold text-blue-800">
                 Vercel Historical Analytics Synced:
               </strong>{" "}
               {VERCEL_BASELINE.totalVisitors} visitors ·{" "}
@@ -805,8 +805,8 @@ export function AdminDashboard({
                 onClick={() => setIncludeVercelBaseline((v) => !v)}
                 className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
                   includeVercelBaseline
-                    ? "bg-blue-500 text-slate-950"
-                    : "border border-slate-700 bg-slate-900 text-slate-300"
+                    ? "bg-ink text-white"
+                    : "border border-[#D6D2C9] bg-white text-[#464A54]"
                 }`}
               >
                 {includeVercelBaseline
@@ -817,9 +817,9 @@ export function AdminDashboard({
           </div>
 
           {live?.tableMissing && (
-            <div className="space-y-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-100">
+            <div className="space-y-2.5 rounded-2xl border border-[#E5C98B] bg-[#FBF5E8] p-4 text-xs text-[#7A4F09]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong className="text-sm font-black text-amber-300">
+                <strong className="text-sm font-black text-[#9A630D]">
                   One Quick SQL Step Needed in Supabase
                 </strong>
                 <button
@@ -828,13 +828,13 @@ export function AdminDashboard({
                     void navigator.clipboard?.writeText(PAGE_VISITS_SQL);
                     showToast("page_visits SQL copied! Paste into Supabase SQL Editor.", "amber");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-black text-slate-950 hover:bg-amber-400"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-black text-white hover:bg-[#24262B]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Copy SQL
                 </button>
               </div>
-              <p className="text-amber-200/90">
+              <p className="text-[#8A5A0B]">
                 Run the new <code className="font-mono">page_visits</code> table snippet in
                 Supabase → <strong>SQL Editor → New Query</strong> so live device, city, and
                 time-on-tab visits start recording immediately.
@@ -844,56 +844,56 @@ export function AdminDashboard({
 
           {/* Visitor KPI Cards */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#6B707A]">
                 Page / Tab Views
               </div>
-              <div className="mt-1.5 text-3xl font-black text-white">
+              <div className="mt-1.5 text-3xl font-black text-ink">
                 {totalPageViews}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 {mergeBaseline
                   ? `${VERCEL_BASELINE.totalPageviews} Vercel + ${live?.totalPageViews ?? 0} live`
                   : "Live tracker views"}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                 Unique Visitors / Sessions
               </div>
-              <div className="mt-1.5 text-3xl font-black text-white">
+              <div className="mt-1.5 text-3xl font-black text-ink">
                 {uniqueSessions}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 {mergeBaseline
                   ? `${VERCEL_BASELINE.totalVisitors} Vercel + ${live?.uniqueSessions ?? 0} live`
                   : "Live browser sessions"}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#B47B17]">
                 Avg Time per Tab
               </div>
-              <div className="mt-1.5 text-3xl font-black text-white">
+              <div className="mt-1.5 text-3xl font-black text-ink">
                 {live?.totalPageViews
                   ? formatDuration(live.avgDurationSeconds)
                   : "—"}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 Active visible time (live tracker)
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-blue-400">
+            <div className="rounded-2xl border border-hairline bg-white p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-700">
                 Top Location
               </div>
-              <div className="mt-1.5 truncate text-xl font-black text-white">
+              <div className="mt-1.5 truncate text-xl font-black text-ink">
                 {mergedCities[0] ? mergedCities[0].city.replace(" (Vercel Historical)", "") : "—"}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-[#7A7E87]">
                 {mergedCities[0]
                   ? `${mergedCities[0].count} views${
                       mergedCities[0].country ? ` · ${mergedCities[0].country}` : ""
@@ -904,43 +904,43 @@ export function AdminDashboard({
           </div>
 
           {/* Time Spent by Tab / Page */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
-              <Clock className="h-4 w-4 text-amber-400" />
+          <section className="rounded-2xl border border-hairline bg-white p-5">
+            <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-ink">
+              <Clock className="h-4 w-4 text-[#B47B17]" />
               Time Spent by Page / Tab
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[#6B707A]">
               Measures active visible time (pauses automatically when someone locks their phone or switches tabs).
             </p>
 
             {mergedPages.length === 0 ? (
-              <p className="mt-4 text-xs italic text-slate-500">
+              <p className="mt-4 text-xs italic text-[#7A7E87]">
                 No page visit durations recorded yet. Visit a few tabs on the site and hit Refresh!
               </p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-[#6B707A]">
                       <th className="py-2 pr-4">Tab / Page</th>
                       <th className="py-2 pr-4 text-right">Views</th>
                       <th className="py-2 pr-4 text-right">Avg Time</th>
                       <th className="py-2 text-right">Total Time</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-hairline">
                     {mergedPages.map((row) => (
                       <tr key={row.path}>
-                        <td className="py-2.5 pr-4 font-bold text-slate-200">
+                        <td className="py-2.5 pr-4 font-bold text-ink">
                           {formatPageLabel(row.path)}
                         </td>
-                        <td className="py-2.5 pr-4 text-right font-semibold text-slate-300">
+                        <td className="py-2.5 pr-4 text-right font-semibold text-[#464A54]">
                           {row.views}
                         </td>
-                        <td className="py-2.5 pr-4 text-right font-black text-amber-400">
+                        <td className="py-2.5 pr-4 text-right font-black text-[#B47B17]">
                           {row.hasDuration ? formatDuration(row.avgSeconds) : "—"}
                         </td>
-                        <td className="py-2.5 text-right text-slate-400">
+                        <td className="py-2.5 text-right text-[#6B707A]">
                           {row.hasDuration ? formatDuration(row.totalSeconds) : "—"}
                         </td>
                       </tr>
@@ -953,19 +953,19 @@ export function AdminDashboard({
 
           {/* Devices & Cities Side by Side */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
-                <Smartphone className="h-4 w-4 text-emerald-400" />
+            <section className="rounded-2xl border border-hairline bg-white p-5">
+              <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-ink">
+                <Smartphone className="h-4 w-4 text-emerald-700" />
                 Devices &amp; Browsers
               </h2>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {(
                   [
-                    { key: "iOS", color: "text-sky-400", Icon: Smartphone },
-                    { key: "Android", color: "text-emerald-400", Icon: Smartphone },
-                    { key: "Desktop", color: "text-amber-400", Icon: Monitor },
-                    { key: "Tablet", color: "text-purple-400", Icon: Tablet },
+                    { key: "iOS", color: "text-sky-700", Icon: Smartphone },
+                    { key: "Android", color: "text-emerald-700", Icon: Smartphone },
+                    { key: "Desktop", color: "text-[#B47B17]", Icon: Monitor },
+                    { key: "Tablet", color: "text-purple-700", Icon: Tablet },
                   ] as const
                 ).map(({ key: dtype, color, Icon: DevIcon }) => {
                   const count = mergedDeviceCounts[dtype] || 0;
@@ -974,13 +974,13 @@ export function AdminDashboard({
                   return (
                     <div
                       key={dtype}
-                      className="rounded-xl border border-slate-800 bg-slate-950 p-3 text-center"
+                      className="rounded-xl border border-hairline bg-paper p-3 text-center"
                     >
                       <DevIcon className={`mx-auto h-4 w-4 ${color}`} />
-                      <div className="mt-1 text-lg font-black text-white">
+                      <div className="mt-1 text-lg font-black text-ink">
                         {pct}%
                       </div>
-                      <div className="text-[11px] font-bold text-slate-400">
+                      <div className="text-[11px] font-bold text-[#6B707A]">
                         {dtype} ({count})
                       </div>
                     </div>
@@ -997,14 +997,14 @@ export function AdminDashboard({
                   return (
                     <div key={item.label} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-200">
+                        <span className="font-semibold text-ink">
                           {item.label}
                         </span>
-                        <span className="font-black text-emerald-400">
+                        <span className="font-black text-emerald-700">
                           {item.count}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-950">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper">
                         <div
                           className="h-full rounded-full bg-emerald-500"
                           style={{
@@ -1018,17 +1018,17 @@ export function AdminDashboard({
               </div>
             </section>
 
-            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
-                <MapPin className="h-4 w-4 text-blue-400" />
+            <section className="rounded-2xl border border-hairline bg-white p-5">
+              <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-ink">
+                <MapPin className="h-4 w-4 text-blue-700" />
                 Cities &amp; Countries Accessing the Site
               </h2>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-[#6B707A]">
                 Live visits show exact city via Vercel edge headers; Dec 9–10 Vercel baseline shows country-level totals.
               </p>
 
               {mergedCities.length === 0 ? (
-                <p className="mt-4 text-xs italic text-slate-500">
+                <p className="mt-4 text-xs italic text-[#7A7E87]">
                   No city visits recorded yet.
                 </p>
               ) : (
@@ -1038,19 +1038,19 @@ export function AdminDashboard({
                     return (
                       <div key={`${c.city}-${c.country}`} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-slate-200">
+                          <span className="font-semibold text-ink">
                             {c.city}
                             {c.country ? (
-                              <span className="ml-1.5 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-400">
+                              <span className="ml-1.5 rounded bg-well px-1.5 py-0.5 text-[10px] font-bold text-[#6B707A]">
                                 {c.country}
                               </span>
                             ) : null}
                           </span>
-                          <span className="font-black text-blue-400">
+                          <span className="font-black text-blue-700">
                             {c.count}
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-950">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper">
                           <div
                             className="h-full rounded-full bg-blue-500"
                             style={{
@@ -1067,19 +1067,19 @@ export function AdminDashboard({
           </div>
 
           {/* Recent Individual Visits */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+          <section className="rounded-2xl border border-hairline bg-white p-5">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
               Recent Live Page Visits Log
             </h2>
             {!live?.recentVisits?.length ? (
-              <p className="mt-3 text-xs italic text-slate-500">
+              <p className="mt-3 text-xs italic text-[#7A7E87]">
                 No live page visits recorded yet since the tracker upgrade.
               </p>
             ) : (
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-hairline text-[11px] uppercase tracking-wider text-[#6B707A]">
                       <th className="py-2 pr-3">Page / Tab</th>
                       <th className="py-2 pr-3">Time Stayed</th>
                       <th className="py-2 pr-3">Device</th>
@@ -1087,26 +1087,26 @@ export function AdminDashboard({
                       <th className="py-2 text-right">When</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-hairline">
                     {live.recentVisits.map((v) => (
                       <tr key={v.id}>
-                        <td className="py-2.5 pr-3 font-bold text-slate-200">
+                        <td className="py-2.5 pr-3 font-bold text-ink">
                           {formatPageLabel(v.path)}
                         </td>
-                        <td className="py-2.5 pr-3 font-black text-amber-400">
+                        <td className="py-2.5 pr-3 font-black text-[#B47B17]">
                           {formatDuration(v.durationSeconds)}
                         </td>
-                        <td className="py-2.5 pr-3 text-slate-300">
-                          <span className="font-semibold text-white">
+                        <td className="py-2.5 pr-3 text-[#464A54]">
+                          <span className="font-semibold text-ink">
                             {v.deviceType}
                           </span>{" "}
                           · {v.os} ({v.browser})
                         </td>
-                        <td className="py-2.5 pr-3 text-slate-300">
+                        <td className="py-2.5 pr-3 text-[#464A54]">
                           {v.city}
                           {v.country ? `, ${v.country}` : ""}
                         </td>
-                        <td className="whitespace-nowrap py-2.5 text-right text-slate-500">
+                        <td className="whitespace-nowrap py-2.5 text-right text-[#7A7E87]">
                           {new Date(v.createdAt).toLocaleString(undefined, {
                             month: "short",
                             day: "numeric",
@@ -1129,43 +1129,43 @@ export function AdminDashboard({
       {tab === "payments" && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-emerald-500/30 bg-slate-900 p-4">
-              <div className="text-xs font-bold uppercase text-emerald-400">
+            <div className="rounded-2xl border border-emerald-700/25 bg-white p-4">
+              <div className="text-xs font-bold uppercase text-emerald-700">
                 Verified Tickets
               </div>
-              <div className="mt-1 text-3xl font-black text-white">
+              <div className="mt-1 text-3xl font-black text-ink">
                 {verifiedTickets}
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-[#6B707A]">
                 K{(verifiedTickets * 40000).toLocaleString()} confirmed
               </div>
             </div>
-            <div className="rounded-2xl border border-amber-500/30 bg-slate-900 p-4">
-              <div className="text-xs font-bold uppercase text-amber-400">
+            <div className="rounded-2xl border border-[#E5C98B] bg-white p-4">
+              <div className="text-xs font-bold uppercase text-[#B47B17]">
                 Pending Verification
               </div>
-              <div className="mt-1 text-3xl font-black text-white">
+              <div className="mt-1 text-3xl font-black text-ink">
                 {pendingTickets}
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-[#6B707A]">
                 Awaiting treasurer check
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-              <div className="text-xs font-bold uppercase text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-4">
+              <div className="text-xs font-bold uppercase text-[#6B707A]">
                 Total Submissions
               </div>
-              <div className="mt-1 text-3xl font-black text-white">
+              <div className="mt-1 text-3xl font-black text-ink">
                 {payments.length}
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-[#6B707A]">
                 Across bank, Airtel Money &amp; cash
               </div>
             </div>
           </div>
 
           {payments.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
               No Dinner payment proofs have been submitted yet.
             </div>
           ) : (
@@ -1173,43 +1173,43 @@ export function AdminDashboard({
               {payments.map((p) => (
                 <article
                   key={p.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-5"
+                  className="flex flex-col gap-3 rounded-2xl border border-hairline bg-white p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-black text-white">
+                        <h3 className="text-base font-black text-ink">
                           {p.fullName}
                         </h3>
-                        <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-extrabold text-amber-300">
+                        <span className="rounded-md bg-[#FBF5E8] px-2 py-0.5 text-xs font-extrabold text-[#9A630D]">
                           {p.ticketsCount} Ticket{p.ticketsCount === 1 ? "" : "s"}{" "}
                           (K{(p.ticketsCount * 40000).toLocaleString()})
                         </span>
                         <span
                           className={`rounded-md px-2 py-0.5 text-[11px] font-extrabold uppercase ${
                             p.status === "verified"
-                              ? "bg-emerald-500/20 text-emerald-300"
+                              ? "bg-emerald-100/80 text-emerald-800"
                               : p.status === "flagged"
-                              ? "bg-rose-500/20 text-rose-300"
-                              : "bg-slate-800 text-amber-300"
+                              ? "bg-rose-100/80 text-[#7A1624]"
+                              : "bg-well text-[#9A630D]"
                           }`}
                         >
                           {p.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-400">
-                        Phone: <strong className="text-slate-200">{p.phone}</strong> ·
+                      <p className="mt-1 text-xs text-[#6B707A]">
+                        Phone: <strong className="text-ink">{p.phone}</strong> ·
                         Method:{" "}
-                        <strong className="uppercase text-slate-200">
+                        <strong className="uppercase text-ink">
                           {p.paymentMethod.replace("_", " ")}
                         </strong>{" "}
                         · Ref:{" "}
-                        <code className="font-mono text-amber-200">
+                        <code className="font-mono text-[#8A5A0B]">
                           {p.referenceCode}
                         </code>
                       </p>
                       {p.notes && (
-                        <p className="mt-1 text-xs text-slate-300">
+                        <p className="mt-1 text-xs text-[#464A54]">
                           Notes: {p.notes}
                         </p>
                       )}
@@ -1225,7 +1225,7 @@ export function AdminDashboard({
                               url: p.receiptDataUrl!,
                             })
                           }
-                          className="inline-flex items-center gap-1 rounded-lg border border-blue-500/35 bg-blue-500/15 px-2.5 py-1.5 text-xs font-bold text-blue-300 hover:bg-blue-500/25"
+                          className="inline-flex items-center gap-1 rounded-lg border border-blue-700/20 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100"
                         >
                           <ImageIcon className="h-3.5 w-3.5" />
                           View Receipt
@@ -1242,7 +1242,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => void updatePayment(p.id, "flagged")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E5C98B] bg-[#FBF5E8] px-2.5 py-1.5 text-xs font-bold text-[#9A630D] hover:bg-[#F3E2BA]"
                       >
                         <AlertTriangle className="h-3.5 w-3.5" />
                         Flag
@@ -1250,7 +1250,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => void deletePayment(p.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20"
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#7A1624] hover:bg-rose-100"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1267,32 +1267,32 @@ export function AdminDashboard({
       {tab === "shoebox" && (
         <div className="space-y-4">
           {!data || data.shoeboxNotes.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
               No anonymous Shoe Box questions have been submitted yet.
             </div>
           ) : (
             data.shoeboxNotes.map((note) => (
               <article
                 key={note.id}
-                className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900 p-5"
+                className="space-y-3 rounded-2xl border border-hairline bg-white p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-md bg-purple-500/15 px-2 py-0.5 font-extrabold uppercase text-purple-300">
+                    <span className="rounded-md bg-purple-50 px-2 py-0.5 font-extrabold uppercase text-purple-800">
                       {note.targetType}: {note.targetId}
                     </span>
                     <span
                       className={`rounded-md px-2 py-0.5 font-bold uppercase ${
                         note.status === "hidden"
-                          ? "bg-slate-800 text-slate-400"
+                          ? "bg-well text-[#6B707A]"
                           : note.status === "answered"
-                          ? "bg-emerald-500/15 text-emerald-300"
-                          : "bg-amber-500/15 text-amber-300"
+                          ? "bg-emerald-50 text-emerald-800"
+                          : "bg-[#FBF5E8] text-[#9A630D]"
                       }`}
                     >
                       {note.status}
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-[#7A7E87]">
                       {new Date(note.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -1305,7 +1305,7 @@ export function AdminDashboard({
                           status: note.status === "hidden" ? "visible" : "hidden",
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#D6D2C9] bg-well px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-[#E6E3DC]"
                     >
                       {note.status === "hidden" ? (
                         <>
@@ -1320,14 +1320,14 @@ export function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => void deleteNote(note.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#7A1624] hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
                   </div>
                 </div>
 
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-ink">
                   &ldquo;{note.body}&rdquo;
                 </p>
 
@@ -1342,7 +1342,7 @@ export function AdminDashboard({
                       }))
                     }
                     placeholder="Write an optional leader reply (shown publicly under this question)..."
-                    className="flex-1 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                    className="flex-1 rounded-xl border border-hairline bg-paper px-3.5 py-2 text-xs text-ink placeholder:text-[#8A8E96] focus:border-emerald-500 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1370,35 +1370,35 @@ export function AdminDashboard({
       {tab === "prayers" && (
         <div className="space-y-4">
           {!data || data.prayers.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
               No prayer requests submitted yet.
             </div>
           ) : (
             data.prayers.map((pr) => (
               <article
                 key={pr.id}
-                className="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-900 p-5"
+                className="space-y-2.5 rounded-2xl border border-hairline bg-white p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-extrabold text-white">
+                    <span className="font-extrabold text-ink">
                       {pr.authorName || "Anonymous"}
                     </span>
                     <span
                       className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${
                         pr.isPublic
-                          ? "bg-purple-500/20 text-purple-300"
-                          : "bg-emerald-500/20 text-emerald-300"
+                          ? "bg-purple-100/70 text-purple-800"
+                          : "bg-emerald-100/80 text-emerald-800"
                       }`}
                     >
                       {pr.isPublic ? "Public Wall" : "Private · Leaders Only"}
                     </span>
                     {pr.isPublic && (
-                      <span className="text-slate-400">
+                      <span className="text-[#6B707A]">
                         {pr.prayedCount} prayed
                       </span>
                     )}
-                    <span className="text-slate-500">
+                    <span className="text-[#7A7E87]">
                       {new Date(pr.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -1413,7 +1413,7 @@ export function AdminDashboard({
                             pr.status === "hidden" ? "visible" : "hidden"
                           )
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#D6D2C9] bg-well px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-[#E6E3DC]"
                       >
                         {pr.status === "hidden" ? "Show" : "Hide"}
                       </button>
@@ -1421,13 +1421,13 @@ export function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => void deletePrayer(pr.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-700/25 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#7A1624] hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-200">
+                <p className="text-sm leading-relaxed text-ink">
                   {pr.requestText}
                 </p>
               </article>
@@ -1440,36 +1440,36 @@ export function AdminDashboard({
       {tab === "topics" && (
         <div className="space-y-3">
           {!data || data.topics.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-hairline bg-white p-8 text-center text-sm text-[#6B707A]">
               No Bible study topic suggestions yet.
             </div>
           ) : (
             data.topics.map((t) => (
               <article
                 key={t.id}
-                className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-5"
+                className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-hairline bg-white p-5"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-extrabold text-white">
+                    <h3 className="text-base font-extrabold text-ink">
                       {t.topic}
                     </h3>
                     <span
                       className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${
                         t.status === "planned"
-                          ? "bg-emerald-500/20 text-emerald-300"
+                          ? "bg-emerald-100/80 text-emerald-800"
                           : t.status === "archived"
-                          ? "bg-slate-800 text-slate-400"
-                          : "bg-amber-500/20 text-amber-300"
+                          ? "bg-well text-[#6B707A]"
+                          : "bg-[#F6E9CB] text-[#9A630D]"
                       }`}
                     >
                       {t.status}
                     </span>
                   </div>
                   {t.details && (
-                    <p className="text-xs text-slate-300">{t.details}</p>
+                    <p className="text-xs text-[#464A54]">{t.details}</p>
                   )}
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#7A7E87]">
                     Suggested by {t.suggestedBy || "Anonymous"} ·{" "}
                     {new Date(t.createdAt).toLocaleDateString()}
                   </p>
@@ -1486,14 +1486,14 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => void updateTopic(t.id, "archived")}
-                    className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700"
+                    className="rounded-lg border border-[#D6D2C9] bg-well px-2.5 py-1.5 text-xs font-bold text-[#464A54] hover:bg-[#E6E3DC]"
                   >
                     Archive
                   </button>
                   <button
                     type="button"
                     onClick={() => void deleteTopic(t.id)}
-                    className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300 hover:bg-rose-500/20"
+                    className="rounded-lg border border-rose-700/25 bg-rose-50 p-1.5 text-[#7A1624] hover:bg-rose-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1509,10 +1509,10 @@ export function AdminDashboard({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <form
             onSubmit={handlePublish}
-            className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900 p-5"
+            className="space-y-4 rounded-2xl border border-hairline bg-white p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-black text-white">
+              <h2 className="text-base font-black text-ink">
                 Publish New Content Live
               </h2>
               <div className="flex gap-1.5">
@@ -1523,8 +1523,8 @@ export function AdminDashboard({
                     onClick={() => setPublishType(ct)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-extrabold capitalize ${
                       publishType === ct
-                        ? "bg-amber-500 text-slate-950"
-                        : "border border-slate-800 bg-slate-950 text-slate-400"
+                        ? "bg-ink text-white"
+                        : "border border-hairline bg-paper text-[#6B707A]"
                     }`}
                   >
                     {ct === "update"
@@ -1552,7 +1552,7 @@ export function AdminDashboard({
                     ? "Bible Study Title"
                     : "Event Title"
                 }
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
               />
               <input
                 type="text"
@@ -1561,7 +1561,7 @@ export function AdminDashboard({
                   setPubForm({ ...pubForm, date: e.target.value })
                 }
                 placeholder="Display Date (e.g. Jan 16, 2027)"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
               />
             </div>
 
@@ -1575,7 +1575,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, badge: e.target.value })
                     }
                     placeholder="Badge (e.g. New Study)"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1584,7 +1584,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, ctaLabel: e.target.value })
                     }
                     placeholder="Button Text"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1593,7 +1593,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, href: e.target.value })
                     }
                     placeholder="Link Path (e.g. /studies)"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
                 <textarea
@@ -1604,7 +1604,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, summary: e.target.value })
                   }
                   placeholder="Write the announcement summary..."
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A8E96] focus:border-ink focus:outline-none"
                 />
               </>
             )}
@@ -1619,7 +1619,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, subtitle: e.target.value })
                     }
                     placeholder="Subheading"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1628,7 +1628,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, ledBy: e.target.value })
                     }
                     placeholder="Led By (Speaker Name)"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -1639,14 +1639,14 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, topic: e.target.value })
                     }
                     placeholder="Topic Badge"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                   <select
                     value={pubForm.category}
                     onChange={(e) =>
                       setPubForm({ ...pubForm, category: e.target.value })
                     }
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   >
                     <option value="faith">Faith &amp; Culture</option>
                     <option value="relationships">Relationships</option>
@@ -1659,7 +1659,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, verses: e.target.value })
                     }
                     placeholder="Verses (e.g. Romans 8:28, Psalm 23)"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
                 <input
@@ -1669,7 +1669,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, iceBreaker: e.target.value })
                   }
                   placeholder="Ice Breaker Question"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 />
                 <textarea
                   rows={3}
@@ -1678,7 +1678,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, keyPoints: e.target.value })
                   }
                   placeholder="Key Points Discussed (one point per line)"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 />
                 <input
                   type="url"
@@ -1687,7 +1687,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, googlePhotosLink: e.target.value })
                   }
                   placeholder="Optional Google Photos Album URL"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 />
               </>
             )}
@@ -1701,7 +1701,7 @@ export function AdminDashboard({
                     onChange={(e) =>
                       setPubForm({ ...pubForm, isoDate: e.target.value })
                     }
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1710,7 +1710,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, time: e.target.value })
                     }
                     placeholder="Time (e.g. 2:00 PM)"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1719,7 +1719,7 @@ export function AdminDashboard({
                       setPubForm({ ...pubForm, location: e.target.value })
                     }
                     placeholder="Venue / Location"
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
                 <textarea
@@ -1730,7 +1730,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, summary: e.target.value })
                   }
                   placeholder="Event description..."
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 />
                 <input
                   type="url"
@@ -1739,7 +1739,7 @@ export function AdminDashboard({
                     setPubForm({ ...pubForm, googlePhotosLink: e.target.value })
                   }
                   placeholder="Optional Google Photos Album URL"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 />
               </>
             )}
@@ -1747,44 +1747,44 @@ export function AdminDashboard({
             <button
               type="submit"
               disabled={publishing}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-400 disabled:opacity-60"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-black text-white transition hover:bg-[#24262B] disabled:opacity-60"
             >
               <PlusCircle className="h-4 w-4" />
               <span>{publishing ? "Publishing..." : "Publish Live Now"}</span>
             </button>
           </form>
 
-          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+          <section className="rounded-2xl border border-hairline bg-white p-5">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
               Published via Admin ({data?.dynamicContent.length || 0})
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[#6B707A]">
               Items published here appear immediately on the live site alongside
               your base ministry content.
             </p>
             <div className="mt-4 space-y-2.5">
               {!data || data.dynamicContent.length === 0 ? (
-                <p className="text-xs italic text-slate-500">
+                <p className="text-xs italic text-[#7A7E87]">
                   No items published via Admin yet.
                 </p>
               ) : (
                 data.dynamicContent.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">
+                      <span className="rounded bg-[#FBF5E8] px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#9A630D]">
                         {item.contentType}
                       </span>
-                      <div className="mt-1 truncate font-bold text-white">
+                      <div className="mt-1 truncate font-bold text-ink">
                         {item.payload.title}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => void deletePublishedContent(item.id)}
-                      className="shrink-0 rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300 hover:bg-rose-500/20"
+                      className="shrink-0 rounded-lg border border-rose-700/25 bg-rose-50 p-1.5 text-[#7A1624] hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1798,9 +1798,9 @@ export function AdminDashboard({
 
       {/* TAB 7: RATINGS SUMMARY */}
       {tab === "ratings" && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <div className="rounded-2xl border border-hairline bg-white p-5">
           {ratingEntries.length === 0 ? (
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#6B707A]">
               No community star ratings have been submitted yet.
             </p>
           ) : (
@@ -1808,22 +1808,22 @@ export function AdminDashboard({
               {ratingEntries.map(([key, summary]) => (
                 <div
                   key={key}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-4 py-3"
+                  className="flex items-center justify-between rounded-xl border border-hairline bg-paper px-4 py-3"
                 >
                   <div>
-                    <div className="text-xs font-bold uppercase text-slate-400">
+                    <div className="text-xs font-bold uppercase text-[#6B707A]">
                       {key.split(":")[0]}
                     </div>
-                    <div className="text-sm font-extrabold text-white">
+                    <div className="text-sm font-extrabold text-ink">
                       {key.split(":")[1]}
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="inline-flex items-center gap-1 text-sm font-black text-amber-400">
+                    <div className="inline-flex items-center gap-1 text-sm font-black text-[#B47B17]">
                       <Star className="h-4 w-4 fill-amber-400" />
                       {summary.average.toFixed(1)}
                     </div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[11px] text-[#7A7E87]">
                       {summary.count} {summary.count === 1 ? "vote" : "votes"}
                     </div>
                   </div>
@@ -1839,27 +1839,27 @@ export function AdminDashboard({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/92 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[130] flex items-center justify-center bg-well/55 p-4 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             onClick={(e) => {
               if (e.target === e.currentTarget) setReceiptPreview(null);
             }}
           >
-            <div className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-                <h3 className="text-sm font-black text-white">
+            <div className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#D6D2C9] bg-white shadow-lg">
+              <div className="flex items-center justify-between border-b border-hairline px-4 py-3">
+                <h3 className="text-sm font-black text-ink">
                   Payment Receipt — {receiptPreview.name}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setReceiptPreview(null)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-well text-ink hover:bg-[#E6E3DC]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="overflow-auto bg-black p-3">
+              <div className="overflow-auto bg-well p-3">
                 <img
                   src={receiptPreview.url}
                   alt={`Receipt for ${receiptPreview.name}`}

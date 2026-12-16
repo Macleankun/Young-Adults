@@ -43,13 +43,13 @@ export function DinnerCountdown() {
 
   if (!timeLeft) {
     return (
-      <div className="h-[74px] animate-pulse rounded-xl border border-white/10 bg-white/5" />
+      <div className="h-[78px] animate-pulse rounded-xl border border-hairline bg-well" />
     );
   }
 
   if (timeLeft.status === "ended") {
     return (
-      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-300">
+      <div className="rounded-xl border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
         Thank you for celebrating with us! Check back soon for the official photo
         album.
       </div>
@@ -58,7 +58,7 @@ export function DinnerCountdown() {
 
   if (timeLeft.status === "live") {
     return (
-      <div className="rounded-xl border border-gold-light/40 bg-gold-light/15 px-4 py-3 text-sm font-bold text-gold-light">
+      <div className="rounded-xl border border-[#7A1624]/25 bg-[#7A1624]/5 px-4 py-3 text-sm font-bold text-[#7A1624]">
         Happening Tonight at Edge Water Court, Area 47
       </div>
     );
@@ -72,8 +72,8 @@ export function DinnerCountdown() {
   ];
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-      <div className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+    <div className="rounded-xl border border-hairline bg-white p-3.5">
+      <div className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A1624]">
         <Clock className="h-3.5 w-3.5" />
         <span>Countdown · 6:00 PM CAT</span>
       </div>
@@ -81,12 +81,12 @@ export function DinnerCountdown() {
         {blocks.map((b) => (
           <div
             key={b.label}
-            className="rounded-lg border border-white/10 bg-black/40 py-2 text-center"
+            className="rounded-lg border border-hairline bg-paper py-2 text-center"
           >
-            <div className="font-mono text-lg font-bold tabular-nums text-white sm:text-xl">
+            <div className="font-mono text-lg font-bold tabular-nums text-ink sm:text-xl">
               {String(b.value).padStart(2, "0")}
             </div>
-            <div className="text-[10px] font-medium uppercase tracking-[0.1em] text-neutral-400">
+            <div className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#7A7E87]">
               {b.label}
             </div>
           </div>

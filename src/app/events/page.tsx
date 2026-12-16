@@ -70,7 +70,7 @@ export default async function EventsPage() {
                   <div
                     className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border text-center ${
                       upcoming
-                        ? "border-obsidian bg-obsidian text-white"
+                        ? "border-[#7A1624]/25 bg-[#7A1624]/[0.06] text-[#7A1624]"
                         : "border-hairline bg-well text-ink"
                     }`}
                   >
@@ -79,7 +79,7 @@ export default async function EventsPage() {
                     </span>
                     <span
                       className={`mt-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] ${
-                        upcoming ? "text-gold-light" : "text-[#6B707A]"
+                        upcoming ? "text-[#7A1624]" : "text-[#6B707A]"
                       }`}
                     >
                       {dp.bottom}

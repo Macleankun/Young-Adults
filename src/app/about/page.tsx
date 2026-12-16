@@ -46,7 +46,7 @@ export default function AboutPage() {
         </div>
 
         <div className="editorial-card flex items-center gap-4 p-6">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-obsidian p-1.5">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-hairline bg-white p-1.5">
             <AyEmblem logoSrc={assets.logo} />
           </div>
           <div>
@@ -96,7 +96,7 @@ export default function AboutPage() {
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="flex h-20 w-20 items-center justify-center rounded-full bg-obsidian font-mono text-xl font-bold tracking-tight text-gold-light"
+                        className="flex h-20 w-20 items-center justify-center rounded-full border border-hairline bg-white font-mono text-xl font-bold tracking-tight text-[#7A1624]"
                       >
                         {leader.initials}
                       </div>
