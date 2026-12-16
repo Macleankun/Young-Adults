@@ -51,7 +51,9 @@ export function ShareWhatsAppButton({
         "btn-outline inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
       }
     >
-      <Share2 className="h-3.5 w-3.5 text-emerald-700" />
+      <Share2
+        className={`h-3.5 w-3.5 ${className ? "text-current" : "text-emerald-700"}`}
+      />
       <span>{buttonLabel}</span>
     </button>
   );
