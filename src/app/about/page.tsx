@@ -57,7 +57,7 @@ export default function AboutPage() {
               Lilongwe Central SDA Church
             </p>
             <p className="mt-0.5 text-xs text-[#5A5D66]">
-              Area 3, Lilongwe · Weekly Sabbath Gatherings &amp; Fellowship
+              Area 14, Lilongwe · Weekly Sabbath Gatherings &amp; Fellowship
             </p>
           </div>
         </div>

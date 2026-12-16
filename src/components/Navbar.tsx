@@ -84,7 +84,7 @@ export function Navbar({
         <div className="bg-obsidian pt-[var(--safe-top)] text-white">
           <div className="mx-auto flex min-h-[34px] max-w-[1220px] items-center justify-between gap-3 px-4 py-1.5 text-[11px] sm:px-6">
             <span className="truncate font-medium tracking-[0.04em] text-neutral-300">
-              {SITE_CONFIG.shortChurchName} · Area 3, Lilongwe
+              {SITE_CONFIG.shortChurchName} · Area 14, Lilongwe
             </span>
             {isDinnerUpcoming ? (
               <Link
@@ -284,7 +284,7 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-300 transition hover:text-white"
             >
               <MapPin className="h-3.5 w-3.5 text-gold-light" />
-              <span>Area 3, Lilongwe · Open in Google Maps</span>
+              <span>Area 14, Lilongwe · Open in Google Maps</span>
             </a>
           </div>
 
