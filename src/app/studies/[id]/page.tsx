@@ -175,12 +175,45 @@ export default async function StudyDetailPage({
         </div>
       )}
 
+      {study.relatedBooks && study.relatedBooks.length > 0 && (
+        <div className="editorial-card flex flex-col gap-3 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold text-copper">
+              Mentioned During This Session
+            </p>
+            <h2 className="font-heading mt-0.5 text-lg font-semibold text-ink">
+              Read in Our Ellen G. White Library
+            </h2>
+            <p className="mt-0.5 text-sm text-[#466070]">
+              Open the exact Spirit of Prophecy book referenced in this Bible
+              study right inside the site.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {study.relatedBooks.map((book) => (
+              <Link
+                key={book.id}
+                href={`/library?book=${book.id}`}
+                className="btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-copper" />
+                <span>{book.label}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Interactive Takeaways & Live Ice Breaker */}
       <StudyInteractivePanel
         studyId={study.id}
         studyTitle={study.title}
         iceBreaker={study.iceBreaker}
+        extraIceBreakers={study.extraIceBreakers}
         keyPoints={study.keyPoints}
+        discussionQuestions={study.discussionQuestions}
+        memorableQuotes={study.memorableQuotes}
         initialIcebreakerPosts={icebreakerPosts}
       />
 

@@ -5,7 +5,9 @@ import Link from "next/link";
 import {
   CheckCircle2,
   Circle,
+  HelpCircle,
   MessageCircle,
+  Quote,
   Send,
   Sparkles,
 } from "lucide-react";
@@ -16,7 +18,10 @@ interface StudyInteractivePanelProps {
   studyId: string;
   studyTitle: string;
   iceBreaker: string;
+  extraIceBreakers?: string[];
   keyPoints: string[];
+  discussionQuestions?: string[];
+  memorableQuotes?: string[];
   initialIcebreakerPosts: CommunityPost[];
 }
 
@@ -24,7 +29,10 @@ export function StudyInteractivePanel({
   studyId,
   studyTitle,
   iceBreaker,
+  extraIceBreakers,
   keyPoints,
+  discussionQuestions,
+  memorableQuotes,
   initialIcebreakerPosts,
 }: StudyInteractivePanelProps) {
   const { showToast } = useUI();
@@ -34,6 +42,7 @@ export function StudyInteractivePanel({
   const [posts, setPosts] = useState<CommunityPost[]>(initialIcebreakerPosts);
   const [author, setAuthor] = useState("");
   const [answer, setAnswer] = useState("");
+  const [activePrompt, setActivePrompt] = useState(iceBreaker);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -71,7 +80,7 @@ export function StudyInteractivePanel({
           kind: "study-icebreaker",
           contextId: studyId,
           contextLabel: studyTitle,
-          promptQuestion: iceBreaker,
+          promptQuestion: activePrompt,
           authorName: author.trim() || null,
           body: answer.trim(),
         }),
@@ -187,8 +196,30 @@ export function StudyInteractivePanel({
         </div>
 
         <blockquote className="mt-4 rounded-xl bg-[#FBF0EA] px-5 py-4 font-heading text-lg font-medium leading-snug text-ink sm:text-xl">
-          &ldquo;{iceBreaker}&rdquo;
+          &ldquo;{activePrompt}&rdquo;
         </blockquote>
+
+        {extraIceBreakers && extraIceBreakers.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[iceBreaker, ...extraIceBreakers].map((prompt, i) => {
+              const selected = activePrompt === prompt;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setActivePrompt(prompt)}
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                    selected
+                      ? "bg-ink text-white"
+                      : "border border-hairline bg-paper text-[#466070] hover:border-copper hover:text-ink"
+                  }`}
+                >
+                  Prompt {i + 1}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <form
           onSubmit={(e) => void handleIcebreakerSubmit(e)}
@@ -237,6 +268,11 @@ export function StudyInteractivePanel({
                   key={p.id}
                   className="rounded-lg border border-hairline bg-paper/70 px-4 py-3 text-sm"
                 >
+                  {p.promptQuestion && p.promptQuestion !== iceBreaker && (
+                    <p className="mb-1 text-[11px] font-semibold text-copper">
+                      Re: {p.promptQuestion}
+                    </p>
+                  )}
                   <p className="leading-relaxed text-ink">&ldquo;{p.body}&rdquo;</p>
                   <p className="mt-1.5 text-xs font-medium text-[#546E7E]">
                     {p.authorName || "Anonymous"}
@@ -247,6 +283,82 @@ export function StudyInteractivePanel({
           </div>
         )}
       </section>
+
+      {/* Real Questions Asked in the Room */}
+      {discussionQuestions && discussionQuestions.length > 0 && (
+        <section className="editorial-card p-6 sm:p-8">
+          <div className="border-b border-hairline pb-4">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span>From Our Live Discussion</span>
+            </p>
+            <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
+              Questions Asked in the Room
+            </h2>
+            <p className="mt-1 text-sm text-[#466070]">
+              Real questions raised by young adults during this session. Tap any
+              question to load it into the response box above and share your view.
+            </p>
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {discussionQuestions.map((q, idx) => {
+              const isSelected = activePrompt === q;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    setActivePrompt(q);
+                    showToast(
+                      "Question selected! Scroll up to the response box to share your answer.",
+                      "success"
+                    );
+                  }}
+                  className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
+                    isSelected
+                      ? "border-copper bg-[#FBF0EA]/80"
+                      : "border-hairline bg-paper/65 hover:border-copper hover:bg-white"
+                  }`}
+                >
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-well text-xs font-bold tabular-nums text-ink">
+                    {idx + 1}
+                  </span>
+                  <span className="text-sm font-medium leading-relaxed text-ink">
+                    {q}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Memorable Quotes & Practical Counsel */}
+      {memorableQuotes && memorableQuotes.length > 0 && (
+        <section className="editorial-card p-6 sm:p-8">
+          <div className="border-b border-hairline pb-4">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
+              <Quote className="h-3.5 w-3.5" />
+              <span>Voices From the Session</span>
+            </p>
+            <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
+              Memorable Quotes &amp; Practical Advice
+            </h2>
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            {memorableQuotes.map((quote, idx) => (
+              <blockquote
+                key={idx}
+                className="flex flex-col justify-between rounded-xl border border-hairline bg-paper/60 p-4 text-sm leading-relaxed text-ink"
+              >
+                <p className="font-heading text-[15.5px] font-medium leading-relaxed text-ink">
+                  {quote}
+                </p>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

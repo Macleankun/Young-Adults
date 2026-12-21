@@ -12,6 +12,7 @@ import {
 import { EGW_BOOKS } from "@/data/egw";
 import { isEventUpcoming } from "@/data/events";
 import { SITE_CONFIG } from "@/data/site";
+import LiveRadioPlayer from "@/components/LiveRadioPlayer";
 import {
   SS_WEB_BASE,
   formatSabbathSchoolDayTitle,
@@ -50,7 +51,7 @@ export default async function HomePage() {
   const leadUpdate = updates[0];
   const sideUpdates = updates.slice(1, 4);
   const featuredEvents = events.filter((e) => !e.isDinner).slice(0, 2);
-  const featuredStudies = studies.slice(0, 5);
+  const featuredStudies = studies.slice(0, 6);
 
   const ssQ = ssSnapshot.quarterlyData?.quarterly ?? null;
   const ssL = ssSnapshot.lessonData?.lesson ?? null;
@@ -167,6 +168,8 @@ export default async function HomePage() {
               </div>
             </div>
           </Link>
+
+          <LiveRadioPlayer />
 
           <Link
             href="/dinner"
