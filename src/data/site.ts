@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   shortChurchName: "Lilongwe Central SDA",
   title: "Young Adults Youth Ministry | Lilongwe Central SDA",
   description:
-    "Young Adults Youth Ministry at Lilongwe Central SDA Church in Area 14, Lilongwe. End of Year Youth Dinner, Bible studies, events, prayer wall, and WhatsApp community.",
+    "Young Adults Youth Ministry at Lilongwe Central SDA Church in Area 14, Lilongwe. Weekly Sabbath School lessons, Ellen G. White library, Bible studies, events, prayer wall, and WhatsApp community.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://young-adults-six.vercel.app",
   whatsappGroupUrl:
     "https://chat.whatsapp.com/GI7XlSLguL0FToWX0IVMZz?s=cl&p=a&ilr=0",
@@ -76,6 +76,8 @@ export interface NavItem {
   shortLabel: string;
   icon:
     | "home"
+    | "sun"
+    | "library"
     | "sparkles"
     | "bookOpen"
     | "calendar"
@@ -88,10 +90,12 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Home", shortLabel: "Home", icon: "home", bottomBar: true },
-  { href: "/dinner", label: "Dinner", shortLabel: "Dinner", icon: "sparkles", bottomBar: true },
+  { href: "/sabbath-school", label: "Sabbath School", shortLabel: "Lesson", icon: "sun", bottomBar: true },
+  { href: "/library", label: "EGW Library", shortLabel: "Library", icon: "library", bottomBar: true },
   { href: "/studies", label: "Studies", shortLabel: "Studies", icon: "bookOpen", bottomBar: true },
+  { href: "/dinner", label: "Dinner", shortLabel: "Dinner", icon: "sparkles", bottomBar: false },
   { href: "/events", label: "Events", shortLabel: "Events", icon: "calendar", bottomBar: false },
-  { href: "/prayer", label: "Prayer Wall", shortLabel: "Prayer", icon: "handHeart", bottomBar: true },
+  { href: "/prayer", label: "Prayer", shortLabel: "Prayer", icon: "handHeart", bottomBar: false },
   { href: "/beliefs", label: "Beliefs", shortLabel: "Beliefs", icon: "heart", bottomBar: false },
   { href: "/about", label: "About", shortLabel: "About", icon: "user", bottomBar: false },
   { href: "/join", label: "Join Us", shortLabel: "Join", icon: "messageCircle", bottomBar: true },

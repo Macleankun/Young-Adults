@@ -11,10 +11,12 @@ import {
   HandHeart,
   Heart,
   Home,
+  Library,
   MapPin,
   Menu,
   MessageCircle,
   Sparkles,
+  Sun,
   User,
   X,
 } from "lucide-react";
@@ -35,6 +37,8 @@ const ICON_MAP: Record<
   React.ComponentType<{ className?: string }>
 > = {
   home: Home,
+  sun: Sun,
+  library: Library,
   sparkles: Sparkles,
   bookOpen: BookOpen,
   calendar: Calendar,
@@ -132,14 +136,14 @@ export function Navbar({
             </Link>
 
             {/* Desktop Links */}
-            <div className="hidden items-center gap-1 lg:flex">
+            <div className="hidden items-center gap-0.5 xl:flex">
               {desktopLinks.map((item) => {
                 const active = isActiveRoute(pathname, item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`whitespace-nowrap rounded-lg px-3 py-2 text-[14px] font-medium transition ${
+                    className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition ${
                       active
                         ? "bg-paper font-semibold text-ink"
                         : "text-[#466070] hover:bg-paper/70 hover:text-ink"
@@ -152,7 +156,7 @@ export function Navbar({
             </div>
 
             {/* Desktop Right CTA */}
-            <div className="hidden items-center lg:flex">
+            <div className="hidden items-center xl:flex">
               <Link
                 href="/join"
                 className="btn-ink inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-[13.5px] font-semibold"
@@ -163,13 +167,20 @@ export function Navbar({
             </div>
 
             {/* Mobile & Tablet Actions */}
-            <div className="flex shrink-0 items-center gap-2 lg:hidden">
-              {isDinnerUpcoming && (
+            <div className="flex shrink-0 items-center gap-2 xl:hidden">
+              {isDinnerUpcoming ? (
                 <Link
                   href="/dinner"
                   className="btn-ink inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
                 >
                   Dinner 19 Dec
+                </Link>
+              ) : (
+                <Link
+                  href="/sabbath-school"
+                  className="btn-ink inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
+                >
+                  Weekly Lesson
                 </Link>
               )}
               <button
@@ -190,7 +201,7 @@ export function Navbar({
 
           {/* Mobile Dropdown Drawer */}
           {mobileMenuOpen && (
-            <div className="animate-fade-up border-t border-hairline bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden">
+            <div className="animate-fade-up border-t border-hairline bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden">
               <div className="grid grid-cols-2 gap-2">
                 {NAV_ITEMS.map((item) => {
                   const Icon = ICON_MAP[item.icon];
@@ -326,10 +337,15 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/dinner"
+                  href="/sabbath-school"
                   className="font-semibold text-copper transition hover:text-ink"
                 >
-                  Year-End Youth Dinner
+                  Sabbath School Lessons
+                </Link>
+              </li>
+              <li>
+                <Link href="/library" className="text-[#3C5565] transition hover:text-ink">
+                  Ellen G. White Library
                 </Link>
               </li>
               <li>

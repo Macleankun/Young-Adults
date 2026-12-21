@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, ExternalLink, MapPin } from "lucide-react";
 import { PosterGallery } from "@/components/PosterGallery";
 import { ShareWhatsAppButton } from "@/components/ShareWhatsAppButton";
 import { TrackedExternalLink } from "@/components/TrackedLink";
+import { EGW_BOOKS } from "@/data/egw";
 import { isEventUpcoming } from "@/data/events";
 import { DINNER_META, SITE_CONFIG } from "@/data/site";
 import { getResolvedAssets } from "@/lib/assets";
+import { SS_WEB_BASE, getInitialSabbathSchoolSnapshot } from "@/lib/sabbathSchool";
 import { getAllEvents, getAllStudies, getAllUpdates } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -30,11 +32,17 @@ function parseDateParts(dateStr: string): { top: string; bottom: string } {
 
 export default async function HomePage() {
   const assets = getResolvedAssets();
-  const [updates, events, studies] = await Promise.all([
+  const [updates, events, studies, ssSnapshot] = await Promise.all([
     getAllUpdates(),
     getAllEvents(),
     getAllStudies(),
+    getInitialSabbathSchoolSnapshot("inverse"),
   ]);
+
+  const ssQ = ssSnapshot.quarterlyData?.quarterly ?? null;
+  const ssL = ssSnapshot.lessonData?.lesson ?? null;
+  const ssD = ssSnapshot.dayData ?? null;
+  const localEgwCount = EGW_BOOKS.filter((b) => b.hasLocalReader).length;
 
   const leadUpdate = updates[0];
   const sideUpdates = updates.slice(1, 4);
@@ -65,19 +73,26 @@ export default async function HomePage() {
             honest Bible study, prayer, and real community.
           </p>
 
-          <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row">
+          <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap">
             <Link
-              href="/dinner"
+              href="/sabbath-school"
               className="btn-copper inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
             >
-              <span>Year-End Youth Dinner</span>
+              <span>Weekly Sabbath School</span>
               <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/library"
+              className="btn-ink inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Ellen G. White Library</span>
             </Link>
             <Link
               href="/studies"
               className="btn-outline inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
             >
-              <span>Browse Bible Studies</span>
+              <span>Bible Studies</span>
             </Link>
           </div>
 
@@ -180,6 +195,116 @@ export default async function HomePage() {
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>
+        </div>
+      </section>
+
+      {/* Weekly Study & Spiritual Reading: Asymmetric 7/5 Editorial Spread */}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
+          <div>
+            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
+              Weekly Study &amp; Spiritual Reading
+            </h2>
+            <p className="mt-1 text-sm text-[#466070]">
+              Follow the global SDA Sabbath School guide each week and read
+              Ellen G. White classics directly on the site.
+            </p>
+          </div>
+          <Link
+            href="/sabbath-school"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+          >
+            <span>Open Sabbath School</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-7 lg:col-span-7">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-copper">
+                  Sabbath School Live (InVerse &amp; Adult)
+                </span>
+                {ssQ?.human_date && (
+                  <span className="tabular-nums text-[#546E7E]">
+                    {ssQ.human_date}
+                  </span>
+                )}
+              </div>
+              <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">
+                {ssL?.title || ssQ?.title || "Weekly SDA Bible Study Guide"}
+              </h3>
+              <p className="text-sm font-medium text-[#3C5565]">
+                {ssD
+                  ? `Today's Reading: ${ssD.title}${ssD.date ? ` (${ssD.date})` : ""}`
+                  : ssQ?.title || "Streaming live from sabbath.school"}
+              </p>
+              <p className="max-w-[56ch] text-sm leading-relaxed text-[#466070]">
+                Read each day&apos;s lesson with clickable inline Bible verses,
+                switch between InVerse for Young Adults and Standard Adult, and
+                track your weekly study progress.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-hairline pt-4">
+              <Link
+                href="/sabbath-school"
+                className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+              >
+                <span>Read This Week&apos;s Lesson</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href={SS_WEB_BASE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+              >
+                <span>sabbath.school</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+
+          <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-7 lg:col-span-5">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-copper">
+                  Ellen G. White Library
+                </span>
+                <span className="tabular-nums text-[#546E7E]">
+                  {localEgwCount} In-App · {EGW_BOOKS.length} Total
+                </span>
+              </div>
+              <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">
+                Spirit of Prophecy Classics
+              </h3>
+              <p className="text-sm leading-relaxed text-[#466070]">
+                Read <strong>Steps to Christ</strong>,{" "}
+                <strong>The Acts of the Apostles</strong>,{" "}
+                <strong>The Adventist Home</strong>, and{" "}
+                <strong>The Great Controversy</strong> chapter by chapter in our
+                built-in reader or download the original PDFs.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-hairline pt-4">
+              <Link
+                href="/library?book=steps-to-christ"
+                className="btn-copper inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+              >
+                <span>Read Steps to Christ</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/library"
+                className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+              >
+                <span>Full Library</span>
+              </Link>
+            </div>
+          </article>
         </div>
       </section>
 
