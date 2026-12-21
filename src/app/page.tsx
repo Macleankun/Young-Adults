@@ -1,13 +1,22 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, ExternalLink, MapPin } from "lucide-react";
-import { PosterGallery } from "@/components/PosterGallery";
-import { ShareWhatsAppButton } from "@/components/ShareWhatsAppButton";
-import { TrackedExternalLink } from "@/components/TrackedLink";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  ExternalLink,
+  MapPin,
+  MessageSquare,
+} from "lucide-react";
 import { EGW_BOOKS } from "@/data/egw";
 import { isEventUpcoming } from "@/data/events";
-import { DINNER_META, SITE_CONFIG } from "@/data/site";
-import { getResolvedAssets } from "@/lib/assets";
-import { SS_WEB_BASE, getInitialSabbathSchoolSnapshot } from "@/lib/sabbathSchool";
+import { SITE_CONFIG } from "@/data/site";
+import {
+  SS_WEB_BASE,
+  formatSabbathSchoolDayTitle,
+  getInitialSabbathSchoolSnapshot,
+} from "@/lib/sabbathSchool";
 import { getAllEvents, getAllStudies, getAllUpdates } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +40,6 @@ function parseDateParts(dateStr: string): { top: string; bottom: string } {
 }
 
 export default async function HomePage() {
-  const assets = getResolvedAssets();
   const [updates, events, studies, ssSnapshot] = await Promise.all([
     getAllUpdates(),
     getAllEvents(),
@@ -39,23 +47,24 @@ export default async function HomePage() {
     getInitialSabbathSchoolSnapshot("inverse"),
   ]);
 
+  const leadUpdate = updates[0];
+  const sideUpdates = updates.slice(1, 4);
+  const featuredEvents = events.filter((e) => !e.isDinner).slice(0, 2);
+  const featuredStudies = studies.slice(0, 5);
+
   const ssQ = ssSnapshot.quarterlyData?.quarterly ?? null;
   const ssL = ssSnapshot.lessonData?.lesson ?? null;
   const ssD = ssSnapshot.dayData ?? null;
-  const localEgwCount = EGW_BOOKS.filter((b) => b.hasLocalReader).length;
-
-  const leadUpdate = updates[0];
-  const sideUpdates = updates.slice(1, 4);
-  const featuredEvents = events.slice(0, 2);
-  const featuredStudies = studies.slice(0, 5);
-
-  const inviteSrc = assets.posters["dinner-invite"];
-  const mfuneSrc = assets.posters["pastor-mfune"];
-  const chiwandaSrc = assets.posters["samuel-chiwanda"];
+  const ssCleanDayTitle = formatSabbathSchoolDayTitle(ssD?.title);
+  const ssArtwork = ssL?.cover || ssQ?.cover || null;
+  const ssLiveUrl =
+    ssQ && ssL && ssD
+      ? `${SS_WEB_BASE}/en/${encodeURIComponent(ssQ.id)}/${encodeURIComponent(ssL.id)}/${encodeURIComponent(ssD.id)}`
+      : `${SS_WEB_BASE}/en`;
 
   return (
     <div className="animate-fade-up flex flex-col gap-20 md:gap-24">
-      {/* Asymmetric Editorial Split Hero (No Box Around the Visual) */}
+      {/* Asymmetric Editorial Split Hero */}
       <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
         <div className="flex flex-col items-start gap-6">
           <p className="text-sm font-semibold text-copper">
@@ -70,7 +79,8 @@ export default async function HomePage() {
 
           <p className="max-w-[50ch] text-[16px] leading-[1.65] text-[#3C5565] sm:text-[17.5px]">
             Young adults at Lilongwe Central SDA gathering every Sabbath for
-            honest Bible study, prayer, and real community.
+            weekly Bible study, Spirit of Prophecy reading, prayer, and genuine
+            community.
           </p>
 
           <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap">
@@ -89,19 +99,20 @@ export default async function HomePage() {
               <span>Ellen G. White Library</span>
             </Link>
             <Link
-              href="/studies"
+              href="/community"
               className="btn-outline inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
             >
-              <span>Bible Studies</span>
+              <MessageSquare className="h-4 w-4 text-copper" />
+              <span>Q&amp;A Board</span>
             </Link>
           </div>
 
           {/* Grounded Practical Info Row */}
           <dl className="mt-2 grid w-full grid-cols-3 gap-6 border-t border-hairline pt-6 sm:max-w-lg">
             <div>
-              <dt className="text-xs font-medium text-[#546E7E]">Next Dinner</dt>
+              <dt className="text-xs font-medium text-[#546E7E]">EGW Books</dt>
               <dd className="mt-1 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
-                Sat, 19 Dec
+                {EGW_BOOKS.length} In-App
               </dd>
             </div>
             <div>
@@ -121,74 +132,55 @@ export default async function HomePage() {
           </dl>
         </div>
 
-        {/* Right Column: Borderless Floating Editorial Collage Directly on Mist Canvas */}
-        <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-[1.24fr_0.76fr] gap-3">
-            <Link
-              href="/dinner"
-              className="group relative flex items-center justify-center overflow-hidden rounded-xl bg-[#27060b] shadow-[0_14px_34px_-12px_rgba(16,42,58,0.28)]"
-            >
-              {inviteSrc ? (
-                <img
-                  src={inviteSrc}
-                  alt="End of Year Youth Dinner Invitation"
-                  className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.015]"
-                />
-              ) : (
-                <div className="poster-crimson-bg flex aspect-[4/5] w-full items-center justify-center p-5 text-white">
-                  <span className="font-heading text-xl font-semibold">
-                    End of Year Dinner
-                  </span>
+        {/* Right Column: Live This Week's Study Card + Concluded Dinner Note */}
+        <div className="flex flex-col gap-3.5">
+          <Link
+            href="/sabbath-school"
+            className="editorial-card editorial-card-interactive group overflow-hidden p-5 sm:p-6"
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              {ssArtwork && (
+                <div className="h-44 w-32 shrink-0 overflow-hidden rounded-lg bg-well shadow-md">
+                  <img
+                    src={ssArtwork}
+                    alt={ssL?.title || ssQ?.title || "Sabbath School"}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                  />
                 </div>
               )}
-            </Link>
-
-            <div className="flex flex-col gap-3">
-              <Link
-                href="/dinner"
-                className="group relative flex-1 overflow-hidden rounded-xl bg-[#12100c] shadow-[0_12px_28px_-12px_rgba(16,42,58,0.24)]"
-              >
-                {mfuneSrc ? (
-                  <img
-                    src={mfuneSrc}
-                    alt="Guest Speaker Pastor Dingani Mfune"
-                    className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div className="poster-gold-bg flex h-full items-center justify-center p-3 text-center text-xs font-bold text-white">
-                    Pastor Dingani Mfune
-                  </div>
-                )}
-              </Link>
-              <Link
-                href="/dinner"
-                className="group relative flex-1 overflow-hidden rounded-xl bg-[#12100c] shadow-[0_12px_28px_-12px_rgba(16,42,58,0.24)]"
-              >
-                {chiwandaSrc ? (
-                  <img
-                    src={chiwandaSrc}
-                    alt="Guest Speaker Samuel Chiwanda"
-                    className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div className="poster-gold-bg flex h-full items-center justify-center p-3 text-center text-xs font-bold text-white">
-                    Samuel Chiwanda
-                  </div>
-                )}
-              </Link>
+              <div className="min-w-0 flex-1 space-y-2">
+                <p className="text-xs font-semibold text-copper">
+                  This Week&apos;s Sabbath School · Young Adults
+                </p>
+                <h2 className="font-heading text-2xl font-semibold leading-snug text-ink transition group-hover:text-copper">
+                  {ssL?.title || ssQ?.title || "Weekly Bible Study Guide"}
+                </h2>
+                <p className="text-sm font-medium text-[#3C5565]">
+                  {ssCleanDayTitle
+                    ? `Today: ${ssCleanDayTitle}${ssD?.date ? ` (${ssD.date})` : ""}`
+                    : ssQ?.title || "Read daily studies & inline verses"}
+                </p>
+                <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-ink">
+                  <span>Open Today&apos;s Reading</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </div>
-          </div>
+          </Link>
 
           <Link
             href="/dinner"
-            className="editorial-card editorial-card-interactive flex items-center justify-between gap-3 px-4 py-3 text-ink"
+            className="editorial-card editorial-card-interactive flex items-center justify-between gap-3 px-4 py-3.5 text-ink"
           >
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-copper">
-                End of Year Youth Dinner ({DINNER_META.fee})
-              </div>
-              <div className="mt-0.5 truncate text-xs text-[#466070]">
-                {DINNER_META.dateDisplay} at {DINNER_META.venue}
+            <div className="flex min-w-0 items-center gap-2.5">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-emerald-800">
+                  2026 End of Year Youth Dinner · Concluded
+                </div>
+                <div className="mt-0.5 truncate text-xs text-[#466070]">
+                  Thank you to everyone who came! Recap &amp; memories inside.
+                </div>
               </div>
             </div>
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-paper text-ink">
@@ -206,15 +198,15 @@ export default async function HomePage() {
               Weekly Study &amp; Spiritual Reading
             </h2>
             <p className="mt-1 text-sm text-[#466070]">
-              Follow the global SDA Sabbath School guide each week and read
-              Ellen G. White classics directly on the site.
+              Study the weekly Sabbath School lesson together and read all{" "}
+              {EGW_BOOKS.length} Ellen G. White classics directly on this site.
             </p>
           </div>
           <Link
-            href="/sabbath-school"
+            href="/community"
             className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
           >
-            <span>Open Sabbath School</span>
+            <span>Community Answers &amp; Q&amp;A</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -224,7 +216,7 @@ export default async function HomePage() {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-copper">
-                  Sabbath School Live (InVerse &amp; Adult)
+                  Sabbath School Live
                 </span>
                 {ssQ?.human_date && (
                   <span className="tabular-nums text-[#546E7E]">
@@ -236,14 +228,14 @@ export default async function HomePage() {
                 {ssL?.title || ssQ?.title || "Weekly SDA Bible Study Guide"}
               </h3>
               <p className="text-sm font-medium text-[#3C5565]">
-                {ssD
-                  ? `Today's Reading: ${ssD.title}${ssD.date ? ` (${ssD.date})` : ""}`
-                  : ssQ?.title || "Streaming live from sabbath.school"}
+                {ssCleanDayTitle
+                  ? `Today's Study: ${ssCleanDayTitle}${ssD?.date ? ` (${ssD.date})` : ""}`
+                  : ssQ?.title || "Live weekly lessons for Young Adults & Adults"}
               </p>
               <p className="max-w-[56ch] text-sm leading-relaxed text-[#466070]">
-                Read each day&apos;s lesson with clickable inline Bible verses,
-                switch between InVerse for Young Adults and Standard Adult, and
-                track your weekly study progress.
+                Switch between Young Adults Study, Main Adult Study, and
+                Simplified editions, click Bible verses to read them inline, and
+                share anonymous answers to the reflection questions.
               </p>
             </div>
 
@@ -256,12 +248,12 @@ export default async function HomePage() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <a
-                href={SS_WEB_BASE}
+                href={ssLiveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
               >
-                <span>sabbath.school</span>
+                <span>Official Site</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -274,7 +266,7 @@ export default async function HomePage() {
                   Ellen G. White Library
                 </span>
                 <span className="tabular-nums text-[#546E7E]">
-                  {localEgwCount} In-App · {EGW_BOOKS.length} Total
+                  All {EGW_BOOKS.length} Books Readable In-App
                 </span>
               </div>
               <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">
@@ -282,10 +274,10 @@ export default async function HomePage() {
               </h3>
               <p className="text-sm leading-relaxed text-[#466070]">
                 Read <strong>Steps to Christ</strong>,{" "}
-                <strong>The Acts of the Apostles</strong>,{" "}
-                <strong>The Adventist Home</strong>, and{" "}
-                <strong>The Great Controversy</strong> chapter by chapter in our
-                built-in reader or download the original PDFs.
+                <strong>The Desire of Ages</strong>,{" "}
+                <strong>The Great Controversy</strong>,{" "}
+                <strong>Messages to Young People</strong>, and 14 more books
+                with line bookmarks, highlighting, personal notes, and Q&amp;A.
               </p>
             </div>
 
@@ -301,65 +293,14 @@ export default async function HomePage() {
                 href="/library"
                 className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
               >
-                <span>Full Library</span>
+                <span>Browse All {EGW_BOOKS.length}</span>
               </Link>
             </div>
           </article>
         </div>
       </section>
 
-      {/* Posters Editorial Spread */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-              End of Year Dinner &amp; Special Guests
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              {DINNER_META.dateDisplay} at {DINNER_META.venue} (
-              {DINNER_META.timeDisplay}). Select any poster to view full details.
-            </p>
-          </div>
-          <Link
-            href="/dinner"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-          >
-            <span>Dinner info &amp; payments</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <PosterGallery logoSrc={assets.logo} posterSrcs={assets.posters} />
-
-        <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
-          <TrackedExternalLink
-            href={SITE_CONFIG.dinnerFormUrl}
-            eventName="dinner_google_form"
-            label="Dinner Google Form (Home Page)"
-            targetId="home-dinner-cta"
-            className="btn-ink inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold"
-          >
-            <span>Register on Google Form</span>
-            <ArrowRight className="h-4 w-4" />
-          </TrackedExternalLink>
-          <Link
-            href="/dinner#payments"
-            className="btn-outline inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold"
-          >
-            View Payment &amp; RSVP Details
-          </Link>
-          <ShareWhatsAppButton
-            message={`You're invited to the ${DINNER_META.title} ("${DINNER_META.theme}") on ${DINNER_META.dateLong} at ${DINNER_META.venue} (Black Tie, ${DINNER_META.fee}). Register and view details here:`}
-            path="/dinner"
-            targetId="home-dinner-share"
-            trackLabel="Shared Year-End Dinner (Home)"
-            buttonLabel="Invite Friends on WhatsApp"
-            className="btn-wa inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold"
-          />
-        </div>
-      </section>
-
-      {/* Latest Updates: Asymmetric Front-Page Magazine Split (No 3 Identical Boxes) */}
+      {/* Latest Updates: Asymmetric Front-Page Magazine Split */}
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
           <div>
@@ -367,7 +308,7 @@ export default async function HomePage() {
               Latest Updates
             </h2>
             <p className="mt-1 text-sm text-[#466070]">
-              Announcements, leadership news, and ticket updates from the team.
+              Announcements, leadership news, and ministry updates from the team.
             </p>
           </div>
           <Link
@@ -380,7 +321,6 @@ export default async function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.28fr_0.72fr] lg:items-start">
-          {/* Lead Featured Announcement */}
           {leadUpdate && (
             <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-8">
               <div className="space-y-3">
@@ -409,7 +349,6 @@ export default async function HomePage() {
             </article>
           )}
 
-          {/* Secondary Stacked Marginalia Column (Directly on Mist Canvas) */}
           <div className="flex flex-col divide-y divide-hairline">
             {sideUpdates.map((upd, idx) => (
               <article
@@ -441,87 +380,89 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Events & Gatherings: Asymmetric 7/5 Split */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-              Events &amp; Gatherings
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              Upcoming fellowship gatherings and recent church outings.
-            </p>
+      {/* Events & Gatherings */}
+      {featuredEvents.length > 0 && (
+        <section className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
+            <div>
+              <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
+                Events &amp; Gatherings
+              </h2>
+              <p className="mt-1 text-sm text-[#466070]">
+                Fellowship gatherings, vespers, and recent church outings.
+              </p>
+            </div>
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+            >
+              <span>All events ({events.length})</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <Link
-            href="/events"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-          >
-            <span>All events ({events.length})</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {featuredEvents.map((ev, idx) => {
-            const upcoming = isEventUpcoming(ev);
-            const href = ev.isDinner ? "/dinner" : `/events/${ev.id}`;
-            const dp = parseDateParts(ev.date);
-            return (
-              <Link
-                key={ev.id}
-                href={href}
-                className={`editorial-card editorial-card-interactive group flex flex-col justify-between gap-5 p-6 ${
-                  idx === 0 ? "lg:col-span-7" : "lg:col-span-5"
-                }`}
-              >
-                <div className="flex items-start gap-4">
-                  <div
-                    className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg text-center ${
-                      upcoming
-                        ? "bg-copper/12 text-copper"
-                        : "bg-paper text-ink"
-                    }`}
-                  >
-                    <span className="font-heading text-lg font-semibold leading-none tabular-nums">
-                      {dp.top}
-                    </span>
-                    <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide">
-                      {dp.bottom}
-                    </span>
-                  </div>
-
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <span
-                      className={`text-xs font-semibold ${
-                        upcoming ? "text-copper" : "text-[#546E7E]"
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {featuredEvents.map((ev, idx) => {
+              const upcoming = isEventUpcoming(ev);
+              const href = `/events/${ev.id}`;
+              const dp = parseDateParts(ev.date);
+              return (
+                <Link
+                  key={ev.id}
+                  href={href}
+                  className={`editorial-card editorial-card-interactive group flex flex-col justify-between gap-5 p-6 ${
+                    idx === 0 ? "lg:col-span-7" : "lg:col-span-5"
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg text-center ${
+                        upcoming
+                          ? "bg-copper/12 text-copper"
+                          : "bg-paper text-ink"
                       }`}
                     >
-                      {upcoming ? "Upcoming Event" : ev.category}
-                    </span>
-                    <h3 className="font-heading text-xl font-semibold text-ink transition group-hover:text-copper">
-                      {ev.title}
-                    </h3>
-                    <p className="line-clamp-3 text-sm leading-relaxed text-[#466070]">
-                      {ev.description}
-                    </p>
-                  </div>
-                </div>
+                      <span className="font-heading text-lg font-semibold leading-none tabular-nums">
+                        {dp.top}
+                      </span>
+                      <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide">
+                        {dp.bottom}
+                      </span>
+                    </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-hairline pt-4 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-[#466070]">
-                    <MapPin className="h-3.5 w-3.5 text-copper" />
-                    {ev.location}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-ink">
-                    {upcoming ? "Details & RSVP" : "View Photos"}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <span
+                        className={`text-xs font-semibold ${
+                          upcoming ? "text-copper" : "text-[#546E7E]"
+                        }`}
+                      >
+                        {upcoming ? "Upcoming Event" : ev.category}
+                      </span>
+                      <h3 className="font-heading text-xl font-semibold text-ink transition group-hover:text-copper">
+                        {ev.title}
+                      </h3>
+                      <p className="line-clamp-3 text-sm leading-relaxed text-[#466070]">
+                        {ev.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-hairline pt-4 text-xs">
+                    <span className="inline-flex items-center gap-1.5 text-[#466070]">
+                      <MapPin className="h-3.5 w-3.5 text-copper" />
+                      {ev.location}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                      View Photos
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Recent Bible Studies: Swiss 35/65 Split Open Reading Ledger */}
       <section className="grid grid-cols-1 gap-8 border-t border-hairline pt-12 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
@@ -530,8 +471,8 @@ export default async function HomePage() {
             Recent Bible Studies
           </h2>
           <p className="text-sm leading-relaxed text-[#466070]">
-            Revisit key scriptures, discussion notes, photo albums, and
-            anonymous Shoe Box questions from our Sabbath sessions.
+            Revisit key scriptures, interactive takeaways, ice breakers, photo
+            albums, and anonymous Shoe Box questions from our Sabbath sessions.
           </p>
           <Link
             href="/studies"

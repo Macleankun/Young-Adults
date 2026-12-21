@@ -89,15 +89,26 @@ export interface MinistryUpdate {
 
 export const HOME_UPDATES: MinistryUpdate[] = [
   {
-    id: "upd-dinner-guest",
-    badge: "Special Guests",
+    id: "upd-dinner-concluded",
+    badge: "Concluded",
     tone: "amber",
     date: "19 Dec 2026",
-    title: "Pastor Dingani Mfune & Samuel Chiwanda Join Year-End Dinner",
+    title: "2026 End of Year Youth Dinner Has Concluded",
     summary:
-      'Lilongwe Central Church Senior Youth presents "Celebrating Treasured Moments" at Edge Water Court, Area 47 (6:00 PM to 11:00 PM, Black Tie, K40,000).',
-    ctaLabel: "See Dinner Details",
+      "Thank you to everyone who joined us at Edge Water Court to celebrate a memorable year of fellowship with Pastor Dingani Mfune and Samuel Chiwanda. Our official Thank You poster and memories are coming soon.",
+    ctaLabel: "View Dinner Recap",
     href: "/dinner",
+  },
+  {
+    id: "upd-library-live",
+    badge: "New Feature",
+    tone: "blue",
+    date: "Now Live",
+    title: "Live Sabbath School & 18-Book Ellen G. White Library",
+    summary:
+      "Follow this week's Sabbath School study with clickable Bible verses, read 18 Ellen G. White classics with highlights and notes, and share answers on our Community Q&A Board.",
+    ctaLabel: "Explore Library",
+    href: "/library",
   },
   {
     id: "upd-leadership",
@@ -109,16 +120,5 @@ export const HOME_UPDATES: MinistryUpdate[] = [
       "Emma Nayeja will lead our Young Adults ministry starting next year. The Deputy Leader role is currently open and will be announced soon.",
     ctaLabel: "Meet the Team",
     href: "/about",
-  },
-  {
-    id: "upd-community",
-    badge: "Tickets & RSVP",
-    tone: "blue",
-    date: "K40,000",
-    title: "Registration Form & Payment Details Are Now Open",
-    summary:
-      "Don't come alone. Bring your people! Register on the Google Form and send dinner RSVPs and payments to Gift Tchukambiri (Bank: 1009606536, Airtel Money: 0984347819).",
-    ctaLabel: "View Payment Details",
-    href: "/dinner#payments",
   },
 ];

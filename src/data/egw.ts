@@ -14,10 +14,11 @@ export interface EgwBookMeta {
   categoryLabel: string;
   spineColor: string;
   hasLocalReader: boolean;
-  chaptersCount?: number;
-  pagesCount?: number;
-  pdfPath?: string;
-  dataPath?: string;
+  fromUserDrive?: boolean;
+  chaptersCount: number;
+  pagesCount: number;
+  pdfPath: string;
+  dataPath: string;
   egwEstateUrl: string;
   description: string;
   tags: string[];
@@ -39,9 +40,8 @@ export interface EgwBookData {
   chapters: EgwBookChapter[];
 }
 
-export const EGW_CATEGORIES: { id: "all" | "local" | EgwCategory; label: string }[] = [
-  { id: "all", label: "All Books" },
-  { id: "local", label: "Full In-App Reader (4)" },
+export const EGW_CATEGORIES: { id: "all" | EgwCategory; label: string }[] = [
+  { id: "all", label: "All Books (18)" },
   { id: "conflict", label: "Conflict of the Ages" },
   { id: "youth-family", label: "Youth & Family" },
   { id: "devotional", label: "Devotional & Prayer" },
@@ -50,7 +50,6 @@ export const EGW_CATEGORIES: { id: "all" | "local" | EgwCategory; label: string 
 ];
 
 export const EGW_BOOKS: EgwBookMeta[] = [
-  // Complete local books extracted from Drive + original PDFs
   {
     id: "steps-to-christ",
     title: "Steps to Christ",
@@ -60,6 +59,7 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     categoryLabel: "Devotional & Prayer",
     spineColor: "bg-copper",
     hasLocalReader: true,
+    fromUserDrive: true,
     chaptersCount: 14,
     pagesCount: 85,
     pdfPath: "/books/pdfs/steps-to-christ.pdf",
@@ -70,6 +70,24 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     tags: ["Salvation", "Prayer", "Foundational"],
   },
   {
+    id: "desire-of-ages",
+    title: "The Desire of Ages",
+    abbr: "DA",
+    year: "1898",
+    category: "conflict",
+    categoryLabel: "Conflict of the Ages",
+    spineColor: "bg-copper",
+    hasLocalReader: true,
+    chaptersCount: 88,
+    pagesCount: 734,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_DA.pdf",
+    dataPath: "/books/data/desire-of-ages.json",
+    egwEstateUrl: "https://m.egwwritings.org/en/book/130/info",
+    description:
+      "Volume 3 of the Conflict of the Ages series. A deeply devotional portrait of the life, ministry, cross, and resurrection of Jesus.",
+    tags: ["Life of Christ", "Gospels"],
+  },
+  {
     id: "acts-of-the-apostles",
     title: "The Acts of the Apostles",
     abbr: "AA",
@@ -78,6 +96,7 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     categoryLabel: "Conflict of the Ages",
     spineColor: "bg-spruce",
     hasLocalReader: true,
+    fromUserDrive: true,
     chaptersCount: 59,
     pagesCount: 409,
     pdfPath: "/books/pdfs/acts-of-the-apostles.pdf",
@@ -96,6 +115,7 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     categoryLabel: "Youth & Family",
     spineColor: "bg-emerald-700",
     hasLocalReader: true,
+    fromUserDrive: true,
     chaptersCount: 19,
     pagesCount: 438,
     pdfPath: "/books/pdfs/adventist-home.pdf",
@@ -114,6 +134,7 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     categoryLabel: "Prophecy & Last Days",
     spineColor: "bg-[#7A2E22]",
     hasLocalReader: true,
+    fromUserDrive: true,
     chaptersCount: 45,
     pagesCount: 505,
     pdfPath: "/books/pdfs/great-controversy.pdf",
@@ -123,21 +144,23 @@ export const EGW_BOOKS: EgwBookMeta[] = [
       "Volume 5 of the Conflict of the Ages series. Traces the cosmic struggle between Christ and Satan from Jerusalem's fall to the Earth Made New.",
     tags: ["Prophecy", "Reformation", "Second Coming"],
   },
-
-  // Verified Ellen G. White Estate extended collection
   {
-    id: "desire-of-ages",
-    title: "The Desire of Ages",
-    abbr: "DA",
-    year: "1898",
-    category: "conflict",
-    categoryLabel: "Conflict of the Ages",
-    spineColor: "bg-copper",
-    hasLocalReader: false,
-    egwEstateUrl: "https://m.egwwritings.org/en/book/130/info",
+    id: "messages-to-young-people",
+    title: "Messages to Young People",
+    abbr: "MYP",
+    year: "1930",
+    category: "youth-family",
+    categoryLabel: "Youth & Family",
+    spineColor: "bg-emerald-700",
+    hasLocalReader: true,
+    chaptersCount: 17,
+    pagesCount: 421,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_MYP.pdf",
+    dataPath: "/books/data/messages-to-young-people.json",
+    egwEstateUrl: "https://m.egwwritings.org/en/book/76/info",
     description:
-      "Volume 3 of the Conflict of the Ages series. A deeply devotional portrait of the life, ministry, cross, and resurrection of Jesus.",
-    tags: ["Life of Christ", "Gospels"],
+      "Dedicated counsels for Christian youth and young adults on purpose, character building, friendships, courtship, health, and leadership.",
+    tags: ["Young Adults", "Purpose", "Identity"],
   },
   {
     id: "patriarchs-and-prophets",
@@ -147,7 +170,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "conflict",
     categoryLabel: "Conflict of the Ages",
     spineColor: "bg-spruce",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 76,
+    pagesCount: 707,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_PP.pdf",
+    dataPath: "/books/data/patriarchs-and-prophets.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/84/info",
     description:
       "Volume 1 of the Conflict of the Ages series. Covers biblical history from Creation and the origin of evil through the reign of King David.",
@@ -161,25 +188,15 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "conflict",
     categoryLabel: "Conflict of the Ages",
     spineColor: "bg-[#2C5368]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 69,
+    pagesCount: 884,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_PK.pdf",
+    dataPath: "/books/data/prophets-and-kings.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/88/info",
     description:
       "Volume 2 of the Conflict of the Ages series. Explores Israel from Solomon's temple to Babylon, Daniel's prophecies, and the restoration.",
     tags: ["Daniel", "Prophets", "Faithfulness"],
-  },
-  {
-    id: "messages-to-young-people",
-    title: "Messages to Young People",
-    abbr: "MYP",
-    year: "1930",
-    category: "youth-family",
-    categoryLabel: "Youth & Family",
-    spineColor: "bg-emerald-700",
-    hasLocalReader: false,
-    egwEstateUrl: "https://m.egwwritings.org/en/book/76/info",
-    description:
-      "Dedicated counsels for Christian youth and young adults on purpose, character building, friendships, courtship, health, and leadership.",
-    tags: ["Young Adults", "Purpose", "Identity"],
   },
   {
     id: "mind-character-personality-1",
@@ -189,7 +206,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "health-edu",
     categoryLabel: "Health, Mind & Education",
     spineColor: "bg-[#466070]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 39,
+    pagesCount: 305,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_1MCP.pdf",
+    dataPath: "/books/data/mind-character-personality-1.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/77/info",
     description:
       "Biblical insights on mental health, emotional resilience, thought life, self-worth, and the harmony of mind, body, and spirit.",
@@ -203,7 +224,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "health-edu",
     categoryLabel: "Health, Mind & Education",
     spineColor: "bg-[#466070]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 53,
+    pagesCount: 372,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_2MCP.pdf",
+    dataPath: "/books/data/mind-character-personality-2.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/78/info",
     description:
       "Counsels on overcoming anxiety, discouragement, and temptation while cultivating emotional maturity and peace in Christ.",
@@ -217,7 +242,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "health-edu",
     categoryLabel: "Health, Mind & Education",
     spineColor: "bg-spruce",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 45,
+    pagesCount: 240,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_Ed.pdf",
+    dataPath: "/books/data/education.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/29/info",
     description:
       "Explores true education as the harmonious development of physical, mental, and spiritual powers for joyful service in this life and the next.",
@@ -231,7 +260,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "health-edu",
     categoryLabel: "Health, Mind & Education",
     spineColor: "bg-emerald-700",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 51,
+    pagesCount: 367,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_MH.pdf",
+    dataPath: "/books/data/ministry-of-healing.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/135/info",
     description:
       "Christ's compassionate model of physical, emotional, and spiritual restoration, including timeless principles of holistic living.",
@@ -245,7 +278,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "devotional",
     categoryLabel: "Devotional & Prayer",
     spineColor: "bg-copper",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 30,
+    pagesCount: 278,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_COL.pdf",
+    dataPath: "/books/data/christs-object-lessons.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/15/info",
     description:
       "Rich, practical exposition of the parables of Jesus, connecting everyday life with the eternal principles of God's kingdom.",
@@ -259,7 +296,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "devotional",
     categoryLabel: "Devotional & Prayer",
     spineColor: "bg-copper",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 53,
+    pagesCount: 116,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_MB.pdf",
+    dataPath: "/books/data/thoughts-mount-blessing.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/150/info",
     description:
       "A heartfelt study of the Beatitudes, the Lord's Prayer, and Jesus' Sermon on the Mount.",
@@ -273,7 +314,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "conflict",
     categoryLabel: "Conflict of the Ages",
     spineColor: "bg-[#2C5368]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 68,
+    pagesCount: 339,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_SR.pdf",
+    dataPath: "/books/data/story-of-redemption.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/145/info",
     description:
       "A concise single-volume overview of the plan of salvation from the fall of Lucifer to the restoration of all things.",
@@ -287,7 +332,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "prophecy",
     categoryLabel: "Prophecy & Last Days",
     spineColor: "bg-[#7A2E22]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 21,
+    pagesCount: 215,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_LDE.pdf",
+    dataPath: "/books/data/last-day-events.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/39/info",
     description:
       "A topical compilation of Ellen G. White's writings on earth's final crisis, the sealing of God's people, and the return of Christ.",
@@ -301,7 +350,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "prophecy",
     categoryLabel: "Prophecy & Last Days",
     spineColor: "bg-[#546E7E]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 93,
+    pagesCount: 296,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_EW.pdf",
+    dataPath: "/books/data/early-writings.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/28/info",
     description:
       "Ellen G. White's earliest visions and spiritual experiences during the formative years of the Seventh-day Adventist movement.",
@@ -315,7 +368,11 @@ export const EGW_BOOKS: EgwBookMeta[] = [
     category: "devotional",
     categoryLabel: "Devotional & Prayer",
     spineColor: "bg-[#7A2E22]",
-    hasLocalReader: false,
+    hasLocalReader: true,
+    chaptersCount: 366,
+    pagesCount: 761,
+    pdfPath: "https://media4.egwwritings.org/pdf/en_Mar.pdf",
+    dataPath: "/books/data/maranatha.json",
     egwEstateUrl: "https://m.egwwritings.org/en/book/74/info",
     description:
       "A 365-day devotional centered on living ready, watchful, and hopeful for the blessed return of Jesus.",

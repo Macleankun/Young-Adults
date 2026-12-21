@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import {
   ArrowRight,
   BookMarked,
@@ -11,8 +12,16 @@ import {
   ChevronRight,
   ExternalLink,
   FileText,
+  HelpCircle,
+  Highlighter,
   List,
+  MapPin,
+  MessageSquare,
+  Reply,
   Search,
+  Send,
+  StickyNote,
+  Trash2,
   Type,
   X,
 } from "lucide-react";
@@ -23,14 +32,38 @@ import {
   type EgwBookMeta,
   type EgwCategory,
 } from "@/data/egw";
+import type { CommunityPost } from "@/lib/storage";
 import { useUI } from "./ToastProvider";
 
 const STORAGE_PROGRESS_KEY = "ya_egw_progress_v1";
 const STORAGE_BOOKMARKS_KEY = "ya_egw_bookmarks_v1";
+const STORAGE_LINE_SPOTS_KEY = "ya_egw_line_spots_v1";
+const STORAGE_HIGHLIGHTS_KEY = "ya_egw_highlights_v1";
+const STORAGE_NOTES_KEY = "ya_egw_notes_v1";
 const STORAGE_PREFS_KEY = "ya_reader_prefs_v1";
 
 const FONT_SIZES = ["sm", "md", "lg", "xl"] as const;
 type FontSize = (typeof FONT_SIZES)[number];
+
+type HighlightTone = "copper" | "sage" | "sky";
+
+const HIGHLIGHT_STYLES: Record<HighlightTone, { bg: string; label: string; dot: string }> = {
+  copper: {
+    bg: "bg-[#FDE9DB] border-l-2 border-copper",
+    label: "Copper",
+    dot: "bg-[#E7A983]",
+  },
+  sage: {
+    bg: "bg-[#E2F2E8] border-l-2 border-emerald-700",
+    label: "Sage",
+    dot: "bg-emerald-500",
+  },
+  sky: {
+    bg: "bg-[#DFEEF9] border-l-2 border-spruce",
+    label: "Sky",
+    dot: "bg-sky-500",
+  },
+};
 
 const SIZE_CLASSES: Record<FontSize, string> = {
   sm: "text-[15px]",
@@ -41,6 +74,7 @@ const SIZE_CLASSES: Record<FontSize, string> = {
 
 interface BookProgress {
   chapterIdx: number;
+  paragraphIdx?: number;
   chapterTitle: string;
   totalChapters: number;
   updatedAt: number;
@@ -53,6 +87,38 @@ interface BookBookmark {
   chapterIdx: number;
   chapterTitle: string;
   savedAt: string;
+}
+
+interface LineSpot {
+  bookId: string;
+  bookTitle: string;
+  chapterIdx: number;
+  chapterTitle: string;
+  paragraphIdx: number;
+  snippet: string;
+  updatedAt: number;
+}
+
+interface ParagraphHighlight {
+  key: string; // bookId:chIdx:pIdx
+  bookId: string;
+  chapterIdx: number;
+  chapterTitle: string;
+  paragraphIdx: number;
+  tone: HighlightTone;
+  snippet: string;
+  updatedAt: number;
+}
+
+interface ParagraphNote {
+  key: string; // bookId:chIdx:pIdx
+  bookId: string;
+  chapterIdx: number;
+  chapterTitle: string;
+  paragraphIdx: number;
+  note: string;
+  snippet: string;
+  updatedAt: number;
 }
 
 function renderHighlightedParagraph(text: string, query: string) {
@@ -72,11 +138,14 @@ function renderHighlightedParagraph(text: string, query: string) {
 export function EgwLibraryClient() {
   const { showToast } = useUI();
 
-  const [category, setCategory] = useState<"all" | "local" | EgwCategory>("all");
+  const [category, setCategory] = useState<"all" | EgwCategory>("all");
   const [search, setSearch] = useState("");
 
   const [progressMap, setProgressMap] = useState<Record<string, BookProgress>>({});
   const [bookmarks, setBookmarks] = useState<BookBookmark[]>([]);
+  const [lineSpots, setLineSpots] = useState<Record<string, LineSpot>>({});
+  const [highlights, setHighlights] = useState<Record<string, ParagraphHighlight>>({});
+  const [notes, setNotes] = useState<Record<string, ParagraphNote>>({});
   const [fontSize, setFontSize] = useState<FontSize>("md");
   const [serifMode, setSerifMode] = useState(true);
 
@@ -85,19 +154,45 @@ export function EgwLibraryClient() {
   const [readerOpen, setReaderOpen] = useState(false);
   const [activeBookId, setActiveBookId] = useState<string | null>(null);
   const [chapterIdx, setChapterIdx] = useState(0);
+  const [targetParagraphIdx, setTargetParagraphIdx] = useState<number | null>(null);
   const [loadingBook, setLoadingBook] = useState(false);
   const [readerError, setReaderError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarTab, setSidebarTab] = useState<"chapters" | "annotations" | "community">("chapters");
   const [inBookQuery, setInBookQuery] = useState("");
+
+  // Selected paragraph interaction (highlight / line spot / note)
+  const [activeParaIdx, setActiveParaIdx] = useState<number | null>(null);
+  const [editingNoteIdx, setEditingNoteIdx] = useState<number | null>(null);
+  const [noteDraft, setNoteDraft] = useState("");
+
+  // Book community comments & questions state
+  const [bookPosts, setBookPosts] = useState<CommunityPost[]>([]);
+  const [loadingPosts, setLoadingPosts] = useState(false);
+  const [postKind, setPostKind] = useState<"book-comment" | "book-question">("book-comment");
+  const [postAuthor, setPostAuthor] = useState("");
+  const [postBody, setPostBody] = useState("");
+  const [postingCommunity, setPostingCommunity] = useState(false);
+  const [replyOpenId, setReplyOpenId] = useState<string | null>(null);
+  const [replyAuthor, setReplyAuthor] = useState("");
+  const [replyBody, setReplyBody] = useState("");
+  const [replying, setReplying] = useState(false);
+
   const scrollPaneRef = useRef<HTMLDivElement>(null);
 
-  // Hydrate saved state
+  // Hydrate saved reader state
   useEffect(() => {
     try {
       const p = window.localStorage.getItem(STORAGE_PROGRESS_KEY);
       if (p) setProgressMap(JSON.parse(p));
       const b = window.localStorage.getItem(STORAGE_BOOKMARKS_KEY);
       if (b) setBookmarks(JSON.parse(b));
+      const s = window.localStorage.getItem(STORAGE_LINE_SPOTS_KEY);
+      if (s) setLineSpots(JSON.parse(s));
+      const h = window.localStorage.getItem(STORAGE_HIGHLIGHTS_KEY);
+      if (h) setHighlights(JSON.parse(h));
+      const n = window.localStorage.getItem(STORAGE_NOTES_KEY);
+      if (n) setNotes(JSON.parse(n));
       const prefs = window.localStorage.getItem(STORAGE_PREFS_KEY);
       if (prefs) {
         const parsed = JSON.parse(prefs);
@@ -123,7 +218,7 @@ export function EgwLibraryClient() {
   };
 
   const saveProgress = useCallback(
-    (bookId: string, idx: number, data: EgwBookData) => {
+    (bookId: string, idx: number, data: EgwBookData, paraIdx?: number) => {
       const ch = data.chapters[idx];
       if (!ch) return;
       setProgressMap((prev) => {
@@ -131,16 +226,14 @@ export function EgwLibraryClient() {
           ...prev,
           [bookId]: {
             chapterIdx: idx,
+            paragraphIdx: paraIdx ?? prev[bookId]?.paragraphIdx,
             chapterTitle: ch.title,
             totalChapters: data.chapters.length,
             updatedAt: Date.now(),
           },
         };
         try {
-          window.localStorage.setItem(
-            STORAGE_PROGRESS_KEY,
-            JSON.stringify(next)
-          );
+          window.localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(next));
         } catch {
           // Ignore storage errors
         }
@@ -150,26 +243,69 @@ export function EgwLibraryClient() {
     []
   );
 
-  const openBookReader = useCallback(
-    async (bookId: string, explicitChapter?: number) => {
-      const meta = EGW_BOOKS.find((b) => b.id === bookId && b.hasLocalReader);
-      if (!meta || !meta.dataPath) return;
+  const loadBookCommunityPosts = useCallback(async (bookId: string) => {
+    setLoadingPosts(true);
+    try {
+      const res = await fetch(
+        `/api/community?contextId=${encodeURIComponent(bookId)}`
+      );
+      if (res.ok) {
+        const data = (await res.json()) as { posts?: CommunityPost[] };
+        setBookPosts(data.posts || []);
+      }
+    } catch {
+      setBookPosts([]);
+    } finally {
+      setLoadingPosts(false);
+    }
+  }, []);
 
-      const savedIdx = progressMap[bookId]?.chapterIdx ?? 0;
-      const targetIdx = explicitChapter !== undefined ? explicitChapter : savedIdx;
+  const openBookReader = useCallback(
+    async (
+      bookId: string,
+      explicitChapter?: number,
+      explicitParagraph?: number,
+      initialTab: "chapters" | "annotations" | "community" = "chapters"
+    ) => {
+      const meta = EGW_BOOKS.find((b) => b.id === bookId);
+      if (!meta) return;
+
+      const savedSpot = lineSpots[bookId];
+      const savedIdx =
+        explicitChapter !== undefined
+          ? explicitChapter
+          : savedSpot
+          ? savedSpot.chapterIdx
+          : progressMap[bookId]?.chapterIdx ?? 0;
+
+      const targetPara =
+        explicitParagraph !== undefined
+          ? explicitParagraph
+          : explicitChapter === undefined && savedSpot
+          ? savedSpot.paragraphIdx
+          : null;
 
       setActiveBookId(bookId);
-      setChapterIdx(targetIdx);
+      setChapterIdx(savedIdx);
+      setTargetParagraphIdx(targetPara);
+      setActiveParaIdx(null);
+      setEditingNoteIdx(null);
       setInBookQuery("");
       setReaderError(null);
-      setSidebarOpen(typeof window !== "undefined" ? window.innerWidth >= 1024 : true);
+      setSidebarTab(initialTab);
+      setSidebarOpen(
+        initialTab !== "chapters" ||
+          (typeof window !== "undefined" ? window.innerWidth >= 1024 : true)
+      );
       setReaderOpen(true);
+
+      void loadBookCommunityPosts(bookId);
 
       const cached = bookCache[bookId];
       if (cached) {
-        const clamped = Math.max(0, Math.min(targetIdx, cached.chapters.length - 1));
+        const clamped = Math.max(0, Math.min(savedIdx, cached.chapters.length - 1));
         setChapterIdx(clamped);
-        saveProgress(bookId, clamped, cached);
+        saveProgress(bookId, clamped, cached, targetPara ?? undefined);
         return;
       }
 
@@ -179,33 +315,45 @@ export function EgwLibraryClient() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: EgwBookData = await res.json();
         setBookCache((prev) => ({ ...prev, [bookId]: data }));
-        const clamped = Math.max(0, Math.min(targetIdx, data.chapters.length - 1));
+        const clamped = Math.max(0, Math.min(savedIdx, data.chapters.length - 1));
         setChapterIdx(clamped);
-        saveProgress(bookId, clamped, data);
+        saveProgress(bookId, clamped, data, targetPara ?? undefined);
       } catch {
         setReaderError(
-          "Could not load the in-app text for this book. You can still open the original PDF or read on EGW Writings."
+          "Could not load the in-app text for this book right now. You can still open the PDF directly."
         );
       } finally {
         setLoadingBook(false);
       }
     },
-    [bookCache, progressMap, saveProgress]
+    [bookCache, lineSpots, loadBookCommunityPosts, progressMap, saveProgress]
   );
 
-  // Auto-open book if ?book=<id> is in URL (e.g. from Home page)
+  // Scroll smoothly to target paragraph when jumping to a saved spot or highlight
+  useEffect(() => {
+    if (!readerOpen || loadingBook || targetParagraphIdx === null) return;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(`egw-para-${targetParagraphIdx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      setTargetParagraphIdx(null);
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [readerOpen, loadingBook, chapterIdx, targetParagraphIdx]);
+
+  // Auto-open book if ?book=<id> is in URL
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const reqBook = params.get("book");
-    if (reqBook && EGW_BOOKS.some((b) => b.id === reqBook && b.hasLocalReader)) {
-      openBookReader(reqBook);
+    if (reqBook && EGW_BOOKS.some((b) => b.id === reqBook)) {
+      void openBookReader(reqBook);
     }
-    // Run only once on initial mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Lock body scroll and listen for Escape while reader is open
+  // Lock body scroll & Escape close
   useEffect(() => {
     if (!readerOpen) return;
     const prev = document.body.style.overflow;
@@ -225,27 +373,31 @@ export function EgwLibraryClient() {
   const activeBookData: EgwBookData | null = activeBookId
     ? bookCache[activeBookId] ?? null
     : null;
+  const currentChapter = activeBookData?.chapters[chapterIdx] ?? null;
 
-  const selectChapter = (nextIdx: number) => {
+  const selectChapter = (nextIdx: number, scrollParaIdx?: number) => {
     if (!activeBookData || !activeBookId) return;
     const clamped = Math.max(
       0,
       Math.min(nextIdx, activeBookData.chapters.length - 1)
     );
     setChapterIdx(clamped);
+    setActiveParaIdx(null);
+    setEditingNoteIdx(null);
     saveProgress(activeBookId, clamped, activeBookData);
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       setSidebarOpen(false);
     }
-    if (scrollPaneRef.current) {
+    if (scrollParaIdx !== undefined) {
+      setTargetParagraphIdx(scrollParaIdx);
+    } else if (scrollPaneRef.current) {
       scrollPaneRef.current.scrollTop = 0;
     }
   };
 
-  const toggleBookmark = () => {
-    if (!activeBookId || !activeBookMeta || !activeBookData) return;
-    const ch = activeBookData.chapters[chapterIdx];
-    if (!ch) return;
+  const toggleChapterBookmark = () => {
+    if (!activeBookId || !activeBookMeta || !activeBookData || !currentChapter)
+      return;
     const key = `${activeBookId}:${chapterIdx}`;
     setBookmarks((prev) => {
       const exists = prev.some((b) => b.key === key);
@@ -257,7 +409,7 @@ export function EgwLibraryClient() {
               bookId: activeBookId,
               bookTitle: activeBookMeta.title,
               chapterIdx,
-              chapterTitle: ch.title,
+              chapterTitle: currentChapter.title,
               savedAt: new Date().toLocaleDateString(undefined, {
                 month: "short",
                 day: "numeric",
@@ -268,27 +420,202 @@ export function EgwLibraryClient() {
       try {
         window.localStorage.setItem(STORAGE_BOOKMARKS_KEY, JSON.stringify(next));
       } catch {
-        // Ignore storage errors
+        // ignore
       }
       showToast(
-        exists ? "Bookmark removed." : `Bookmarked "${ch.title}"`,
+        exists ? "Chapter bookmark removed." : `Bookmarked "${currentChapter.title}"`,
         exists ? "amber" : "success"
       );
       return next;
     });
   };
 
+  const markLineSpot = (pIdx: number, paraText: string) => {
+    if (!activeBookId || !activeBookMeta || !activeBookData || !currentChapter)
+      return;
+    const spot: LineSpot = {
+      bookId: activeBookId,
+      bookTitle: activeBookMeta.title,
+      chapterIdx,
+      chapterTitle: currentChapter.title,
+      paragraphIdx: pIdx,
+      snippet: paraText.slice(0, 110),
+      updatedAt: Date.now(),
+    };
+    setLineSpots((prev) => {
+      const next = { ...prev, [activeBookId]: spot };
+      try {
+        window.localStorage.setItem(STORAGE_LINE_SPOTS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    saveProgress(activeBookId, chapterIdx, activeBookData, pIdx);
+    showToast(`Reading spot saved at paragraph ${pIdx + 1}.`, "success");
+  };
+
+  const setParagraphHighlight = (
+    pIdx: number,
+    paraText: string,
+    tone: HighlightTone | null
+  ) => {
+    if (!activeBookId || !currentChapter) return;
+    const key = `${activeBookId}:${chapterIdx}:${pIdx}`;
+    setHighlights((prev) => {
+      const next = { ...prev };
+      if (!tone) {
+        delete next[key];
+      } else {
+        next[key] = {
+          key,
+          bookId: activeBookId,
+          chapterIdx,
+          chapterTitle: currentChapter.title,
+          paragraphIdx: pIdx,
+          tone,
+          snippet: paraText.slice(0, 140),
+          updatedAt: Date.now(),
+        };
+      }
+      try {
+        window.localStorage.setItem(STORAGE_HIGHLIGHTS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    showToast(
+      tone ? "Passage highlighted." : "Highlight cleared.",
+      tone ? "success" : "amber"
+    );
+  };
+
+  const saveParagraphNote = (pIdx: number, paraText: string) => {
+    if (!activeBookId || !currentChapter) return;
+    const key = `${activeBookId}:${chapterIdx}:${pIdx}`;
+    const trimmed = noteDraft.trim();
+    setNotes((prev) => {
+      const next = { ...prev };
+      if (!trimmed) {
+        delete next[key];
+      } else {
+        next[key] = {
+          key,
+          bookId: activeBookId,
+          chapterIdx,
+          chapterTitle: currentChapter.title,
+          paragraphIdx: pIdx,
+          note: trimmed,
+          snippet: paraText.slice(0, 120),
+          updatedAt: Date.now(),
+        };
+      }
+      try {
+        window.localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    setEditingNoteIdx(null);
+    setNoteDraft("");
+    showToast(trimmed ? "Personal study note saved." : "Note removed.", "success");
+  };
+
+  const deleteParagraphNote = (key: string) => {
+    setNotes((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      try {
+        window.localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    showToast("Note deleted.", "amber");
+  };
+
+  async function handleCommunityPostSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!activeBookMeta || postBody.trim().length < 2 || postingCommunity) return;
+    setPostingCommunity(true);
+    try {
+      const res = await fetch("/api/community", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: postKind,
+          contextId: activeBookMeta.id,
+          contextLabel: currentChapter
+            ? `${activeBookMeta.title} (${currentChapter.title})`
+            : activeBookMeta.title,
+          authorName: postAuthor.trim() || null,
+          body: postBody.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Could not post right now.", "amber");
+        return;
+      }
+      setBookPosts((prev) => [data.post as CommunityPost, ...prev]);
+      setPostBody("");
+      showToast(
+        postKind === "book-question"
+          ? "Question posted to the community board!"
+          : "Comment shared with the group!",
+        "success"
+      );
+    } catch {
+      showToast("Network error while posting.", "amber");
+    } finally {
+      setPostingCommunity(false);
+    }
+  }
+
+  async function handleCommunityReplySubmit(e: FormEvent, parentId: string) {
+    e.preventDefault();
+    if (replyBody.trim().length < 2 || replying) return;
+    setReplying(true);
+    try {
+      const res = await fetch(
+        `/api/community/${encodeURIComponent(parentId)}/reply`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            authorName: replyAuthor.trim() || null,
+            body: replyBody.trim(),
+          }),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Could not post reply.", "amber");
+        return;
+      }
+      setBookPosts((prev) =>
+        prev.map((p) =>
+          p.id === parentId ? { ...p, replies: [...p.replies, data.reply] } : p
+        )
+      );
+      setReplyBody("");
+      setReplyAuthor("");
+      setReplyOpenId(null);
+      showToast("Reply posted!", "success");
+    } catch {
+      showToast("Network error while replying.", "amber");
+    } finally {
+      setReplying(false);
+    }
+  }
+
   const filteredBooks = useMemo(() => {
     const q = search.trim().toLowerCase();
     return EGW_BOOKS.filter((book) => {
-      if (category === "local" && !book.hasLocalReader) return false;
-      if (
-        category !== "all" &&
-        category !== "local" &&
-        book.category !== category
-      ) {
-        return false;
-      }
+      if (category !== "all" && book.category !== category) return false;
       if (q) {
         const hay =
           `${book.title} ${book.abbr} ${book.year} ${book.categoryLabel} ${book.description} ${book.tags.join(" ")}`.toLowerCase();
@@ -298,26 +625,38 @@ export function EgwLibraryClient() {
     });
   }, [category, search]);
 
-  const localBooks = filteredBooks.filter((b) => b.hasLocalReader);
-  const estateBooks = filteredBooks.filter((b) => !b.hasLocalReader);
-
   const recentEntry = useMemo(() => {
     const sorted = Object.entries(progressMap).sort(
       (a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0)
     );
     if (!sorted.length) return null;
     const book = EGW_BOOKS.find((b) => b.id === sorted[0][0]);
-    return book ? { book, progress: sorted[0][1] } : null;
-  }, [progressMap]);
+    return book
+      ? { book, progress: sorted[0][1], spot: lineSpots[book.id] || null }
+      : null;
+  }, [progressMap, lineSpots]);
+
+  const activeBookAnnotations = useMemo(() => {
+    if (!activeBookId) return { highlights: [], notes: [], spot: null as LineSpot | null };
+    return {
+      spot: lineSpots[activeBookId] || null,
+      highlights: Object.values(highlights)
+        .filter((h) => h.bookId === activeBookId)
+        .sort((a, b) => a.chapterIdx - b.chapterIdx || a.paragraphIdx - b.paragraphIdx),
+      notes: Object.values(notes)
+        .filter((n) => n.bookId === activeBookId)
+        .sort((a, b) => a.chapterIdx - b.chapterIdx || a.paragraphIdx - b.paragraphIdx),
+    };
+  }, [activeBookId, highlights, notes, lineSpots]);
 
   const egwArchiveSearchUrl = search.trim()
     ? `https://m.egwwritings.org/en/search?query=${encodeURIComponent(search.trim())}`
     : "https://m.egwwritings.org/en";
 
   const sizeIdx = FONT_SIZES.indexOf(fontSize);
-  const currentChapter = activeBookData?.chapters[chapterIdx] ?? null;
   const currentBookmarkKey = activeBookId ? `${activeBookId}:${chapterIdx}` : "";
   const isCurrentBookmarked = bookmarks.some((b) => b.key === currentBookmarkKey);
+  const activeBookSpot = activeBookId ? lineSpots[activeBookId] || null : null;
 
   const chapterSearchMatches = useMemo(() => {
     if (!activeBookData) return [];
@@ -336,50 +675,63 @@ export function EgwLibraryClient() {
       .filter((item) => (q.length >= 2 ? item.count > 0 : true));
   }, [activeBookData, inBookQuery]);
 
+  const totalHighlightsCount = Object.keys(highlights).length;
+  const totalNotesCount = Object.keys(notes).length;
+
   return (
-    <div className="animate-fade-up flex flex-col gap-12">
+    <div className="animate-fade-up flex flex-col gap-10">
       {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6">
         <div className="space-y-2">
           <p className="text-xs font-semibold text-copper">
-            Spirit of Prophecy Collection
+            Spirit of Prophecy Library · All 18 Books Readable In-App
           </p>
           <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.5rem]">
             Ellen G. White Library
           </h1>
-          <p className="max-w-[58ch] text-sm leading-relaxed text-[#466070]">
-            Read four complete books from our ministry library directly on this
-            site with full chapter search and bookmarks, download original PDFs,
-            or explore fourteen additional classics on the official Ellen G.
-            White Estate archive.
+          <p className="max-w-[62ch] text-sm leading-relaxed text-[#466070]">
+            Every book below opens directly inside our reader with line-level
+            reading spots, paragraph highlights, personal study notes, full-text
+            search, PDF downloads, and a shared comments &amp; Q&amp;A board.
           </p>
         </div>
 
-        <a
-          href={egwArchiveSearchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-        >
-          <span>
-            {search.trim()
-              ? `Search "${search.trim()}" on EGW Estate`
-              : "EGW Estate Full Archive"}
-          </span>
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/community"
+            className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+          >
+            <MessageSquare className="h-3.5 w-3.5 text-copper" />
+            <span>Book Comments &amp; Q&amp;A Board</span>
+          </Link>
+          <a
+            href={egwArchiveSearchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+          >
+            <span>
+              {search.trim()
+                ? `Search "${search.trim()}" on EGW Estate`
+                : "EGW Estate Archive"}
+            </span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </header>
 
-      {/* Continue Reading Banner */}
+      {/* Continue Reading Banner (with exact line spot!) */}
       {recentEntry && (
         <section className="editorial-card flex flex-wrap items-center justify-between gap-4 border-l-4 border-copper p-5">
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-start gap-3.5">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-copper/10 text-copper">
               <BookMarked className="h-5 w-5" />
             </span>
             <div>
               <p className="text-xs font-semibold text-copper">
-                Continue Reading
+                {recentEntry.spot
+                  ? `Stopped at Paragraph ${recentEntry.spot.paragraphIdx + 1}`
+                  : "Continue Reading"}
               </p>
               <h2 className="font-heading text-lg font-semibold text-ink">
                 {recentEntry.book.title}
@@ -389,42 +741,53 @@ export function EgwLibraryClient() {
                 {recentEntry.progress.chapterIdx + 1} of{" "}
                 {recentEntry.progress.totalChapters})
               </p>
+              {recentEntry.spot && (
+                <p className="mt-1 line-clamp-1 max-w-xl text-xs italic text-[#546E7E]">
+                  &ldquo;{recentEntry.spot.snippet}...&rdquo;
+                </p>
+              )}
             </div>
           </div>
 
           <button
             type="button"
-            onClick={() => openBookReader(recentEntry.book.id)}
+            onClick={() => void openBookReader(recentEntry.book.id)}
             className="btn-copper inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
           >
-            <span>Resume Reading</span>
+            <span>Resume Exact Spot</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </section>
       )}
 
-      {/* Saved Bookmarks Strip */}
-      {bookmarks.length > 0 && (
-        <section className="space-y-2.5">
-          <h2 className="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#546E7E]">
-            <Bookmark className="h-3.5 w-3.5 text-copper" />
-            <span>Saved Chapter Bookmarks ({bookmarks.length})</span>
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {bookmarks.slice(0, 8).map((bm) => (
-              <button
-                key={bm.key}
-                type="button"
-                onClick={() => openBookReader(bm.bookId, bm.chapterIdx)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-sm transition hover:border-copper hover:text-copper"
-              >
-                <Bookmark className="h-3 w-3 fill-copper text-copper" />
-                <span>
-                  {bm.bookTitle}: {bm.chapterTitle}
-                </span>
-              </button>
-            ))}
-          </div>
+      {/* Personal Study Summary Bar (Bookmarks, Highlights, Notes) */}
+      {(bookmarks.length > 0 || totalHighlightsCount > 0 || totalNotesCount > 0) && (
+        <section className="flex flex-wrap items-center gap-2 text-xs">
+          {bookmarks.slice(0, 5).map((bm) => (
+            <button
+              key={bm.key}
+              type="button"
+              onClick={() => void openBookReader(bm.bookId, bm.chapterIdx)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-copper hover:text-copper"
+            >
+              <Bookmark className="h-3 w-3 fill-copper text-copper" />
+              <span>
+                {bm.bookTitle}: {bm.chapterTitle}
+              </span>
+            </button>
+          ))}
+          {totalHighlightsCount > 0 && (
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FDE9DB] px-3 py-1.5 font-semibold text-ink">
+              <Highlighter className="h-3.5 w-3.5 text-copper" />
+              <span>{totalHighlightsCount} saved highlights</span>
+            </span>
+          )}
+          {totalNotesCount > 0 && (
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-well px-3 py-1.5 font-semibold text-ink">
+              <StickyNote className="h-3.5 w-3.5 text-ink" />
+              <span>{totalNotesCount} personal notes</span>
+            </span>
+          )}
         </section>
       )}
 
@@ -462,201 +825,141 @@ export function EgwLibraryClient() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search titles, topics, SC, GC, DA..."
+            placeholder="Search titles, topics, SC, DA, GC..."
             aria-label="Search Ellen G. White Library"
             className="w-full rounded-lg border border-hairline bg-white py-2 pl-9 pr-3 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Section 1: 4 Complete In-App Books from User's Drive */}
-      {localBooks.length > 0 && (
-        <section className="space-y-5">
-          <div className="border-b border-hairline pb-3">
-            <h2 className="font-heading text-2xl font-semibold tracking-[-0.015em] text-ink">
-              Complete In-App Books &amp; PDFs ({localBooks.length})
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              Full chapter-by-chapter text ready to read on this site, alongside
-              the original downloadable PDFs.
-            </p>
-          </div>
+      {/* All 18 Complete In-App Books Grid */}
+      {filteredBooks.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filteredBooks.map((book) => {
+            const prog = progressMap[book.id];
+            const spot = lineSpots[book.id];
+            const pct =
+              prog && prog.totalChapters
+                ? Math.round(((prog.chapterIdx + 1) / prog.totalChapters) * 100)
+                : 0;
+            const bookNoteCount = Object.values(notes).filter(
+              (n) => n.bookId === book.id
+            ).length;
+            const bookHlCount = Object.values(highlights).filter(
+              (h) => h.bookId === book.id
+            ).length;
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {localBooks.map((book) => {
-              const prog = progressMap[book.id];
-              const pct =
-                prog && prog.totalChapters
-                  ? Math.round(((prog.chapterIdx + 1) / prog.totalChapters) * 100)
-                  : 0;
-
-              return (
-                <article
-                  key={book.id}
-                  className="editorial-card editorial-card-interactive relative flex flex-col justify-between gap-5 overflow-hidden p-6 pl-7"
-                >
-                  <span
-                    className={`absolute bottom-0 left-0 top-0 w-1.5 ${book.spineColor}`}
-                    aria-hidden="true"
-                  />
-
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-copper">
-                        {book.categoryLabel}
-                      </span>
-                      <span className="rounded-full bg-paper px-2.5 py-0.5 font-semibold tabular-nums text-ink">
-                        {book.abbr} · {book.year}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">
-                        {book.title}
-                      </h3>
-                      <p className="mt-1 text-xs font-medium tabular-nums text-[#546E7E]">
-                        {book.chaptersCount} chapters · {book.pagesCount} pages
-                        · Full in-app reader &amp; PDF
-                      </p>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-[#3C5565]">
-                      {book.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {book.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-medium text-[#466070]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {prog && (
-                      <div className="space-y-1.5 pt-1">
-                        <div className="flex items-center justify-between text-[11.5px] font-medium text-[#546E7E]">
-                          <span className="max-w-[78%] truncate">
-                            {prog.chapterTitle}
-                          </span>
-                          <span className="font-semibold tabular-nums text-copper">
-                            {pct}%
-                          </span>
-                        </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-well">
-                          <div
-                            className="h-full rounded-full bg-copper transition-all"
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5 border-t border-hairline pt-4">
-                    <button
-                      type="button"
-                      onClick={() => openBookReader(book.id)}
-                      className="btn-ink inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" />
-                      <span>{prog ? "Continue Reading" : "Read Now"}</span>
-                    </button>
-                    {book.pdfPath && (
-                      <a
-                        href={book.pdfPath}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
-                      >
-                        <FileText className="h-3.5 w-3.5 text-copper" />
-                        <span>PDF</span>
-                      </a>
-                    )}
-                    <a
-                      href={book.egwEstateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${book.title} on EGW Writings`}
-                      title="Open on EGW Writings"
-                      className="btn-outline inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Section 2: Essential EGW Estate Collection (Swiss Open Ledger / Grid) */}
-      {estateBooks.length > 0 && (
-        <section className="grid grid-cols-1 gap-8 border-t border-hairline pt-10 lg:grid-cols-[0.34fr_0.66fr] lg:items-start">
-          <div className="space-y-3 lg:sticky lg:top-28">
-            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink">
-              Essential EGW Estate Collection
-            </h2>
-            <p className="text-sm leading-relaxed text-[#466070]">
-              Direct verified links to {estateBooks.length} foundational works
-              on the official Ellen G. White Estate online reader.
-            </p>
-            <a
-              href="https://egwwritings.org/apps"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:text-copper hover:decoration-copper"
-            >
-              <span>Download the free EGW Writings mobile &amp; desktop app</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <div className="divide-y divide-hairline border-t border-hairline lg:border-t-0">
-            {estateBooks.map((book, idx) => (
+            return (
               <article
                 key={book.id}
-                className={`flex flex-col justify-between gap-4 sm:flex-row sm:items-center ${
-                  idx === 0 ? "pb-6" : "py-6"
-                }`}
+                className="editorial-card editorial-card-interactive relative flex flex-col justify-between gap-4 overflow-hidden p-5 pl-6"
               >
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span
+                  className={`absolute bottom-0 left-0 top-0 w-1.5 ${book.spineColor}`}
+                  aria-hidden="true"
+                />
+
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-copper">
                       {book.categoryLabel}
                     </span>
-                    <span className="tabular-nums text-[#546E7E]">
+                    <span className="rounded-full bg-paper px-2.5 py-0.5 font-semibold tabular-nums text-ink">
                       {book.abbr} · {book.year}
                     </span>
                   </div>
-                  <h3 className="font-heading text-xl font-semibold text-ink">
-                    {book.title}
-                  </h3>
-                  <p className="max-w-[56ch] text-sm leading-relaxed text-[#466070]">
+
+                  <div>
+                    <h2 className="font-heading text-xl font-semibold leading-snug text-ink">
+                      {book.title}
+                    </h2>
+                    <p className="mt-1 text-xs font-medium tabular-nums text-[#546E7E]">
+                      {book.chaptersCount} chapters · {book.pagesCount} pages
+                    </p>
+                  </div>
+
+                  <p className="line-clamp-3 text-sm leading-relaxed text-[#3C5565]">
                     {book.description}
                   </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {book.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-medium text-[#466070]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {(prog || spot || bookHlCount > 0 || bookNoteCount > 0) && (
+                    <div className="space-y-1.5 rounded-lg bg-paper/75 p-2.5">
+                      {prog && (
+                        <>
+                          <div className="flex items-center justify-between text-[11px] font-medium text-[#546E7E]">
+                            <span className="max-w-[78%] truncate">
+                              {spot
+                                ? `Spot: ${spot.chapterTitle} (¶${spot.paragraphIdx + 1})`
+                                : prog.chapterTitle}
+                            </span>
+                            <span className="font-semibold tabular-nums text-copper">
+                              {pct}%
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-well">
+                            <div
+                              className="h-full rounded-full bg-copper transition-all"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </>
+                      )}
+                      {(bookHlCount > 0 || bookNoteCount > 0) && (
+                        <p className="text-[11px] font-medium text-[#466070]">
+                          {bookHlCount} highlights · {bookNoteCount} notes
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                <a
-                  href={book.egwEstateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
-                >
-                  <span>Read Online</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-3.5">
+                  <button
+                    type="button"
+                    onClick={() => void openBookReader(book.id)}
+                    className="btn-ink inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>{prog || spot ? "Continue" : "Read Now"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void openBookReader(book.id, undefined, undefined, "community")
+                    }
+                    title="Comments & Questions on this book"
+                    className="btn-outline inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5 text-copper" />
+                    <span>Q&amp;A</span>
+                  </button>
+                  <a
+                    href={book.pdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open PDF"
+                    className="btn-outline inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-copper" />
+                    <span>PDF</span>
+                  </a>
+                </div>
               </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Empty Search Fallback */}
-      {filteredBooks.length === 0 && (
+            );
+          })}
+        </div>
+      ) : (
         <div className="editorial-card flex flex-col items-center gap-3 p-10 text-center">
           <p className="text-sm text-[#466070]">
             No books in this catalog matched &ldquo;{search}&rdquo;.
@@ -673,13 +976,13 @@ export function EgwLibraryClient() {
         </div>
       )}
 
-      {/* Full Editorial Book Reader Modal (Portaled to body above sticky header) */}
+      {/* Full Editorial Book Reader Modal (Portaled to body) */}
       {readerOpen &&
         activeBookMeta &&
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[140] flex items-center justify-center bg-[#091822]/55 p-2 backdrop-blur-sm sm:p-4"
+            className="fixed inset-0 z-[140] flex items-center justify-center bg-[#091822]/55 p-1.5 backdrop-blur-sm sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="egw-reader-title"
@@ -687,31 +990,47 @@ export function EgwLibraryClient() {
               if (e.target === e.currentTarget) setReaderOpen(false);
             }}
           >
-          <div className="animate-fade-up flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
-            {/* Reader Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-hairline bg-paper px-4 py-3.5 sm:px-6">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-semibold text-copper">
-                    {activeBookMeta.abbr} · {activeBookMeta.year}
-                  </span>
-                  {activeBookData && (
-                    <span className="tabular-nums text-[#546E7E]">
-                      Chapter {chapterIdx + 1} of{" "}
-                      {activeBookData.chapters.length}
+            <div className="animate-fade-up flex h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
+              {/* Reader Header */}
+              <div className="flex items-start justify-between gap-3 border-b border-hairline bg-paper px-4 py-3 sm:px-6">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-semibold text-copper">
+                      {activeBookMeta.abbr} · {activeBookMeta.year}
                     </span>
-                  )}
+                    {activeBookData && (
+                      <span className="tabular-nums text-[#546E7E]">
+                        Chapter {chapterIdx + 1} of{" "}
+                        {activeBookData.chapters.length}
+                      </span>
+                    )}
+                    {activeBookSpot && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          selectChapter(
+                            activeBookSpot.chapterIdx,
+                            activeBookSpot.paragraphIdx
+                          )
+                        }
+                        className="inline-flex items-center gap-1 rounded-full bg-copper/12 px-2 py-0.5 text-[11px] font-semibold text-copper hover:bg-copper/20"
+                      >
+                        <MapPin className="h-3 w-3" />
+                        <span>
+                          Jump to Saved Spot (¶{activeBookSpot.paragraphIdx + 1})
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                  <h2
+                    id="egw-reader-title"
+                    className="font-heading mt-0.5 truncate text-lg font-semibold text-ink sm:text-xl"
+                  >
+                    {activeBookMeta.title}
+                  </h2>
                 </div>
-                <h2
-                  id="egw-reader-title"
-                  className="font-heading mt-0.5 truncate text-lg font-semibold text-ink sm:text-xl"
-                >
-                  {activeBookMeta.title}
-                </h2>
-              </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                {activeBookMeta.pdfPath && (
+                <div className="flex shrink-0 items-center gap-2">
                   <a
                     href={activeBookMeta.pdfPath}
                     target="_blank"
@@ -721,287 +1040,812 @@ export function EgwLibraryClient() {
                     <FileText className="h-3.5 w-3.5 text-copper" />
                     <span>PDF</span>
                   </a>
-                )}
-                <a
-                  href={activeBookMeta.egwEstateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline hidden h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold sm:inline-flex"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  <span>Estate</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setReaderOpen(false)}
-                  aria-label="Close reader"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#466070] transition hover:bg-well hover:text-ink"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Reader Controls Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-white px-4 py-2.5 sm:px-6">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSidebarOpen((v) => !v)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
-                    sidebarOpen
-                      ? "border-ink bg-ink text-white"
-                      : "border-hairline bg-paper text-ink hover:border-ink"
-                  }`}
-                >
-                  <List className="h-3.5 w-3.5" />
-                  <span>
-                    Chapters
-                    {activeBookData ? ` (${activeBookData.chapters.length})` : ""}
-                  </span>
-                </button>
-
-                {activeBookData && (
                   <button
                     type="button"
-                    onClick={toggleBookmark}
+                    onClick={() => setReaderOpen(false)}
+                    aria-label="Close reader"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#466070] transition hover:bg-well hover:text-ink"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Reader Controls Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-white px-4 py-2.5 sm:px-6">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (sidebarOpen && sidebarTab === "chapters") {
+                        setSidebarOpen(false);
+                      } else {
+                        setSidebarTab("chapters");
+                        setSidebarOpen(true);
+                      }
+                    }}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
-                      isCurrentBookmarked
-                        ? "border-copper bg-copper/10 text-copper"
+                      sidebarOpen && sidebarTab === "chapters"
+                        ? "border-ink bg-ink text-white"
+                        : "border-hairline bg-paper text-ink hover:border-ink"
+                    }`}
+                  >
+                    <List className="h-3.5 w-3.5" />
+                    <span>Chapters</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (sidebarOpen && sidebarTab === "annotations") {
+                        setSidebarOpen(false);
+                      } else {
+                        setSidebarTab("annotations");
+                        setSidebarOpen(true);
+                      }
+                    }}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                      sidebarOpen && sidebarTab === "annotations"
+                        ? "border-ink bg-ink text-white"
+                        : "border-hairline bg-paper text-ink hover:border-ink"
+                    }`}
+                  >
+                    <Highlighter className="h-3.5 w-3.5" />
+                    <span>
+                      Highlights &amp; Notes (
+                      {activeBookAnnotations.highlights.length +
+                        activeBookAnnotations.notes.length}
+                      )
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (sidebarOpen && sidebarTab === "community") {
+                        setSidebarOpen(false);
+                      } else {
+                        setSidebarTab("community");
+                        setSidebarOpen(true);
+                      }
+                    }}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                      sidebarOpen && sidebarTab === "community"
+                        ? "border-copper bg-copper text-white"
+                        : "border-hairline bg-paper text-ink hover:border-ink"
+                    }`}
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    <span>Q&amp;A &amp; Comments ({bookPosts.length})</span>
+                  </button>
+
+                  {activeBookData && (
+                    <button
+                      type="button"
+                      onClick={toggleChapterBookmark}
+                      className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                        isCurrentBookmarked
+                          ? "border-copper bg-copper/10 text-copper"
+                          : "border-hairline bg-white text-ink hover:border-ink"
+                      }`}
+                    >
+                      <Bookmark
+                        className={`h-3.5 w-3.5 ${
+                          isCurrentBookmarked ? "fill-copper text-copper" : ""
+                        }`}
+                      />
+                      <span className="hidden sm:inline">
+                        {isCurrentBookmarked ? "Bookmarked" : "Bookmark Ch."}
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={sizeIdx <= 0}
+                    onClick={() =>
+                      persistPrefs(
+                        FONT_SIZES[Math.max(0, sizeIdx - 1)],
+                        serifMode
+                      )
+                    }
+                    aria-label="Decrease text size"
+                    className="inline-flex h-8 items-center rounded-lg border border-hairline bg-white px-2.5 text-xs font-semibold text-ink transition hover:border-ink disabled:opacity-40"
+                  >
+                    A-
+                  </button>
+                  <button
+                    type="button"
+                    disabled={sizeIdx >= FONT_SIZES.length - 1}
+                    onClick={() =>
+                      persistPrefs(
+                        FONT_SIZES[Math.min(FONT_SIZES.length - 1, sizeIdx + 1)],
+                        serifMode
+                      )
+                    }
+                    aria-label="Increase text size"
+                    className="inline-flex h-8 items-center rounded-lg border border-hairline bg-white px-2.5 text-xs font-semibold text-ink transition hover:border-ink disabled:opacity-40"
+                  >
+                    A+
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => persistPrefs(fontSize, !serifMode)}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                      serifMode
+                        ? "border-ink bg-ink text-white"
                         : "border-hairline bg-white text-ink hover:border-ink"
                     }`}
                   >
-                    <Bookmark
-                      className={`h-3.5 w-3.5 ${
-                        isCurrentBookmarked ? "fill-copper text-copper" : ""
-                      }`}
-                    />
-                    <span>{isCurrentBookmarked ? "Bookmarked" : "Bookmark"}</span>
+                    <Type className="h-3.5 w-3.5" />
+                    <span>{serifMode ? "Serif" : "Sans"}</span>
                   </button>
-                )}
+                </div>
               </div>
 
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  disabled={sizeIdx <= 0}
-                  onClick={() =>
-                    persistPrefs(FONT_SIZES[Math.max(0, sizeIdx - 1)], serifMode)
-                  }
-                  aria-label="Decrease text size"
-                  className="inline-flex h-8 items-center rounded-lg border border-hairline bg-white px-2.5 text-xs font-semibold text-ink transition hover:border-ink disabled:opacity-40"
-                >
-                  A-
-                </button>
-                <button
-                  type="button"
-                  disabled={sizeIdx >= FONT_SIZES.length - 1}
-                  onClick={() =>
-                    persistPrefs(
-                      FONT_SIZES[Math.min(FONT_SIZES.length - 1, sizeIdx + 1)],
-                      serifMode
-                    )
-                  }
-                  aria-label="Increase text size"
-                  className="inline-flex h-8 items-center rounded-lg border border-hairline bg-white px-2.5 text-xs font-semibold text-ink transition hover:border-ink disabled:opacity-40"
-                >
-                  A+
-                </button>
-                <button
-                  type="button"
-                  onClick={() => persistPrefs(fontSize, !serifMode)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
-                    serifMode
-                      ? "border-ink bg-ink text-white"
-                      : "border-hairline bg-white text-ink hover:border-ink"
-                  }`}
-                >
-                  <Type className="h-3.5 w-3.5" />
-                  <span>{serifMode ? "Serif" : "Sans"}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Reader Body */}
-            {loadingBook ? (
-              <div className="flex-1 space-y-3 p-8">
-                <p className="text-sm text-[#466070]">
-                  Opening {activeBookMeta.title}...
-                </p>
-                <div className="h-4 w-2/5 animate-pulse rounded bg-well" />
-                <div className="h-4 w-5/6 animate-pulse rounded bg-well" />
-                <div className="h-4 w-3/4 animate-pulse rounded bg-well" />
-              </div>
-            ) : readerError || !activeBookData ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-                <p className="max-w-md text-sm text-[#466070]">
-                  {readerError || "Unable to display this book."}
-                </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  {activeBookMeta.pdfPath && (
-                    <a
-                      href={activeBookMeta.pdfPath}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-                    >
-                      <FileText className="h-3.5 w-3.5" />
-                      <span>Open Original PDF</span>
-                    </a>
-                  )}
+              {/* Reader Body */}
+              {loadingBook ? (
+                <div className="flex-1 space-y-3 p-8">
+                  <p className="text-sm text-[#466070]">
+                    Opening {activeBookMeta.title}...
+                  </p>
+                  <div className="h-4 w-2/5 animate-pulse rounded bg-well" />
+                  <div className="h-4 w-5/6 animate-pulse rounded bg-well" />
+                  <div className="h-4 w-3/4 animate-pulse rounded bg-well" />
+                </div>
+              ) : readerError || !activeBookData ? (
+                <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+                  <p className="max-w-md text-sm text-[#466070]">
+                    {readerError || "Unable to display this book."}
+                  </p>
                   <a
-                    href={activeBookMeta.egwEstateUrl}
+                    href={activeBookMeta.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+                    className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
                   >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    <span>Read on EGW Writings</span>
+                    <FileText className="h-3.5 w-3.5" />
+                    <span>Open Original PDF</span>
                   </a>
                 </div>
-              </div>
-            ) : (
-              <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[19rem_minmax(0,1fr)]">
-                {/* Chapters & Search Sidebar */}
-                {sidebarOpen && (
-                  <aside className="flex max-h-60 min-h-0 flex-col border-b border-hairline bg-paper/65 lg:max-h-none lg:border-b-0 lg:border-r">
-                    <div className="border-b border-hairline p-3">
-                      <div className="relative">
-                        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6C8494]" />
-                        <input
-                          type="search"
-                          value={inBookQuery}
-                          onChange={(e) => setInBookQuery(e.target.value)}
-                          placeholder="Search inside book..."
-                          className="w-full rounded-lg border border-hairline bg-white py-1.5 pl-8 pr-2.5 text-xs text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
-                        />
-                      </div>
-                    </div>
+              ) : (
+                <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[21rem_minmax(0,1fr)]">
+                  {/* Left Sidebar: Chapters / Highlights & Notes / Community Q&A */}
+                  {sidebarOpen && (
+                    <aside className="flex max-h-80 min-h-0 flex-col border-b border-hairline bg-paper/70 lg:max-h-none lg:border-b-0 lg:border-r">
+                      {sidebarTab === "chapters" && (
+                        <>
+                          <div className="border-b border-hairline p-3">
+                            <div className="relative">
+                              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6C8494]" />
+                              <input
+                                type="search"
+                                value={inBookQuery}
+                                onChange={(e) => setInBookQuery(e.target.value)}
+                                placeholder="Search inside book..."
+                                className="w-full rounded-lg border border-hairline bg-white py-1.5 pl-8 pr-2.5 text-xs text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
+                              />
+                            </div>
+                          </div>
 
-                    <div className="flex-1 space-y-1 overflow-y-auto p-2.5">
-                      {chapterSearchMatches.length > 0 ? (
-                        chapterSearchMatches.map(({ ch, idx, count }) => {
-                          const active = idx === chapterIdx;
-                          const chBookmarked = bookmarks.some(
-                            (b) => b.key === `${activeBookId}:${idx}`
-                          );
-                          return (
-                            <button
-                              key={ch.id}
-                              type="button"
-                              onClick={() => selectChapter(idx)}
-                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition ${
-                                active
-                                  ? "bg-ink font-semibold text-white"
-                                  : "text-[#2C4656] hover:bg-white hover:text-ink"
-                              }`}
-                            >
-                              <span className="truncate">{ch.title}</span>
-                              <span className="flex shrink-0 items-center gap-1.5">
-                                {count > 0 && (
-                                  <span
-                                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                          <div className="flex-1 space-y-1 overflow-y-auto p-2.5">
+                            {chapterSearchMatches.length > 0 ? (
+                              chapterSearchMatches.map(({ ch, idx, count }) => {
+                                const active = idx === chapterIdx;
+                                const chBookmarked = bookmarks.some(
+                                  (b) => b.key === `${activeBookId}:${idx}`
+                                );
+                                const hasSpot =
+                                  activeBookSpot?.chapterIdx === idx;
+                                return (
+                                  <button
+                                    key={ch.id}
+                                    type="button"
+                                    onClick={() => selectChapter(idx)}
+                                    className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition ${
                                       active
-                                        ? "bg-white/20 text-white"
-                                        : "bg-copper/15 text-copper"
+                                        ? "bg-ink font-semibold text-white"
+                                        : "text-[#2C4656] hover:bg-white hover:text-ink"
                                     }`}
                                   >
-                                    {count}
-                                  </span>
-                                )}
-                                {chBookmarked && (
-                                  <Bookmark
-                                    className={`h-3 w-3 ${
-                                      active
-                                        ? "fill-white text-white"
-                                        : "fill-copper text-copper"
-                                    }`}
-                                  />
-                                )}
-                              </span>
-                            </button>
-                          );
-                        })
-                      ) : (
-                        <p className="p-4 text-center text-xs text-[#546E7E]">
-                          No chapters matched &ldquo;{inBookQuery}&rdquo;.
-                        </p>
+                                    <span className="truncate">{ch.title}</span>
+                                    <span className="flex shrink-0 items-center gap-1">
+                                      {hasSpot && (
+                                        <MapPin
+                                          className={`h-3 w-3 ${
+                                            active ? "text-white" : "text-copper"
+                                          }`}
+                                          aria-label="Reading spot saved here"
+                                        />
+                                      )}
+                                      {count > 0 && (
+                                        <span
+                                          className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                                            active
+                                              ? "bg-white/20 text-white"
+                                              : "bg-copper/15 text-copper"
+                                          }`}
+                                        >
+                                          {count}
+                                        </span>
+                                      )}
+                                      {chBookmarked && (
+                                        <Bookmark
+                                          className={`h-3 w-3 ${
+                                            active
+                                              ? "fill-white text-white"
+                                              : "fill-copper text-copper"
+                                          }`}
+                                        />
+                                      )}
+                                    </span>
+                                  </button>
+                                );
+                              })
+                            ) : (
+                              <p className="p-4 text-center text-xs text-[#546E7E]">
+                                No chapters matched &ldquo;{inBookQuery}&rdquo;.
+                              </p>
+                            )}
+                          </div>
+                        </>
+                      )}
+
+                      {sidebarTab === "annotations" && (
+                        <div className="flex-1 space-y-4 overflow-y-auto p-3.5 text-xs">
+                          <div className="rounded-lg bg-white p-3 text-[#466070] shadow-sm">
+                            <strong className="text-ink">Tip:</strong> Tap any
+                            paragraph while reading to mark your exact stopping
+                            line, highlight it in color, or add a personal note.
+                          </div>
+
+                          {activeBookAnnotations.spot && (
+                            <div className="space-y-1.5">
+                              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-wide text-copper">
+                                Saved Stopping Line
+                              </h3>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  selectChapter(
+                                    activeBookAnnotations.spot!.chapterIdx,
+                                    activeBookAnnotations.spot!.paragraphIdx
+                                  )
+                                }
+                                className="w-full rounded-lg border border-copper/35 bg-white p-3 text-left transition hover:border-copper"
+                              >
+                                <div className="font-semibold text-ink">
+                                  {activeBookAnnotations.spot.chapterTitle} (¶
+                                  {activeBookAnnotations.spot.paragraphIdx + 1})
+                                </div>
+                                <p className="mt-1 line-clamp-2 text-[#466070]">
+                                  &ldquo;{activeBookAnnotations.spot.snippet}...&rdquo;
+                                </p>
+                              </button>
+                            </div>
+                          )}
+
+                          <div className="space-y-1.5">
+                            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-wide text-[#546E7E]">
+                              Personal Notes ({activeBookAnnotations.notes.length})
+                            </h3>
+                            {activeBookAnnotations.notes.length === 0 ? (
+                              <p className="text-[#546E7E]">
+                                No notes in this book yet.
+                              </p>
+                            ) : (
+                              activeBookAnnotations.notes.map((n) => (
+                                <div
+                                  key={n.key}
+                                  className="rounded-lg border border-hairline bg-white p-3"
+                                >
+                                  <div className="flex items-start justify-between gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        selectChapter(n.chapterIdx, n.paragraphIdx)
+                                      }
+                                      className="text-left font-semibold text-ink hover:text-copper"
+                                    >
+                                      {n.chapterTitle} · ¶{n.paragraphIdx + 1}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => deleteParagraphNote(n.key)}
+                                      aria-label="Delete note"
+                                      className="text-[#6C8494] hover:text-copper"
+                                    >
+                                      <Trash2 className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                  <p className="mt-1.5 text-[#1c3545]">{n.note}</p>
+                                </div>
+                              ))
+                            )}
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-wide text-[#546E7E]">
+                              Highlights ({activeBookAnnotations.highlights.length})
+                            </h3>
+                            {activeBookAnnotations.highlights.length === 0 ? (
+                              <p className="text-[#546E7E]">
+                                No highlighted passages yet.
+                              </p>
+                            ) : (
+                              activeBookAnnotations.highlights.map((h) => (
+                                <button
+                                  key={h.key}
+                                  type="button"
+                                  onClick={() =>
+                                    selectChapter(h.chapterIdx, h.paragraphIdx)
+                                  }
+                                  className={`w-full rounded-lg p-3 text-left transition hover:opacity-90 ${HIGHLIGHT_STYLES[h.tone].bg}`}
+                                >
+                                  <div className="font-semibold text-ink">
+                                    {h.chapterTitle} · ¶{h.paragraphIdx + 1}
+                                  </div>
+                                  <p className="mt-1 line-clamp-2 text-[#2C4656]">
+                                    &ldquo;{h.snippet}...&rdquo;
+                                  </p>
+                                </button>
+                              ))
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {sidebarTab === "community" && (
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                          <form
+                            onSubmit={(e) => void handleCommunityPostSubmit(e)}
+                            className="space-y-2.5 border-b border-hairline bg-white p-3.5"
+                          >
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setPostKind("book-comment")}
+                                className={`rounded-md py-1.5 text-[11px] font-semibold ${
+                                  postKind === "book-comment"
+                                    ? "bg-ink text-white"
+                                    : "bg-paper text-[#466070]"
+                                }`}
+                              >
+                                Share Thought
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setPostKind("book-question")}
+                                className={`rounded-md py-1.5 text-[11px] font-semibold ${
+                                  postKind === "book-question"
+                                    ? "bg-copper text-white"
+                                    : "bg-paper text-[#466070]"
+                                }`}
+                              >
+                                Ask Question
+                              </button>
+                            </div>
+                            <input
+                              type="text"
+                              maxLength={48}
+                              value={postAuthor}
+                              onChange={(e) => setPostAuthor(e.target.value)}
+                              placeholder="Name (optional, blank = Anonymous)"
+                              className="w-full rounded-lg border border-hairline bg-paper px-2.5 py-1.5 text-xs text-ink placeholder-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
+                            />
+                            <textarea
+                              rows={2}
+                              required
+                              maxLength={300}
+                              value={postBody}
+                              onChange={(e) => setPostBody(e.target.value)}
+                              placeholder={
+                                postKind === "book-question"
+                                  ? "Ask a question about this book or chapter..."
+                                  : "What stood out to you in this book?"
+                              }
+                              className="w-full rounded-lg border border-hairline bg-paper px-2.5 py-2 text-xs text-ink placeholder-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
+                            />
+                            <div className="flex items-center justify-between gap-2">
+                              <Link
+                                href="/community"
+                                onClick={() => setReaderOpen(false)}
+                                className="text-[11px] font-semibold text-copper hover:underline"
+                              >
+                                Full Q&amp;A Board
+                              </Link>
+                              <button
+                                type="submit"
+                                disabled={postingCommunity}
+                                className="btn-ink inline-flex h-8 items-center gap-1 rounded-lg px-3 text-xs font-semibold disabled:opacity-60"
+                              >
+                                <Send className="h-3 w-3" />
+                                <span>{postingCommunity ? "..." : "Post"}</span>
+                              </button>
+                            </div>
+                          </form>
+
+                          <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
+                            {loadingPosts ? (
+                              <p className="text-center text-xs text-[#546E7E]">
+                                Loading discussion...
+                              </p>
+                            ) : bookPosts.length === 0 ? (
+                              <p className="rounded-lg bg-white p-4 text-center text-xs text-[#546E7E]">
+                                No comments or questions on this book yet. Share
+                                the first one above!
+                              </p>
+                            ) : (
+                              bookPosts.map((post) => (
+                                <div
+                                  key={post.id}
+                                  className="space-y-2 rounded-lg border border-hairline bg-white p-3 text-xs"
+                                >
+                                  <div className="flex items-center justify-between gap-1">
+                                    <span
+                                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                        post.kind === "book-question"
+                                          ? "bg-copper/12 text-copper"
+                                          : "bg-paper text-ink"
+                                      }`}
+                                    >
+                                      {post.kind === "book-question" ? (
+                                        <HelpCircle className="h-2.5 w-2.5" />
+                                      ) : (
+                                        <MessageSquare className="h-2.5 w-2.5" />
+                                      )}
+                                      {post.kind === "book-question"
+                                        ? "Question"
+                                        : "Thought"}
+                                    </span>
+                                    <span className="text-[11px] text-[#546E7E]">
+                                      {post.authorName || "Anonymous"}
+                                    </span>
+                                  </div>
+                                  <p className="leading-relaxed text-ink">
+                                    {post.body}
+                                  </p>
+
+                                  {post.replies.length > 0 && (
+                                    <div className="space-y-1.5 border-l-2 border-hairline pl-2.5">
+                                      {post.replies.map((r) => (
+                                        <div
+                                          key={r.id}
+                                          className="rounded bg-paper/80 px-2 py-1.5"
+                                        >
+                                          <span className="font-semibold text-ink">
+                                            {r.authorName || "Anonymous"}:{" "}
+                                          </span>
+                                          <span className="text-[#2C4656]">
+                                            {r.body}
+                                          </span>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
+
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setReplyOpenId(
+                                        replyOpenId === post.id ? null : post.id
+                                      )
+                                    }
+                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-copper hover:underline"
+                                  >
+                                    <Reply className="h-3 w-3" />
+                                    <span>
+                                      {replyOpenId === post.id
+                                        ? "Cancel"
+                                        : `Reply (${post.replies.length})`}
+                                    </span>
+                                  </button>
+
+                                  {replyOpenId === post.id && (
+                                    <form
+                                      onSubmit={(e) =>
+                                        void handleCommunityReplySubmit(e, post.id)
+                                      }
+                                      className="space-y-1.5 pt-1"
+                                    >
+                                      <input
+                                        type="text"
+                                        maxLength={48}
+                                        value={replyAuthor}
+                                        onChange={(e) =>
+                                          setReplyAuthor(e.target.value)
+                                        }
+                                        placeholder="Name (optional)"
+                                        className="w-full rounded border border-hairline bg-paper px-2 py-1 text-[11px]"
+                                      />
+                                      <div className="flex gap-1">
+                                        <input
+                                          type="text"
+                                          required
+                                          maxLength={300}
+                                          value={replyBody}
+                                          onChange={(e) =>
+                                            setReplyBody(e.target.value)
+                                          }
+                                          placeholder="Write a reply..."
+                                          className="flex-1 rounded border border-hairline bg-paper px-2 py-1 text-[11px]"
+                                        />
+                                        <button
+                                          type="submit"
+                                          disabled={replying}
+                                          className="btn-ink rounded px-2.5 py-1 text-[11px] font-semibold"
+                                        >
+                                          Send
+                                        </button>
+                                      </div>
+                                    </form>
+                                  )}
+                                </div>
+                              ))
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </aside>
+                  )}
+
+                  {/* Chapter Prose Pane with Interactive Line Spot, Highlighting & Personal Notes */}
+                  <div
+                    className={`flex min-h-0 flex-col overflow-hidden bg-white ${
+                      sidebarOpen ? "" : "lg:col-span-2"
+                    }`}
+                  >
+                    <div
+                      ref={scrollPaneRef}
+                      className="flex-1 overflow-y-auto px-4 py-6 sm:px-10 sm:py-8"
+                    >
+                      {currentChapter && (
+                        <article
+                          className={`reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
+                            serifMode ? "prose-serif" : ""
+                          }`}
+                        >
+                          <div className="mb-6 border-b border-hairline pb-4">
+                            <p className="font-sans text-xs font-semibold tabular-nums text-copper">
+                              {activeBookMeta.title} · Page{" "}
+                              {currentChapter.startPage}
+                            </p>
+                            <h1 className="!my-1 font-heading text-2xl font-semibold text-ink sm:text-[1.85rem]">
+                              {currentChapter.title}
+                            </h1>
+                            <p className="font-sans mt-2 text-xs text-[#546E7E]">
+                              Tap any paragraph to mark where you stopped,
+                              highlight it, or add a personal note.
+                            </p>
+                          </div>
+
+                          <div className="space-y-3">
+                            {currentChapter.paragraphs.map((para, pIdx) => {
+                              const pKey = `${activeBookId}:${chapterIdx}:${pIdx}`;
+                              const hl = highlights[pKey];
+                              const note = notes[pKey];
+                              const isSpot =
+                                activeBookSpot?.chapterIdx === chapterIdx &&
+                                activeBookSpot?.paragraphIdx === pIdx;
+                              const isSelected = activeParaIdx === pIdx;
+
+                              return (
+                                <div
+                                  key={pIdx}
+                                  id={`egw-para-${pIdx}`}
+                                  className={`group rounded-lg px-3 py-2 transition ${
+                                    hl
+                                      ? HIGHLIGHT_STYLES[hl.tone].bg
+                                      : isSelected
+                                      ? "bg-paper/80"
+                                      : "hover:bg-paper/45"
+                                  }`}
+                                >
+                                  {isSpot && (
+                                    <div className="font-sans mb-1.5 inline-flex items-center gap-1 rounded-full bg-copper px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                                      <MapPin className="h-3 w-3" />
+                                      <span>
+                                        Your Saved Reading Spot (Paragraph{" "}
+                                        {pIdx + 1})
+                                      </span>
+                                    </div>
+                                  )}
+
+                                  <p
+                                    onClick={() =>
+                                      setActiveParaIdx(isSelected ? null : pIdx)
+                                    }
+                                    className="!mb-0 cursor-pointer"
+                                  >
+                                    {renderHighlightedParagraph(
+                                      para,
+                                      inBookQuery
+                                    )}
+                                  </p>
+
+                                  {/* Inline Personal Note Display */}
+                                  {note && editingNoteIdx !== pIdx && (
+                                    <div className="font-sans mt-2.5 flex items-start justify-between gap-2 rounded-lg border border-hairline bg-white/90 px-3 py-2 text-xs text-[#2C4656]">
+                                      <div className="flex items-start gap-2">
+                                        <StickyNote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-copper" />
+                                        <div>
+                                          <span className="font-semibold text-ink">
+                                            Your Note:{" "}
+                                          </span>
+                                          {note.note}
+                                        </div>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setEditingNoteIdx(pIdx);
+                                          setNoteDraft(note.note);
+                                        }}
+                                        className="shrink-0 font-semibold text-copper hover:underline"
+                                      >
+                                        Edit
+                                      </button>
+                                    </div>
+                                  )}
+
+                                  {/* Interactive Paragraph Action Bar */}
+                                  {isSelected && (
+                                    <div className="font-sans mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-hairline/70 pt-2 text-xs">
+                                      <button
+                                        type="button"
+                                        onClick={() => markLineSpot(pIdx, para)}
+                                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
+                                          isSpot
+                                            ? "bg-copper text-white"
+                                            : "bg-white text-ink shadow-sm hover:bg-well"
+                                        }`}
+                                      >
+                                        <MapPin className="h-3 w-3" />
+                                        <span>
+                                          {isSpot
+                                            ? "Spot Saved"
+                                            : "Mark Where I Stopped"}
+                                        </span>
+                                      </button>
+
+                                      <div className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 shadow-sm">
+                                        <Highlighter className="h-3 w-3 text-[#546E7E]" />
+                                        {(
+                                          ["copper", "sage", "sky"] as HighlightTone[]
+                                        ).map((tone) => (
+                                          <button
+                                            key={tone}
+                                            type="button"
+                                            onClick={() =>
+                                              setParagraphHighlight(
+                                                pIdx,
+                                                para,
+                                                hl?.tone === tone ? null : tone
+                                              )
+                                            }
+                                            title={`Highlight ${HIGHLIGHT_STYLES[tone].label}`}
+                                            className={`h-4 w-4 rounded-full border ${
+                                              HIGHLIGHT_STYLES[tone].dot
+                                            } ${
+                                              hl?.tone === tone
+                                                ? "ring-2 ring-ink ring-offset-1"
+                                                : "border-black/15"
+                                            }`}
+                                          />
+                                        ))}
+                                        {hl && (
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              setParagraphHighlight(
+                                                pIdx,
+                                                para,
+                                                null
+                                              )
+                                            }
+                                            className="ml-1 text-[11px] font-semibold text-[#546E7E] hover:text-ink"
+                                          >
+                                            Clear
+                                          </button>
+                                        )}
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setEditingNoteIdx(pIdx);
+                                          setNoteDraft(note?.note || "");
+                                        }}
+                                        className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 font-semibold text-ink shadow-sm hover:bg-well"
+                                      >
+                                        <StickyNote className="h-3 w-3 text-copper" />
+                                        <span>
+                                          {note ? "Edit Note" : "Add Note"}
+                                        </span>
+                                      </button>
+                                    </div>
+                                  )}
+
+                                  {/* Inline Note Editor */}
+                                  {editingNoteIdx === pIdx && (
+                                    <div className="font-sans mt-2.5 space-y-2 rounded-lg border border-hairline bg-white p-3">
+                                      <textarea
+                                        rows={2}
+                                        value={noteDraft}
+                                        onChange={(e) =>
+                                          setNoteDraft(e.target.value)
+                                        }
+                                        placeholder="Write a personal note or takeaway for this paragraph..."
+                                        className="w-full rounded-md border border-hairline bg-paper px-2.5 py-2 text-xs text-ink placeholder-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
+                                      />
+                                      <div className="flex justify-end gap-2">
+                                        <button
+                                          type="button"
+                                          onClick={() => setEditingNoteIdx(null)}
+                                          className="btn-outline rounded-md px-3 py-1 text-xs font-semibold"
+                                        >
+                                          Cancel
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            saveParagraphNote(pIdx, para)
+                                          }
+                                          className="btn-ink rounded-md px-3 py-1 text-xs font-semibold"
+                                        >
+                                          Save Note
+                                        </button>
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </article>
                       )}
                     </div>
-                  </aside>
-                )}
 
-                {/* Chapter Prose Pane */}
-                <div
-                  className={`flex min-h-0 flex-col overflow-hidden bg-white ${
-                    sidebarOpen ? "" : "lg:col-span-2"
-                  }`}
-                >
-                  <div
-                    ref={scrollPaneRef}
-                    className="flex-1 overflow-y-auto px-5 py-6 sm:px-10 sm:py-8"
-                  >
-                    {currentChapter && (
-                      <article
-                        className={`reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
-                          serifMode ? "prose-serif" : ""
-                        }`}
+                    {/* Prev / Next Chapter Footer */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-paper/65 px-4 py-3 sm:px-6">
+                      <button
+                        type="button"
+                        disabled={chapterIdx <= 0}
+                        onClick={() => selectChapter(chapterIdx - 1)}
+                        className="btn-outline inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold disabled:pointer-events-none disabled:opacity-40"
                       >
-                        <div className="mb-6 border-b border-hairline pb-4">
-                          <p className="font-sans text-xs font-semibold tabular-nums text-copper">
-                            {activeBookMeta.title} · Page{" "}
-                            {currentChapter.startPage}
-                          </p>
-                          <h1 className="!my-1 font-heading text-2xl font-semibold text-ink sm:text-[1.85rem]">
-                            {currentChapter.title}
-                          </h1>
-                        </div>
-
-                        {currentChapter.paragraphs.map((para, pIdx) => (
-                          <p key={pIdx}>
-                            {renderHighlightedParagraph(para, inBookQuery)}
-                          </p>
-                        ))}
-                      </article>
-                    )}
-                  </div>
-
-                  {/* Prev / Next Chapter Footer */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-paper/65 px-4 py-3 sm:px-6">
-                    <button
-                      type="button"
-                      disabled={chapterIdx <= 0}
-                      onClick={() => selectChapter(chapterIdx - 1)}
-                      className="btn-outline inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold disabled:pointer-events-none disabled:opacity-40"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                      <span>Previous</span>
-                    </button>
-                    <span className="text-xs font-semibold tabular-nums text-[#546E7E]">
-                      {chapterIdx + 1} / {activeBookData.chapters.length} (
-                      {Math.round(
-                        ((chapterIdx + 1) / activeBookData.chapters.length) *
-                          100
-                      )}
-                      %)
-                    </span>
-                    <button
-                      type="button"
-                      disabled={chapterIdx >= activeBookData.chapters.length - 1}
-                      onClick={() => selectChapter(chapterIdx + 1)}
-                      className="btn-ink inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold disabled:pointer-events-none disabled:opacity-40"
-                    >
-                      <span>Next Chapter</span>
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
+                        <ChevronLeft className="h-4 w-4" />
+                        <span>Previous</span>
+                      </button>
+                      <span className="text-xs font-semibold tabular-nums text-[#546E7E]">
+                        {chapterIdx + 1} / {activeBookData.chapters.length} (
+                        {Math.round(
+                          ((chapterIdx + 1) / activeBookData.chapters.length) *
+                            100
+                        )}
+                        %)
+                      </span>
+                      <button
+                        type="button"
+                        disabled={
+                          chapterIdx >= activeBookData.chapters.length - 1
+                        }
+                        onClick={() => selectChapter(chapterIdx + 1)}
+                        className="btn-ink inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold disabled:pointer-events-none disabled:opacity-40"
+                      >
+                        <span>Next Chapter</span>
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </div>,
-        document.body
-      )}
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

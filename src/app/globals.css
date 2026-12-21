@@ -196,6 +196,19 @@
     border-radius: 0.25rem;
   }
 
+  .reading-prose .ss-question-callout {
+    margin: 0.9rem 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e6cdb9;
+    background-color: #fbf0ea;
+    color: #102a3a;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
   .verse-prose h2,
   .verse-prose h3 {
     font-family: var(--font-heading);

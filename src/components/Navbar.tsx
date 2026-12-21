@@ -15,6 +15,7 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  MessageSquare,
   Sparkles,
   Sun,
   User,
@@ -39,6 +40,7 @@ const ICON_MAP: Record<
   home: Home,
   sun: Sun,
   library: Library,
+  messageSquare: MessageSquare,
   sparkles: Sparkles,
   bookOpen: BookOpen,
   calendar: Calendar,
@@ -105,10 +107,10 @@ export function Navbar({
               </Link>
             ) : (
               <Link
-                href="/join"
+                href="/sabbath-school"
                 className="inline-flex shrink-0 items-center gap-1 font-semibold text-copper transition hover:text-ink"
               >
-                <span>Weekly Sabbath Fellowship</span>
+                <span>Read This Week&apos;s Sabbath School Lesson</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             )}
@@ -349,6 +351,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/community" className="text-[#3C5565] transition hover:text-ink">
+                  Community Q&amp;A Board
+                </Link>
+              </li>
+              <li>
                 <Link href="/studies" className="text-[#3C5565] transition hover:text-ink">
                   Bible Studies
                 </Link>
@@ -371,13 +378,12 @@ export function Footer() {
             <h3 className="font-sans text-xs font-semibold text-ink">Contact</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => openWhatsAppModal("dinner", DINNER_META.title)}
-                  className="text-left text-[#3C5565] transition hover:text-ink"
+                <Link
+                  href="/dinner"
+                  className="text-[#3C5565] transition hover:text-ink"
                 >
-                  Dinner RSVP ({CONTACTS.dinnerRsvp.name})
-                </button>
+                  2026 Youth Dinner (Concluded)
+                </Link>
               </li>
               <li>
                 <button

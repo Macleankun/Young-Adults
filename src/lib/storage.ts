@@ -1440,3 +1440,266 @@ export async function getAdminDashboardData(
     visitorAnalytics,
   };
 }
+
+// ============================================================================
+// COMMUNITY BOARD (BOOK COMMENTS, QUESTIONS, SABBATH SCHOOL REFLECTIONS, REPLIES)
+// Stored safely in shoebox_notes with namespaced target_id ('board:*' / 'reply:*')
+// so it works immediately on existing Supabase deployments with zero schema migration.
+// ============================================================================
+
+export type CommunityPostKind =
+  | "book-comment"
+  | "book-question"
+  | "ss-reflection"
+  | "study-icebreaker";
+
+export interface CommunityReply {
+  id: string;
+  parentId: string;
+  authorName: string | null;
+  body: string;
+  createdAt: string;
+}
+
+export interface CommunityPost {
+  id: string;
+  kind: CommunityPostKind;
+  contextId: string;
+  contextLabel: string;
+  promptQuestion: string | null;
+  authorName: string | null;
+  body: string;
+  createdAt: string;
+  replies: CommunityReply[];
+}
+
+interface EncodedCommunityPayload {
+  a?: string | null; // authorName
+  l?: string; // contextLabel
+  q?: string | null; // promptQuestion
+  t: string; // text body
+}
+
+function encodeCommunityBody(payload: EncodedCommunityPayload): string {
+  const author = payload.a ? payload.a.trim().slice(0, 48) : null;
+  const label = payload.l ? payload.l.trim().slice(0, 72) : "";
+  const prompt = payload.q ? payload.q.trim().slice(0, 120) : null;
+  let text = payload.t.trim().slice(0, 320);
+
+  const build = (t: string) => {
+    const obj: EncodedCommunityPayload = { t };
+    if (author) obj.a = author;
+    if (label) obj.l = label;
+    if (prompt) obj.q = prompt;
+    return JSON.stringify(obj);
+  };
+
+  let raw = build(text);
+  while (raw.length > 495 && text.length > 20) {
+    text = text.slice(0, text.length - 20);
+    raw = build(text);
+  }
+  return raw;
+}
+
+function decodeCommunityBody(raw: string): EncodedCommunityPayload {
+  try {
+    const parsed = JSON.parse(raw) as Partial<EncodedCommunityPayload>;
+    if (parsed && typeof parsed.t === "string") {
+      return {
+        a: typeof parsed.a === "string" ? parsed.a : null,
+        l: typeof parsed.l === "string" ? parsed.l : "",
+        q: typeof parsed.q === "string" ? parsed.q : null,
+        t: parsed.t,
+      };
+    }
+  } catch {
+    // Plain text fallback
+  }
+  return { a: null, l: "", q: null, t: raw };
+}
+
+export async function listCommunityPosts(filters?: {
+  kind?: CommunityPostKind;
+  contextId?: string;
+  limit?: number;
+}): Promise<CommunityPost[]> {
+  const limit = Math.min(200, Math.max(10, filters?.limit ?? 120));
+  const supabase = getSupabaseClient();
+
+  let rawPosts: { id: string; target_id: string; body: string; created_at: string }[] = [];
+  let rawReplies: { id: string; target_id: string; body: string; created_at: string }[] = [];
+
+  const targetPrefix = filters?.kind
+    ? filters.contextId
+      ? `board:${filters.kind}:${filters.contextId}`
+      : `board:${filters.kind}:%`
+    : filters?.contextId
+    ? `board:%:${filters.contextId}`
+    : "board:%";
+
+  if (supabase) {
+    let q = supabase
+      .from("shoebox_notes")
+      .select("id, target_id, body, created_at")
+      .eq("target_type", "study")
+      .in("status", ["visible", "answered"])
+      .order("created_at", { ascending: false })
+      .limit(limit);
+
+    if (targetPrefix.includes("%")) {
+      q = q.like("target_id", targetPrefix);
+    } else {
+      q = q.eq("target_id", targetPrefix);
+    }
+
+    const { data, error } = await q;
+    if (error) throw error;
+    rawPosts = data || [];
+
+    if (rawPosts.length > 0) {
+      const replyTargets = rawPosts.map((p) => `reply:${p.id}`);
+      const { data: rData, error: rErr } = await supabase
+        .from("shoebox_notes")
+        .select("id, target_id, body, created_at")
+        .eq("target_type", "study")
+        .in("target_id", replyTargets)
+        .in("status", ["visible", "answered"])
+        .order("created_at", { ascending: true })
+        .limit(400);
+      if (!rErr && rData) {
+        rawReplies = rData;
+      }
+    }
+  } else {
+    const store = readLocalStore();
+    rawPosts = store.shoeboxNotes
+      .filter((n) => {
+        if (n.targetType !== "study" || n.status === "hidden") return false;
+        if (!n.targetId.startsWith("board:")) return false;
+        const parts = n.targetId.split(":");
+        const kind = parts[1];
+        const ctxId = parts.slice(2).join(":");
+        if (filters?.kind && kind !== filters.kind) return false;
+        if (filters?.contextId && ctxId !== filters.contextId) return false;
+        return true;
+      })
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, limit)
+      .map((n) => ({
+        id: n.id,
+        target_id: n.targetId,
+        body: n.body,
+        created_at: n.createdAt,
+      }));
+
+    const postIdSet = new Set(rawPosts.map((p) => `reply:${p.id}`));
+    rawReplies = store.shoeboxNotes
+      .filter(
+        (n) =>
+          n.targetType === "study" &&
+          n.status !== "hidden" &&
+          postIdSet.has(n.targetId)
+      )
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+      .map((n) => ({
+        id: n.id,
+        target_id: n.targetId,
+        body: n.body,
+        created_at: n.createdAt,
+      }));
+  }
+
+  const repliesByParent = new Map<string, CommunityReply[]>();
+  for (const r of rawReplies) {
+    const parentId = r.target_id.replace(/^reply:/, "");
+    const decoded = decodeCommunityBody(r.body);
+    const list = repliesByParent.get(parentId) || [];
+    list.push({
+      id: r.id,
+      parentId,
+      authorName: decoded.a || null,
+      body: decoded.t,
+      createdAt: r.created_at,
+    });
+    repliesByParent.set(parentId, list);
+  }
+
+  return rawPosts.map((row) => {
+    const parts = row.target_id.split(":");
+    const kind = (parts[1] || "book-comment") as CommunityPostKind;
+    const contextId = parts.slice(2).join(":");
+    const decoded = decodeCommunityBody(row.body);
+    return {
+      id: row.id,
+      kind,
+      contextId,
+      contextLabel: decoded.l || contextId,
+      promptQuestion: decoded.q || null,
+      authorName: decoded.a || null,
+      body: decoded.t,
+      createdAt: row.created_at,
+      replies: repliesByParent.get(row.id) || [],
+    };
+  });
+}
+
+export async function createCommunityPost(input: {
+  kind: CommunityPostKind;
+  contextId: string;
+  contextLabel: string;
+  promptQuestion?: string | null;
+  authorName?: string | null;
+  body: string;
+}): Promise<CommunityPost> {
+  const safeContextId = input.contextId.replace(/[^a-zA-Z0-9._-]/g, "-").slice(0, 80);
+  const encoded = encodeCommunityBody({
+    a: input.authorName || null,
+    l: input.contextLabel,
+    q: input.promptQuestion || null,
+    t: input.body,
+  });
+
+  const created = await createShoeBoxNote(
+    "study",
+    `board:${input.kind}:${safeContextId}`,
+    encoded
+  );
+  const decoded = decodeCommunityBody(created.body);
+
+  return {
+    id: created.id,
+    kind: input.kind,
+    contextId: safeContextId,
+    contextLabel: decoded.l || input.contextLabel,
+    promptQuestion: decoded.q || null,
+    authorName: decoded.a || null,
+    body: decoded.t,
+    createdAt: created.createdAt,
+    replies: [],
+  };
+}
+
+export async function createCommunityReply(input: {
+  parentId: string;
+  authorName?: string | null;
+  body: string;
+}): Promise<CommunityReply> {
+  const encoded = encodeCommunityBody({
+    a: input.authorName || null,
+    t: input.body,
+  });
+  const created = await createShoeBoxNote(
+    "study",
+    `reply:${input.parentId}`,
+    encoded
+  );
+  const decoded = decodeCommunityBody(created.body);
+  return {
+    id: created.id,
+    parentId: input.parentId,
+    authorName: decoded.a || null,
+    body: decoded.t,
+    createdAt: created.createdAt,
+  };
+}

@@ -1,21 +1,70 @@
 export const SS_API_BASE = "https://sabbath-school.adventech.io/api/v2";
-export const SS_WEB_BASE = "https://www.sabbath.school";
+export const SS_WEB_BASE = "https://sabbath-school.adventech.io";
 
 export type SsTrackId = "inverse" | "adult" | "easy" | "cornerstone";
 
 export interface SsTrack {
   id: SsTrackId;
   label: string;
+  subtitle: string;
   matchGroup: string;
   suffix: string;
 }
 
 export const SS_TRACKS: SsTrack[] = [
-  { id: "inverse", label: "InVerse (Young Adults)", matchGroup: "InVerse", suffix: "-cq" },
-  { id: "adult", label: "Standard Adult", matchGroup: "Standard Adult", suffix: "" },
-  { id: "easy", label: "Easy Reading", matchGroup: "Easy Reading", suffix: "-er" },
-  { id: "cornerstone", label: "Cornerstone", matchGroup: "Cornerstone Connections", suffix: "-cc" },
+  {
+    id: "inverse",
+    label: "Young Adults Study",
+    subtitle: "Ages 18 to 35 weekly guide",
+    matchGroup: "InVerse",
+    suffix: "-cq",
+  },
+  {
+    id: "adult",
+    label: "Main Adult Study",
+    subtitle: "Standard church study guide",
+    matchGroup: "Standard Adult",
+    suffix: "",
+  },
+  {
+    id: "easy",
+    label: "Simplified Study",
+    subtitle: "Shorter, easy-to-read edition",
+    matchGroup: "Easy Reading",
+    suffix: "-er",
+  },
+  {
+    id: "cornerstone",
+    label: "Teens & High School",
+    subtitle: "Youth edition",
+    matchGroup: "Cornerstone Connections",
+    suffix: "-cc",
+  },
 ];
+
+const INVERSE_DAY_TITLE_MAP: Record<string, string> = {
+  intro: "Introduction",
+  ingest: "Bible Passage Study",
+  interpret: "Deeper Meaning",
+  inspect: "Related Scriptures",
+  invite: "Living It Out",
+  insight: "Ellen G. White Insight",
+  inquire: "Discussion Questions",
+  infocus: "Focus Study",
+  inspire: "Inspiration",
+};
+
+export function formatSabbathSchoolDayTitle(rawTitle?: string): string {
+  if (!rawTitle) return "";
+  const trimmed = rawTitle.trim();
+  const mapped = INVERSE_DAY_TITLE_MAP[trimmed.toLowerCase()];
+  if (mapped) return mapped;
+  // Clean any Adventech camelCase tokens like "inTro" or "inGest" embedded in titles
+  return trimmed.replace(/\bin([A-Z][a-z]+)\b/g, (_match, tail: string) => {
+    const key = `in${tail.toLowerCase()}`;
+    return INVERSE_DAY_TITLE_MAP[key] || `In${tail.toLowerCase()}`;
+  });
+}
 
 export interface SsQuarterlySummary {
   id: string;

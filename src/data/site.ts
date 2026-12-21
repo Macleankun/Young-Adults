@@ -78,6 +78,7 @@ export interface NavItem {
     | "home"
     | "sun"
     | "library"
+    | "messageSquare"
     | "sparkles"
     | "bookOpen"
     | "calendar"
@@ -92,11 +93,11 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Home", shortLabel: "Home", icon: "home", bottomBar: true },
   { href: "/sabbath-school", label: "Sabbath School", shortLabel: "Lesson", icon: "sun", bottomBar: true },
   { href: "/library", label: "EGW Library", shortLabel: "Library", icon: "library", bottomBar: true },
-  { href: "/studies", label: "Studies", shortLabel: "Studies", icon: "bookOpen", bottomBar: true },
-  { href: "/dinner", label: "Dinner", shortLabel: "Dinner", icon: "sparkles", bottomBar: false },
+  { href: "/community", label: "Q&A Board", shortLabel: "Q&A", icon: "messageSquare", bottomBar: true },
+  { href: "/studies", label: "Studies", shortLabel: "Studies", icon: "bookOpen", bottomBar: false },
+  { href: "/prayer", label: "Prayer", shortLabel: "Prayer", icon: "handHeart", bottomBar: true },
   { href: "/events", label: "Events", shortLabel: "Events", icon: "calendar", bottomBar: false },
-  { href: "/prayer", label: "Prayer", shortLabel: "Prayer", icon: "handHeart", bottomBar: false },
   { href: "/beliefs", label: "Beliefs", shortLabel: "Beliefs", icon: "heart", bottomBar: false },
   { href: "/about", label: "About", shortLabel: "About", icon: "user", bottomBar: false },
-  { href: "/join", label: "Join Us", shortLabel: "Join", icon: "messageCircle", bottomBar: true },
+  { href: "/join", label: "Join Us", shortLabel: "Join", icon: "messageCircle", bottomBar: false },
 ];
