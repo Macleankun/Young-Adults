@@ -67,8 +67,11 @@ export default async function HomePage() {
 
   return (
     <div className="animate-fade-up flex flex-col gap-20 md:gap-24">
-      {/* Asymmetric Editorial Split Hero */}
-      <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+      {/* Top Opening: Panning Fellowship Photo Ribbon + Asymmetric Editorial Split Hero */}
+      <div className="flex flex-col gap-10 md:gap-12">
+        <CommunityPhotoRibbon />
+
+        <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
         <div className="flex flex-col items-start gap-6">
           <p className="text-sm font-semibold text-copper">
             {SITE_CONFIG.shortChurchName}, Area 14
@@ -194,9 +197,7 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
-
-      {/* Live Panning Fellowship Photo Ribbon */}
-      <CommunityPhotoRibbon />
+      </div>
 
       {/* Weekly Study & Spiritual Reading: Asymmetric 7/5 Editorial Spread */}
       <section className="flex flex-col gap-6">

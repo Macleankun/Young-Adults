@@ -16,9 +16,9 @@ import {
 import { GALLERY_PHOTOS, type GalleryPhoto } from "@/data/gallery";
 
 const FRAME_SIZE: Record<GalleryPhoto["frame"], string> = {
-  wide: "w-[280px] h-[196px] sm:w-[340px] sm:h-[228px]",
-  landscape: "w-[250px] h-[192px] sm:w-[300px] sm:h-[224px]",
-  portrait: "w-[178px] h-[230px] sm:w-[208px] sm:h-[268px]",
+  wide: "w-[260px] h-[168px] sm:w-[310px] sm:h-[198px]",
+  landscape: "w-[232px] h-[168px] sm:w-[276px] sm:h-[198px]",
+  portrait: "w-[164px] h-[196px] sm:w-[190px] sm:h-[228px]",
 };
 
 export function CommunityPhotoRibbon() {
@@ -68,47 +68,44 @@ export function CommunityPhotoRibbon() {
   return (
     <section
       aria-label="Community Fellowship Moments"
-      className="flex flex-col gap-5"
+      className="-mt-4 flex flex-col gap-3 md:-mt-6"
     >
-      {/* Editorial Section Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+      {/* Compact Top Ribbon Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
             <Camera className="h-3.5 w-3.5" />
-            <span>Life Together at Lilongwe Central</span>
+            <span>Moments From Our Gatherings</span>
           </p>
-          <h2 className="font-heading mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-            Moments From Our Gatherings
-          </h2>
-          <p className="mt-1 text-sm text-[#466070]">
-            Real snapshots from our hikes, picnics, and Sabbath afternoon Bible
-            studies. Tap any photo to inspect or open its album.
-          </p>
+          <span className="hidden text-xs text-[#546E7E] sm:inline">
+            Hikes, picnics &amp; Sabbath afternoon studies · Tap any photo to
+            view
+          </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="btn-outline inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
+            className="btn-outline inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold"
             aria-pressed={paused}
             aria-label={paused ? "Resume photo stream" : "Pause photo stream"}
           >
             {paused ? (
               <>
-                <Play className="h-3.5 w-3.5 fill-current text-copper" />
+                <Play className="h-3 w-3 fill-current text-copper" />
                 <span>Resume</span>
               </>
             ) : (
               <>
-                <Pause className="h-3.5 w-3.5 text-[#466070]" />
+                <Pause className="h-3 w-3 text-[#466070]" />
                 <span>Pause</span>
               </>
             )}
           </button>
           <Link
             href="/events"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
           >
             <span>All albums</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -118,7 +115,7 @@ export function CommunityPhotoRibbon() {
 
       {/* Full-Bleed Panning Ribbon (melts softly into Glacial Mist page background) */}
       <div
-        className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-3"
+        className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-2"
         role="region"
         aria-roledescription="panning photo strip"
       >
