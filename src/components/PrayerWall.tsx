@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   Flame,
   Globe,
@@ -13,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import type { PrayerRequest } from "@/lib/storage";
+import { FiresideGatherers, type FiresidePerson } from "./FiresideGatherers";
 import { useUI } from "./ToastProvider";
 
 interface PrayerWallProps {
@@ -157,6 +165,58 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   const [requestText, setRequestText] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+
+  // Fireside gatherers (walk in -> sit down -> blink around the fire)
+  const [arrivingIds, setArrivingIds] = useState<string[]>([]);
+  const [privateVisitors, setPrivateVisitors] = useState<FiresidePerson[]>([]);
+  const knownIdsRef = useRef<Set<string>>(
+    new Set(initialPrayers.map((p) => p.id))
+  );
+
+  const handleArrivalComplete = useCallback((id: string) => {
+    setArrivingIds((prev) => prev.filter((item) => item !== id));
+  }, []);
+
+  // Live 30-second auto-refresh when tab is active so new flames & prayers arrive live
+  useEffect(() => {
+    const interval = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/prayers", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { prayers?: PrayerRequest[] };
+        if (!Array.isArray(data.prayers)) return;
+
+        const newlyFound: string[] = [];
+        for (const p of data.prayers) {
+          if (!knownIdsRef.current.has(p.id)) {
+            knownIdsRef.current.add(p.id);
+            newlyFound.push(p.id);
+          }
+        }
+        if (newlyFound.length > 0) {
+          setArrivingIds((prev) => [
+            ...prev,
+            ...newlyFound.filter((id) => !prev.includes(id)),
+          ]);
+        }
+        setPrayers(data.prayers);
+      } catch {
+        // Silent background poll failure
+      }
+    }, 30_000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const firesidePeople = useMemo<FiresidePerson[]>(() => {
+    const fromPrayers = prayers.map((p) => {
+      const { tag } = extractTagAndText(p.requestText);
+      const who = p.authorName || "Anonymous";
+      return { id: p.id, label: `${who} · ${tag}` };
+    });
+    return [...privateVisitors, ...fromPrayers];
+  }, [prayers, privateVisitors]);
 
   // Real-time Web Audio API Campfire Crackling Synthesizer
   const [fireAudioOn, setFireAudioOn] = useState(false);
@@ -393,9 +453,18 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
       }
 
       if (isPublic && data.prayer) {
-        setPrayers((prev) => [data.prayer as PrayerRequest, ...prev]);
+        const created = data.prayer as PrayerRequest;
+        knownIdsRef.current.add(created.id);
+        setPrayers((prev) => [created, ...prev]);
+        setArrivingIds((prev) => [...prev, created.id]);
         showToast("Your prayer flame is now lit around the fire.", "success");
       } else {
+        const privateId = `private-${Date.now()}`;
+        setPrivateVisitors((prev) => [
+          { id: privateId, label: "Quiet Prayer" },
+          ...prev,
+        ]);
+        setArrivingIds((prev) => [...prev, privateId]);
         showToast(
           "Your private prayer request was sent safely to our ministry leaders.",
           "success"
@@ -728,7 +797,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
 
       {/* LIVING SANCTUARY CIRCLE: Prayers Surrounding the Central Glistening Fire */}
       <div className="relative py-4">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_minmax(260px,340px)_1fr]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_minmax(320px,390px)_1fr]">
           {/* Left Ring of Glowing Prayers */}
           <div className="order-2 flex flex-col gap-8 lg:order-1">
             {leftFlank.length > 0 ? (
@@ -746,20 +815,20 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
             )}
           </div>
 
-          {/* CENTERPIECE: Seamless Moving & Glistening Fire Radiating Warm Light (Zero Circle Ring, Zero Box Edges) */}
+          {/* CENTERPIECE: Seamless Moving & Glistening Fire + Walking/Seated/Blinking Fireside People */}
           <div className="order-1 flex flex-col items-center justify-center py-4 text-center lg:order-2">
-            <div className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[320px] sm:w-[320px]">
+            <div className="relative flex h-[330px] w-[330px] items-center justify-center sm:h-[380px] sm:w-[380px]">
               {/* Outer pulsing sunset amber & crimson hearth aura */}
               <div
                 aria-hidden="true"
-                className="animate-sanctuary-glow pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(242,161,84,0.34)_0%,rgba(184,40,30,0.18)_44%,transparent_72%)] blur-2xl"
+                className="animate-sanctuary-glow pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(242,161,84,0.34)_0%,rgba(184,40,30,0.18)_44%,transparent_72%)] blur-2xl"
               />
               {/* Floating ember sparks */}
               {EMBERS.map((em, i) => (
                 <span
                   key={i}
                   aria-hidden="true"
-                  className={`animate-ember-rise pointer-events-none absolute bottom-16 rounded-full bg-[#F2A154] shadow-[0_0_10px_#F2A154] ${em.size}`}
+                  className={`animate-ember-rise pointer-events-none absolute bottom-24 rounded-full bg-[#F2A154] shadow-[0_0_10px_#F2A154] ${em.size}`}
                   style={
                     {
                       left: em.left,
@@ -775,13 +844,20 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               <img
                 src="/images/sanctuary-fire.gif"
                 alt="Glistening sanctuary prayer fire"
-                className="h-[250px] w-[220px] select-none object-contain brightness-110 contrast-125 mix-blend-screen sm:h-[290px] sm:w-[250px]"
+                className="h-[220px] w-[195px] select-none object-contain brightness-110 contrast-125 mix-blend-screen sm:h-[250px] sm:w-[220px]"
                 style={{
                   WebkitMaskImage:
                     "radial-gradient(ellipse 46% 44% at 50% 60%, #000 32%, rgba(0,0,0,0.55) 52%, transparent 72%)",
                   maskImage:
                     "radial-gradient(ellipse 46% 44% at 50% 60%, #000 32%, rgba(0,0,0,0.55) 52%, transparent 72%)",
                 }}
+              />
+
+              {/* Animated Outlined People Walking In, Sitting Around the Fire & Blinking Naturally */}
+              <FiresideGatherers
+                people={firesidePeople}
+                arrivingIds={arrivingIds}
+                onArrivalComplete={handleArrivalComplete}
               />
             </div>
 

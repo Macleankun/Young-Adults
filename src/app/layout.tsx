@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
+import { ChristianLofiProvider } from "@/components/ChristianLofiProvider";
 import { Footer, Navbar } from "@/components/Navbar";
 import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PageVisitTracker } from "@/components/PageVisitTracker";
@@ -70,10 +71,12 @@ export default function RootLayout({
       </head>
       <body className="relative flex min-h-dvh flex-col bg-paper pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] font-sans text-ink antialiased md:pb-0">
         <UIProvider>
-          <PageVisitTracker />
-          <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
-          <PageTransitionShell>{children}</PageTransitionShell>
-          <Footer logoSrc={assets.logo} />
+          <ChristianLofiProvider>
+            <PageVisitTracker />
+            <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
+            <PageTransitionShell>{children}</PageTransitionShell>
+            <Footer logoSrc={assets.logo} />
+          </ChristianLofiProvider>
         </UIProvider>
         <Analytics />
       </body>

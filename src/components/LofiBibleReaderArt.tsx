@@ -1,20 +1,29 @@
 "use client";
 
+import { Headphones, SkipForward, Square } from "lucide-react";
+import { useChristianLofi } from "./ChristianLofiProvider";
+
 interface LofiBibleReaderArtProps {
   className?: string;
   caption?: string;
+  showMusicControl?: boolean;
 }
 
 /**
  * Seamless looping lo-fi study animation inspired by calm streamer waiting screens:
  * A young adult peacefully reading Scripture under a warm Sunset Amber desk lamp,
  * turning a Bible page every 5 seconds with rising mug steam, twinkling night stars,
- * and feathered edges that melt directly into the Obsidian dark surface.
+ * feathered edges that melt directly into the Obsidian dark surface, and an integrated
+ * Christian Lo-Fi hymns & worship music player.
  */
 export function LofiBibleReaderArt({
   className = "",
   caption,
+  showMusicControl = true,
 }: LofiBibleReaderArtProps) {
+  const { playing, currentStation, togglePlay, nextStation, stop } =
+    useChristianLofi();
+
   return (
     <div
       className={`relative select-none ${className}`}
@@ -608,6 +617,66 @@ export function LofiBibleReaderArt({
           />
         </svg>
       </div>
+
+      {showMusicControl && (
+        <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-pressed={playing}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.11em] transition ${
+              playing
+                ? "border-[#F2A154]/60 bg-[#F2A154]/15 text-[#F2A154] shadow-[0_0_20px_rgba(242,161,84,0.22)]"
+                : "border-white/20 bg-white/[0.06] text-white/80 hover:border-[#F2A154]/55 hover:text-white"
+            }`}
+          >
+            <Headphones className="h-3.5 w-3.5 text-[#F2A154]" />
+            {playing ? (
+              <>
+                <span className="max-w-[160px] truncate">
+                  {currentStation.title}
+                </span>
+                <span className="inline-flex h-2.5 items-end gap-0.5">
+                  <span className="animate-audio-wave h-full w-[2px] bg-[#F2A154]" />
+                  <span
+                    className="animate-audio-wave h-full w-[2px] bg-[#F2A154]"
+                    style={{ animationDelay: "0.22s" }}
+                  />
+                  <span
+                    className="animate-audio-wave h-full w-[2px] bg-[#F2A154]"
+                    style={{ animationDelay: "0.45s" }}
+                  />
+                </span>
+              </>
+            ) : (
+              <span>Play Christian Lo-Fi</span>
+            )}
+          </button>
+
+          {playing && (
+            <>
+              <button
+                type="button"
+                onClick={nextStation}
+                title="Next Christian Lo-Fi song mix"
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/75 transition hover:border-[#F2A154]/50 hover:text-[#F2A154]"
+              >
+                <SkipForward className="h-3 w-3" />
+                <span>Next</span>
+              </button>
+              <button
+                type="button"
+                onClick={stop}
+                title="Stop music"
+                aria-label="Stop Christian Lo-Fi"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white/70 transition hover:border-[#B8281E] hover:bg-[#B8281E] hover:text-white"
+              >
+                <Square className="h-2.5 w-2.5 fill-current" />
+              </button>
+            </>
+          )}
+        </div>
+      )}
 
       {caption && (
         <p className="mt-1 text-center text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#F2A154]/70">

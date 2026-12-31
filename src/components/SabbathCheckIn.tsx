@@ -89,6 +89,24 @@ export function SabbathCheckIn({
     }
   }, [storageKey]);
 
+  // Auto-refresh live check-ins every 30s while the tab is active
+  useEffect(() => {
+    const interval = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/checkin", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { checkIns?: CheckInEntry[] };
+        if (Array.isArray(data.checkIns)) {
+          setEntries(data.checkIns);
+        }
+      } catch {
+        // ignore background poll error
+      }
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!selectedMood || submitting) return;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { HandHeart, Lock, MessageSquare, Send } from "lucide-react";
 import type { CommunityPost } from "@/lib/storage";
 import { useUI } from "./ToastProvider";
@@ -36,6 +36,26 @@ export function BurdenBasket({ initialSlips, weekKey }: BurdenBasketProps) {
   const [sendingReply, setSendingReply] = useState(false);
 
   const prompt = getPromptForWeek(weekKey);
+
+  // Auto-refresh Burden Basket slips & encouragements every 30s when tab is active
+  useEffect(() => {
+    const interval = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/community?kind=burden-basket", {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { posts?: CommunityPost[] };
+        if (Array.isArray(data.posts)) {
+          setSlips(data.posts);
+        }
+      } catch {
+        // ignore background poll error
+      }
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   async function handleDropSlip(e: FormEvent) {
     e.preventDefault();

@@ -129,6 +129,24 @@ export function CommunityBoardClient({
     }
   }, []);
 
+  // Auto-refresh board posts, replies & reactions every 30s while tab is active
+  useEffect(() => {
+    const interval = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/community", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { posts?: CommunityPost[] };
+        if (Array.isArray(data.posts)) {
+          setPosts(data.posts);
+        }
+      } catch {
+        // ignore background poll error
+      }
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   async function handleReact(postId: string, rx: CommunityReactionType) {
     const key = `${postId}:${rx}`;
     if (reactedKeys.includes(key)) return;

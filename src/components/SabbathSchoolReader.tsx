@@ -37,6 +37,7 @@ import {
   type SsTrackId,
 } from "@/lib/sabbathSchool";
 import type { CommunityPost } from "@/lib/storage";
+import { LofiToolbarButton } from "./ChristianLofiProvider";
 import { LofiBibleReaderArt } from "./LofiBibleReaderArt";
 import { useUI } from "./ToastProvider";
 
@@ -960,6 +961,7 @@ export function SabbathSchoolReader({
                       </>
                     )}
                   </button>
+                  <LofiToolbarButton />
                 </div>
               </div>
 

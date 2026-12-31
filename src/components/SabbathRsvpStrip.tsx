@@ -28,6 +28,24 @@ export function SabbathRsvpStrip({ initialSummary }: SabbathRsvpStripProps) {
     }
   }, [storageKey]);
 
+  // Auto-refresh live headcount every 30s while the tab is active
+  useEffect(() => {
+    const interval = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/rsvp", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as SabbathRsvpSummary;
+        if (typeof data.totalAttendees === "number") {
+          setSummary(data);
+        }
+      } catch {
+        // ignore background poll error
+      }
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   async function handleRsvp(guests: 1 | 2) {
     if (myChoice !== null || submitting) return;
     setSubmitting(true);

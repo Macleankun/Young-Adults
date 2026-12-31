@@ -8,8 +8,10 @@ import {
   BookMarked,
   BookOpen,
   Bookmark,
+  Check,
   ChevronLeft,
   ChevronRight,
+  Copy,
   ExternalLink,
   FileText,
   HelpCircle,
@@ -36,6 +38,7 @@ import {
   type EgwCategory,
 } from "@/data/egw";
 import type { CommunityPost } from "@/lib/storage";
+import { LofiToolbarButton } from "./ChristianLofiProvider";
 import { useUI } from "./ToastProvider";
 
 const STORAGE_PROGRESS_KEY = "ya_egw_progress_v1";
@@ -205,6 +208,56 @@ export function EgwLibraryClient() {
   const [replying, setReplying] = useState(false);
   const [sharingParaKey, setSharingParaKey] = useState<string | null>(null);
   const [sharedParaKeys, setSharedParaKeys] = useState<string[]>([]);
+  const [annotationQuery, setAnnotationQuery] = useState("");
+  const [copiedSummary, setCopiedSummary] = useState(false);
+
+  function buildBookAnnotationsExport(bookTitle: string, bookHighlights: ParagraphHighlight[], bookNotes: ParagraphNote[]): string {
+    const lines: string[] = [`*${bookTitle} — My Study Highlights & Notes*`];
+    if (bookHighlights.length > 0) {
+      lines.push("", "Highlights:");
+      bookHighlights.forEach((h, i) => {
+        lines.push(`${i + 1}. ${h.chapterTitle} (¶${h.paragraphIdx + 1}): "${h.snippet}..."`);
+      });
+    }
+    if (bookNotes.length > 0) {
+      lines.push("", "Personal Notes:");
+      bookNotes.forEach((n, i) => {
+        lines.push(`${i + 1}. ${n.chapterTitle} (¶${n.paragraphIdx + 1}): ${n.note}`);
+      });
+    }
+    lines.push("", "Read on LCC Young Adults: https://young-adults-six.vercel.app/library");
+    return lines.join("\n");
+  }
+
+  async function handleCopyBookAnnotations() {
+    if (!activeBookMeta) return;
+    const text = buildBookAnnotationsExport(
+      activeBookMeta.title,
+      activeBookAnnotations.highlights,
+      activeBookAnnotations.notes
+    );
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSummary(true);
+      showToast("Copied all your highlights & notes for this book!", "success");
+      window.setTimeout(() => setCopiedSummary(false), 2200);
+    } catch {
+      showToast("Could not copy to clipboard.", "amber");
+    }
+  }
+
+  async function handleCopyAllLibraryAnnotations() {
+    const allHl = Object.values(highlights).sort((a, b) => b.updatedAt - a.updatedAt);
+    const allNt = Object.values(notes).sort((a, b) => b.updatedAt - a.updatedAt);
+    if (allHl.length === 0 && allNt.length === 0) return;
+    const text = buildBookAnnotationsExport("Ellen G. White Library", allHl, allNt);
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Copied all your library highlights & notes!", "success");
+    } catch {
+      showToast("Could not copy to clipboard.", "amber");
+    }
+  }
 
   async function shareHighlightToGroup(pIdx: number, paraText: string) {
     if (!activeBookId || !activeBookMeta || !currentChapter) return;
@@ -899,6 +952,16 @@ export function EgwLibraryClient() {
               <span>{totalNotesCount} notes</span>
             </span>
           )}
+          {(totalHighlightsCount > 0 || totalNotesCount > 0) && (
+            <button
+              type="button"
+              onClick={() => void handleCopyAllLibraryAnnotations()}
+              className="inline-flex items-center gap-1.5 border border-[#B8281E]/40 bg-[#0A0B0E] px-3 py-1.5 font-semibold text-[#F2A154] transition hover:bg-[#B8281E] hover:text-white"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              <span>Copy All Highlights &amp; Notes</span>
+            </button>
+          )}
         </section>
       )}
 
@@ -1262,6 +1325,7 @@ export function EgwLibraryClient() {
                       </>
                     )}
                   </button>
+                  <LofiToolbarButton />
                 </div>
               </div>
 
@@ -1373,12 +1437,86 @@ export function EgwLibraryClient() {
                         </>
                       )}
 
-                      {sidebarTab === "annotations" && (
+                      {sidebarTab === "annotations" && (() => {
+                        const q = annotationQuery.trim().toLowerCase();
+                        const filteredNotes = q
+                          ? activeBookAnnotations.notes.filter(
+                              (n) =>
+                                n.note.toLowerCase().includes(q) ||
+                                n.chapterTitle.toLowerCase().includes(q)
+                            )
+                          : activeBookAnnotations.notes;
+                        const filteredHighlights = q
+                          ? activeBookAnnotations.highlights.filter(
+                              (h) =>
+                                h.snippet.toLowerCase().includes(q) ||
+                                h.chapterTitle.toLowerCase().includes(q)
+                            )
+                          : activeBookAnnotations.highlights;
+                        const hasAnyAnnotations =
+                          activeBookAnnotations.highlights.length > 0 ||
+                          activeBookAnnotations.notes.length > 0;
+                        const waExportHref = activeBookMeta
+                          ? `https://wa.me/?text=${encodeURIComponent(
+                              buildBookAnnotationsExport(
+                                activeBookMeta.title,
+                                activeBookAnnotations.highlights.slice(0, 8),
+                                activeBookAnnotations.notes.slice(0, 8)
+                              )
+                            )}`
+                          : "#";
+
+                        return (
                         <div className="flex-1 space-y-4 overflow-y-auto p-3.5 text-xs">
                           <div className="rounded-lg bg-white p-3 text-[#466070] shadow-sm">
                             <strong className="text-ink">Tip:</strong> Tap any
                             paragraph while reading to mark your exact stopping
                             line, highlight it in color, or add a personal note.
+                          </div>
+
+                          {/* Search & One-Tap Export Controls */}
+                          <div className="space-y-2">
+                            <div className="relative">
+                              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6C8494]" />
+                              <input
+                                type="search"
+                                value={annotationQuery}
+                                onChange={(e) => setAnnotationQuery(e.target.value)}
+                                placeholder="Search your highlights & notes..."
+                                className="w-full rounded-lg border border-hairline bg-white py-1.5 pl-8 pr-2.5 text-xs text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
+                              />
+                            </div>
+
+                            {hasAnyAnnotations && (
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => void handleCopyBookAnnotations()}
+                                  className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-[#0A0B0E] px-2 text-[11px] font-semibold text-[#F2A154] transition hover:bg-[#B8281E] hover:text-white"
+                                >
+                                  {copiedSummary ? (
+                                    <>
+                                      <Check className="h-3 w-3" />
+                                      <span>Copied!</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="h-3 w-3" />
+                                      <span>Copy All</span>
+                                    </>
+                                  )}
+                                </button>
+                                <a
+                                  href={waExportHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-[#15803d] px-2 text-[11px] font-semibold text-white transition hover:bg-[#166534]"
+                                >
+                                  <Share2 className="h-3 w-3" />
+                                  <span>WhatsApp</span>
+                                </a>
+                              </div>
+                            )}
                           </div>
 
                           {activeBookAnnotations.spot && (
@@ -1409,14 +1547,16 @@ export function EgwLibraryClient() {
 
                           <div className="space-y-1.5">
                             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-wide text-[#546E7E]">
-                              Personal Notes ({activeBookAnnotations.notes.length})
+                              Personal Notes ({filteredNotes.length})
                             </h3>
-                            {activeBookAnnotations.notes.length === 0 ? (
+                            {filteredNotes.length === 0 ? (
                               <p className="text-[#546E7E]">
-                                No notes in this book yet.
+                                {q
+                                  ? `No notes matched "${annotationQuery}".`
+                                  : "No notes in this book yet."}
                               </p>
                             ) : (
-                              activeBookAnnotations.notes.map((n) => (
+                              filteredNotes.map((n) => (
                                 <div
                                   key={n.key}
                                   className="rounded-lg border border-hairline bg-white p-3"
@@ -1448,14 +1588,16 @@ export function EgwLibraryClient() {
 
                           <div className="space-y-1.5">
                             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-wide text-[#546E7E]">
-                              Highlights ({activeBookAnnotations.highlights.length})
+                              Highlights ({filteredHighlights.length})
                             </h3>
-                            {activeBookAnnotations.highlights.length === 0 ? (
+                            {filteredHighlights.length === 0 ? (
                               <p className="text-[#546E7E]">
-                                No highlighted passages yet.
+                                {q
+                                  ? `No highlights matched "${annotationQuery}".`
+                                  : "No highlighted passages yet."}
                               </p>
                             ) : (
-                              activeBookAnnotations.highlights.map((h) => (
+                              filteredHighlights.map((h) => (
                                 <button
                                   key={h.key}
                                   type="button"
@@ -1475,7 +1617,8 @@ export function EgwLibraryClient() {
                             )}
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
 
                       {sidebarTab === "community" && (
                         <div className="flex flex-1 flex-col overflow-hidden">

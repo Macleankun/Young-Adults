@@ -24,13 +24,55 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-9",
+    version: "Update 2.9",
+    date: "December 2026",
+    headline: "Christian Lo-Fi Bible Study Music, Animated Fireside People & Study Export",
+    summary:
+      "Added a built-in Christian Lo-Fi hymns and worship player across the site, animated people who walk up to sit and blink around the Prayer Sanctuary fire, automatic live refreshes, and one-tap highlight search and export in the EGW Library.",
+    isLatest: true,
+    items: [
+      {
+        category: "feature",
+        title: "Christian Lo-Fi Hymns & Worship Music Player",
+        description:
+          "Play four curated instrumental Christian Lo-Fi mixes right beneath the looping Bible reader or inside the Sabbath School and Ellen G. White readers. Switch stations anytime and keep listening as you browse between pages.",
+        href: "/sabbath-school",
+        linkLabel: "Listen While Reading",
+      },
+      {
+        category: "feature",
+        title: "Animated Fireside Gatherers Around the Prayer Fire",
+        description:
+          "Whenever someone submits a prayer or praise on the Prayer Sanctuary page, a glowing outline of a person walks in to take a seat around the fire and blinks naturally in the firelight alongside everyone else gathered there.",
+        href: "/prayer",
+        linkLabel: "Visit Prayer Sanctuary",
+      },
+      {
+        category: "improvement",
+        title: "Live Auto-Updating Prayer Wall, Check-Ins & Community Feed",
+        description:
+          "Prayers, flames lit, Sabbath check-ins, headcount RSVPs, Burden Basket slips, and Q&A replies now refresh automatically every 30 seconds while you have the page open.",
+        href: "/community",
+        linkLabel: "Open Community Board",
+      },
+      {
+        category: "feature",
+        title: "Search & Export Your EGW Highlights and Notes",
+        description:
+          "Filter your saved highlights and personal notes inside any Ellen G. White book, copy a formatted summary in one tap, or share your favorite takeaways directly on WhatsApp.",
+        href: "/library",
+        linkLabel: "Open EGW Library",
+      },
+    ],
+  },
+  {
     id: "v2-8",
     version: "Update 2.8",
     date: "December 2026",
     headline: "AY Logo Colorway, Crackling Prayer Fire, Lo-Fi Bible Study Loop & 5 New Peer Features",
     summary:
       "Refreshed the whole site in our official Sunset Amber and Cross Crimson logo palette, upgraded the Prayer Sanctuary fire with crackling audio, added a looping lo-fi Bible reader scene, and launched five new ways to connect with one another.",
-    isLatest: true,
     items: [
       {
         category: "improvement",
