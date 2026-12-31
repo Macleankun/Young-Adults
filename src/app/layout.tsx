@@ -4,6 +4,7 @@ import { ChristianLofiProvider } from "@/components/ChristianLofiProvider";
 import { Footer, Navbar } from "@/components/Navbar";
 import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PageVisitTracker } from "@/components/PageVisitTracker";
+import { PwaOfflineManager } from "@/components/PwaOfflineManager";
 import { UIProvider } from "@/components/ToastProvider";
 import { EVENTS, isEventUpcoming } from "@/data/events";
 import { SITE_CONFIG } from "@/data/site";
@@ -73,6 +74,7 @@ export default function RootLayout({
         <UIProvider>
           <ChristianLofiProvider>
             <PageVisitTracker />
+            <PwaOfflineManager />
             <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
             <PageTransitionShell>{children}</PageTransitionShell>
             <Footer logoSrc={assets.logo} />

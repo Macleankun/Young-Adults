@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Heart, Sparkles } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Heart } from "lucide-react";
 import { InteractiveEngagement } from "@/components/InteractiveEngagement";
 import { DINNER_META } from "@/data/site";
 import { getRatingSummary, listShoeBoxNotes } from "@/lib/storage";
@@ -62,19 +62,8 @@ export default async function DinnerPage() {
               <strong className="font-semibold text-white">
                 Samuel Chiwanda
               </strong>
-              , and to everyone who helped make the night memorable.
-            </p>
-          </div>
-
-          <div className="border border-dashed border-white/25 bg-white/[0.04] p-6">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2A154]">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Official Thank You Poster &amp; Photo Recap Coming Soon</span>
-            </p>
-            <p className="mt-1.5 text-sm text-white/70">
-              Our official Thank You poster and event highlights will appear
-              right here shortly. In the meantime, leave your rating or favorite
-              memory from the evening below.
+              , and to everyone who helped make the night memorable. Leave your
+              rating or favorite memory from the evening below.
             </p>
           </div>
 

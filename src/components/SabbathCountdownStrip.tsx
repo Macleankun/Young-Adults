@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Sun, Sunset } from "lucide-react";
+import { ArrowRight, Sparkles, Sunset } from "lucide-react";
 
 const LILONGWE_LAT = -13.9626;
 const LILONGWE_LON = 33.7741;
@@ -64,19 +64,18 @@ interface SabbathState {
   minutes: number;
   seconds: number;
   sunsetLabel: string;
+  /** 0 -> 1 progress through the 6-day countdown (or 24h Sabbath window) */
+  arcProgress: number;
 }
 
 function computeLilongweSabbathState(nowMs: number): SabbathState {
-  // Determine today's calendar date in Lilongwe (CAT = UTC+2)
   const catNow = new Date(nowMs + CAT_OFFSET_MINUTES * 60_000);
   const y = catNow.getUTCFullYear();
   const m = catNow.getUTCMonth();
   const d = catNow.getUTCDate();
   const dow = catNow.getUTCDay(); // 0=Sun .. 5=Fri, 6=Sat
 
-  // Compute this week's Friday & Saturday calendar dates in CAT
   const diffToFri = (5 - dow + 7) % 7;
-  // If today is Saturday (dow === 6), the active Friday was yesterday (-1 day)
   const friOffset = dow === 6 ? -1 : diffToFri;
 
   const friDate = new Date(Date.UTC(y, m, d + friOffset));
@@ -93,7 +92,6 @@ function computeLilongweSabbathState(nowMs: number): SabbathState {
     satDate.getUTCDate()
   );
 
-  // If Saturday sunset has already passed, roll forward 7 days to next Friday
   if (nowMs >= satSunsetMs) {
     const nextFri = new Date(Date.UTC(y, m, d + friOffset + 7));
     const nextSat = new Date(Date.UTC(y, m, d + friOffset + 8));
@@ -113,6 +111,12 @@ function computeLilongweSabbathState(nowMs: number): SabbathState {
   const targetMs = isSabbath ? satSunsetMs : friSunsetMs;
   const remainingSec = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
 
+  const windowSec = isSabbath ? 86400 : 6 * 86400;
+  const arcProgress = Math.max(
+    0.06,
+    Math.min(0.95, 1 - remainingSec / windowSec)
+  );
+
   const days = Math.floor(remainingSec / 86400);
   const hours = Math.floor((remainingSec % 86400) / 3600);
   const minutes = Math.floor((remainingSec % 3600) / 60);
@@ -125,6 +129,7 @@ function computeLilongweSabbathState(nowMs: number): SabbathState {
     minutes,
     seconds,
     sunsetLabel: formatCatTime(targetMs),
+    arcProgress,
   };
 }
 
@@ -174,67 +179,294 @@ export function SabbathCountdownStrip({
     );
   }
 
+  // Compute live position of the sun along a graceful semi-circular horizon arc
+  // Arc center (130, 86), radius X = 104, radius Y = 64; angle PI (left) -> 0 (right sunset)
+  const p = state?.arcProgress ?? 0.65;
+  const angle = Math.PI * (1 - p);
+  const sunX = 130 + 104 * Math.cos(angle);
+  const sunY = 86 - 64 * Math.sin(angle);
+
   return (
     <section
       aria-label="Lilongwe Sabbath Sunset Countdown"
-      className="w-full border-y border-white/10 bg-[#0E1015] text-white"
+      className="relative w-full overflow-hidden border-y border-white/10 bg-[#090A0F] text-white"
     >
-      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A154]">
-            {state?.isSabbath ? (
-              <Sun className="h-3.5 w-3.5" />
-            ) : (
-              <Sunset className="h-3.5 w-3.5" />
-            )}
-            <span>
-              {state?.isSabbath
-                ? "Happy Sabbath · Lilongwe"
-                : "Sabbath Sunset · Lilongwe"}
-            </span>
-          </span>
+      {/* Living Sunset Horizon Atmosphere Behind the Band */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: state?.isSabbath
+            ? "radial-gradient(ellipse 60% 95% at 22% 100%, rgba(242,161,84,0.22) 0%, rgba(184,40,30,0.12) 40%, transparent 72%)"
+            : "radial-gradient(ellipse 55% 110% at 22% 100%, rgba(242,161,84,0.26) 0%, rgba(184,40,30,0.16) 38%, transparent 72%)",
+        }}
+      />
 
-          <span className="hidden text-white/25 sm:inline">|</span>
+      {/* Full-Width Subtle Drifting Twilight Clouds + Distant Hills Silhouette */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 110"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-full w-full opacity-55"
+      >
+        <g className="sunset-cloud-drift" opacity="0.22">
+          <ellipse cx="420" cy="28" rx="95" ry="11" fill="#F2A154" />
+          <ellipse cx="890" cy="34" rx="120" ry="10" fill="#B8281E" />
+        </g>
+        <circle cx="520" cy="18" r="1.1" fill="#F6F2EB" className="lofi-twinkle" />
+        <circle
+          cx="670"
+          cy="24"
+          r="1.3"
+          fill="#F2A154"
+          className="lofi-twinkle"
+          style={{ animationDelay: "1.1s" }}
+        />
+        <circle
+          cx="820"
+          cy="15"
+          r="1"
+          fill="#F6F2EB"
+          className="lofi-twinkle"
+          style={{ animationDelay: "2.2s" }}
+        />
+        <path
+          d="M0 110 L0 94 Q160 72 340 89 T740 85 T1200 92 L1200 110 Z"
+          fill="#06070B"
+        />
+      </svg>
 
-          {state ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-white/65">
-                {state.isSabbath ? "Sabbath closes in" : "Sabbath begins in"}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tabular-nums text-white">
-                {state.days > 0 && (
-                  <span className="border border-white/15 bg-white/5 px-1.5 py-0.5 text-[#F2A154]">
-                    {state.days}d
-                  </span>
+      <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-6 px-5 py-6 sm:px-8 lg:grid-cols-12">
+        {/* LEFT (4 Cols): Animated Lilongwe Sun-Arc Horizon Visual */}
+        <div className="flex items-center justify-center gap-4 lg:col-span-4 lg:justify-start">
+          <div className="relative w-[220px] shrink-0 sm:w-[250px]">
+            <svg
+              viewBox="0 0 260 102"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-auto w-full overflow-visible"
+              role="img"
+              aria-label="Animated sun gliding toward the Lilongwe horizon for Sabbath sunset"
+            >
+              <defs>
+                <radialGradient id="sabbathSunHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#FFF4D6" stopOpacity="0.95" />
+                  <stop offset="45%" stopColor="#F2A154" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#B8281E" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient
+                  id="sabbathArcGrad"
+                  x1="26"
+                  y1="86"
+                  x2="234"
+                  y2="86"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#F2A154" stopOpacity="0.18" />
+                  <stop offset="65%" stopColor="#F2A154" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#B8281E" stopOpacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              {/* Subtle twilight stars */}
+              <circle cx="48" cy="24" r="1.1" fill="#F6F2EB" className="lofi-twinkle" />
+              <circle
+                cx="198"
+                cy="20"
+                r="1.3"
+                fill="#F2A154"
+                className="lofi-twinkle"
+                style={{ animationDelay: "1.4s" }}
+              />
+              <circle
+                cx="228"
+                cy="40"
+                r="1"
+                fill="#F6F2EB"
+                className="lofi-twinkle"
+                style={{ animationDelay: "0.7s" }}
+              />
+
+              {/* Dashed Sky Trajectory Arc */}
+              <path
+                d="M26 86 A104 64 0 0 1 234 86"
+                stroke="url(#sabbathArcGrad)"
+                strokeWidth="1.6"
+                strokeDasharray="3.5 4.5"
+                strokeLinecap="round"
+              />
+
+              {/* Animated Sun / Sabbath Moon Gliding Along the Arc */}
+              <g transform={`translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`}>
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="24"
+                  fill="url(#sabbathSunHalo)"
+                  className="sunset-orb-pulse"
+                />
+                {state?.isSabbath ? (
+                  /* Glowing Sabbath Twilight Crescent */
+                  <path
+                    d="M4 -8C-2 -7.2 -5.5 -2 -4.2 3.2C-2.8 8.3 2.8 11 7.8 9.2C3 12.2 -3.6 10.2 -6.6 5C-9.4 -0.2 -7.4 -7.2 -2 -9.6C0 -10.4 2.2 -10.4 4 -9.8V-8Z"
+                    fill="#FFF3D2"
+                  />
+                ) : (
+                  /* Glowing Sunset Sun with Soft Rotating Rays */
+                  <>
+                    <g
+                      className="sunset-rays-spin"
+                      stroke="#F2A154"
+                      strokeOpacity="0.65"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                    >
+                      <line x1="0" y1="-14" x2="0" y2="-18" />
+                      <line x1="0" y1="14" x2="0" y2="18" />
+                      <line x1="-14" y1="0" x2="-18" y2="0" />
+                      <line x1="14" y1="0" x2="18" y2="0" />
+                      <line x1="-10" y1="-10" x2="-12.5" y2="-12.5" />
+                      <line x1="10" y1="-10" x2="12.5" y2="-12.5" />
+                      <line x1="-10" y1="10" x2="-12.5" y2="12.5" />
+                      <line x1="10" y1="10" x2="12.5" y2="12.5" />
+                    </g>
+                    <circle cx="0" cy="0" r="8.5" fill="#F2A154" />
+                    <circle cx="-1.5" cy="-1.5" r="5" fill="#FFF4D6" />
+                  </>
                 )}
-                <span className="border border-white/15 bg-white/5 px-1.5 py-0.5">
-                  {String(state.hours).padStart(2, "0")}h
-                </span>
-                <span className="border border-white/15 bg-white/5 px-1.5 py-0.5">
-                  {String(state.minutes).padStart(2, "0")}m
-                </span>
-                <span className="border border-white/15 bg-white/5 px-1.5 py-0.5 text-white/75">
-                  {String(state.seconds).padStart(2, "0")}s
-                </span>
-              </span>
-              <span className="text-[11px] font-medium text-white/45">
-                ({state.isSabbath ? "Sat" : "Fri"} sunset ~{state.sunsetLabel})
-              </span>
-            </div>
-          ) : (
-            <span className="text-white/50">
-              Calculating Lilongwe sunset...
-            </span>
-          )}
+              </g>
+
+              {/* Glowing Horizon Line & Lilongwe Hills + Acacia Tree Silhouette */}
+              <line
+                x1="10"
+                y1="86"
+                x2="250"
+                y2="86"
+                stroke="#F2A154"
+                strokeOpacity="0.45"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M10 98 L10 86 Q60 76 112 85 T210 82 L250 86 L250 98 Z"
+                fill="#0D0E14"
+              />
+              {/* Tiny Acacia Tree Silhouette on Right Ridge */}
+              <path
+                d="M214 85 L215 73 M215 77 L210 73 M215 77 L220 73"
+                stroke="#0D0E14"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              />
+              <ellipse cx="215" cy="71" rx="11" ry="2.8" fill="#0D0E14" />
+            </svg>
+          </div>
         </div>
 
-        <Link
-          href="/sabbath-school"
-          className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2A154] transition hover:text-white"
-        >
-          <span>Prepare With Today&apos;s Lesson</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        {/* CENTER (5 Cols): Expressive Editorial Gradient Numerals (ZERO Box Blocks!) */}
+        <div className="flex flex-col items-center text-center lg:col-span-5">
+          <p className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
+            {state?.isSabbath ? (
+              <>
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Happy Sabbath · Lilongwe Sunset Closes In</span>
+              </>
+            ) : (
+              <>
+                <Sunset className="h-3.5 w-3.5" />
+                <span>Lilongwe Sabbath Sunset Approaches</span>
+              </>
+            )}
+          </p>
+
+          {state ? (
+            <div className="mt-2 flex items-baseline justify-center gap-4 sm:gap-6">
+              {state.days > 0 && (
+                <>
+                  <div className="flex flex-col items-center">
+                    <span className="font-display bg-gradient-to-b from-white via-[#FFE6C2] to-[#F2A154] bg-clip-text text-4xl font-extrabold italic leading-none tracking-tight text-transparent tabular-nums sm:text-5xl">
+                      {state.days}
+                    </span>
+                    <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.22em] text-white/45">
+                      {state.days === 1 ? "Day" : "Days"}
+                    </span>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="h-7 w-px self-center bg-gradient-to-b from-transparent via-white/25 to-transparent"
+                  />
+                </>
+              )}
+
+              <div className="flex flex-col items-center">
+                <span className="font-display bg-gradient-to-b from-white via-[#FFE6C2] to-[#F2A154] bg-clip-text text-4xl font-extrabold italic leading-none tracking-tight text-transparent tabular-nums sm:text-5xl">
+                  {String(state.hours).padStart(2, "0")}
+                </span>
+                <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.22em] text-white/45">
+                  Hours
+                </span>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="h-7 w-px self-center bg-gradient-to-b from-transparent via-white/25 to-transparent"
+              />
+
+              <div className="flex flex-col items-center">
+                <span className="font-display bg-gradient-to-b from-white via-[#FFE6C2] to-[#F2A154] bg-clip-text text-4xl font-extrabold italic leading-none tracking-tight text-transparent tabular-nums sm:text-5xl">
+                  {String(state.minutes).padStart(2, "0")}
+                </span>
+                <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.22em] text-white/45">
+                  Min
+                </span>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="h-7 w-px self-center bg-gradient-to-b from-transparent via-white/25 to-transparent"
+              />
+
+              <div className="flex flex-col items-center">
+                <span className="font-display bg-gradient-to-b from-white/90 via-[#F2A154] to-[#B8281E] bg-clip-text text-4xl font-extrabold italic leading-none tracking-tight text-transparent tabular-nums sm:text-5xl">
+                  {String(state.seconds).padStart(2, "0")}
+                </span>
+                <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.22em] text-white/45">
+                  Sec
+                </span>
+              </div>
+            </div>
+          ) : (
+            <p className="mt-3 text-xs tracking-wider text-white/45">
+              Calculating Lilongwe sunset...
+            </p>
+          )}
+
+          {/* Sleek Glowing Horizon Progress Beam */}
+          <div className="mt-3.5 h-[2px] w-full max-w-[280px] overflow-hidden bg-white/10">
+            <div
+              className="h-full bg-gradient-to-r from-[#B8281E] via-[#F2A154] to-[#FFF2D6] transition-all duration-1000"
+              style={{ width: `${Math.round(p * 100)}%` }}
+            />
+          </div>
+        </div>
+
+        {/* RIGHT (3 Cols): Sunset Time & Direct Study CTA */}
+        <div className="flex flex-col items-center gap-2 text-center lg:col-span-3 lg:items-end lg:text-right">
+          {state && (
+            <p className="text-xs font-medium text-white/60">
+              {state.isSabbath ? "Saturday sunset" : "Friday sunset"} ·{" "}
+              <span className="font-semibold text-[#F2A154]">
+                ~{state.sunsetLabel}
+              </span>
+            </p>
+          )}
+          <Link
+            href="/sabbath-school"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:text-[#F2A154]"
+          >
+            <span>Prepare With Today&apos;s Lesson</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#B8281E]" />
+          </Link>
+        </div>
       </div>
     </section>
   );

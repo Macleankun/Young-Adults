@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { StudiesExplorer } from "@/components/StudiesExplorer";
+import { StudyTopicVoter } from "@/components/StudyTopicVoter";
 import { TopicSuggestionBox } from "@/components/TopicSuggestionBox";
 import { TrackedExternalLink } from "@/components/TrackedLink";
 import { VENUES } from "@/data/site";
-import { getAllRatingsMap, getAllStudies } from "@/lib/storage";
+import {
+  getAllRatingsMap,
+  getAllStudies,
+  listVotableTopics,
+} from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -15,9 +20,10 @@ export const metadata: Metadata = {
 };
 
 export default async function StudiesPage() {
-  const [studies, ratingsMap] = await Promise.all([
+  const [studies, ratingsMap, initialTopics] = await Promise.all([
     getAllStudies(),
     getAllRatingsMap(),
+    listVotableTopics(),
   ]);
 
   return (
@@ -69,10 +75,13 @@ export default async function StudiesPage() {
         </div>
       </section>
 
-      {/* Dark Stage Band for Topic Suggestion */}
-      <section className="w-full border-t border-white/10 bg-[#111318] py-16 sm:py-20">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <TopicSuggestionBox />
+      {/* Dark Stage Band for Interactive Topic Voter + Private Topic Suggestion */}
+      <section className="w-full border-t border-white/10 bg-[#0E1015] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1180px] space-y-14 px-5 sm:px-8">
+          <StudyTopicVoter initialTopics={initialTopics} />
+          <div className="border-t border-white/10 pt-12">
+            <TopicSuggestionBox />
+          </div>
         </div>
       </section>
     </div>

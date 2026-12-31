@@ -780,6 +780,54 @@
   animation: firesideBlink var(--blink-dur, 4.4s) ease-in-out infinite;
 }
 
+/* Animated Lilongwe Sabbath Sunset Horizon */
+@keyframes sunsetOrbPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes sunsetRaysSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunsetCloudDrift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(16px, 0px, 0);
+  }
+}
+
+.sunset-orb-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunsetOrbPulse 4.2s ease-in-out infinite;
+}
+
+.sunset-rays-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunsetRaysSpin 34s linear infinite;
+}
+
+.sunset-cloud-drift {
+  animation: sunsetCloudDrift 16s ease-in-out infinite;
+}
+
 .animate-sanctuary-glow {
   animation: sanctuaryGlowPulse 3.4s ease-in-out infinite;
   will-change: transform, opacity;

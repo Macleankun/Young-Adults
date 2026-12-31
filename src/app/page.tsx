@@ -15,6 +15,7 @@ import { LofiBibleReaderArt } from "@/components/LofiBibleReaderArt";
 import { SabbathCheckIn } from "@/components/SabbathCheckIn";
 import { SabbathCountdownStrip } from "@/components/SabbathCountdownStrip";
 import { SabbathRsvpStrip } from "@/components/SabbathRsvpStrip";
+import { VerseOfDayCard } from "@/components/VerseOfDayCard";
 import { WeeklyPulsePoll } from "@/components/WeeklyPulsePoll";
 import { EGW_BOOKS } from "@/data/egw";
 import { PATCH_NOTES } from "@/data/patchNotes";
@@ -53,7 +54,12 @@ const FEATURED_BOOK_IDS = [
 ];
 
 export default async function HomePage() {
-  const weekKey = getUpcomingSabbathKey();
+  const now = new Date();
+  const utcDayIndex = Math.floor(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) /
+      86_400_000
+  );
+  const weekKey = getUpcomingSabbathKey(now);
   const [
     updates,
     events,
@@ -249,6 +255,9 @@ export default async function HomePage() {
               <LiveRadioPlayer variant="dark" />
             </div>
           </div>
+
+          {/* Daily Scripture Promise + One-Tap 9:16 WhatsApp Status Story Card */}
+          <VerseOfDayCard dayIndex={utcDayIndex} />
         </div>
       </section>
 

@@ -1943,3 +1943,166 @@ export async function addWeeklyRsvp(
   await createShoeBoxNote("study", `rsvp:${weekKey}`, `rsvp:${guests}`);
   return getWeeklyRsvpSummary(weekKey);
 }
+
+// ============================================================================
+// INTERACTIVE SABBATH AFTERNOON TOPIC VOTER (Zero-migration shoebox_notes)
+// ============================================================================
+
+export interface VotableStudyTopic {
+  id: string;
+  title: string;
+  note: string;
+  votes: number;
+  isCustom?: boolean;
+}
+
+const DEFAULT_VOTABLE_TOPICS: Omit<VotableStudyTopic, "votes">[] = [
+  {
+    id: "finances-tithing",
+    title: "Faith, Finances & Tithing",
+    note: "Budgeting on a starter income, generosity, and trusting God with money.",
+  },
+  {
+    id: "purpose-career",
+    title: "Purpose, Career & Calling",
+    note: "Navigating university, job hunting, and discovering God's direction.",
+  },
+  {
+    id: "friendships-boundaries",
+    title: "Friendships, Boundaries & Loneliness",
+    note: "Building honest Christian community without cliques or burnout.",
+  },
+  {
+    id: "prayer-feels-real",
+    title: "Prayer That Actually Feels Real",
+    note: "Moving past routine words when heaven feels quiet.",
+  },
+  {
+    id: "social-media-focus",
+    title: "Social Media, Comparison & Focus",
+    note: "Guarding your peace, attention, and joy in a noisy digital world.",
+  },
+  {
+    id: "hearing-gods-voice",
+    title: "Hearing God's Voice in Big Decisions",
+    note: "Telling peace from fear when choosing a relationship, job, or path.",
+  },
+];
+
+export async function listVotableTopics(): Promise<VotableStudyTopic[]> {
+  const supabase = getSupabaseClient();
+  let customRows: { body: string }[] = [];
+  let voteRows: { target_id: string }[] = [];
+
+  if (supabase) {
+    const [customRes, voteRes] = await Promise.all([
+      supabase
+        .from("shoebox_notes")
+        .select("body")
+        .eq("target_type", "study")
+        .eq("target_id", "topic-custom")
+        .in("status", ["visible", "answered"])
+        .order("created_at", { ascending: false })
+        .limit(40),
+      supabase
+        .from("shoebox_notes")
+        .select("target_id")
+        .eq("target_type", "study")
+        .like("target_id", "topic-vote:%")
+        .in("status", ["visible", "answered"])
+        .limit(2000),
+    ]);
+    if (!customRes.error && customRes.data) customRows = customRes.data;
+    if (!voteRes.error && voteRes.data) voteRows = voteRes.data;
+  } else {
+    const store = readLocalStore();
+    customRows = store.shoeboxNotes
+      .filter(
+        (n) =>
+          n.targetType === "study" &&
+          n.status !== "hidden" &&
+          n.targetId === "topic-custom"
+      )
+      .map((n) => ({ body: n.body }));
+    voteRows = store.shoeboxNotes
+      .filter(
+        (n) =>
+          n.targetType === "study" &&
+          n.status !== "hidden" &&
+          n.targetId.startsWith("topic-vote:")
+      )
+      .map((n) => ({ target_id: n.targetId }));
+  }
+
+  const voteCounts = new Map<string, number>();
+  for (const row of voteRows) {
+    const tid = row.target_id.replace(/^topic-vote:/, "");
+    voteCounts.set(tid, (voteCounts.get(tid) || 0) + 1);
+  }
+
+  const topicsMap = new Map<string, VotableStudyTopic>();
+  for (const base of DEFAULT_VOTABLE_TOPICS) {
+    topicsMap.set(base.id, {
+      ...base,
+      votes: voteCounts.get(base.id) || 0,
+    });
+  }
+
+  for (const row of customRows) {
+    try {
+      const parsed = JSON.parse(row.body) as {
+        id?: string;
+        title?: string;
+        note?: string;
+      };
+      if (parsed.id && parsed.title && !topicsMap.has(parsed.id)) {
+        topicsMap.set(parsed.id, {
+          id: parsed.id,
+          title: parsed.title,
+          note: parsed.note || "Suggested by a Young Adults member",
+          votes: voteCounts.get(parsed.id) || 0,
+          isCustom: true,
+        });
+      }
+    } catch {
+      // Ignore malformed rows
+    }
+  }
+
+  return Array.from(topicsMap.values()).sort(
+    (a, b) => b.votes - a.votes || a.title.localeCompare(b.title)
+  );
+}
+
+export async function upvoteStudyTopic(
+  topicId: string
+): Promise<VotableStudyTopic[]> {
+  const safeId = topicId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60);
+  if (safeId) {
+    await createShoeBoxNote("study", `topic-vote:${safeId}`, "upvote:1");
+  }
+  return listVotableTopics();
+}
+
+export async function addVotableStudyTopic(input: {
+  title: string;
+  note?: string | null;
+}): Promise<VotableStudyTopic[]> {
+  const cleanTitle = input.title.trim().slice(0, 85);
+  const cleanNote = input.note?.trim().slice(0, 140) || "Suggested by a Young Adults member";
+  const slugBase = cleanTitle
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 32);
+  const id = `c-${slugBase || "topic"}-${Date.now().toString(36).slice(-4)}`;
+
+  await createShoeBoxNote(
+    "study",
+    "topic-custom",
+    JSON.stringify({ id, title: cleanTitle, note: cleanNote })
+  );
+  // Auto-cast the suggester's first vote!
+  await createShoeBoxNote("study", `topic-vote:${id}`, "upvote:1");
+  return listVotableTopics();
+}

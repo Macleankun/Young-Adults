@@ -8,6 +8,7 @@ import {
   Circle,
   Copy,
   HelpCircle,
+  Image as ImageIcon,
   MessageCircle,
   Quote,
   Send,
@@ -15,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { CommunityPost } from "@/lib/storage";
+import { StoryCardModal, type StoryCardPayload } from "./StoryCardModal";
 import { useUI } from "./ToastProvider";
 
 interface StudyInteractivePanelProps {
@@ -47,6 +49,9 @@ export function StudyInteractivePanel({
   const [answer, setAnswer] = useState("");
   const [activePrompt, setActivePrompt] = useState(iceBreaker);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [storyPayload, setStoryPayload] = useState<StoryCardPayload | null>(
+    null
+  );
   const [submitting, setSubmitting] = useState(false);
 
   const handleCopyQuote = (quote: string, idx: number) => {
@@ -413,7 +418,22 @@ export function StudyInteractivePanel({
                           className="inline-flex items-center gap-1.5 text-emerald-300 transition hover:text-emerald-200"
                         >
                           <Share2 className="h-3.5 w-3.5" />
-                          <span>Share on WhatsApp</span>
+                          <span>WhatsApp</span>
+                        </button>
+                        <span className="text-white/20">·</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setStoryPayload({
+                              eyebrow: "Bible Study Quote",
+                              quote,
+                              attribution: studyTitle,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 text-[#F2A154] transition hover:text-white"
+                        >
+                          <ImageIcon className="h-3.5 w-3.5" />
+                          <span>Story Card</span>
                         </button>
                       </div>
                     </blockquote>
@@ -424,6 +444,11 @@ export function StudyInteractivePanel({
           </div>
         </section>
       )}
+
+      <StoryCardModal
+        payload={storyPayload}
+        onClose={() => setStoryPayload(null)}
+      />
     </div>
   );
 }

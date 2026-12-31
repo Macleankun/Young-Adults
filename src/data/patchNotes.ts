@@ -24,13 +24,55 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-11",
+    version: "Update 2.11",
+    date: "December 2026",
+    headline: "Animated Lilongwe Sunset Horizon, Offline App Mode, Story Cards & Study Topic Voter",
+    summary:
+      "Replaced the boxed countdown with a living Lilongwe sunset horizon animation, added offline reading cache and Home Screen app install, launched a 9:16 WhatsApp Status and Story Card generator, and added live voting for upcoming Bible study topics.",
+    isLatest: true,
+    items: [
+      {
+        category: "improvement",
+        title: "Animated Lilongwe Sunset Horizon Countdown",
+        description:
+          "Watch the golden sun glide along the Lilongwe sky arc toward silhouetted acacia hills paired with clean gradient editorial numerals and a live sunset progress beam.",
+        href: "/",
+        linkLabel: "See It on Home",
+      },
+      {
+        category: "feature",
+        title: "9:16 WhatsApp Status & Story Card Generator",
+        description:
+          "Turn the daily Verse of the Day, any Ellen G. White book paragraph, or any Bible study quote into a crisp 1080x1920 vertical image ready to download or share straight to WhatsApp Status and Instagram Stories.",
+        href: "/",
+        linkLabel: "Create a Story Card",
+      },
+      {
+        category: "feature",
+        title: "Interactive Sabbath Afternoon Topic Voter",
+        description:
+          "Upvote the real-life Bible study topics you want us to tackle next at Area 14, or add your own topic straight to the live ballot on the Bible Studies page.",
+        href: "/studies",
+        linkLabel: "Vote on Next Study",
+      },
+      {
+        category: "feature",
+        title: "Installable Home Screen App & Offline Reading Cache",
+        description:
+          "Add LCC Young Adults right to your phone's home screen and keep opened Sabbath School lessons and Ellen G. White books readable even when mobile data drops during church.",
+        href: "/library",
+        linkLabel: "Open Offline-Ready Library",
+      },
+    ],
+  },
+  {
     id: "v2-10",
     version: "Update 2.10",
     date: "December 2026",
     headline: "Fireside Walk-In on Every Visit, Lilongwe Sabbath Sunset Countdown & Daily Reading Streak",
     summary:
       "Made the Prayer Sanctuary come alive every time you open it with staggered fireside arrivals and tap-to-prayer jumping, added a live Lilongwe Sabbath sunset timer, and introduced a private daily reading streak badge.",
-    isLatest: true,
     items: [
       {
         category: "feature",

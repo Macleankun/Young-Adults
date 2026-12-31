@@ -16,6 +16,7 @@ import {
   FileText,
   HelpCircle,
   Highlighter,
+  Image as ImageIcon,
   List,
   MapPin,
   MessageSquare,
@@ -41,6 +42,7 @@ import { recordReadingActivity } from "@/lib/readingStreak";
 import type { CommunityPost } from "@/lib/storage";
 import { LofiToolbarButton } from "./ChristianLofiProvider";
 import { ReadingStreakBadge } from "./ReadingStreakBadge";
+import { StoryCardModal, type StoryCardPayload } from "./StoryCardModal";
 import { useUI } from "./ToastProvider";
 
 const STORAGE_PROGRESS_KEY = "ya_egw_progress_v1";
@@ -212,6 +214,9 @@ export function EgwLibraryClient() {
   const [sharedParaKeys, setSharedParaKeys] = useState<string[]>([]);
   const [annotationQuery, setAnnotationQuery] = useState("");
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [storyPayload, setStoryPayload] = useState<StoryCardPayload | null>(
+    null
+  );
 
   function buildBookAnnotationsExport(bookTitle: string, bookHighlights: ParagraphHighlight[], bookNotes: ParagraphNote[]): string {
     const lines: string[] = [`*${bookTitle} — My Study Highlights & Notes*`];
@@ -2020,6 +2025,21 @@ export function EgwLibraryClient() {
                                               : "Share to Group"}
                                         </span>
                                       </button>
+
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setStoryPayload({
+                                            eyebrow: "Ellen G. White Highlight",
+                                            quote: para.slice(0, 260),
+                                            attribution: `${activeBookMeta.title} · ${currentChapter.title}`,
+                                          })
+                                        }
+                                        className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 font-semibold text-[#B8281E] shadow-sm transition hover:bg-[#B8281E] hover:text-white"
+                                      >
+                                        <ImageIcon className="h-3 w-3" />
+                                        <span>Story Card</span>
+                                      </button>
                                     </div>
                                   )}
 
@@ -2101,6 +2121,11 @@ export function EgwLibraryClient() {
           </div>,
           document.body
         )}
+
+      <StoryCardModal
+        payload={storyPayload}
+        onClose={() => setStoryPayload(null)}
+      />
     </div>
   );
 }

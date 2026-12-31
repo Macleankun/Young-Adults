@@ -95,7 +95,7 @@ export const HOME_UPDATES: MinistryUpdate[] = [
     date: "19 Dec 2026",
     title: "2026 End of Year Youth Dinner Has Concluded",
     summary:
-      "Thank you to everyone who joined us at Edge Water Court to celebrate a memorable year of fellowship with Pastor Dingani Mfune and Samuel Chiwanda. Our official Thank You poster and memories are coming soon.",
+      "Thank you to everyone who joined us at Edge Water Court to celebrate a memorable year of fellowship with Pastor Dingani Mfune and Samuel Chiwanda.",
     ctaLabel: "View Dinner Recap",
     href: "/dinner",
   },
