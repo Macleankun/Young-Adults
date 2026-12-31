@@ -223,6 +223,17 @@ export function Navbar({
                     </Link>
                   );
                 })}
+                <Link
+                  href="/patch-notes"
+                  className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium transition ${
+                    isActiveRoute(pathname, "/patch-notes")
+                      ? "bg-ink text-white"
+                      : "bg-paper text-ink hover:bg-well"
+                  }`}
+                >
+                  <Sparkles className="h-4 w-4 shrink-0 text-copper opacity-90" />
+                  <span>Patch Notes</span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => {
@@ -326,6 +337,14 @@ export function Footer() {
               <li>
                 <Link href="/prayer" className="text-[#3C5565] transition hover:text-ink">
                   Prayer Request Wall
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/patch-notes"
+                  className="font-medium text-copper transition hover:text-ink"
+                >
+                  Patch Notes (What&apos;s New)
                 </Link>
               </li>
             </ul>

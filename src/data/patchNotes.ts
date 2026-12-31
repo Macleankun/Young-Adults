@@ -1,0 +1,179 @@
+export type PatchNoteCategory =
+  | "feature"
+  | "books"
+  | "content"
+  | "improvement";
+
+export interface PatchNoteItem {
+  category: PatchNoteCategory;
+  title: string;
+  description: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+export interface PatchNoteRelease {
+  id: string;
+  version: string;
+  date: string;
+  headline: string;
+  summary: string;
+  isLatest?: boolean;
+  items: PatchNoteItem[];
+}
+
+export const PATCH_NOTES: PatchNoteRelease[] = [
+  {
+    id: "v2-4",
+    version: "Update 2.4",
+    date: "December 2026",
+    headline: "24/7 Live Radio, Real Audio Bible Studies & Cleaner Book Layouts",
+    summary:
+      "Listen to 24/7 Christian radio right inside the site, revisit our real Sabbath afternoon Bible study discussions with ice breakers and room Q&A, and enjoy cleaner reading layouts across the library.",
+    isLatest: true,
+    items: [
+      {
+        category: "feature",
+        title: "24/7 Live Christian Radio Pop-Up Player",
+        description:
+          "Added Charles Stanley Radio (In Touch Ministries) to the front page. Nothing autoplays on mute when you arrive; click the card anytime to open an in-site pop-up player with sound, or switch to Mini Player mode to keep listening while browsing.",
+        href: "/",
+        linkLabel: "Listen on Home",
+      },
+      {
+        category: "content",
+        title: "New Bible Study: Gossip and Profanity",
+        description:
+          "Added our Young Adults & Ambassadors study on guarding our speech, featuring the 3-round Chinese Whispers ice breaker, scriptures read, real WhatsApp and hostel Q&A dilemmas, and a direct link to The Great Controversy.",
+        href: "/studies/gossip-and-profanity",
+        linkLabel: "Open Study",
+      },
+      {
+        category: "content",
+        title: "Real Discussion Notes Added Across Bible Studies",
+        description:
+          "Updated Courtship, Dating & Marriage, Drugs & Substance Abuse, The Masks We Wear, and Sex and Romance with actual ice breakers, clickable Questions Asked in the Room, memorable quotes from speakers and peers, and links to the Ellen G. White books cited in each session.",
+        href: "/studies",
+        linkLabel: "Browse All Studies",
+      },
+      {
+        category: "improvement",
+        title: "Cleaner Preface & Contents Formatting in Books",
+        description:
+          "Removed jumbled Table of Contents text and stray page markers inside The Desire of Ages and other books so every chapter opens cleanly.",
+        href: "/library?book=desire-of-ages",
+        linkLabel: "Open The Desire of Ages",
+      },
+    ],
+  },
+  {
+    id: "v2-3",
+    version: "Update 2.3",
+    date: "December 2026",
+    headline: "18 Ellen G. White Books In-App, Study Tools & Community Q&A",
+    summary:
+      "Every book in our Spirit of Prophecy collection is now readable directly on the website with personal study tools, alongside a shared Community Q&A Board and a major Sabbath School upgrade.",
+    items: [
+      {
+        category: "books",
+        title: "14 More Ellen G. White Classics Now Readable In-App",
+        description:
+          "Expanded the library to 18 full books you can read directly inside the site (or download as PDFs), including The Desire of Ages, Messages to Young People, Patriarchs and Prophets, Prophets and Kings, Mind, Character, and Personality (Vols. 1 & 2), Education, The Ministry of Healing, Christ's Object Lessons, Thoughts From the Mount of Blessing, Early Writings, Last Day Events, Counsels on Diet and Foods, and Prayer.",
+        href: "/library",
+        linkLabel: "Explore All 18 Books",
+      },
+      {
+        category: "feature",
+        title: "Line Bookmarks, 3-Color Highlighting & Personal Notes",
+        description:
+          "Tap any paragraph while reading to mark the exact line where you stopped, highlight passages in three colors, jot down personal study notes, save chapter bookmarks, and search inside any book.",
+        href: "/library?book=steps-to-christ",
+        linkLabel: "Try in Steps to Christ",
+      },
+      {
+        category: "feature",
+        title: "Community Answers & Q&A Board",
+        description:
+          "A shared space where anyone can anonymously share answers to Sabbath School reflection questions, ask questions or leave comments on Ellen G. White books, respond to Bible study ice breakers, and reply to one another.",
+        href: "/community",
+        linkLabel: "Visit Q&A Board",
+      },
+      {
+        category: "improvement",
+        title: "Sabbath School Readability, Artwork & Reflection Boxes",
+        description:
+          "Cleaned up daily heading capitalization, removed formatting artifacts, wove official quarterly artwork into the reading view, added plain-English study edition names, fixed official study links, and added anonymous answer boxes under Questions to Explore.",
+        href: "/sabbath-school",
+        linkLabel: "Read This Week's Lesson",
+      },
+      {
+        category: "improvement",
+        title: "Refreshed Prayer Wall, Interactive Studies & Beliefs",
+        description:
+          "Redesigned the Prayer Request Wall for easier reading and encouragement, turned Bible study takeaways into checkable cards, connected Our Beliefs with Ellen G. White's writings (Fundamental Belief #18), and updated the 2026 Youth Dinner page now that the event has concluded.",
+        href: "/prayer",
+        linkLabel: "Open Prayer Wall",
+      },
+    ],
+  },
+  {
+    id: "v2-2",
+    version: "Update 2.2",
+    date: "December 2026",
+    headline: "Live Weekly Sabbath School & Spirit of Prophecy Library Launch",
+    summary:
+      "Brought weekly Seventh-day Adventist Sabbath School lessons, our first four Ellen G. White classics, and the 28 Fundamental Beliefs study guide directly onto the website.",
+    items: [
+      {
+        category: "feature",
+        title: "Live Weekly Sabbath School Reader",
+        description:
+          "Read each week's Young Adults, Main Adult, and Simplified Sabbath School lessons right here, with clickable Bible verses that open inline in NASB, NKJV, KJV, or ASV.",
+        href: "/sabbath-school",
+        linkLabel: "Open Sabbath School",
+      },
+      {
+        category: "books",
+        title: "First 4 Ellen G. White Classics & 28 Fundamental Beliefs PDF",
+        description:
+          "Launched our in-app reader with Steps to Christ, The Acts of the Apostles, The Adventist Home, and The Great Controversy, plus the full 28 Fundamental Beliefs guide on the Beliefs page.",
+        href: "/beliefs",
+        linkLabel: "View Our Beliefs",
+      },
+    ],
+  },
+  {
+    id: "v2-1",
+    version: "Update 2.1",
+    date: "December 2026",
+    headline: "Fresh Reading Layout, Prayer Wall & Fellowship Tools",
+    summary:
+      "Introduced a calmer, easier-to-read design along with everyday fellowship spaces for prayer, anonymous study questions, and event photo albums.",
+    items: [
+      {
+        category: "feature",
+        title: "Prayer Request Wall & Anonymous Shoe Box Q&A",
+        description:
+          "Share public or private prayer requests, tap 'I Prayed' to stand with someone, drop anonymous Shoe Box questions under any Bible study, and suggest future discussion topics.",
+        href: "/prayer",
+        linkLabel: "Visit Prayer Wall",
+      },
+      {
+        category: "content",
+        title: "Event Recaps, Photo Galleries & Leadership Directory",
+        description:
+          "Added photo albums from our youth hike, picnic, and vespers gatherings alongside our Area 14 church location, WhatsApp group invite, and incoming leadership announcements.",
+        href: "/events",
+        linkLabel: "See Events & Photos",
+      },
+      {
+        category: "improvement",
+        title: "Clean Editorial Design & Optional Snowfall Toggle",
+        description:
+          "Refreshed the whole site with a crisp light reading palette, clearer mobile navigation, and a gentle snowfall toggle in the footer.",
+        href: "/",
+        linkLabel: "Back to Home",
+      },
+    ],
+  },
+];

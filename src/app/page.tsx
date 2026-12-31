@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { EGW_BOOKS } from "@/data/egw";
 import { isEventUpcoming } from "@/data/events";
+import { PATCH_NOTES } from "@/data/patchNotes";
 import { SITE_CONFIG } from "@/data/site";
 import LiveRadioPlayer from "@/components/LiveRadioPlayer";
 import {
@@ -517,6 +518,84 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Patch Notes: What's New on the Site */}
+      {PATCH_NOTES[0] && (
+        <section className="flex flex-col gap-6 border-t border-hairline pt-12">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-copper">
+                {PATCH_NOTES[0].version} · {PATCH_NOTES[0].date}
+              </p>
+              <h2 className="font-heading mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
+                Patch Notes
+              </h2>
+              <p className="mt-1 text-sm text-[#466070]">
+                Recent features, newly added books, and fresh Bible study
+                content across the site.
+              </p>
+            </div>
+            <Link
+              href="/patch-notes"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+            >
+              <span>View all patch notes</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {PATCH_NOTES[0].items.map((item, idx) => {
+              const badgeLabel =
+                item.category === "feature"
+                  ? "New Feature"
+                  : item.category === "books"
+                    ? "New Books"
+                    : item.category === "content"
+                      ? "New Content"
+                      : "Improvement";
+              const badgeTone =
+                item.category === "feature"
+                  ? "bg-[#FBF0EA] text-copper"
+                  : item.category === "books"
+                    ? "bg-emerald-50 text-emerald-800"
+                    : item.category === "content"
+                      ? "bg-well text-ink"
+                      : "bg-paper text-[#466070]";
+
+              return (
+                <article
+                  key={idx}
+                  className="editorial-card flex flex-col justify-between gap-3 p-5"
+                >
+                  <div className="space-y-2">
+                    <span
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeTone}`}
+                    >
+                      {badgeLabel}
+                    </span>
+                    <h3 className="font-heading text-lg font-semibold leading-snug text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#466070]">
+                      {item.description}
+                    </p>
+                  </div>
+                  {item.href && item.linkLabel && (
+                    <Link
+                      href={item.href}
+                      className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-ink transition hover:text-copper"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
