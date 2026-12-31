@@ -506,6 +506,42 @@
   }
 }
 
+@keyframes sanctuaryGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ember-drift, 14px), -110px, 0) scale(0.2);
+  }
+}
+
+.animate-sanctuary-glow {
+  animation: sanctuaryGlowPulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ember-rise {
+  animation: emberRise var(--ember-dur, 4.2s) ease-out infinite;
+  will-change: transform, opacity;
+}
+
 .animate-ken-burns {
   animation: kenBurnsSlow 9s ease-out forwards;
   will-change: transform;
