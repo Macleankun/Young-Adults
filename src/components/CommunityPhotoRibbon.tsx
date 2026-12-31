@@ -16,9 +16,9 @@ import {
 import { GALLERY_PHOTOS, type GalleryPhoto } from "@/data/gallery";
 
 const FRAME_SIZE: Record<GalleryPhoto["frame"], string> = {
-  wide: "w-[260px] h-[168px] sm:w-[310px] sm:h-[198px]",
-  landscape: "w-[232px] h-[168px] sm:w-[276px] sm:h-[198px]",
-  portrait: "w-[164px] h-[196px] sm:w-[190px] sm:h-[228px]",
+  wide: "w-[270px] h-[176px] sm:w-[330px] sm:h-[210px]",
+  landscape: "w-[240px] h-[176px] sm:w-[290px] sm:h-[210px]",
+  portrait: "w-[172px] h-[204px] sm:w-[200px] sm:h-[238px]",
 };
 
 export function CommunityPhotoRibbon() {
@@ -65,71 +65,69 @@ export function CommunityPhotoRibbon() {
   const activePhoto =
     activeIndex !== null ? GALLERY_PHOTOS[activeIndex] : null;
 
-  // Duplicate the sequence once so -50% -> 0% loops seamlessly left-to-right
   const trackPhotos = [...GALLERY_PHOTOS, ...GALLERY_PHOTOS];
 
   return (
     <section
-      aria-label="Community Fellowship Moments"
-      className="-mt-4 flex flex-col gap-3 md:-mt-6"
+      aria-label="Community Fellowship Filmstrip"
+      className="w-full border-t border-white/10 bg-[#0A0B0E] py-10 text-white sm:py-12"
     >
-      {/* Compact Top Ribbon Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
+      {/* Clean Architectural Strip Header */}
+      <div className="mx-auto mb-5 flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F27D63]">
             <Camera className="h-3.5 w-3.5" />
-            <span>Moments From Our Gatherings</span>
+            <span>Fellowship Filmstrip</span>
           </p>
-          <span className="hidden text-xs text-[#546E7E] sm:inline">
-            Hikes, picnics &amp; Sabbath afternoon studies · Tap any photo to
-            view
+          <span className="hidden text-xs text-white/50 sm:inline">
+            17 real moments from hikes, picnics &amp; Sabbath circles · Tap any
+            photo to inspect
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="btn-outline inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold"
+            className="inline-flex h-8 items-center gap-1.5 border border-white/20 bg-white/5 px-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white/15"
             aria-pressed={paused}
             aria-label={paused ? "Resume photo stream" : "Pause photo stream"}
           >
             {paused ? (
               <>
-                <Play className="h-3 w-3 fill-current text-copper" />
+                <Play className="h-3 w-3 fill-current text-[#DC3F27]" />
                 <span>Resume</span>
               </>
             ) : (
               <>
-                <Pause className="h-3 w-3 text-[#466070]" />
+                <Pause className="h-3 w-3 text-white/80" />
                 <span>Pause</span>
               </>
             )}
           </button>
           <Link
             href="/events"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/80 transition hover:text-[#DC3F27]"
           >
-            <span>All albums</span>
+            <span>All Albums</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      {/* Full-Bleed Panning Ribbon (melts softly into Glacial Mist page background) */}
+      {/* Seamless Left-to-Right Dark Filmstrip */}
       <div
-        className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-2"
+        className="relative w-full overflow-hidden py-2"
         role="region"
         aria-roledescription="panning photo strip"
       >
-        {/* Soft left & right edge fades matching --paper (#EBF1F6) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#EBF1F6] via-[#EBF1F6]/75 to-transparent sm:w-24 lg:w-36"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0A0B0E] via-[#0A0B0E]/75 to-transparent sm:w-24 lg:w-32"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#EBF1F6] via-[#EBF1F6]/75 to-transparent sm:w-24 lg:w-36"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0A0B0E] via-[#0A0B0E]/75 to-transparent sm:w-24 lg:w-32"
         />
 
         <div
@@ -151,21 +149,20 @@ export function CommunityPhotoRibbon() {
                 tabIndex={isDuplicate ? -1 : 0}
                 aria-hidden={isDuplicate ? "true" : undefined}
                 aria-label={`View photo from ${photo.eventTitle}`}
-                className={`group relative shrink-0 overflow-hidden rounded-2xl bg-well text-left shadow-[0_10px_28px_-14px_rgba(16,42,58,0.28)] ring-1 ring-ink/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgba(16,42,58,0.38)] focus:outline-none focus:ring-2 focus:ring-copper ${FRAME_SIZE[photo.frame]} ${photo.offsetClass || ""}`}
+                className={`group relative shrink-0 overflow-hidden bg-[#151821] text-left ring-1 ring-white/12 transition duration-300 hover:-translate-y-1 hover:ring-[#DC3F27] focus:outline-none focus:ring-2 focus:ring-[#DC3F27] ${FRAME_SIZE[photo.frame]} ${photo.offsetClass || ""}`}
               >
                 <img
                   src={photo.src}
                   alt={isDuplicate ? "" : photo.alt}
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.05]"
+                  className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.06]"
                 />
-                {/* Subtle bottom scrim & editorial caption */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D212E]/85 via-[#0D212E]/35 to-transparent px-3.5 pb-3 pt-10">
-                  <p className="truncate font-heading text-[13.5px] font-semibold leading-tight text-white">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-3.5 pb-3 pt-10">
+                  <p className="truncate font-display text-sm font-bold uppercase tracking-wide text-white">
                     {photo.eventTitle}
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-white/80">
+                  <p className="mt-0.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-white/65">
                     {photo.date}
                   </p>
                 </div>
@@ -181,7 +178,7 @@ export function CommunityPhotoRibbon() {
         activeIndex !== null &&
         createPortal(
           <div
-            className="animate-backdrop-fade fixed inset-0 z-[140] flex items-center justify-center bg-[#091822]/85 p-3 backdrop-blur-md sm:p-6"
+            className="animate-backdrop-fade fixed inset-0 z-[140] flex items-center justify-center bg-black/88 p-3 backdrop-blur-md sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.eventTitle}
@@ -189,14 +186,13 @@ export function CommunityPhotoRibbon() {
               if (e.target === e.currentTarget) setActiveIndex(null);
             }}
           >
-            <div className="animate-modal-pop relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#102A3A] text-white shadow-2xl">
-              {/* Top Bar */}
+            <div className="animate-modal-pop relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden border border-white/15 bg-[#0A0B0E] text-white shadow-2xl">
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
                 <div className="min-w-0">
-                  <p className="truncate font-heading text-base font-semibold text-white sm:text-lg">
+                  <p className="truncate font-display text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
                     {activePhoto.eventTitle}
                   </p>
-                  <p className="text-xs text-white/70">
+                  <p className="text-xs text-white/60">
                     {activePhoto.date} · Photo {activeIndex + 1} of{" "}
                     {GALLERY_PHOTOS.length}
                   </p>
@@ -205,19 +201,18 @@ export function CommunityPhotoRibbon() {
                   type="button"
                   onClick={() => setActiveIndex(null)}
                   aria-label="Close photo viewer"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-white transition hover:bg-[#DC3F27]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Main Photo Stage */}
-              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0A1A24] p-2 sm:p-4">
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black p-2 sm:p-4">
                 <img
                   key={activePhoto.id}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className={`max-h-[60dvh] w-auto max-w-full rounded-lg object-contain shadow-lg ${
+                  className={`max-h-[60dvh] w-auto max-w-full object-contain shadow-lg ${
                     slideDir === "next"
                       ? "animate-pan-from-right"
                       : slideDir === "prev"
@@ -236,7 +231,7 @@ export function CommunityPhotoRibbon() {
                     );
                   }}
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#102A3A]/85 text-white shadow-lg ring-1 ring-white/20 transition hover:scale-105 hover:bg-copper active:scale-95"
+                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/75 text-white transition hover:scale-105 hover:bg-[#DC3F27] active:scale-95"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -247,22 +242,21 @@ export function CommunityPhotoRibbon() {
                     setActiveIndex((activeIndex + 1) % GALLERY_PHOTOS.length);
                   }}
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#102A3A]/85 text-white shadow-lg ring-1 ring-white/20 transition hover:scale-105 hover:bg-copper active:scale-95"
+                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/75 text-white transition hover:scale-105 hover:bg-[#DC3F27] active:scale-95"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
 
-              {/* Caption & Album Actions */}
-              <div className="flex flex-col justify-between gap-3 border-t border-white/10 bg-[#0D2330] px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
-                <p className="text-sm leading-relaxed text-white/90">
+              <div className="flex flex-col justify-between gap-3 border-t border-white/10 bg-[#111318] px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
+                <p className="text-sm leading-relaxed text-white/85">
                   {activePhoto.caption}
                 </p>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
                   <Link
                     href={activePhoto.href}
                     onClick={() => setActiveIndex(null)}
-                    className="btn-copper inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
+                    className="btn-copper inline-flex h-9 items-center gap-1.5 px-4 text-xs font-bold uppercase tracking-[0.08em]"
                   >
                     <span>View Session</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -271,9 +265,9 @@ export function CommunityPhotoRibbon() {
                     href={activePhoto.albumUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                    className="inline-flex h-9 items-center gap-1.5 border border-white/20 bg-white/5 px-3.5 text-xs font-semibold text-white transition hover:bg-white/15"
                   >
-                    <span>Google Photos Album</span>
+                    <span>Google Photos</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>

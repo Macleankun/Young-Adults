@@ -45,7 +45,6 @@ export function PageTransitionShell({
   const [sweeping, setSweeping] = useState(false);
   const [ripples, setRipples] = useState<ClickRipple[]>([]);
 
-  // Determine directional pan whenever pathname changes
   useEffect(() => {
     const prev = prevPathRef.current;
     if (prev === pathname) return;
@@ -68,7 +67,6 @@ export function PageTransitionShell({
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
-  // Tactile click ripple feedback on any interactive control across the site
   useEffect(() => {
     if (
       typeof window === "undefined" ||
@@ -87,7 +85,10 @@ export function PageTransitionShell({
       if (!interactive) return;
 
       const id = Date.now() + Math.random();
-      setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
+      setRipples((prev) => [
+        ...prev.slice(-4),
+        { id, x: e.clientX, y: e.clientY },
+      ]);
 
       window.setTimeout(() => {
         setRipples((prev) => prev.filter((r) => r.id !== id));
@@ -98,6 +99,8 @@ export function PageTransitionShell({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
+  const isHome = pathname === "/";
+
   const transitionClass =
     transitionDir === "forward"
       ? "animate-page-pan-forward"
@@ -107,17 +110,15 @@ export function PageTransitionShell({
 
   return (
     <>
-      {/* Sleek Top Copper Sweep Bar During Route Navigation */}
       {sweeping && (
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-x-0 top-0 z-[160] h-[2.5px] overflow-hidden"
         >
-          <div className="animate-route-sweep h-full w-full bg-gradient-to-r from-copper via-[#E3855C] to-ink" />
+          <div className="animate-route-sweep h-full w-full bg-gradient-to-r from-copper via-[#F27D63] to-white" />
         </div>
       )}
 
-      {/* Subtle Tactile Click Ring Layer */}
       {ripples.length > 0 && (
         <div
           aria-hidden="true"
@@ -127,19 +128,27 @@ export function PageTransitionShell({
             <span
               key={r.id}
               style={{ left: r.x, top: r.y }}
-              className="animate-click-ring fixed -ml-4 -mt-4 h-8 w-8 rounded-full border-2 border-copper/55 bg-copper/10"
+              className="animate-click-ring fixed -ml-4 -mt-4 h-8 w-8 rounded-full border-2 border-copper/60 bg-copper/10"
             />
           ))}
         </div>
       )}
 
-      {/* Directional Panning Route Wrapper */}
-      <div
-        key={pathname}
-        className={`flex w-full flex-1 flex-col gap-14 md:gap-20 ${transitionClass}`}
-      >
-        {children}
-      </div>
+      {isHome ? (
+        <main
+          key={pathname}
+          className={`relative z-10 flex w-full flex-1 flex-col ${transitionClass}`}
+        >
+          {children}
+        </main>
+      ) : (
+        <main
+          key={pathname}
+          className={`relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-12 px-4 pb-20 pt-24 sm:px-6 md:gap-16 md:pt-28 ${transitionClass}`}
+        >
+          {children}
+        </main>
+      )}
     </>
   );
 }

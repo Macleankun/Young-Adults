@@ -23,14 +23,12 @@ import {
 } from "lucide-react";
 import {
   CONTACTS,
-  DINNER_META,
   NAV_ITEMS,
   SITE_CONFIG,
   VENUES,
   type NavItem,
 } from "@/data/site";
 import { AyEmblem } from "./AyEmblem";
-import { SnowToggleButton } from "./SnowfallCanvas";
 import { useUI } from "./ToastProvider";
 
 const ICON_MAP: Record<
@@ -57,21 +55,29 @@ function isActiveRoute(pathname: string, href: string): boolean {
 
 export function Navbar({
   logoSrc,
-  showDinnerPill,
 }: {
   logoSrc: string | null;
   showDinnerPill?: boolean;
 }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { openWhatsAppModal } = useUI();
 
-  const isDinnerUpcoming =
-    showDinnerPill ?? new Date(DINNER_META.endIso).getTime() > Date.now();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -83,117 +89,91 @@ export function Navbar({
   }, [mobileMenuOpen]);
 
   const desktopLinks = NAV_ITEMS.filter((i) => i.href !== "/join");
+  const isTransparent = isHome && !scrolled && !mobileMenuOpen;
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full">
-        {/* Top Utility Strip */}
-        <div className="border-b border-hairline bg-well/95 pt-[var(--safe-top)] text-ink backdrop-blur-md">
-          <div className="mx-auto flex min-h-[34px] max-w-[1180px] items-center justify-between gap-3 px-4 py-1.5 text-xs sm:px-6">
-            <span className="truncate font-medium text-[#466070]">
-              {SITE_CONFIG.shortChurchName}, Area 14, Lilongwe
-            </span>
-            {isDinnerUpcoming ? (
-              <Link
-                href="/dinner"
-                className="inline-flex shrink-0 items-center gap-1 font-semibold text-copper transition hover:text-ink"
-              >
-                <span className="hidden sm:inline">
-                  Year-End Dinner on {DINNER_META.dateDisplay} at{" "}
-                  {DINNER_META.venue}
-                </span>
-                <span className="sm:hidden">Dinner, 19 Dec</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            ) : (
-              <Link
-                href="/sabbath-school"
-                className="inline-flex shrink-0 items-center gap-1 font-semibold text-copper transition hover:text-ink"
-              >
-                <span>Read This Week&apos;s Sabbath School Lesson</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* Main Navigation Bar */}
-        <nav
-          className="border-b border-hairline bg-white/92 backdrop-blur-md"
-          aria-label="Primary Navigation"
-        >
-          <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-6">
-            <Link href="/" className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-paper p-0.5 sm:h-10 sm:w-10">
+      <header
+        className={`fixed inset-x-0 top-0 z-40 pt-[var(--safe-top)] transition-colors duration-300 ${
+          isTransparent
+            ? "bg-gradient-to-b from-black/85 via-black/45 to-transparent"
+            : "border-b border-white/10 bg-[#0A0B0E]/95 backdrop-blur-md"
+        }`}
+      >
+        <nav aria-label="Primary Navigation">
+          <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-8">
+            {/* Brand Mark */}
+            <Link href="/" className="group flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-white/95 p-0.5 ring-1 ring-white/20 transition group-hover:scale-105">
                 <AyEmblem logoSrc={logoSrc} />
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="font-heading whitespace-nowrap text-[16px] font-semibold leading-none tracking-[-0.015em] text-ink sm:text-[18px]">
+                <span className="font-display whitespace-nowrap text-[19px] font-extrabold uppercase leading-none tracking-[0.04em] text-white sm:text-[21px]">
                   {SITE_CONFIG.brandName}
                 </span>
-                <span className="mt-1 whitespace-nowrap text-[11px] font-medium leading-none text-[#466070]">
+                <span className="mt-1 whitespace-nowrap text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-white/60">
                   {SITE_CONFIG.brandSub}
                 </span>
               </span>
             </Link>
 
-            {/* Desktop Links */}
-            <div className="hidden items-center gap-0.5 xl:flex">
+            {/* Clean Underlined Desktop Links (No Pill Boxes) */}
+            <div className="hidden items-center gap-5 xl:flex">
               {desktopLinks.map((item) => {
                 const active = isActiveRoute(pathname, item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition ${
+                    className={`relative whitespace-nowrap py-1 text-[12.5px] font-semibold uppercase tracking-[0.08em] transition ${
                       active
-                        ? "bg-paper font-semibold text-ink"
-                        : "text-[#466070] hover:bg-paper/70 hover:text-ink"
+                        ? "text-white"
+                        : "text-white/70 hover:text-white"
                     }`}
                   >
                     {item.label}
+                    {active && (
+                      <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#DC3F27]" />
+                    )}
                   </Link>
                 );
               })}
             </div>
 
-            {/* Desktop Right CTA */}
-            <div className="hidden items-center xl:flex">
+            {/* Desktop Right Action */}
+            <div className="hidden items-center gap-3 xl:flex">
+              <Link
+                href="/patch-notes"
+                className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-white/65 transition hover:text-white"
+              >
+                What&apos;s New
+              </Link>
               <Link
                 href="/join"
-                className="btn-ink inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-[13.5px] font-semibold"
+                className="btn-copper inline-flex h-9 items-center gap-1.5 whitespace-nowrap px-4 text-[12px] font-bold uppercase tracking-[0.08em]"
               >
-                <span>Join WhatsApp</span>
+                <span>Join Us</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
             {/* Mobile & Tablet Actions */}
-            <div className="flex shrink-0 items-center gap-2 xl:hidden">
-              {isDinnerUpcoming ? (
-                <Link
-                  href="/dinner"
-                  className="btn-ink inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
-                >
-                  Dinner 19 Dec
-                </Link>
-              ) : (
-                <Link
-                  href="/sabbath-school"
-                  className="btn-ink inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
-                >
-                  Weekly Lesson
-                </Link>
-              )}
+            <div className="flex shrink-0 items-center gap-2.5 xl:hidden">
+              <Link
+                href="/sabbath-school"
+                className="btn-copper inline-flex h-8 items-center whitespace-nowrap px-3 text-[11px] font-bold uppercase tracking-[0.08em]"
+              >
+                Lesson
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-white text-ink transition hover:bg-paper"
+                className="inline-flex h-9 w-9 items-center justify-center border border-white/20 bg-white/5 text-white transition hover:bg-white/15"
               >
                 {mobileMenuOpen ? (
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4 text-[#DC3F27]" />
                 ) : (
                   <Menu className="h-4 w-4" />
                 )}
@@ -201,9 +181,9 @@ export function Navbar({
             </div>
           </div>
 
-          {/* Mobile Dropdown Drawer */}
+          {/* Sleek Dark Mobile Drawer */}
           {mobileMenuOpen && (
-            <div className="animate-fade-up border-t border-hairline bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden">
+            <div className="animate-fade-up border-t border-white/10 bg-[#0A0B0E] px-5 pb-6 pt-4 shadow-2xl xl:hidden">
               <div className="grid grid-cols-2 gap-2">
                 {NAV_ITEMS.map((item) => {
                   const Icon = ICON_MAP[item.icon];
@@ -212,10 +192,10 @@ export function Navbar({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium transition ${
+                      className={`flex items-center gap-2.5 border px-3.5 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
                         active
-                          ? "bg-ink text-white"
-                          : "bg-paper text-ink hover:bg-well"
+                          ? "border-[#DC3F27] bg-[#DC3F27] text-white"
+                          : "border-white/10 bg-white/5 text-white/85 hover:border-white/25 hover:text-white"
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0 opacity-80" />
@@ -225,13 +205,13 @@ export function Navbar({
                 })}
                 <Link
                   href="/patch-notes"
-                  className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium transition ${
+                  className={`flex items-center gap-2.5 border px-3.5 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
                     isActiveRoute(pathname, "/patch-notes")
-                      ? "bg-ink text-white"
-                      : "bg-paper text-ink hover:bg-well"
+                      ? "border-[#DC3F27] bg-[#DC3F27] text-white"
+                      : "border-white/10 bg-white/5 text-white/85 hover:border-white/25 hover:text-white"
                   }`}
                 >
-                  <Sparkles className="h-4 w-4 shrink-0 text-copper opacity-90" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#DC3F27]" />
                   <span>Patch Notes</span>
                 </Link>
                 <button
@@ -240,9 +220,9 @@ export function Navbar({
                     setMobileMenuOpen(false);
                     openWhatsAppModal("general", "Young Adults Ministry Inquiry");
                   }}
-                  className="flex items-center gap-2.5 rounded-lg bg-emerald-50 px-3.5 py-2.5 text-left text-[13.5px] font-semibold text-emerald-900"
+                  className="flex items-center gap-2.5 border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-2.5 text-left text-[12.5px] font-semibold uppercase tracking-[0.05em] text-emerald-200"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
                   <span>Ask Maclean</span>
                 </button>
               </div>
@@ -251,9 +231,9 @@ export function Navbar({
         </nav>
       </header>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Sleek Dark Mobile Bottom Tab Bar */}
       <nav
-        className="fixed bottom-0 left-0 z-40 grid w-full grid-cols-5 gap-0.5 border-t border-hairline bg-white/95 px-1.5 pb-[calc(0.45rem+var(--safe-bottom))] pt-1.5 backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 z-40 grid w-full grid-cols-5 gap-0.5 border-t border-white/10 bg-[#0A0B0E]/95 px-1.5 pb-[calc(0.4rem+var(--safe-bottom))] pt-1.5 backdrop-blur-md md:hidden"
         aria-label="Mobile Quick Navigation"
       >
         {NAV_ITEMS.filter((i) => i.bottomBar).map((item) => {
@@ -263,15 +243,13 @@ export function Navbar({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-h-[46px] flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[10.5px] font-medium transition ${
-                active
-                  ? "bg-paper font-semibold text-ink"
-                  : "text-[#466070] hover:text-ink"
+              className={`flex min-h-[44px] flex-col items-center justify-center gap-1 px-1 py-1 text-[10px] font-semibold uppercase tracking-[0.05em] transition ${
+                active ? "text-white" : "text-white/55 hover:text-white"
               }`}
             >
               <Icon
-                className={`h-[18px] w-[18px] ${
-                  active ? "text-ink" : "text-[#5E7888]"
+                className={`h-[17px] w-[17px] ${
+                  active ? "text-[#DC3F27]" : "text-white/55"
                 }`}
               />
               <span>{item.shortLabel}</span>
@@ -283,161 +261,99 @@ export function Navbar({
   );
 }
 
-export function Footer() {
+export function Footer({ logoSrc }: { logoSrc?: string | null }) {
   const { openWhatsAppModal } = useUI();
 
   return (
-    <footer className="relative z-10 mt-16 border-t border-hairline bg-well text-[#466070]">
-      <div className="mx-auto max-w-[1180px] px-4 pb-[calc(6rem+var(--safe-bottom))] pt-12 sm:px-6 md:pb-12">
-        <div className="grid grid-cols-1 gap-10 border-b border-hairline pb-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          {/* Brand Summary */}
-          <div className="space-y-3">
-            <div>
-              <p className="font-heading text-xl font-semibold tracking-[-0.015em] text-ink">
-                {SITE_CONFIG.brandName}
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-[#466070]">
-                {SITE_CONFIG.churchName}
-              </p>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#466070]">
-              Young adults at Lilongwe Central SDA gathering each week for Bible
-              study, prayer, and genuine fellowship.
+    <footer className="relative z-10 border-t border-white/10 bg-[#0A0B0E] text-white/70">
+      <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-6 px-4 pb-[calc(5.5rem+var(--safe-bottom))] pt-14 text-center sm:px-6 md:pb-14">
+        {/* Centered Emblem & Brand (MKBHD Minimal Style) */}
+        <div className="flex flex-col items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-sm bg-white p-1">
+            <AyEmblem logoSrc={logoSrc ?? null} />
+          </span>
+          <div>
+            <p className="font-display text-2xl font-extrabold uppercase tracking-[0.08em] text-white">
+              {SITE_CONFIG.brandName}
             </p>
-            <a
-              href={VENUES.church.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink transition hover:text-copper"
-            >
-              <MapPin className="h-3.5 w-3.5 text-copper" />
-              <span>Area 14, Lilongwe (Google Maps)</span>
-            </a>
-          </div>
-
-          {/* Column 1: Ministry */}
-          <div className="space-y-3">
-            <h3 className="font-sans text-xs font-semibold text-ink">Ministry</h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="text-[#3C5565] transition hover:text-ink">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-[#3C5565] transition hover:text-ink">
-                  About &amp; Leadership
-                </Link>
-              </li>
-              <li>
-                <Link href="/beliefs" className="text-[#3C5565] transition hover:text-ink">
-                  Our Beliefs
-                </Link>
-              </li>
-              <li>
-                <Link href="/prayer" className="text-[#3C5565] transition hover:text-ink">
-                  Prayer Request Wall
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/patch-notes"
-                  className="font-medium text-copper transition hover:text-ink"
-                >
-                  Patch Notes (What&apos;s New)
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 2: Gatherings */}
-          <div className="space-y-3">
-            <h3 className="font-sans text-xs font-semibold text-ink">
-              Gatherings
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/sabbath-school"
-                  className="font-semibold text-copper transition hover:text-ink"
-                >
-                  Sabbath School Lessons
-                </Link>
-              </li>
-              <li>
-                <Link href="/library" className="text-[#3C5565] transition hover:text-ink">
-                  Ellen G. White Library
-                </Link>
-              </li>
-              <li>
-                <Link href="/community" className="text-[#3C5565] transition hover:text-ink">
-                  Community Q&amp;A Board
-                </Link>
-              </li>
-              <li>
-                <Link href="/studies" className="text-[#3C5565] transition hover:text-ink">
-                  Bible Studies
-                </Link>
-              </li>
-              <li>
-                <Link href="/events" className="text-[#3C5565] transition hover:text-ink">
-                  Events &amp; Photos
-                </Link>
-              </li>
-              <li>
-                <Link href="/join" className="text-[#3C5565] transition hover:text-ink">
-                  WhatsApp Group
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Direct Contact & Leaders */}
-          <div className="space-y-3">
-            <h3 className="font-sans text-xs font-semibold text-ink">Contact</h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/dinner"
-                  className="text-[#3C5565] transition hover:text-ink"
-                >
-                  2026 Youth Dinner (Concluded)
-                </Link>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() =>
-                    openWhatsAppModal("general", "Young Adults Ministry Inquiry")
-                  }
-                  className="text-left text-[#3C5565] transition hover:text-ink"
-                >
-                  General Inquiries ({CONTACTS.generalInquiries.name})
-                </button>
-              </li>
-              <li className="flex flex-wrap gap-2 pt-1">
-                <Link
-                  href="/admin"
-                  className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
-                >
-                  <BarChart3 className="h-3.5 w-3.5 text-copper" />
-                  <span>Leader Hub</span>
-                </Link>
-                <SnowToggleButton />
-              </li>
-            </ul>
+            <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50">
+              {SITE_CONFIG.churchName} · Area 14
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-2 pt-6 text-xs text-[#546E7E] sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} Young Adults Youth Ministry,{" "}
-            {SITE_CONFIG.shortChurchName}
-          </p>
-          <p>
-            Anonymous Shoe Box notes and ratings go directly to ministry leaders.
-          </p>
+        {/* Clean Single-Row Utility Links */}
+        <nav
+          aria-label="Footer Navigation"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-semibold uppercase tracking-[0.08em]"
+        >
+          <Link href="/sabbath-school" className="text-white/75 transition hover:text-[#DC3F27]">
+            Sabbath School
+          </Link>
+          <Link href="/library" className="text-white/75 transition hover:text-white">
+            EGW Library
+          </Link>
+          <Link href="/studies" className="text-white/75 transition hover:text-white">
+            Bible Studies
+          </Link>
+          <Link href="/community" className="text-white/75 transition hover:text-white">
+            Q&amp;A Board
+          </Link>
+          <Link href="/prayer" className="text-white/75 transition hover:text-white">
+            Prayer Wall
+          </Link>
+          <Link href="/events" className="text-white/75 transition hover:text-white">
+            Events
+          </Link>
+          <Link href="/beliefs" className="text-white/75 transition hover:text-white">
+            Beliefs
+          </Link>
+          <Link href="/about" className="text-white/75 transition hover:text-white">
+            About
+          </Link>
+          <Link href="/patch-notes" className="text-[#DC3F27] transition hover:text-white">
+            Patch Notes
+          </Link>
+          <Link href="/dinner" className="text-white/60 transition hover:text-white">
+            Dinner Recap
+          </Link>
+        </nav>
+
+        {/* Practical Links Row */}
+        <div className="flex flex-wrap items-center justify-center gap-4 border-t border-white/10 pt-5 text-xs">
+          <a
+            href={VENUES.church.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-white/70 transition hover:text-white"
+          >
+            <MapPin className="h-3.5 w-3.5 text-[#DC3F27]" />
+            <span>Area 14, Lilongwe</span>
+          </a>
+          <span className="text-white/25">·</span>
+          <button
+            type="button"
+            onClick={() =>
+              openWhatsAppModal("general", "Young Adults Ministry Inquiry")
+            }
+            className="text-white/70 transition hover:text-white"
+          >
+            Contact {CONTACTS.generalInquiries.name}
+          </button>
+          <span className="text-white/25">·</span>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 text-white/55 transition hover:text-white"
+          >
+            <BarChart3 className="h-3.5 w-3.5 text-[#DC3F27]" />
+            <span>Leader Hub</span>
+          </Link>
         </div>
+
+        <p className="text-[11px] text-white/40">
+          © {new Date().getFullYear()} Young Adults Youth Ministry ·{" "}
+          {SITE_CONFIG.shortChurchName}
+        </p>
       </div>
     </footer>
   );

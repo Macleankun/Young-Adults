@@ -3,18 +3,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  CheckCircle2,
-  ChevronRight,
   ExternalLink,
+  HandHeart,
   MapPin,
   MessageSquare,
 } from "lucide-react";
-import { EGW_BOOKS } from "@/data/egw";
-import { isEventUpcoming } from "@/data/events";
-import { PATCH_NOTES } from "@/data/patchNotes";
-import { SITE_CONFIG } from "@/data/site";
 import { CommunityPhotoRibbon } from "@/components/CommunityPhotoRibbon";
+import { HeroPhotoShowcase } from "@/components/HeroPhotoShowcase";
 import LiveRadioPlayer from "@/components/LiveRadioPlayer";
+import { EGW_BOOKS } from "@/data/egw";
+import { PATCH_NOTES } from "@/data/patchNotes";
 import {
   SS_WEB_BASE,
   formatSabbathSchoolDayTitle,
@@ -24,23 +22,21 @@ import { getAllEvents, getAllStudies, getAllUpdates } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-function parseDateParts(dateStr: string): { top: string; bottom: string } {
-  const match = dateStr.match(/(\d{1,2})\w*\s+([A-Za-z]{3,9})/);
-  if (match) {
-    return {
-      top: match[1].padStart(2, "0"),
-      bottom: match[2].slice(0, 3).toUpperCase(),
-    };
-  }
-  const monthMatch = dateStr.match(/([A-Za-z]{3,9})\s+(\d{1,2})/);
-  if (monthMatch) {
-    return {
-      top: monthMatch[2].padStart(2, "0"),
-      bottom: monthMatch[1].slice(0, 3).toUpperCase(),
-    };
-  }
-  return { top: "26", bottom: dateStr.slice(0, 3).toUpperCase() };
-}
+const STUDY_PHOTOS: Record<string, string> = {
+  courtship: "/images/gallery/courtship-1.jpg",
+  "masks-we-wear": "/images/gallery/masks-we-wear-2.jpg",
+  "sex-and-romance": "/images/gallery/sex-and-romance-3.jpg",
+  "gossip-and-profanity": "/images/gallery/courtship-3.jpg",
+  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.jpg",
+  "standing-firm": "/images/gallery/standing-firm-1.jpg",
+};
+
+const FEATURED_BOOK_IDS = [
+  "steps-to-christ",
+  "desire-of-ages",
+  "great-controversy",
+  "messages-to-young-people",
+];
 
 export default async function HomePage() {
   const [updates, events, studies, ssSnapshot] = await Promise.all([
@@ -50,10 +46,11 @@ export default async function HomePage() {
     getInitialSabbathSchoolSnapshot("inverse"),
   ]);
 
-  const leadUpdate = updates[0];
-  const sideUpdates = updates.slice(1, 4);
-  const featuredEvents = events.filter((e) => !e.isDinner).slice(0, 2);
+  const featuredEvents = events.filter((e) => !e.isDinner).slice(0, 3);
   const featuredStudies = studies.slice(0, 6);
+  const featuredBooks = FEATURED_BOOK_IDS.map((id) =>
+    EGW_BOOKS.find((b) => b.id === id)
+  ).filter((b): b is NonNullable<typeof b> => Boolean(b));
 
   const ssQ = ssSnapshot.quarterlyData?.quarterly ?? null;
   const ssL = ssSnapshot.lessonData?.lesson ?? null;
@@ -66,541 +63,397 @@ export default async function HomePage() {
       : `${SS_WEB_BASE}/en`;
 
   return (
-    <div className="animate-fade-up flex flex-col gap-20 md:gap-24">
-      {/* Top Opening: Panning Fellowship Photo Ribbon + Asymmetric Editorial Split Hero */}
-      <div className="flex flex-col gap-10 md:gap-12">
-        <CommunityPhotoRibbon />
+    <div className="flex w-full flex-col">
+      {/* BAND 1: Full-Bleed Cinema Dark Photo Slider Hero (Right Behind Transparent Header) */}
+      <HeroPhotoShowcase />
 
-        <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
-        <div className="flex flex-col items-start gap-6">
-          <p className="text-sm font-semibold text-copper">
-            {SITE_CONFIG.shortChurchName}, Area 14
-          </p>
+      {/* BAND 2: Full-Bleed Left-to-Right Panning Fellowship Photo Filmstrip */}
+      <CommunityPhotoRibbon />
 
-          <h1 className="font-heading text-[2.65rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-[3.5rem] lg:text-[4rem]">
-            Grow in Faith.
-            <br />
-            Connect in Purpose.
-          </h1>
-
-          <p className="max-w-[50ch] text-[16px] leading-[1.65] text-[#3C5565] sm:text-[17.5px]">
-            Young adults at Lilongwe Central SDA gathering every Sabbath for
-            weekly Bible study, Spirit of Prophecy reading, prayer, and genuine
-            community.
-          </p>
-
-          <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap">
+      {/* BAND 3: Crisp Light Photographic Grid (MKBHD "The Core Four" Inspired) */}
+      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-20">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          <div className="mb-10 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+                From Our Sabbath Circles
+              </p>
+              <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic tracking-[0.02em] text-[#111215] sm:text-5xl">
+                Bible Studies
+              </h2>
+            </div>
             <Link
-              href="/sabbath-school"
-              className="btn-copper inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
+              href="/studies"
+              className="btn-ink inline-flex h-11 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.12em]"
             >
-              <span>Weekly Sabbath School</span>
+              <span>All {studies.length} Sessions</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/library"
-              className="btn-ink inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
-            >
-              <BookOpen className="h-4 w-4" />
-              <span>Ellen G. White Library</span>
-            </Link>
-            <Link
-              href="/community"
-              className="btn-outline inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold"
-            >
-              <MessageSquare className="h-4 w-4 text-copper" />
-              <span>Q&amp;A Board</span>
-            </Link>
           </div>
 
-          {/* Grounded Practical Info Row */}
-          <dl className="mt-2 grid w-full grid-cols-3 gap-6 border-t border-hairline pt-6 sm:max-w-lg">
-            <div>
-              <dt className="text-xs font-medium text-[#546E7E]">EGW Books</dt>
-              <dd className="mt-1 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
-                {EGW_BOOKS.length} In-App
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-[#546E7E]">Church</dt>
-              <dd className="mt-1 text-sm font-bold text-ink sm:text-[15px]">
-                Area 14
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-[#546E7E]">
-                Bible Studies
-              </dt>
-              <dd className="mt-1 text-sm font-bold tabular-nums text-ink sm:text-[15px]">
-                {studies.length} Sessions
-              </dd>
-            </div>
-          </dl>
-        </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredStudies.map((study) => {
+              const photoSrc =
+                STUDY_PHOTOS[study.id] || "/images/gallery/courtship-1.jpg";
+              return (
+                <Link
+                  key={study.id}
+                  href={`/studies/${study.id}`}
+                  className="tile-zoom group flex flex-col bg-white p-4 transition-colors"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#111215]">
+                    <img
+                      src={photoSrc}
+                      alt={study.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute left-3 top-3 bg-[#0A0B0E]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                      {study.topic}
+                    </span>
+                  </div>
 
-        {/* Right Column: Live This Week's Study Card + Concluded Dinner Note */}
-        <div className="flex flex-col gap-3.5">
-          <Link
-            href="/sabbath-school"
-            className="editorial-card editorial-card-interactive group overflow-hidden p-5 sm:p-6"
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              {ssArtwork && (
-                <div className="h-44 w-32 shrink-0 overflow-hidden rounded-lg bg-well shadow-md">
-                  <img
-                    src={ssArtwork}
-                    alt={ssL?.title || ssQ?.title || "Sabbath School"}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
-              )}
-              <div className="min-w-0 flex-1 space-y-2">
-                <p className="text-xs font-semibold text-copper">
-                  This Week&apos;s Sabbath School · Young Adults
-                </p>
-                <h2 className="font-heading text-2xl font-semibold leading-snug text-ink transition group-hover:text-copper">
-                  {ssL?.title || ssQ?.title || "Weekly Bible Study Guide"}
-                </h2>
-                <p className="text-sm font-medium text-[#3C5565]">
-                  {ssCleanDayTitle
-                    ? `Today: ${ssCleanDayTitle}${ssD?.date ? ` (${ssD.date})` : ""}`
-                    : ssQ?.title || "Read daily studies & inline verses"}
-                </p>
-                <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-ink">
-                  <span>Open Today&apos;s Reading</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </div>
-          </Link>
+                  <div className="flex flex-1 flex-col justify-between pt-4">
+                    <div>
+                      <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                        {study.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-sm text-[#52555D]">
+                        {study.subheading}
+                      </p>
+                    </div>
 
-          <LiveRadioPlayer />
-
-          <Link
-            href="/dinner"
-            className="editorial-card editorial-card-interactive flex items-center justify-between gap-3 px-4 py-3.5 text-ink"
-          >
-            <div className="flex min-w-0 items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
-              <div className="min-w-0">
-                <div className="text-xs font-semibold text-emerald-800">
-                  2026 End of Year Youth Dinner · Concluded
-                </div>
-                <div className="mt-0.5 truncate text-xs text-[#466070]">
-                  Thank you to everyone who came! Recap &amp; memories inside.
-                </div>
-              </div>
-            </div>
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-paper text-ink">
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </Link>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#E6E3DC] pt-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#52555D]">
+                      <span className="truncate pr-2">{study.date}</span>
+                      <span className="inline-flex shrink-0 items-center gap-1 text-[#111215] transition group-hover:text-[#DC3F27]">
+                        <span>Open</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
-      </div>
 
-      {/* Weekly Study & Spiritual Reading: Asymmetric 7/5 Editorial Spread */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-              Weekly Study &amp; Spiritual Reading
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              Study the weekly Sabbath School lesson together and read all{" "}
-              {EGW_BOOKS.length} Ellen G. White classics directly on this site.
+      {/* BAND 4: Deep Dark Split Showcase — Live Sabbath School + 24/7 Radio (MKBHD Dark Band) */}
+      <section className="w-full bg-[#0E1015] py-16 text-white sm:py-24">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          <div className="mb-10 text-center">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+              Study &amp; Listen Right Here
             </p>
+            <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-5xl">
+              This Week &amp; On Air
+            </h2>
           </div>
-          <Link
-            href="/community"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-          >
-            <span>Community Answers &amp; Q&amp;A</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-7 lg:col-span-7">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-copper">
-                  Sabbath School Live
-                </span>
-                {ssQ?.human_date && (
-                  <span className="tabular-nums text-[#546E7E]">
-                    {ssQ.human_date}
-                  </span>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+            {/* Left 7 Cols: Live Weekly Sabbath School */}
+            <article className="flex flex-col justify-between gap-6 border border-white/15 bg-[#161922] p-6 sm:p-8 lg:col-span-7">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+                {ssArtwork && (
+                  <div className="h-52 w-36 shrink-0 overflow-hidden bg-black ring-1 ring-white/15">
+                    <img
+                      src={ssArtwork}
+                      alt={ssL?.title || ssQ?.title || "Sabbath School"}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 )}
+                <div className="min-w-0 flex-1 space-y-3">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.14em]">
+                    <span className="text-[#F27D63]">Sabbath School Live</span>
+                    {ssQ?.human_date && (
+                      <span className="text-white/50">{ssQ.human_date}</span>
+                    )}
+                  </div>
+                  <h3 className="font-display text-3xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-white sm:text-4xl">
+                    {ssL?.title || ssQ?.title || "Weekly SDA Bible Study"}
+                  </h3>
+                  <p className="text-sm font-semibold text-white/85">
+                    {ssCleanDayTitle
+                      ? `Today: ${ssCleanDayTitle}${ssD?.date ? ` (${ssD.date})` : ""}`
+                      : ssQ?.title || "Read daily studies & inline verses"}
+                  </p>
+                  <p className="text-sm leading-relaxed text-white/65">
+                    Switch between Young Adults Study, Main Adult Study, and
+                    Simplified editions, click Bible verses to read inline, and
+                    share anonymous reflections on the Community Q&amp;A Board.
+                  </p>
+                </div>
               </div>
-              <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">
-                {ssL?.title || ssQ?.title || "Weekly SDA Bible Study Guide"}
-              </h3>
-              <p className="text-sm font-medium text-[#3C5565]">
-                {ssCleanDayTitle
-                  ? `Today's Study: ${ssCleanDayTitle}${ssD?.date ? ` (${ssD.date})` : ""}`
-                  : ssQ?.title || "Live weekly lessons for Young Adults & Adults"}
-              </p>
-              <p className="max-w-[56ch] text-sm leading-relaxed text-[#466070]">
-                Switch between Young Adults Study, Main Adult Study, and
-                Simplified editions, click Bible verses to read them inline, and
-                share anonymous answers to the reflection questions.
-              </p>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 border-t border-hairline pt-4">
-              <Link
-                href="/sabbath-school"
-                className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-              >
-                <span>Read This Week&apos;s Lesson</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <a
-                href={ssLiveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-              >
-                <span>Official Site</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </article>
-
-          <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-7 lg:col-span-5">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-copper">
-                  Ellen G. White Library
-                </span>
-                <span className="tabular-nums text-[#546E7E]">
-                  All {EGW_BOOKS.length} Books Readable In-App
-                </span>
+              <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+                <Link
+                  href="/sabbath-school"
+                  className="btn-copper inline-flex h-11 items-center gap-2 px-6 text-xs font-bold uppercase tracking-[0.12em]"
+                >
+                  <span>Read This Week&apos;s Lesson</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={ssLiveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-1.5 border border-white/20 px-4 text-xs font-semibold uppercase tracking-[0.1em] text-white/80 transition hover:border-white hover:text-white"
+                >
+                  <span>Official Site</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
-              <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">
-                Spirit of Prophecy Classics
-              </h3>
-              <p className="text-sm leading-relaxed text-[#466070]">
-                Read <strong>Steps to Christ</strong>,{" "}
-                <strong>The Desire of Ages</strong>,{" "}
-                <strong>The Great Controversy</strong>,{" "}
-                <strong>Messages to Young People</strong>, and 14 more books
-                with line bookmarks, highlighting, personal notes, and Q&amp;A.
-              </p>
-            </div>
+            </article>
 
-            <div className="flex flex-wrap items-center gap-2.5 border-t border-hairline pt-4">
-              <Link
-                href="/library?book=steps-to-christ"
-                className="btn-copper inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-              >
-                <span>Read Steps to Christ</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+            {/* Right 5 Cols: 24/7 Live Radio Card (Opens In-Site Pop-Up Modal) */}
+            <div className="flex lg:col-span-5">
+              <LiveRadioPlayer variant="dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 5: Asymmetric 50/50 Light Contrast Split — 18-Book EGW Library (MKBHD "Oldies, But Goodies" Style) */}
+      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+              All {EGW_BOOKS.length} Books Readable In-App
+            </p>
+            <h2 className="font-display text-4xl font-extrabold uppercase italic leading-[0.95] tracking-[0.02em] text-[#111215] sm:text-5xl">
+              Spirit of Prophecy
+              <br />
+              Library
+            </h2>
+            <p className="max-w-[44ch] text-sm leading-relaxed text-[#52555D] sm:text-base">
+              Mark the exact line where you stopped, highlight passages in 3
+              colors, keep personal notes, download PDFs, and discuss chapters
+              anonymously with the group.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/library"
-                className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+                className="btn-ink inline-flex h-11 items-center gap-2 px-6 text-xs font-bold uppercase tracking-[0.12em]"
               >
-                <span>Browse All {EGW_BOOKS.length}</span>
+                <BookOpen className="h-4 w-4" />
+                <span>Browse All {EGW_BOOKS.length} Books</span>
+              </Link>
+              <Link
+                href="/community"
+                className="btn-outline inline-flex h-11 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.1em]"
+              >
+                <MessageSquare className="h-4 w-4 text-[#DC3F27]" />
+                <span>Q&amp;A Board</span>
               </Link>
             </div>
-          </article>
-        </div>
-      </section>
-
-      {/* Latest Updates: Asymmetric Front-Page Magazine Split */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-              Latest Updates
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              Announcements, leadership news, and ministry updates from the team.
-            </p>
           </div>
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-          >
-            <span>Meet our leaders</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.28fr_0.72fr] lg:items-start">
-          {leadUpdate && (
-            <article className="editorial-card flex flex-col justify-between gap-5 p-6 sm:p-8">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-copper">
-                    {leadUpdate.badge}
-                  </span>
-                  <span className="tabular-nums text-[#546E7E]">
-                    {leadUpdate.date}
-                  </span>
-                </div>
-                <h3 className="font-heading text-2xl font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[1.75rem]">
-                  {leadUpdate.title}
-                </h3>
-                <p className="max-w-[58ch] text-[15px] leading-relaxed text-[#3C5565]">
-                  {leadUpdate.summary}
-                </p>
-              </div>
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:col-span-7">
+            {featuredBooks.map((book) => (
               <Link
-                href={leadUpdate.href}
-                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink transition hover:text-copper"
+                key={book.id}
+                href={`/library?book=${book.id}`}
+                className="tile-zoom group flex flex-col justify-between bg-white p-5 sm:p-6"
               >
-                <span>{leadUpdate.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
-          )}
-
-          <div className="flex flex-col divide-y divide-hairline">
-            {sideUpdates.map((upd, idx) => (
-              <article
-                key={upd.id}
-                className={`flex flex-col gap-2.5 ${
-                  idx === 0 ? "pb-6" : "py-6"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-copper">{upd.badge}</span>
-                  <span className="tabular-nums text-[#546E7E]">{upd.date}</span>
+                <div className="flex items-start justify-between gap-2">
+                  <span className="bg-[#111215] px-2.5 py-1 font-display text-sm font-extrabold uppercase tracking-widest text-white">
+                    {book.abbr}
+                  </span>
+                  <span className="text-[11px] font-semibold tabular-nums text-[#52555D]">
+                    {book.year}
+                  </span>
                 </div>
-                <h3 className="font-heading text-lg font-semibold leading-snug text-ink">
-                  {upd.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#466070]">
-                  {upd.summary}
-                </p>
-                <Link
-                  href={upd.href}
-                  className="mt-1 inline-flex w-fit items-center gap-1 text-xs font-semibold text-ink transition hover:text-copper"
-                >
-                  <span>{upd.ctaLabel}</span>
+                <div className="my-5 space-y-1.5">
+                  <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                    {book.title}
+                  </h3>
+                  <p className="line-clamp-2 text-xs leading-relaxed text-[#52555D]">
+                    {book.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#111215] group-hover:text-[#DC3F27]">
+                  <span>Read In-App</span>
                   <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </article>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Events & Gatherings */}
-      {featuredEvents.length > 0 && (
-        <section className="flex flex-col gap-6">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
-            <div>
-              <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-                Events &amp; Gatherings
-              </h2>
-              <p className="mt-1 text-sm text-[#466070]">
-                Fellowship gatherings, vespers, and recent church outings.
-              </p>
-            </div>
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-            >
-              <span>All events ({events.length})</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+      {/* BAND 6: Full-Bleed Dark Photo Banner (MKBHD "The Director's Cut" Style) */}
+      <section className="relative w-full overflow-hidden bg-[#0A0B0E] py-20 text-white sm:py-28">
+        <img
+          src="/images/gallery/youth-hike-2.jpg"
+          alt="Young adults hiking Bunda Mountain"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-black/70"
+        />
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {featuredEvents.map((ev, idx) => {
-              const upcoming = isEventUpcoming(ev);
-              const href = `/events/${ev.id}`;
-              const dp = parseDateParts(ev.date);
-              return (
-                <Link
-                  key={ev.id}
-                  href={href}
-                  className={`editorial-card editorial-card-interactive group flex flex-col justify-between gap-5 p-6 ${
-                    idx === 0 ? "lg:col-span-7" : "lg:col-span-5"
-                  }`}
-                >
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg text-center ${
-                        upcoming
-                          ? "bg-copper/12 text-copper"
-                          : "bg-paper text-ink"
-                      }`}
-                    >
-                      <span className="font-heading text-lg font-semibold leading-none tabular-nums">
-                        {dp.top}
-                      </span>
-                      <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide">
-                        {dp.bottom}
-                      </span>
-                    </div>
-
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <span
-                        className={`text-xs font-semibold ${
-                          upcoming ? "text-copper" : "text-[#546E7E]"
-                        }`}
-                      >
-                        {upcoming ? "Upcoming Event" : ev.category}
-                      </span>
-                      <h3 className="font-heading text-xl font-semibold text-ink transition group-hover:text-copper">
-                        {ev.title}
-                      </h3>
-                      <p className="line-clamp-3 text-sm leading-relaxed text-[#466070]">
-                        {ev.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 border-t border-hairline pt-4 text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-[#466070]">
-                      <MapPin className="h-3.5 w-3.5 text-copper" />
-                      {ev.location}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-ink">
-                      View Photos
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Recent Bible Studies: Swiss 35/65 Split Open Reading Ledger */}
-      <section className="grid grid-cols-1 gap-8 border-t border-hairline pt-12 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
-        <div className="space-y-3">
-          <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-            Recent Bible Studies
-          </h2>
-          <p className="text-sm leading-relaxed text-[#466070]">
-            Revisit key scriptures, interactive takeaways, ice breakers, photo
-            albums, and anonymous Shoe Box questions from our Sabbath sessions.
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:px-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#F27D63]">
+            Area 14 · Lilongwe Central SDA
           </p>
-          <Link
-            href="/studies"
-            className="inline-flex items-center gap-1 pt-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-          >
-            <span>View all {studies.length} studies</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="divide-y divide-hairline border-t border-hairline lg:border-t-0">
-          {featuredStudies.map((study) => (
+          <h2 className="font-display text-4xl font-extrabold uppercase italic leading-[0.94] tracking-[0.02em] text-white sm:text-6xl">
+            Gather With Us Every Sabbath
+          </h2>
+          <p className="max-w-[50ch] text-sm leading-relaxed text-white/80 sm:text-base">
+            Bring a friend, drop an anonymous prayer request, share a reflection
+            on the Q&amp;A Board, or jump into our Young Adults WhatsApp group.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              key={study.id}
-              href={`/studies/${study.id}`}
-              className="group flex flex-col gap-2 py-4 transition first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+              href="/prayer"
+              className="btn-copper inline-flex h-11 items-center gap-2 px-6 text-xs font-bold uppercase tracking-[0.12em]"
             >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="font-heading text-lg font-semibold text-ink transition group-hover:text-copper">
-                    {study.title}
-                  </h3>
-                  <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#466070]">
-                    {study.topic}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-[#546E7E]">
-                  Led by {study.ledBy}
-                </p>
-              </div>
-
-              <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
-                <span className="text-xs font-medium tabular-nums text-[#546E7E]">
-                  {study.date}
-                </span>
-                <ChevronRight className="h-4 w-4 text-[#6C8494] transition group-hover:translate-x-0.5 group-hover:text-ink" />
-              </div>
+              <HandHeart className="h-4 w-4" />
+              <span>Prayer Wall</span>
             </Link>
-          ))}
+            <Link
+              href="/join"
+              className="inline-flex h-11 items-center gap-2 border border-white/35 bg-white/10 px-6 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:bg-white hover:text-[#0A0B0E]"
+            >
+              <span>Join WhatsApp</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Patch Notes: What's New on the Site */}
-      {PATCH_NOTES[0] && (
-        <section className="flex flex-col gap-6 border-t border-hairline pt-12">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold text-copper">
-                {PATCH_NOTES[0].version} · {PATCH_NOTES[0].date}
-              </p>
-              <h2 className="font-heading mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
-                Patch Notes
-              </h2>
-              <p className="mt-1 text-sm text-[#466070]">
-                Recent features, newly added books, and fresh Bible study
-                content across the site.
-              </p>
+      {/* BAND 7: Minimal Dark Obsidian Index — Events + Updates & Patch Notes (Zero Floating Boxes) */}
+      <section className="w-full bg-[#0A0B0E] py-16 text-white sm:py-20">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12">
+          {/* Left 7 Cols: Events & Ministry Updates */}
+          <div className="space-y-6 lg:col-span-7">
+            <div className="flex items-end justify-between gap-4 border-b border-white/15 pb-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+                  Fellowship &amp; News
+                </p>
+                <h2 className="font-display mt-1 text-3xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-4xl">
+                  Events &amp; Updates
+                </h2>
+              </div>
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/75 transition hover:text-[#DC3F27]"
+              >
+                <span>All Events</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-            <Link
-              href="/patch-notes"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
-            >
-              <span>View all patch notes</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {PATCH_NOTES[0].items.map((item, idx) => {
-              const badgeLabel =
-                item.category === "feature"
-                  ? "New Feature"
-                  : item.category === "books"
-                    ? "New Books"
-                    : item.category === "content"
-                      ? "New Content"
-                      : "Improvement";
-              const badgeTone =
-                item.category === "feature"
-                  ? "bg-[#FBF0EA] text-copper"
-                  : item.category === "books"
-                    ? "bg-emerald-50 text-emerald-800"
-                    : item.category === "content"
-                      ? "bg-well text-ink"
-                      : "bg-paper text-[#466070]";
-
-              return (
-                <article
-                  key={idx}
-                  className="editorial-card flex flex-col justify-between gap-3 p-5"
+            <div className="divide-y divide-white/10">
+              {updates.slice(0, 3).map((upd) => (
+                <Link
+                  key={upd.id}
+                  href={upd.href}
+                  className="group flex flex-col justify-between gap-2 py-4 transition sm:flex-row sm:items-center"
                 >
-                  <div className="space-y-2">
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeTone}`}
-                    >
-                      {badgeLabel}
-                    </span>
-                    <h3 className="font-heading text-lg font-semibold leading-snug text-ink">
-                      {item.title}
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.14em]">
+                      <span className="text-[#F27D63]">{upd.badge}</span>
+                      <span className="text-white/40">{upd.date}</span>
+                    </div>
+                    <h3 className="text-base font-semibold text-white transition group-hover:text-[#F27D63]">
+                      {upd.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#466070]">
-                      {item.description}
+                    <p className="line-clamp-1 text-xs text-white/60">
+                      {upd.summary}
                     </p>
                   </div>
-                  {item.href && item.linkLabel && (
-                    <Link
-                      href={item.href}
-                      className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-ink transition hover:text-copper"
-                    >
-                      <span>{item.linkLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  )}
-                </article>
-              );
-            })}
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/40 transition group-hover:translate-x-0.5 group-hover:text-white" />
+                </Link>
+              ))}
+
+              {featuredEvents.map((ev) => (
+                <Link
+                  key={ev.id}
+                  href={`/events/${ev.id}`}
+                  className="group flex flex-col justify-between gap-2 py-4 transition sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/50">
+                      <span>{ev.category}</span>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3 w-3 text-[#DC3F27]" />
+                        {ev.location}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-semibold text-white transition group-hover:text-[#F27D63]">
+                      {ev.title}
+                    </h3>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-white/60 group-hover:text-white">
+                    <span>{ev.date}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </section>
-      )}
+
+          {/* Right 5 Cols: Patch Notes Ledger */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="flex items-end justify-between gap-4 border-b border-white/15 pb-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+                  {PATCH_NOTES[0]?.version || "Latest"}
+                </p>
+                <h2 className="font-display mt-1 text-3xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-4xl">
+                  Patch Notes
+                </h2>
+              </div>
+              <Link
+                href="/patch-notes"
+                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/75 transition hover:text-[#DC3F27]"
+              >
+                <span>Full Log</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {PATCH_NOTES[0] && (
+              <div className="divide-y divide-white/10">
+                {PATCH_NOTES[0].items.map((item, idx) => (
+                  <div key={idx} className="space-y-1.5 py-4 first:pt-0">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F27D63]">
+                      {item.category === "feature"
+                        ? "New Feature"
+                        : item.category === "books"
+                          ? "New Books"
+                          : item.category === "content"
+                            ? "New Content"
+                            : "Improvement"}
+                    </span>
+                    <h3 className="text-sm font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-white/60">
+                      {item.description}
+                    </p>
+                    {item.href && item.linkLabel && (
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white/85 transition hover:text-[#DC3F27]"
+                      >
+                        <span>{item.linkLabel}</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

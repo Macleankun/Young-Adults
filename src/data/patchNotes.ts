@@ -24,13 +24,39 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-6",
+    version: "Update 2.6",
+    date: "December 2026",
+    headline: "Cinema Dark Redesign & Full-Bleed Photo Hero",
+    summary:
+      "Rebuilt the front page and navigation with a bold Cinema Dark look, edge-to-edge sliding fellowship photography, sharper typography, and alternating dark and warm light sections.",
+    isLatest: true,
+    items: [
+      {
+        category: "feature",
+        title: "Full-Bleed Sliding Hero Photo Showcase",
+        description:
+          "Replaced the boxed hero layout with a full-width, edge-to-edge photo showcase right behind a transparent floating header, featuring real fellowship photography, swipe/dot controls, and a live 24/7 Radio trigger.",
+        href: "/",
+        linkLabel: "Explore Front Page",
+      },
+      {
+        category: "improvement",
+        title: "Cinema Dark Aesthetic, Sharper Fonts & Snowfall Removed",
+        description:
+          "Switched to crisp architectural display typography, sharp photographic grids with smooth hover zoom, a minimal centered dark footer, and removed the falling snow background so the site feels warm and rooted in Lilongwe.",
+        href: "/studies",
+        linkLabel: "Browse Studies",
+      },
+    ],
+  },
+  {
     id: "v2-5",
     version: "Update 2.5",
     date: "December 2026",
     headline: "Live Panning Fellowship Gallery & Patch Notes",
     summary:
       "Brought real snapshots from our hikes, picnics, and Sabbath afternoon Bible studies right onto the front page, along with a dedicated Patch Notes page so everyone can see what is new.",
-    isLatest: true,
     items: [
       {
         category: "feature",
