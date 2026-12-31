@@ -36,9 +36,12 @@ import {
   type SsQuarterlySummary,
   type SsTrackId,
 } from "@/lib/sabbathSchool";
+import { recordReadingActivity } from "@/lib/readingStreak";
 import type { CommunityPost } from "@/lib/storage";
 import { LofiToolbarButton } from "./ChristianLofiProvider";
 import { LofiBibleReaderArt } from "./LofiBibleReaderArt";
+import { ReadingStreakBadge } from "./ReadingStreakBadge";
+import { SabbathCountdownStrip } from "./SabbathCountdownStrip";
 import { useUI } from "./ToastProvider";
 
 const STORAGE_COMPLETED_KEY = "ya_ss_completed_v1";
@@ -426,7 +429,13 @@ export function SabbathSchoolReader({
         showToast("Removed reading check for this day.", "amber");
       } else {
         next[dayKey] = new Date().toISOString();
-        showToast("Day marked as read. Keep growing in the Word.", "success");
+        const { state: streakState, incrementedToday } = recordReadingActivity();
+        showToast(
+          incrementedToday && streakState.streak > 1
+            ? `Day marked read! ${streakState.streak}-day reading streak going strong.`
+            : "Day marked as read. Keep growing in the Word.",
+          "success"
+        );
       }
       try {
         window.localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(next));
@@ -565,6 +574,10 @@ export function SabbathSchoolReader({
                   read it inline, and share your anonymous reflections to the
                   Community Q&amp;A Board.
                 </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <SabbathCountdownStrip variant="pill" />
+                  <ReadingStreakBadge variant="dark" />
+                </div>
               </div>
             </div>
 

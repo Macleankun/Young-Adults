@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 export interface FiresidePerson {
   id: string;
   label: string;
+  prayerId?: string;
 }
 
 interface SeatSpot {
@@ -42,9 +43,14 @@ const FIRESIDE_SEATS: SeatSpot[] = [
 
 interface FiresideGatherersProps {
   people: FiresidePerson[];
-  /** IDs that just arrived and should walk in -> sit down -> blink */
+  /** IDs currently walking in -> sitting down -> blinking */
   arrivingIds: string[];
+  /** Stagger delay map (ms) for graceful entrance when opening the Prayer tab */
+  arrivalDelays?: Record<string, number>;
+  /** Currently selected/highlighted prayer ID */
+  highlightedPrayerId?: string | null;
   onArrivalComplete?: (id: string) => void;
+  onSelectPerson?: (person: FiresidePerson) => void;
 }
 
 function hashSeed(id: string): number {
@@ -58,27 +64,38 @@ function hashSeed(id: string): number {
 export function FiresideGatherers({
   people,
   arrivingIds,
+  arrivalDelays = {},
+  highlightedPrayerId = null,
   onArrivalComplete,
+  onSelectPerson,
 }: FiresideGatherersProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [justSatIds, setJustSatIds] = useState<string[]>([]);
 
-  // Transition any walking person to seated + subtle sit-down settle after 2.2s
+  // Transition each walking person to seated + soft sit-down settle after (delay + 2.2s)
   useEffect(() => {
     if (arrivingIds.length === 0) return;
-    const timers = arrivingIds.map((id) =>
-      window.setTimeout(() => {
+    const timers: number[] = [];
+
+    for (const id of arrivingIds) {
+      const delayMs = arrivalDelays[id] ?? 0;
+      const walkDoneTimer = window.setTimeout(() => {
         setJustSatIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
         onArrivalComplete?.(id);
-        window.setTimeout(() => {
+
+        const settleDoneTimer = window.setTimeout(() => {
           setJustSatIds((prev) => prev.filter((item) => item !== id));
         }, 750);
-      }, 2200)
-    );
+        timers.push(settleDoneTimer);
+      }, delayMs + 2200);
+
+      timers.push(walkDoneTimer);
+    }
+
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
     };
-  }, [arrivingIds, onArrivalComplete]);
+  }, [arrivingIds, arrivalDelays, onArrivalComplete]);
 
   // Deterministic organic seat placement (spreading people naturally around the fire)
   const seatedPeople = useMemo(() => {
@@ -120,21 +137,34 @@ export function FiresideGatherers({
         </filter>
       </defs>
 
-      {seatedPeople.map(({ id, label, seat }) => {
+      {seatedPeople.map((person) => {
+        const { id, label, seat, prayerId } = person;
         const isWalking = arrivingIds.includes(id);
         const isSettling = justSatIds.includes(id);
         const flipX = seat.facing === "left" ? -1 : 1;
-        const isHovered = hoveredId === id;
+        const isHovered =
+          hoveredId === id || (Boolean(prayerId) && highlightedPrayerId === prayerId);
+        const walkDelayMs = arrivalDelays[id] ?? 0;
 
         return (
           <g
             key={id}
             transform={`translate(${seat.x}, ${seat.y})`}
             className="pointer-events-auto cursor-pointer"
+            role={prayerId ? "button" : undefined}
+            tabIndex={prayerId ? 0 : undefined}
+            aria-label={prayerId ? `Jump to prayer from ${label}` : label}
             onMouseEnter={() => setHoveredId(id)}
             onMouseLeave={() => setHoveredId((prev) => (prev === id ? null : prev))}
+            onClick={() => onSelectPerson?.(person)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelectPerson?.(person);
+              }
+            }}
           >
-            {/* Invisible wider hit target for hover tooltip */}
+            {/* Invisible wider hit target for hover & click */}
             <circle cx="0" cy="-6" r="24" fill="transparent" />
 
             {isWalking ? (
@@ -145,6 +175,7 @@ export function FiresideGatherers({
                   {
                     "--walk-dx": `${seat.walkDx}px`,
                     "--walk-dy": `${seat.walkDy}px`,
+                    "--walk-delay": `${walkDelayMs}ms`,
                   } as React.CSSProperties
                 }
               >
@@ -211,7 +242,7 @@ export function FiresideGatherers({
                     rx="15"
                     ry="4.2"
                     fill="#F2A154"
-                    opacity={isHovered ? 0.34 : 0.16}
+                    opacity={isHovered ? 0.42 : 0.16}
                   />
 
                   <g filter="url(#firesideRimGlow)">
@@ -220,7 +251,7 @@ export function FiresideGatherers({
                       d="M-9 10 C-11 2 -9 -8 -3 -12 C1 -14 5 -11 6 -5 L13 0 C16 2 16 7 13 10 L-9 10 Z"
                       fill="#0B0B0F"
                       stroke={isHovered ? "#FFE2B8" : "#F2A154"}
-                      strokeWidth={isHovered ? "2" : "1.65"}
+                      strokeWidth={isHovered ? "2.1" : "1.65"}
                       strokeLinejoin="round"
                     />
                     {/* Arm resting warmly on knee toward the flame */}
@@ -238,7 +269,7 @@ export function FiresideGatherers({
                       r="6.6"
                       fill="#0B0B0F"
                       stroke={isHovered ? "#FFE2B8" : "#F2A154"}
-                      strokeWidth={isHovered ? "2" : "1.7"}
+                      strokeWidth={isHovered ? "2.1" : "1.7"}
                     />
 
                     {/* Natural Human Blinking Eyes Facing the Fire */}
@@ -269,19 +300,19 @@ export function FiresideGatherers({
                   </g>
                 </g>
 
-                {/* Hover Whisper Label */}
+                {/* Hover / Selected Whisper Label */}
                 {isHovered && (
                   <g transform="translate(0, -34)">
                     <rect
-                      x="-52"
+                      x="-62"
                       y="-13"
-                      width="104"
+                      width="124"
                       height="18"
                       rx="9"
                       fill="#0A0B0E"
-                      fillOpacity="0.92"
+                      fillOpacity="0.94"
                       stroke="#F2A154"
-                      strokeOpacity="0.6"
+                      strokeOpacity="0.7"
                       strokeWidth="0.9"
                     />
                     <text
@@ -289,11 +320,13 @@ export function FiresideGatherers({
                       y="-1"
                       textAnchor="middle"
                       fill="#FFE2B8"
-                      fontSize="8.5"
+                      fontSize="8.2"
                       fontWeight="700"
                       letterSpacing="0.06em"
                     >
-                      {label.slice(0, 18)}
+                      {prayerId
+                        ? `${label.slice(0, 14)} · Tap`
+                        : label.slice(0, 18)}
                     </text>
                   </g>
                 )}

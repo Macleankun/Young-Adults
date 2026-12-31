@@ -13,6 +13,7 @@ import { HeroPhotoShowcase } from "@/components/HeroPhotoShowcase";
 import LiveRadioPlayer from "@/components/LiveRadioPlayer";
 import { LofiBibleReaderArt } from "@/components/LofiBibleReaderArt";
 import { SabbathCheckIn } from "@/components/SabbathCheckIn";
+import { SabbathCountdownStrip } from "@/components/SabbathCountdownStrip";
 import { SabbathRsvpStrip } from "@/components/SabbathRsvpStrip";
 import { WeeklyPulsePoll } from "@/components/WeeklyPulsePoll";
 import { EGW_BOOKS } from "@/data/egw";
@@ -91,6 +92,9 @@ export default async function HomePage() {
     <div className="flex w-full flex-col">
       {/* BAND 1: Full-Bleed Cinema Dark Photo Slider Hero (Right Behind Transparent Header) */}
       <HeroPhotoShowcase />
+
+      {/* BAND 1B: Live Lilongwe Sabbath Sunset Countdown Bar */}
+      <SabbathCountdownStrip variant="bar" />
 
       {/* BAND 2: Full-Bleed Left-to-Right Panning Fellowship Photo Filmstrip */}
       <CommunityPhotoRibbon />

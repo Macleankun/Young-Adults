@@ -166,9 +166,13 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   const [isPublic, setIsPublic] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
-  // Fireside gatherers (walk in -> sit down -> blink around the fire)
+  // Fireside gatherers (walk in on EVERY tab open -> sit down -> blink around the fire!)
   const [arrivingIds, setArrivingIds] = useState<string[]>([]);
+  const [arrivalDelays, setArrivalDelays] = useState<Record<string, number>>({});
   const [privateVisitors, setPrivateVisitors] = useState<FiresidePerson[]>([]);
+  const [highlightedPrayerId, setHighlightedPrayerId] = useState<string | null>(
+    null
+  );
   const knownIdsRef = useRef<Set<string>>(
     new Set(initialPrayers.map((p) => p.id))
   );
@@ -176,6 +180,40 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   const handleArrivalComplete = useCallback((id: string) => {
     setArrivingIds((prev) => prev.filter((item) => item !== id));
   }, []);
+
+  // Trigger walking-to-the-fire entrance EVERY time the Prayer Sanctuary tab is opened
+  useEffect(() => {
+    const entranceIds =
+      initialPrayers.length > 0
+        ? initialPrayers.slice(0, 12).map((p) => p.id)
+        : ["welcome-gatherer"];
+    const delays: Record<string, number> = {};
+    entranceIds.forEach((id, idx) => {
+      delays[id] = idx * 200;
+    });
+    setArrivalDelays(delays);
+    setArrivingIds(entranceIds);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Also replay gentle walk-in if user switches back to this browser tab after being away
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== "visible") return;
+      const currentIds =
+        prayers.length > 0
+          ? prayers.slice(0, 12).map((p) => p.id)
+          : ["welcome-gatherer"];
+      const delays: Record<string, number> = {};
+      currentIds.forEach((id, idx) => {
+        delays[id] = idx * 180;
+      });
+      setArrivalDelays(delays);
+      setArrivingIds(currentIds);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [prayers]);
 
   // Live 30-second auto-refresh when tab is active so new flames & prayers arrive live
   useEffect(() => {
@@ -195,6 +233,13 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
           }
         }
         if (newlyFound.length > 0) {
+          setArrivalDelays((prev) => {
+            const next = { ...prev };
+            newlyFound.forEach((id, i) => {
+              next[id] = i * 200;
+            });
+            return next;
+          });
           setArrivingIds((prev) => [
             ...prev,
             ...newlyFound.filter((id) => !prev.includes(id)),
@@ -210,13 +255,35 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   }, []);
 
   const firesidePeople = useMemo<FiresidePerson[]>(() => {
-    const fromPrayers = prayers.map((p) => {
+    const fromPrayers: FiresidePerson[] = prayers.map((p) => {
       const { tag } = extractTagAndText(p.requestText);
       const who = p.authorName || "Anonymous";
-      return { id: p.id, label: `${who} · ${tag}` };
+      return { id: p.id, label: `${who} · ${tag}`, prayerId: p.id };
     });
-    return [...privateVisitors, ...fromPrayers];
+    const combined = [...privateVisitors, ...fromPrayers];
+    if (combined.length === 0) {
+      return [{ id: "welcome-gatherer", label: "Quiet Vigil" }];
+    }
+    return combined;
   }, [prayers, privateVisitors]);
+
+  const handleSelectFiresidePerson = useCallback((person: FiresidePerson) => {
+    if (!person.prayerId) return;
+    const targetId = person.prayerId;
+    setFilterTag("all");
+    setHighlightedPrayerId(targetId);
+
+    window.setTimeout(() => {
+      const el = document.getElementById(`prayer-card-${targetId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 60);
+
+    window.setTimeout(() => {
+      setHighlightedPrayerId((prev) => (prev === targetId ? null : prev));
+    }, 2600);
+  }, []);
 
   // Real-time Web Audio API Campfire Crackling Synthesizer
   const [fireAudioOn, setFireAudioOn] = useState(false);
@@ -456,6 +523,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
         const created = data.prayer as PrayerRequest;
         knownIdsRef.current.add(created.id);
         setPrayers((prev) => [created, ...prev]);
+        setArrivalDelays((prev) => ({ ...prev, [created.id]: 0 }));
         setArrivingIds((prev) => [...prev, created.id]);
         showToast("Your prayer flame is now lit around the fire.", "success");
       } else {
@@ -464,6 +532,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
           { id: privateId, label: "Quiet Prayer" },
           ...prev,
         ]);
+        setArrivalDelays((prev) => ({ ...prev, [privateId]: 0 }));
         setArrivingIds((prev) => [...prev, privateId]);
         showToast(
           "Your private prayer request was sent safely to our ministry leaders.",
@@ -520,10 +589,17 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
     // Brighter radiant halo as more people pray for this person
     const glowStrength = Math.min(1, 0.45 + item.prayedCount * 0.14);
 
+    const isSpotlighted = highlightedPrayerId === item.id;
+
     return (
       <article
         key={item.id}
-        className="group relative flex flex-col items-center px-5 py-7 text-center transition duration-500"
+        id={`prayer-card-${item.id}`}
+        className={`group relative flex flex-col items-center px-5 py-7 text-center transition duration-500 ${
+          isSpotlighted
+            ? "scale-[1.03] rounded-2xl ring-1 ring-[#F2A154]/60 shadow-[0_0_45px_rgba(242,161,84,0.3)]"
+            : ""
+        }`}
       >
         {/* Soft Radiant Shining Light Behind the Prayer (No Boring Box!) */}
         <div
@@ -857,7 +933,10 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               <FiresideGatherers
                 people={firesidePeople}
                 arrivingIds={arrivingIds}
+                arrivalDelays={arrivalDelays}
+                highlightedPrayerId={highlightedPrayerId}
                 onArrivalComplete={handleArrivalComplete}
+                onSelectPerson={handleSelectFiresidePerson}
               />
             </div>
 

@@ -37,8 +37,10 @@ import {
   type EgwBookMeta,
   type EgwCategory,
 } from "@/data/egw";
+import { recordReadingActivity } from "@/lib/readingStreak";
 import type { CommunityPost } from "@/lib/storage";
 import { LofiToolbarButton } from "./ChristianLofiProvider";
+import { ReadingStreakBadge } from "./ReadingStreakBadge";
 import { useUI } from "./ToastProvider";
 
 const STORAGE_PROGRESS_KEY = "ya_egw_progress_v1";
@@ -333,6 +335,7 @@ export function EgwLibraryClient() {
     (bookId: string, idx: number, data: EgwBookData, paraIdx?: number) => {
       const ch = data.chapters[idx];
       if (!ch) return;
+      recordReadingActivity();
       setProgressMap((prev) => {
         const next: Record<string, BookProgress> = {
           ...prev,
@@ -808,6 +811,9 @@ export function EgwLibraryClient() {
                 spots, 3-color highlighting, personal study notes, in-book
                 search, PDFs, and shared Q&amp;A.
               </p>
+              <div className="pt-1">
+                <ReadingStreakBadge variant="dark" />
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">

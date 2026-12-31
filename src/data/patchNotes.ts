@@ -24,13 +24,47 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-10",
+    version: "Update 2.10",
+    date: "December 2026",
+    headline: "Fireside Walk-In on Every Visit, Lilongwe Sabbath Sunset Countdown & Daily Reading Streak",
+    summary:
+      "Made the Prayer Sanctuary come alive every time you open it with staggered fireside arrivals and tap-to-prayer jumping, added a live Lilongwe Sabbath sunset timer, and introduced a private daily reading streak badge.",
+    isLatest: true,
+    items: [
+      {
+        category: "feature",
+        title: "Fireside Walk-In Every Visit & Tap to Jump to Any Prayer",
+        description:
+          "Every time you open the Prayer Sanctuary tab, the outlined people around the fire walk up to take their seats and blink naturally in the firelight. Tap any seated person to scroll right to their prayer and spotlight it.",
+        href: "/prayer",
+        linkLabel: "Open Prayer Sanctuary",
+      },
+      {
+        category: "feature",
+        title: "Live Lilongwe Sabbath Sunset Countdown",
+        description:
+          "See how long until Sabbath begins (or closes) based on real Lilongwe, Malawi sunset times right below the Home hero and inside the Sabbath School header.",
+        href: "/",
+        linkLabel: "See Countdown on Home",
+      },
+      {
+        category: "feature",
+        title: "Private Daily Reading Streak Badge",
+        description:
+          "Track your personal daily habit in the Word across Sabbath School lessons and all 18 Ellen G. White books, saved privately on your own device with your best streak count.",
+        href: "/sabbath-school",
+        linkLabel: "Start Your Streak",
+      },
+    ],
+  },
+  {
     id: "v2-9",
     version: "Update 2.9",
     date: "December 2026",
     headline: "Christian Lo-Fi Bible Study Music, Animated Fireside People & Study Export",
     summary:
       "Added a built-in Christian Lo-Fi hymns and worship player across the site, animated people who walk up to sit and blink around the Prayer Sanctuary fire, automatic live refreshes, and one-tap highlight search and export in the EGW Library.",
-    isLatest: true,
     items: [
       {
         category: "feature",

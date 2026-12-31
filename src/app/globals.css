@@ -747,7 +747,8 @@
 }
 
 .fireside-walk-path {
-  animation: firesideWalkIn 2.2s cubic-bezier(0.25, 0.75, 0.35, 1) forwards;
+  animation: firesideWalkIn 2.2s cubic-bezier(0.25, 0.75, 0.35, 1) both;
+  animation-delay: var(--walk-delay, 0ms);
   will-change: transform, opacity;
 }
 
