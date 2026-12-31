@@ -13,6 +13,7 @@ import { EGW_BOOKS } from "@/data/egw";
 import { isEventUpcoming } from "@/data/events";
 import { PATCH_NOTES } from "@/data/patchNotes";
 import { SITE_CONFIG } from "@/data/site";
+import { CommunityPhotoRibbon } from "@/components/CommunityPhotoRibbon";
 import LiveRadioPlayer from "@/components/LiveRadioPlayer";
 import {
   SS_WEB_BASE,
@@ -193,6 +194,9 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Live Panning Fellowship Photo Ribbon */}
+      <CommunityPhotoRibbon />
 
       {/* Weekly Study & Spiritual Reading: Asymmetric 7/5 Editorial Spread */}
       <section className="flex flex-col gap-6">

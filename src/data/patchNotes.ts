@@ -24,13 +24,39 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-5",
+    version: "Update 2.5",
+    date: "December 2026",
+    headline: "Live Panning Fellowship Gallery & Patch Notes",
+    summary:
+      "Brought real snapshots from our hikes, picnics, and Sabbath afternoon Bible studies right onto the front page, along with a dedicated Patch Notes page so everyone can see what is new.",
+    isLatest: true,
+    items: [
+      {
+        category: "feature",
+        title: "Panning Fellowship Photo Strip on Home",
+        description:
+          "Added a smooth, continuous left-to-right photo gallery on the front page featuring real moments from our Youth Hike, Botanical Garden Picnic, and Bible study circles. Hover to pause or tap any photo to view it full-screen and open its Google Photos album.",
+        href: "/",
+        linkLabel: "See It on Home",
+      },
+      {
+        category: "feature",
+        title: "Patch Notes (What's New)",
+        description:
+          "Added a searchable Patch Notes section on the Home page and at /patch-notes so young adults can easily track new features, added Ellen G. White books, and fresh Bible study content.",
+        href: "/patch-notes",
+        linkLabel: "Browse Patch Notes",
+      },
+    ],
+  },
+  {
     id: "v2-4",
     version: "Update 2.4",
     date: "December 2026",
     headline: "24/7 Live Radio, Real Audio Bible Studies & Cleaner Book Layouts",
     summary:
       "Listen to 24/7 Christian radio right inside the site, revisit our real Sabbath afternoon Bible study discussions with ice breakers and room Q&A, and enjoy cleaner reading layouts across the library.",
-    isLatest: true,
     items: [
       {
         category: "feature",

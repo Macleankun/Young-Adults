@@ -270,3 +270,30 @@
     transform: none;
   }
 }
+
+@keyframes galleryPanLTR {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.gallery-pan-ltr {
+  animation: galleryPanLTR 78s linear infinite;
+  will-change: transform;
+}
+
+.gallery-pan-ltr:hover,
+.gallery-pan-ltr:focus-within,
+.gallery-pan-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-pan-ltr {
+    animation: none;
+    transform: none;
+  }
+}
