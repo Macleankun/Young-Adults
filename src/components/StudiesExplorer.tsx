@@ -90,7 +90,7 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
               >
                 {f.id === "all" ? `All (${studies.length})` : f.label}
                 {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                  <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#B8281E]" />
                 )}
               </button>
             );
@@ -146,12 +146,12 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
                       <span>{study.date}</span>
                       {stats && stats.count > 0 && (
                         <span className="inline-flex items-center gap-1 font-bold text-[#111215]">
-                          <Star className="h-3 w-3 fill-[#DC3F27] text-[#DC3F27]" />
+                          <Star className="h-3 w-3 fill-[#B8281E] text-[#B8281E]" />
                           {stats.average.toFixed(1)}
                         </span>
                       )}
                     </div>
-                    <h2 className="font-display text-2xl font-extrabold uppercase italic leading-[1.02] tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                    <h2 className="font-display text-2xl font-extrabold uppercase italic leading-[1.02] tracking-[0.02em] text-[#111215] transition group-hover:text-[#B8281E]">
                       {study.title}
                     </h2>
                     <p className="text-sm leading-relaxed text-[#52555D]">
@@ -164,15 +164,15 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
 
                   <div className="space-y-3 border-t border-[#E6E3DC] pt-3.5 text-xs">
                     <p className="line-clamp-1 font-semibold text-[#52555D]">
-                      <BookOpen className="mr-1.5 inline h-3.5 w-3.5 text-[#DC3F27]" />
+                      <BookOpen className="mr-1.5 inline h-3.5 w-3.5 text-[#B8281E]" />
                       {study.verses}
                     </p>
                     <div className="flex items-center justify-between font-bold uppercase tracking-[0.1em] text-[#111215]">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold normal-case tracking-normal text-[#6D7078]">
-                        <MessageCircle className="h-3.5 w-3.5 text-[#DC3F27]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#B8281E]" />
                         {study.keyPoints.length} takeaways · Q&amp;A
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] group-hover:text-[#DC3F27]">
+                      <span className="inline-flex items-center gap-1 text-[11px] group-hover:text-[#B8281E]">
                         Read <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>

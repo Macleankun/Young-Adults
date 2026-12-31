@@ -21,6 +21,7 @@ import {
   Reply,
   Search,
   Send,
+  Share2,
   StickyNote,
   Sun,
   Trash2,
@@ -202,6 +203,39 @@ export function EgwLibraryClient() {
   const [replyAuthor, setReplyAuthor] = useState("");
   const [replyBody, setReplyBody] = useState("");
   const [replying, setReplying] = useState(false);
+  const [sharingParaKey, setSharingParaKey] = useState<string | null>(null);
+  const [sharedParaKeys, setSharedParaKeys] = useState<string[]>([]);
+
+  async function shareHighlightToGroup(pIdx: number, paraText: string) {
+    if (!activeBookId || !activeBookMeta || !currentChapter) return;
+    const pKey = `${activeBookId}:${chapterIdx}:${pIdx}`;
+    if (sharingParaKey === pKey || sharedParaKeys.includes(pKey)) return;
+    setSharingParaKey(pKey);
+    try {
+      const snippet = paraText.trim().slice(0, 290);
+      const res = await fetch("/api/community", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "book-highlight",
+          contextId: activeBookId,
+          contextLabel: `${activeBookMeta.title} (${currentChapter.title})`,
+          authorName: null,
+          body: `"${snippet}${paraText.trim().length > 290 ? "..." : ""}"`,
+        }),
+      });
+      if (!res.ok) {
+        showToast("Could not share highlight right now.", "amber");
+        return;
+      }
+      setSharedParaKeys((prev) => [...prev, pKey]);
+      showToast("Passage shared to the Community Shared Highlights feed!", "success");
+    } catch {
+      showToast("Network error while sharing highlight.", "amber");
+    } finally {
+      setSharingParaKey(null);
+    }
+  }
 
   const scrollPaneRef = useRef<HTMLDivElement>(null);
 
@@ -710,7 +744,7 @@ export function EgwLibraryClient() {
         <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl space-y-2.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
                 Spirit of Prophecy Archive · All 18 Books Readable In-App
               </p>
               <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
@@ -728,7 +762,7 @@ export function EgwLibraryClient() {
                 href="/community"
                 className="inline-flex h-10 items-center gap-2 border border-white/25 bg-white/5 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
               >
-                <MessageSquare className="h-3.5 w-3.5 text-[#DC3F27]" />
+                <MessageSquare className="h-3.5 w-3.5 text-[#B8281E]" />
                 <span>Book Q&amp;A Board</span>
               </Link>
               <a
@@ -771,7 +805,7 @@ export function EgwLibraryClient() {
                   >
                     {cat.label}
                     {active && (
-                      <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                      <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#B8281E]" />
                     )}
                   </button>
                 );
@@ -786,7 +820,7 @@ export function EgwLibraryClient() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search titles, topics, SC, DA, GC..."
                 aria-label="Search Ellen G. White Library"
-                className="w-full border border-white/20 bg-[#141720] py-2 pl-9 pr-3 text-sm text-white placeholder-white/45 focus:border-[#DC3F27] focus:outline-none"
+                className="w-full border border-white/20 bg-[#141720] py-2 pl-9 pr-3 text-sm text-white placeholder-white/45 focus:border-[#B8281E] focus:outline-none"
               />
             </div>
           </div>
@@ -794,18 +828,18 @@ export function EgwLibraryClient() {
       </section>
 
       {/* Warm Alabaster Bookshelf Exhibition */}
-      <div className="w-full bg-[#F4F3EF] py-12 sm:py-16">
+      <div className="w-full bg-[#F6F2EB] py-12 sm:py-16">
         <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
 
       {/* Continue Reading Banner (with exact line spot!) */}
       {recentEntry && (
-        <section className="flex flex-wrap items-center justify-between gap-4 border-l-4 border-[#DC3F27] bg-white p-6">
+        <section className="flex flex-wrap items-center justify-between gap-4 border-l-4 border-[#B8281E] bg-white p-6">
           <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0A0B0E] text-[#F27D63]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0A0B0E] text-[#F2A154]">
               <BookMarked className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#DC3F27]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8281E]">
                 {recentEntry.spot
                   ? `Stopped at Paragraph ${recentEntry.spot.paragraphIdx + 1}`
                   : "Continue Reading"}
@@ -845,9 +879,9 @@ export function EgwLibraryClient() {
               key={bm.key}
               type="button"
               onClick={() => void openBookReader(bm.bookId, bm.chapterIdx)}
-              className="inline-flex items-center gap-1.5 border border-[#D5D1C8] bg-white px-3 py-1.5 font-semibold text-[#111215] transition hover:border-[#DC3F27] hover:text-[#DC3F27]"
+              className="inline-flex items-center gap-1.5 border border-[#D5D1C8] bg-white px-3 py-1.5 font-semibold text-[#111215] transition hover:border-[#B8281E] hover:text-[#B8281E]"
             >
-              <Bookmark className="h-3 w-3 fill-[#DC3F27] text-[#DC3F27]" />
+              <Bookmark className="h-3 w-3 fill-[#B8281E] text-[#B8281E]" />
               <span>
                 {bm.bookTitle}: {bm.chapterTitle}
               </span>
@@ -855,7 +889,7 @@ export function EgwLibraryClient() {
           ))}
           {totalHighlightsCount > 0 && (
             <span className="inline-flex items-center gap-1.5 border border-[#D5D1C8] bg-white px-3 py-1.5 font-semibold text-[#111215]">
-              <Highlighter className="h-3.5 w-3.5 text-[#DC3F27]" />
+              <Highlighter className="h-3.5 w-3.5 text-[#B8281E]" />
               <span>{totalHighlightsCount} highlights</span>
             </span>
           )}
@@ -896,7 +930,7 @@ export function EgwLibraryClient() {
                       {book.abbr}
                     </span>
                     <div className="text-right">
-                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#DC3F27]">
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8281E]">
                         {book.categoryLabel}
                       </span>
                       <span className="text-[11px] font-semibold tabular-nums text-[#6D7078]">
@@ -906,7 +940,7 @@ export function EgwLibraryClient() {
                   </div>
 
                   <div>
-                    <h2 className="font-display text-2xl font-extrabold uppercase italic leading-[1.02] tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                    <h2 className="font-display text-2xl font-extrabold uppercase italic leading-[1.02] tracking-[0.02em] text-[#111215] transition group-hover:text-[#B8281E]">
                       {book.title}
                     </h2>
                     <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#52555D]">
@@ -915,7 +949,7 @@ export function EgwLibraryClient() {
                   </div>
 
                   {(prog || spot || bookHlCount > 0 || bookNoteCount > 0) && (
-                    <div className="space-y-1.5 border-l-2 border-[#DC3F27] bg-[#F4F3EF] p-3">
+                    <div className="space-y-1.5 border-l-2 border-[#B8281E] bg-[#F6F2EB] p-3">
                       {prog && (
                         <>
                           <div className="flex items-center justify-between text-[11px] font-semibold text-[#52555D]">
@@ -924,13 +958,13 @@ export function EgwLibraryClient() {
                                 ? `Spot: ${spot.chapterTitle} (¶${spot.paragraphIdx + 1})`
                                 : prog.chapterTitle}
                             </span>
-                            <span className="font-bold tabular-nums text-[#DC3F27]">
+                            <span className="font-bold tabular-nums text-[#B8281E]">
                               {pct}%
                             </span>
                           </div>
-                          <div className="h-1 w-full overflow-hidden bg-[#DDDAD2]">
+                          <div className="h-1 w-full overflow-hidden bg-[#DDD5C9]">
                             <div
-                              className="h-full bg-[#DC3F27] transition-all"
+                              className="h-full bg-[#B8281E] transition-all"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -962,7 +996,7 @@ export function EgwLibraryClient() {
                     title="Comments & Questions on this book"
                     className="btn-outline inline-flex h-10 items-center gap-1 px-3 text-xs font-bold uppercase tracking-[0.08em]"
                   >
-                    <MessageSquare className="h-3.5 w-3.5 text-[#DC3F27]" />
+                    <MessageSquare className="h-3.5 w-3.5 text-[#B8281E]" />
                     <span>Q&amp;A</span>
                   </button>
                   <a
@@ -972,7 +1006,7 @@ export function EgwLibraryClient() {
                     title="Open PDF"
                     className="btn-outline inline-flex h-10 items-center gap-1 px-3 text-xs font-bold uppercase tracking-[0.08em]"
                   >
-                    <FileText className="h-3.5 w-3.5 text-[#DC3F27]" />
+                    <FileText className="h-3.5 w-3.5 text-[#B8281E]" />
                     <span>PDF</span>
                   </a>
                 </div>
@@ -1212,13 +1246,13 @@ export function EgwLibraryClient() {
                     title={nightMode ? "Switch to Warm Paper mode" : "Switch to Night reading mode"}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
                       nightMode
-                        ? "border-[#DC3F27] bg-[#0A0B0E] text-white"
+                        ? "border-[#B8281E] bg-[#0A0B0E] text-white"
                         : "border-hairline bg-white text-ink hover:border-ink"
                     }`}
                   >
                     {nightMode ? (
                       <>
-                        <Sun className="h-3.5 w-3.5 text-[#F27D63]" />
+                        <Sun className="h-3.5 w-3.5 text-[#F2A154]" />
                         <span>Paper</span>
                       </>
                     ) : (
@@ -1810,6 +1844,31 @@ export function EgwLibraryClient() {
                                         <StickyNote className="h-3 w-3 text-copper" />
                                         <span>
                                           {note ? "Edit Note" : "Add Note"}
+                                        </span>
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        disabled={
+                                          sharingParaKey === pKey ||
+                                          sharedParaKeys.includes(pKey)
+                                        }
+                                        onClick={() =>
+                                          void shareHighlightToGroup(pIdx, para)
+                                        }
+                                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold shadow-sm transition ${
+                                          sharedParaKeys.includes(pKey)
+                                            ? "bg-emerald-700 text-white"
+                                            : "bg-[#0A0B0E] text-[#F2A154] hover:bg-[#B8281E] hover:text-white"
+                                        }`}
+                                      >
+                                        <Share2 className="h-3 w-3" />
+                                        <span>
+                                          {sharedParaKeys.includes(pKey)
+                                            ? "Shared to Group"
+                                            : sharingParaKey === pKey
+                                              ? "Sharing..."
+                                              : "Share to Group"}
                                         </span>
                                       </button>
                                     </div>

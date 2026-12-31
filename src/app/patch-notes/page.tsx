@@ -26,12 +26,12 @@ export default function PatchNotesPage() {
           <div className="max-w-2xl space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/60 transition hover:text-[#DC3F27]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/60 transition hover:text-[#B8281E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Front Page</span>
             </Link>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
               What&apos;s New on the Site
             </p>
             <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] text-white sm:text-7xl">
@@ -66,7 +66,7 @@ export default function PatchNotesPage() {
         </div>
       </section>
 
-      <section className="w-full bg-[#F4F3EF] py-14 text-[#111215] sm:py-20">
+      <section className="w-full bg-[#F6F2EB] py-14 text-[#111215] sm:py-20">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <PatchNotesClient releases={PATCH_NOTES} />
         </div>

@@ -25,13 +25,13 @@ export default async function DinnerPage() {
       <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-24 sm:pt-36">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(220,63,39,0.2),transparent_45%),radial-gradient(circle_at_20%_80%,rgba(16,185,129,0.12),transparent_45%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(184,40,30,0.2),transparent_45%),radial-gradient(circle_at_20%_80%,rgba(16,185,129,0.12),transparent_45%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1180px] space-y-6 px-5 sm:px-8">
           <Link
             href="/events"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/65 transition hover:text-[#DC3F27]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/65 transition hover:text-[#B8281E]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Events</span>
@@ -67,7 +67,7 @@ export default async function DinnerPage() {
           </div>
 
           <div className="border border-dashed border-white/25 bg-white/[0.04] p-6">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F27D63]">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2A154]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Official Thank You Poster &amp; Photo Recap Coming Soon</span>
             </p>
@@ -89,7 +89,7 @@ export default async function DinnerPage() {
               href="/events"
               className="inline-flex h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
             >
-              <Heart className="h-3.5 w-3.5 text-[#DC3F27]" />
+              <Heart className="h-3.5 w-3.5 text-[#B8281E]" />
               <span>Past Events</span>
             </Link>
           </div>
@@ -97,7 +97,7 @@ export default async function DinnerPage() {
       </section>
 
       {/* Post-Event Ratings & Memories Shoe Box */}
-      <section className="w-full bg-[#F4F3EF] py-14 sm:py-16">
+      <section className="w-full bg-[#F6F2EB] py-14 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <InteractiveEngagement
             targetType="event"

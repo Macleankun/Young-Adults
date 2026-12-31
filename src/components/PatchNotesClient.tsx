@@ -37,7 +37,7 @@ const CATEGORY_META: Record<
 > = {
   feature: {
     label: "New Feature",
-    accent: "text-[#DC3F27]",
+    accent: "text-[#B8281E]",
     Icon: Sparkles,
   },
   books: {
@@ -110,7 +110,7 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
               >
                 {f.label}
                 {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                  <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#B8281E]" />
                 )}
               </button>
             );
@@ -152,7 +152,7 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
                     {release.version}
                   </span>
                   {release.isLatest && (
-                    <span className="bg-[#DC3F27] px-2.5 py-1 text-white">
+                    <span className="bg-[#B8281E] px-2.5 py-1 text-white">
                       Latest
                     </span>
                   )}
@@ -193,7 +193,7 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
                       {item.href && item.linkLabel && (
                         <Link
                           href={item.href}
-                          className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-[0.1em] text-[#111215] transition hover:text-[#DC3F27]"
+                          className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-[0.1em] text-[#111215] transition hover:text-[#B8281E]"
                         >
                           <span>{item.linkLabel}</span>
                           <ArrowRight className="h-3.5 w-3.5" />

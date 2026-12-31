@@ -81,7 +81,7 @@ export default async function EventDetailPage({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/events"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/75 transition hover:text-[#DC3F27]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/75 transition hover:text-[#B8281E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>All Events</span>
@@ -96,7 +96,7 @@ export default async function EventDetailPage({
           </div>
 
           <div className="space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F27D63]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2A154]">
               {ev.category}
             </p>
             <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.94] text-white sm:text-7xl">
@@ -109,7 +109,7 @@ export default async function EventDetailPage({
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/15 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-white/75">
             <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <Calendar className="h-3.5 w-3.5 text-[#DC3F27]" />
+              <Calendar className="h-3.5 w-3.5 text-[#B8281E]" />
               {ev.date}
             </span>
             <span className="inline-flex items-center gap-1.5 tabular-nums">
@@ -117,7 +117,7 @@ export default async function EventDetailPage({
               {ev.time}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#DC3F27]" />
+              <MapPin className="h-3.5 w-3.5 text-[#B8281E]" />
               {ev.location}
             </span>
           </div>
@@ -158,7 +158,7 @@ export default async function EventDetailPage({
       )}
 
       {/* Ratings & Shoe Box */}
-      <section className="w-full bg-[#F4F3EF] py-14 sm:py-16">
+      <section className="w-full bg-[#F6F2EB] py-14 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <InteractiveEngagement
             targetType="event"

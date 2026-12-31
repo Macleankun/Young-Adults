@@ -115,7 +115,7 @@ export function PageTransitionShell({
           aria-hidden="true"
           className="pointer-events-none fixed inset-x-0 top-0 z-[160] h-[2.5px] overflow-hidden"
         >
-          <div className="animate-route-sweep h-full w-full bg-gradient-to-r from-copper via-[#F27D63] to-white" />
+          <div className="animate-route-sweep h-full w-full bg-gradient-to-r from-copper via-[#F2A154] to-white" />
         </div>
       )}
 

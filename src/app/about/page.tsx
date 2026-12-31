@@ -31,7 +31,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-10 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
               Lilongwe Central SDA · Area 14
             </p>
             <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] text-white sm:text-7xl">
@@ -72,10 +72,10 @@ export default function AboutPage() {
       </section>
 
       {/* Sharp Typographic Leadership Roster */}
-      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
+      <section className="w-full bg-[#F6F2EB] py-16 text-[#111215] sm:py-24">
         <div className="mx-auto max-w-[1360px] space-y-10 px-5 sm:px-8">
           <div className="border-b border-[#D5D1C8] pb-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B8281E]">
               Serving the Ministry
             </p>
             <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic text-[#111215] sm:text-5xl">
@@ -112,7 +112,7 @@ export default function AboutPage() {
                           <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight text-[#111215]">
                             {leader.name}
                           </h3>
-                          <p className="mt-0.5 text-xs font-bold uppercase tracking-[0.1em] text-[#DC3F27]">
+                          <p className="mt-0.5 text-xs font-bold uppercase tracking-[0.1em] text-[#B8281E]">
                             {leader.role}
                           </p>
                         </div>
@@ -140,9 +140,9 @@ export default function AboutPage() {
                         eventName="call_leader_phone"
                         targetId={leader.slug}
                         label={`Called Leader: ${leader.name}`}
-                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] tabular-nums text-[#111215] transition hover:text-[#DC3F27]"
+                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] tabular-nums text-[#111215] transition hover:text-[#B8281E]"
                       >
-                        <Phone className="h-3.5 w-3.5 text-[#DC3F27]" />
+                        <Phone className="h-3.5 w-3.5 text-[#B8281E]" />
                         <span>{leader.phone}</span>
                       </TrackedExternalLink>
                     </div>

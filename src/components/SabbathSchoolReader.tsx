@@ -37,6 +37,7 @@ import {
   type SsTrackId,
 } from "@/lib/sabbathSchool";
 import type { CommunityPost } from "@/lib/storage";
+import { LofiBibleReaderArt } from "./LofiBibleReaderArt";
 import { useUI } from "./ToastProvider";
 
 const STORAGE_COMPLETED_KEY = "ya_ss_completed_v1";
@@ -552,7 +553,7 @@ export function SabbathSchoolReader({
                 />
               )}
               <div className="space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
                   Weekly SDA Bible Study Guide · {activeTrackObj.label}
                 </p>
                 <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-6xl">
@@ -566,23 +567,28 @@ export function SabbathSchoolReader({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/community"
-                className="inline-flex h-10 items-center gap-2 border border-white/25 bg-white/5 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
-              >
-                <MessageSquare className="h-3.5 w-3.5 text-[#DC3F27]" />
-                <span>Community Answers</span>
-              </Link>
-              <a
-                href={ssExternalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-copper inline-flex h-10 items-center gap-1.5 px-4 text-xs font-bold uppercase tracking-[0.1em]"
-              >
-                <span>Official Site</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+            <div className="flex flex-col items-start gap-4 lg:items-end">
+              <div className="hidden w-[280px] xl:block">
+                <LofiBibleReaderArt />
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/community"
+                  className="inline-flex h-10 items-center gap-2 border border-white/25 bg-white/5 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
+                >
+                  <MessageSquare className="h-3.5 w-3.5 text-[#B8281E]" />
+                  <span>Community Answers</span>
+                </Link>
+                <a
+                  href={ssExternalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-copper inline-flex h-10 items-center gap-1.5 px-4 text-xs font-bold uppercase tracking-[0.1em]"
+                >
+                  <span>Official Site</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -616,7 +622,7 @@ export function SabbathSchoolReader({
                       {t.subtitle}
                     </span>
                     {active && (
-                      <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                      <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#B8281E]" />
                     )}
                   </button>
                 );
@@ -635,7 +641,7 @@ export function SabbathSchoolReader({
                   id="ss-quarter-select"
                   value={selectedQId}
                   onChange={(e) => void loadQuarterly(e.target.value)}
-                  className="max-w-full border border-white/20 bg-[#141720] px-3 py-2 text-xs font-semibold text-white focus:border-[#DC3F27] focus:outline-none"
+                  className="max-w-full border border-white/20 bg-[#141720] px-3 py-2 text-xs font-semibold text-white focus:border-[#B8281E] focus:outline-none"
                 >
                   {trackQuarterlies.map((q) => (
                     <option key={q.id} value={q.id}>
@@ -650,7 +656,7 @@ export function SabbathSchoolReader({
       </section>
 
       {/* Warm Alabaster Study Studio */}
-      <div className="w-full bg-[#F4F3EF] py-10 sm:py-14">
+      <div className="w-full bg-[#F6F2EB] py-10 sm:py-14">
         <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
 
       {/* Error State */}
@@ -938,13 +944,13 @@ export function SabbathSchoolReader({
                     title={nightMode ? "Switch to Warm Paper mode" : "Switch to Night reading mode"}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
                       nightMode
-                        ? "border-[#DC3F27] bg-[#0A0B0E] text-white"
+                        ? "border-[#B8281E] bg-[#0A0B0E] text-white"
                         : "border-hairline bg-white text-ink hover:border-ink"
                     }`}
                   >
                     {nightMode ? (
                       <>
-                        <Sun className="h-3.5 w-3.5 text-[#F27D63]" />
+                        <Sun className="h-3.5 w-3.5 text-[#F2A154]" />
                         <span>Paper</span>
                       </>
                     ) : (

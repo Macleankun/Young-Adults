@@ -174,7 +174,7 @@ export function HeroPhotoShowcase() {
         type="button"
         onClick={prev}
         aria-label="Previous featured photo"
-        className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/45 text-white backdrop-blur-sm transition hover:border-white hover:bg-[#DC3F27] md:inline-flex"
+        className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/45 text-white backdrop-blur-sm transition hover:border-white hover:bg-[#B8281E] md:inline-flex"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -182,7 +182,7 @@ export function HeroPhotoShowcase() {
         type="button"
         onClick={next}
         aria-label="Next featured photo"
-        className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/45 text-white backdrop-blur-sm transition hover:border-white hover:bg-[#DC3F27] md:inline-flex"
+        className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/45 text-white backdrop-blur-sm transition hover:border-white hover:bg-[#B8281E] md:inline-flex"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
@@ -193,7 +193,7 @@ export function HeroPhotoShowcase() {
           key={activeSlide.id}
           className="animate-pan-content max-w-3xl space-y-3"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63] sm:text-xs">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154] sm:text-xs">
             {activeSlide.eyebrow}
           </p>
           <h1 className="font-display text-[3.1rem] font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-[4.5rem] lg:text-[5.4rem]">
@@ -227,7 +227,7 @@ export function HeroPhotoShowcase() {
           <button
             type="button"
             onClick={openRadio}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-white/25 bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.1em] text-white backdrop-blur-md transition hover:border-[#DC3F27] hover:bg-[#DC3F27] sm:text-[13px]"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-white/25 bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.1em] text-white backdrop-blur-md transition hover:border-[#B8281E] hover:bg-[#B8281E] sm:text-[13px]"
           >
             <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
               <span className="animate-audio-wave h-full w-[2px] bg-white" />
@@ -263,7 +263,7 @@ export function HeroPhotoShowcase() {
                   onClick={() => setIndex(i)}
                   className={`h-2 transition-all duration-300 ${
                     active
-                      ? "w-8 bg-[#DC3F27]"
+                      ? "w-8 bg-[#B8281E]"
                       : "w-2 bg-white/45 hover:bg-white/80"
                   }`}
                 />

@@ -10,13 +10,13 @@
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  --paper: #f4f3ef;
+  --paper: #f6f2eb;
   --surface: #ffffff;
-  --well: #eae8e2;
+  --well: #ece6dc;
   --ink: #111215;
   --ink-muted: #52555d;
-  --hairline: #dddad2;
-  --copper: #dc3f27;
+  --hairline: #ddd5c9;
+  --copper: #b8281e;
   --obsidian: #0a0b0e;
   --charcoal: #12141a;
 }
@@ -48,7 +48,7 @@
   }
 
   ::selection {
-    background-color: rgba(220, 63, 39, 0.2);
+    background-color: rgba(184, 40, 30, 0.2);
     color: #111215;
   }
 }
@@ -57,7 +57,7 @@
   /* Crisp architectural surface: flat hairline framing instead of puffy AI rounded shadow boxes */
   .editorial-card {
     background-color: #ffffff;
-    border: 1px solid #dddad2;
+    border: 1px solid #ddd5c9;
     border-radius: 0.25rem;
     box-shadow: none;
     transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -108,17 +108,17 @@
   }
 
   .btn-copper {
-    background-color: #dc3f27;
+    background-color: #b8281e;
     color: #ffffff;
-    border: 1px solid #dc3f27;
+    border: 1px solid #b8281e;
     border-radius: 0.2rem;
     transition: background-color 160ms ease, border-color 160ms ease,
       transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
   }
 
   .btn-copper:hover {
-    background-color: #be311c;
-    border-color: #be311c;
+    background-color: #981f17;
+    border-color: #981f17;
     transform: translateY(-1px);
   }
 
@@ -136,7 +136,7 @@
   }
 
   .btn-outline:hover {
-    background-color: #eae8e2;
+    background-color: #ece6dc;
     border-color: #111215;
     transform: translateY(-1px);
   }
@@ -187,7 +187,7 @@
 
   .reading-prose h3 {
     font-size: 1.15em;
-    color: #dc3f27;
+    color: #b8281e;
   }
 
   .reading-prose p {
@@ -197,8 +197,8 @@
   .reading-prose blockquote {
     margin: 1.35rem 0;
     padding: 1rem 1.25rem;
-    border-left: 3px solid #dc3f27;
-    background-color: #f4f3ef;
+    border-left: 3px solid #b8281e;
+    background-color: #f6f2eb;
     color: #111215;
   }
 
@@ -225,10 +225,10 @@
   }
 
   .reading-prose a.verse {
-    color: #dc3f27;
+    color: #b8281e;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgba(220, 63, 39, 0.45);
+    text-decoration-color: rgba(184, 40, 30, 0.45);
     text-underline-offset: 3px;
     cursor: pointer;
     padding: 0 0.15rem;
@@ -236,7 +236,7 @@
   }
 
   .reading-prose a.verse:hover {
-    background-color: #dc3f27;
+    background-color: #b8281e;
     color: #ffffff;
     text-decoration: none;
   }
@@ -250,9 +250,9 @@
   .reading-prose .ss-question-callout {
     margin: 0.9rem 0;
     padding: 0.85rem 1.1rem;
-    border: 1px solid #dddad2;
-    border-left: 3px solid #dc3f27;
-    background-color: #f4f3ef;
+    border: 1px solid #ddd5c9;
+    border-left: 3px solid #b8281e;
+    background-color: #f6f2eb;
     color: #111215;
     font-family: var(--font-body);
     font-size: 0.92rem;
@@ -272,29 +272,29 @@
   }
 
   .reading-prose-dark h3 {
-    color: #f27d63;
+    color: #f2a154;
   }
 
   .reading-prose-dark blockquote {
     background-color: rgba(255, 255, 255, 0.05);
-    border-left-color: #dc3f27;
+    border-left-color: #b8281e;
     color: #f5f3ee;
   }
 
   .reading-prose-dark a.verse {
-    color: #f27d63;
-    text-decoration-color: rgba(242, 125, 99, 0.5);
+    color: #f2a154;
+    text-decoration-color: rgba(242, 161, 84, 0.5);
   }
 
   .reading-prose-dark a.verse:hover {
-    background-color: #dc3f27;
+    background-color: #b8281e;
     color: #ffffff;
   }
 
   .reading-prose-dark .ss-question-callout {
     background-color: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.14);
-    border-left-color: #dc3f27;
+    border-left-color: #b8281e;
     color: #f5f3ee;
   }
 
@@ -303,7 +303,7 @@
     font-family: var(--font-heading);
     font-size: 1.05rem;
     font-weight: 700;
-    color: #dc3f27;
+    color: #b8281e;
     margin: 1rem 0 0.45rem;
   }
 
@@ -313,7 +313,7 @@
   }
 
   .verse-prose sup {
-    color: #dc3f27;
+    color: #b8281e;
     font-weight: 700;
     font-size: 0.72em;
     margin-right: 0.2rem;
@@ -530,6 +530,148 @@
     opacity: 0;
     transform: translate3d(var(--ember-drift, 14px), -110px, 0) scale(0.2);
   }
+}
+
+/* Lo-Fi Looping Bible Reader Scene (5-second gentle page turn cycle) */
+@keyframes lofiPageFlip {
+  0%,
+  70% {
+    opacity: 0;
+    transform: scaleX(1) translateY(0px) skewY(0deg);
+  }
+  72% {
+    opacity: 0.96;
+    transform: scaleX(0.98) translateY(-1px) skewY(-2deg);
+  }
+  78% {
+    opacity: 1;
+    transform: scaleX(0.45) translateY(-11px) skewY(-10deg);
+  }
+  83% {
+    opacity: 1;
+    transform: scaleX(0.02) translateY(-16px) skewY(0deg);
+  }
+  89% {
+    opacity: 0.96;
+    transform: scaleX(-0.55) translateY(-9px) skewY(10deg);
+  }
+  95% {
+    opacity: 0.85;
+    transform: scaleX(-0.98) translateY(0px) skewY(2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(-1) translateY(0px) skewY(0deg);
+  }
+}
+
+@keyframes lofiTurnHand {
+  0%,
+  68%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(6px, -6px, 0) rotate(-6deg);
+  }
+  84% {
+    transform: translate3d(-14px, -11px, 0) rotate(7deg);
+  }
+  93% {
+    transform: translate3d(-4px, -3px, 0) rotate(2deg);
+  }
+}
+
+@keyframes lofiBreathe {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0px, 2px, 0);
+  }
+}
+
+@keyframes lofiLampBreathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes lofiSteam {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, 8px, 0) scaleX(0.9);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(6px, -28px, 0) scaleX(1.15);
+  }
+}
+
+@keyframes lofiTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes lofiDustFloat {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translate3d(5px, -10px, 0);
+  }
+}
+
+.lofi-page-flip {
+  transform-box: view-box;
+  transform-origin: 242px 200px;
+  animation: lofiPageFlip 5s cubic-bezier(0.42, 0.06, 0.28, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.lofi-turn-hand {
+  transform-box: view-box;
+  transform-origin: 274px 186px;
+  animation: lofiTurnHand 5s cubic-bezier(0.42, 0.06, 0.28, 1) infinite;
+  will-change: transform;
+}
+
+.lofi-breathe {
+  animation: lofiBreathe 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lofi-lamp-breathe {
+  animation: lofiLampBreathe 4.2s ease-in-out infinite;
+}
+
+.lofi-steam {
+  animation: lofiSteam 3.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.lofi-twinkle {
+  animation: lofiTwinkle 3.2s ease-in-out infinite;
+}
+
+.lofi-dust {
+  animation: lofiDustFloat 5.6s ease-in-out infinite;
 }
 
 .animate-sanctuary-glow {

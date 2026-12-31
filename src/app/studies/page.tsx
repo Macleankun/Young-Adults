@@ -36,7 +36,7 @@ export default async function StudiesPage() {
 
         <div className="relative z-10 mx-auto flex max-w-[1360px] flex-col justify-between gap-6 px-5 sm:px-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
               Sabbath Afternoon Archive · {studies.length} Sessions
             </p>
             <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
@@ -56,14 +56,14 @@ export default async function StudiesPage() {
             label="Google Maps: Lilongwe Central SDA Church"
             className="inline-flex h-11 w-fit items-center gap-2 border border-white/25 bg-white/10 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
           >
-            <MapPin className="h-4 w-4 text-[#DC3F27]" />
+            <MapPin className="h-4 w-4 text-[#B8281E]" />
             <span>Area 14 Directions</span>
           </TrackedExternalLink>
         </div>
       </section>
 
       {/* Crisp Light Photographic Mat Grid */}
-      <section className="w-full bg-[#F4F3EF] py-14 text-[#111215] sm:py-20">
+      <section className="w-full bg-[#F6F2EB] py-14 text-[#111215] sm:py-20">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
           <StudiesExplorer studies={studies} ratingsMap={ratingsMap} />
         </div>

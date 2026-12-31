@@ -133,7 +133,7 @@ export function Navbar({
                   >
                     {item.label}
                     {active && (
-                      <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#DC3F27]" />
+                      <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#B8281E]" />
                     )}
                   </Link>
                 );
@@ -173,7 +173,7 @@ export function Navbar({
                 className="inline-flex h-9 w-9 items-center justify-center border border-white/20 bg-white/5 text-white transition hover:bg-white/15"
               >
                 {mobileMenuOpen ? (
-                  <X className="h-4 w-4 text-[#DC3F27]" />
+                  <X className="h-4 w-4 text-[#B8281E]" />
                 ) : (
                   <Menu className="h-4 w-4" />
                 )}
@@ -194,7 +194,7 @@ export function Navbar({
                       href={item.href}
                       className={`flex items-center gap-2.5 border px-3.5 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
                         active
-                          ? "border-[#DC3F27] bg-[#DC3F27] text-white"
+                          ? "border-[#B8281E] bg-[#B8281E] text-white"
                           : "border-white/10 bg-white/5 text-white/85 hover:border-white/25 hover:text-white"
                       }`}
                     >
@@ -207,11 +207,11 @@ export function Navbar({
                   href="/patch-notes"
                   className={`flex items-center gap-2.5 border px-3.5 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
                     isActiveRoute(pathname, "/patch-notes")
-                      ? "border-[#DC3F27] bg-[#DC3F27] text-white"
+                      ? "border-[#B8281E] bg-[#B8281E] text-white"
                       : "border-white/10 bg-white/5 text-white/85 hover:border-white/25 hover:text-white"
                   }`}
                 >
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#DC3F27]" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#B8281E]" />
                   <span>Patch Notes</span>
                 </Link>
                 <button
@@ -249,7 +249,7 @@ export function Navbar({
             >
               <Icon
                 className={`h-[17px] w-[17px] ${
-                  active ? "text-[#DC3F27]" : "text-white/55"
+                  active ? "text-[#B8281E]" : "text-white/55"
                 }`}
               />
               <span>{item.shortLabel}</span>
@@ -287,7 +287,7 @@ export function Footer({ logoSrc }: { logoSrc?: string | null }) {
           aria-label="Footer Navigation"
           className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-semibold uppercase tracking-[0.08em]"
         >
-          <Link href="/sabbath-school" className="text-white/75 transition hover:text-[#DC3F27]">
+          <Link href="/sabbath-school" className="text-white/75 transition hover:text-[#B8281E]">
             Sabbath School
           </Link>
           <Link href="/library" className="text-white/75 transition hover:text-white">
@@ -311,7 +311,7 @@ export function Footer({ logoSrc }: { logoSrc?: string | null }) {
           <Link href="/about" className="text-white/75 transition hover:text-white">
             About
           </Link>
-          <Link href="/patch-notes" className="text-[#DC3F27] transition hover:text-white">
+          <Link href="/patch-notes" className="text-[#B8281E] transition hover:text-white">
             Patch Notes
           </Link>
           <Link href="/dinner" className="text-white/60 transition hover:text-white">
@@ -327,7 +327,7 @@ export function Footer({ logoSrc }: { logoSrc?: string | null }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-white/70 transition hover:text-white"
           >
-            <MapPin className="h-3.5 w-3.5 text-[#DC3F27]" />
+            <MapPin className="h-3.5 w-3.5 text-[#B8281E]" />
             <span>Area 14, Lilongwe</span>
           </a>
           <span className="text-white/25">·</span>
@@ -345,7 +345,7 @@ export function Footer({ logoSrc }: { logoSrc?: string | null }) {
             href="/admin"
             className="inline-flex items-center gap-1.5 text-white/55 transition hover:text-white"
           >
-            <BarChart3 className="h-3.5 w-3.5 text-[#DC3F27]" />
+            <BarChart3 className="h-3.5 w-3.5 text-[#B8281E]" />
             <span>Leader Hub</span>
           </Link>
         </div>

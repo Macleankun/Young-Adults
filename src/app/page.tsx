@@ -11,6 +11,9 @@ import {
 import { CommunityPhotoRibbon } from "@/components/CommunityPhotoRibbon";
 import { HeroPhotoShowcase } from "@/components/HeroPhotoShowcase";
 import LiveRadioPlayer from "@/components/LiveRadioPlayer";
+import { LofiBibleReaderArt } from "@/components/LofiBibleReaderArt";
+import { SabbathCheckIn } from "@/components/SabbathCheckIn";
+import { SabbathRsvpStrip } from "@/components/SabbathRsvpStrip";
 import { WeeklyPulsePoll } from "@/components/WeeklyPulsePoll";
 import { EGW_BOOKS } from "@/data/egw";
 import { PATCH_NOTES } from "@/data/patchNotes";
@@ -25,6 +28,9 @@ import {
   getAllPollTallies,
   getAllStudies,
   getAllUpdates,
+  getUpcomingSabbathKey,
+  getWeeklyRsvpSummary,
+  listWeeklyCheckIns,
 } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -46,12 +52,23 @@ const FEATURED_BOOK_IDS = [
 ];
 
 export default async function HomePage() {
-  const [updates, events, studies, ssSnapshot, pollTallies] = await Promise.all([
+  const weekKey = getUpcomingSabbathKey();
+  const [
+    updates,
+    events,
+    studies,
+    ssSnapshot,
+    pollTallies,
+    weeklyCheckIns,
+    rsvpSummary,
+  ] = await Promise.all([
     getAllUpdates(),
     getAllEvents(),
     getAllStudies(),
     getInitialSabbathSchoolSnapshot("inverse"),
     getAllPollTallies(COMMUNITY_POLLS.map((p) => p.id)),
+    listWeeklyCheckIns(weekKey),
+    getWeeklyRsvpSummary(weekKey),
   ]);
 
   const featuredEvents = events.filter((e) => !e.isDinner).slice(0, 3);
@@ -79,11 +96,11 @@ export default async function HomePage() {
       <CommunityPhotoRibbon />
 
       {/* BAND 3: Crisp Light Photographic Grid (MKBHD "The Core Four" Inspired) */}
-      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-20">
+      <section className="w-full bg-[#F6F2EB] py-16 text-[#111215] sm:py-20">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
           <div className="mb-10 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B8281E]">
                 From Our Sabbath Circles
               </p>
               <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic tracking-[0.02em] text-[#111215] sm:text-5xl">
@@ -123,7 +140,7 @@ export default async function HomePage() {
 
                   <div className="flex flex-1 flex-col justify-between pt-4">
                     <div>
-                      <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                      <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#B8281E]">
                         {study.title}
                       </h3>
                       <p className="mt-1.5 line-clamp-2 text-sm text-[#52555D]">
@@ -133,7 +150,7 @@ export default async function HomePage() {
 
                     <div className="mt-4 flex items-center justify-between border-t border-[#E6E3DC] pt-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#52555D]">
                       <span className="truncate pr-2">{study.date}</span>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-[#111215] transition group-hover:text-[#DC3F27]">
+                      <span className="inline-flex shrink-0 items-center gap-1 text-[#111215] transition group-hover:text-[#B8281E]">
                         <span>Open</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
@@ -146,16 +163,25 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* BAND 4: Deep Dark Split Showcase — Live Sabbath School + 24/7 Radio (MKBHD Dark Band) */}
+      {/* BAND 4: Deep Dark Split Showcase — Live Sabbath School + 24/7 Radio + Seamless Lo-Fi Bible Reader */}
       <section className="w-full bg-[#0E1015] py-16 text-white sm:py-24">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="mb-10 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
-              Study &amp; Listen Right Here
-            </p>
-            <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-5xl">
-              This Week &amp; On Air
-            </h2>
+          <div className="mb-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="text-center lg:col-span-7 lg:text-left">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
+                Study &amp; Listen Right Here
+              </p>
+              <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-5xl">
+                This Week &amp; On Air
+              </h2>
+              <p className="mx-auto mt-2 max-w-[48ch] text-sm text-white/60 lg:mx-0">
+                Settle in for your daily Sabbath School chapter or keep the 24/7
+                sermon stream playing while you study.
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-[340px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[380px]">
+              <LofiBibleReaderArt />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
@@ -173,7 +199,7 @@ export default async function HomePage() {
                 )}
                 <div className="min-w-0 flex-1 space-y-3">
                   <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.14em]">
-                    <span className="text-[#F27D63]">Sabbath School Live</span>
+                    <span className="text-[#F2A154]">Sabbath School Live</span>
                     {ssQ?.human_date && (
                       <span className="text-white/50">{ssQ.human_date}</span>
                     )}
@@ -225,11 +251,18 @@ export default async function HomePage() {
       {/* BAND 4B: Interactive Peer-to-Peer "Take a Stand" Live Polls */}
       <WeeklyPulsePoll initialTallies={pollTallies} />
 
+      {/* BAND 4C: Sabbath Week Mood Check-In Pulse */}
+      <SabbathCheckIn
+        initialCheckIns={weeklyCheckIns}
+        weekKey={weekKey}
+        variant="dark"
+      />
+
       {/* BAND 5: Asymmetric 50/50 Light Contrast Split — 18-Book EGW Library (MKBHD "Oldies, But Goodies" Style) */}
-      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
+      <section className="w-full bg-[#F6F2EB] py-16 text-[#111215] sm:py-24">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B8281E]">
               All {EGW_BOOKS.length} Books Readable In-App
             </p>
             <h2 className="font-display text-4xl font-extrabold uppercase italic leading-[0.95] tracking-[0.02em] text-[#111215] sm:text-5xl">
@@ -254,7 +287,7 @@ export default async function HomePage() {
                 href="/community"
                 className="btn-outline inline-flex h-11 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.1em]"
               >
-                <MessageSquare className="h-4 w-4 text-[#DC3F27]" />
+                <MessageSquare className="h-4 w-4 text-[#B8281E]" />
                 <span>Q&amp;A Board</span>
               </Link>
             </div>
@@ -276,14 +309,14 @@ export default async function HomePage() {
                   </span>
                 </div>
                 <div className="my-5 space-y-1.5">
-                  <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                  <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#B8281E]">
                     {book.title}
                   </h3>
                   <p className="line-clamp-2 text-xs leading-relaxed text-[#52555D]">
                     {book.description}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#111215] group-hover:text-[#DC3F27]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#111215] group-hover:text-[#B8281E]">
                   <span>Read In-App</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
@@ -307,7 +340,7 @@ export default async function HomePage() {
         />
 
         <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:px-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#F27D63]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#F2A154]">
             Area 14 · Lilongwe Central SDA
           </p>
           <h2 className="font-display text-4xl font-extrabold uppercase italic leading-[0.94] tracking-[0.02em] text-white sm:text-6xl">
@@ -317,6 +350,7 @@ export default async function HomePage() {
             Bring a friend, drop an anonymous prayer request, share a reflection
             on the Q&amp;A Board, or jump into our Young Adults WhatsApp group.
           </p>
+          <SabbathRsvpStrip initialSummary={rsvpSummary} />
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
               href="/prayer"
@@ -343,7 +377,7 @@ export default async function HomePage() {
           <div className="space-y-6 lg:col-span-7">
             <div className="flex items-end justify-between gap-4 border-b border-white/15 pb-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A154]">
                   Fellowship &amp; News
                 </p>
                 <h2 className="font-display mt-1 text-3xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-4xl">
@@ -352,7 +386,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/events"
-                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/75 transition hover:text-[#DC3F27]"
+                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/75 transition hover:text-[#B8281E]"
               >
                 <span>All Events</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -368,10 +402,10 @@ export default async function HomePage() {
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.14em]">
-                      <span className="text-[#F27D63]">{upd.badge}</span>
+                      <span className="text-[#F2A154]">{upd.badge}</span>
                       <span className="text-white/40">{upd.date}</span>
                     </div>
-                    <h3 className="text-base font-semibold text-white transition group-hover:text-[#F27D63]">
+                    <h3 className="text-base font-semibold text-white transition group-hover:text-[#F2A154]">
                       {upd.title}
                     </h3>
                     <p className="line-clamp-1 text-xs text-white/60">
@@ -393,11 +427,11 @@ export default async function HomePage() {
                       <span>{ev.category}</span>
                       <span>·</span>
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3 text-[#DC3F27]" />
+                        <MapPin className="h-3 w-3 text-[#B8281E]" />
                         {ev.location}
                       </span>
                     </div>
-                    <h3 className="text-base font-semibold text-white transition group-hover:text-[#F27D63]">
+                    <h3 className="text-base font-semibold text-white transition group-hover:text-[#F2A154]">
                       {ev.title}
                     </h3>
                   </div>
@@ -414,7 +448,7 @@ export default async function HomePage() {
           <div className="space-y-6 lg:col-span-5">
             <div className="flex items-end justify-between gap-4 border-b border-white/15 pb-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A154]">
                   {PATCH_NOTES[0]?.version || "Latest"}
                 </p>
                 <h2 className="font-display mt-1 text-3xl font-extrabold uppercase italic tracking-[0.02em] text-white sm:text-4xl">
@@ -423,7 +457,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/patch-notes"
-                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/75 transition hover:text-[#DC3F27]"
+                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/75 transition hover:text-[#B8281E]"
               >
                 <span>Full Log</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -434,7 +468,7 @@ export default async function HomePage() {
               <div className="divide-y divide-white/10">
                 {PATCH_NOTES[0].items.map((item, idx) => (
                   <div key={idx} className="space-y-1.5 py-4 first:pt-0">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F27D63]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2A154]">
                       {item.category === "feature"
                         ? "New Feature"
                         : item.category === "books"
@@ -452,7 +486,7 @@ export default async function HomePage() {
                     {item.href && item.linkLabel && (
                       <Link
                         href={item.href}
-                        className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white/85 transition hover:text-[#DC3F27]"
+                        className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white/85 transition hover:text-[#B8281E]"
                       >
                         <span>{item.linkLabel}</span>
                         <ArrowRight className="h-3 w-3" />

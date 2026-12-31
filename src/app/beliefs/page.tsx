@@ -16,7 +16,7 @@ export default function BeliefsPage() {
       <section className="w-full bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-24 sm:pt-36">
         <div className="mx-auto flex max-w-[1360px] flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
               Seventh-day Adventist Faith · Rooted in Scripture
             </p>
             <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
@@ -43,14 +43,14 @@ export default function BeliefsPage() {
       </section>
 
       {/* Monumental Numbered Pillars on Warm Alabaster (No 3-Box Grid) */}
-      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
+      <section className="w-full bg-[#F6F2EB] py-16 text-[#111215] sm:py-24">
         <div className="mx-auto max-w-[1180px] divide-y divide-[#D5D1C8] border-y border-[#D5D1C8] px-5 sm:px-8">
           {BELIEFS.map((belief, idx) => (
             <article
               key={belief.title}
               className="grid grid-cols-1 gap-4 py-10 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline md:gap-8"
             >
-              <span className="font-display text-5xl font-extrabold italic leading-none text-[#DC3F27]/85">
+              <span className="font-display text-5xl font-extrabold italic leading-none text-[#B8281E]/85">
                 0{idx + 1}
               </span>
               <div className="space-y-1">
@@ -73,7 +73,7 @@ export default function BeliefsPage() {
       <section className="w-full bg-[#111318] py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F27D63]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2A154]">
               Fundamental Belief #18 · Revelation 12:17 &amp; 19:10
             </p>
             <h2 className="font-display text-4xl font-extrabold uppercase italic leading-[0.95] tracking-[0.02em] text-white sm:text-5xl">
@@ -92,7 +92,7 @@ export default function BeliefsPage() {
           </div>
 
           <div className="space-y-4 border border-white/15 bg-white/[0.04] p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F27D63]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F2A154]">
               18 Books Readable In-App
             </p>
             <p className="text-sm leading-relaxed text-white/75">

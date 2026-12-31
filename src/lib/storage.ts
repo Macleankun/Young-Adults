@@ -1450,8 +1450,10 @@ export async function getAdminDashboardData(
 export type CommunityPostKind =
   | "book-comment"
   | "book-question"
+  | "book-highlight"
   | "ss-reflection"
-  | "study-icebreaker";
+  | "study-icebreaker"
+  | "burden-basket";
 
 export interface CommunityReply {
   id: string;
@@ -1798,4 +1800,146 @@ export async function castPollVote(
   optionIdx: number
 ): Promise<void> {
   await createShoeBoxNote("study", `poll:${pollId}`, `vote:${optionIdx}`);
+}
+
+// ============================================================================
+// SABBATH CHECK-IN & WEEKLY HEADCOUNT RSVP (Zero-migration shoebox_notes storage)
+// ============================================================================
+
+export type CheckInMood =
+  | "grateful"
+  | "need-peace"
+  | "locked-in"
+  | "exhausted"
+  | "excited";
+
+export interface CheckInEntry {
+  id: string;
+  mood: CheckInMood;
+  authorName: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
+export interface SabbathRsvpSummary {
+  weekKey: string;
+  totalAttendees: number;
+  rsvpCount: number;
+  bringingFriends: number;
+}
+
+export function getUpcomingSabbathKey(now = new Date()): string {
+  const d = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  );
+  const day = d.getUTCDay(); // 0=Sun .. 6=Sat
+  const diffToSat = (6 - day + 7) % 7;
+  d.setUTCDate(d.getUTCDate() + diffToSat);
+  return d.toISOString().slice(0, 10);
+}
+
+const VALID_MOODS: CheckInMood[] = [
+  "grateful",
+  "need-peace",
+  "locked-in",
+  "exhausted",
+  "excited",
+];
+
+export async function listWeeklyCheckIns(
+  weekKey = getUpcomingSabbathKey()
+): Promise<CheckInEntry[]> {
+  const targetId = `checkin:${weekKey}`;
+  const notes = await listShoeBoxNotes("study", targetId);
+  const entries: CheckInEntry[] = [];
+
+  for (const n of notes) {
+    try {
+      const parsed = JSON.parse(n.body) as {
+        m?: string;
+        a?: string | null;
+        t?: string | null;
+      };
+      if (parsed.m && VALID_MOODS.includes(parsed.m as CheckInMood)) {
+        entries.push({
+          id: n.id,
+          mood: parsed.m as CheckInMood,
+          authorName:
+            typeof parsed.a === "string" && parsed.a.trim()
+              ? parsed.a.trim()
+              : null,
+          note:
+            typeof parsed.t === "string" && parsed.t.trim()
+              ? parsed.t.trim()
+              : null,
+          createdAt: n.createdAt,
+        });
+      }
+    } catch {
+      // Ignore malformed rows
+    }
+  }
+  return entries.slice(0, 40);
+}
+
+export async function createWeeklyCheckIn(input: {
+  mood: CheckInMood;
+  authorName?: string | null;
+  note?: string | null;
+  weekKey?: string;
+}): Promise<CheckInEntry> {
+  const weekKey = input.weekKey || getUpcomingSabbathKey();
+  const payload: { m: CheckInMood; a?: string; t?: string } = {
+    m: input.mood,
+  };
+  const cleanAuthor = input.authorName?.trim().slice(0, 36);
+  const cleanNote = input.note?.trim().slice(0, 90);
+  if (cleanAuthor) payload.a = cleanAuthor;
+  if (cleanNote) payload.t = cleanNote;
+
+  const created = await createShoeBoxNote(
+    "study",
+    `checkin:${weekKey}`,
+    JSON.stringify(payload)
+  );
+  return {
+    id: created.id,
+    mood: input.mood,
+    authorName: cleanAuthor || null,
+    note: cleanNote || null,
+    createdAt: created.createdAt,
+  };
+}
+
+export async function getWeeklyRsvpSummary(
+  weekKey = getUpcomingSabbathKey()
+): Promise<SabbathRsvpSummary> {
+  const notes = await listShoeBoxNotes("study", `rsvp:${weekKey}`);
+  let totalAttendees = 0;
+  let rsvpCount = 0;
+  let bringingFriends = 0;
+
+  for (const n of notes) {
+    const match = n.body.match(/^rsvp:([12])$/);
+    if (!match) continue;
+    const count = Number(match[1]);
+    rsvpCount += 1;
+    totalAttendees += count;
+    if (count === 2) bringingFriends += 1;
+  }
+
+  return {
+    weekKey,
+    totalAttendees,
+    rsvpCount,
+    bringingFriends,
+  };
+}
+
+export async function addWeeklyRsvp(
+  guests: 1 | 2,
+  weekKey = getUpcomingSabbathKey()
+): Promise<SabbathRsvpSummary> {
+  await createShoeBoxNote("study", `rsvp:${weekKey}`, `rsvp:${guests}`);
+  return getWeeklyRsvpSummary(weekKey);
 }

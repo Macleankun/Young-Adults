@@ -57,7 +57,7 @@ export default function LiveRadioPlayer({
         onClick={() => setPlayerState("modal")}
         className={`group flex w-full flex-col overflow-hidden text-left transition ${
           isDark
-            ? "border border-white/15 bg-[#161922] hover:border-[#DC3F27]"
+            ? "border border-white/15 bg-[#161922] hover:border-[#B8281E]"
             : "editorial-card editorial-card-interactive"
         }`}
         aria-label="Open 24/7 Live Radio pop-up player"
@@ -72,14 +72,14 @@ export default function LiveRadioPlayer({
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
           {/* Live Indicator */}
-          <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 bg-[#DC3F27] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+          <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 bg-[#B8281E] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
             24/7 Live
           </span>
 
           {/* Centered Play Button */}
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#DC3F27] text-white shadow-2xl transition duration-200 group-hover:scale-110">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#B8281E] text-white shadow-2xl transition duration-200 group-hover:scale-110">
               <Play className="ml-0.5 h-6 w-6 fill-current" />
             </span>
           </span>
@@ -89,7 +89,7 @@ export default function LiveRadioPlayer({
         <div className="flex flex-1 flex-col justify-between gap-3 p-5 sm:p-6">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F27D63]">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2A154]">
                 <Radio className="h-3.5 w-3.5" />
                 Always-On Christian Radio
               </span>
@@ -103,7 +103,7 @@ export default function LiveRadioPlayer({
             <h3
               className={`font-display text-2xl font-extrabold uppercase italic leading-tight tracking-[0.02em] transition ${
                 isDark
-                  ? "text-white group-hover:text-[#F27D63]"
+                  ? "text-white group-hover:text-[#F2A154]"
                   : "text-ink group-hover:text-copper"
               }`}
             >
@@ -127,7 +127,7 @@ export default function LiveRadioPlayer({
             <span>
               {isPlaying ? "Reopen Live Player" : "Watch & Listen In-Site"}
             </span>
-            <Play className="h-3.5 w-3.5 fill-current text-[#DC3F27]" />
+            <Play className="h-3.5 w-3.5 fill-current text-[#B8281E]" />
           </span>
         </div>
       </button>
@@ -163,7 +163,7 @@ export default function LiveRadioPlayer({
               {/* Player Header Bar */}
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="inline-flex shrink-0 items-center gap-1.5 bg-[#DC3F27] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 bg-[#B8281E] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
                     Live
                   </span>
@@ -207,7 +207,7 @@ export default function LiveRadioPlayer({
                   <button
                     type="button"
                     onClick={() => setPlayerState("closed")}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-white/15 bg-white/5 text-white transition hover:bg-[#DC3F27]"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-white/15 bg-white/5 text-white transition hover:bg-[#B8281E]"
                     aria-label="Close live player"
                   >
                     <X className="h-4 w-4" />
@@ -230,14 +230,14 @@ export default function LiveRadioPlayer({
               {playerState === "modal" && (
                 <div className="flex flex-wrap items-center justify-between gap-2 bg-[#111318] px-4 py-2.5 text-xs text-white/70">
                   <span className="inline-flex items-center gap-1.5">
-                    <Volume2 className="h-3.5 w-3.5 text-[#DC3F27]" />
+                    <Volume2 className="h-3.5 w-3.5 text-[#B8281E]" />
                     Tip: Click &ldquo;Mini Player&rdquo; to keep listening while
                     scrolling the site.
                   </span>
                   <button
                     type="button"
                     onClick={() => setPlayerState("closed")}
-                    className="font-semibold text-white underline underline-offset-4 hover:text-[#DC3F27]"
+                    className="font-semibold text-white underline underline-offset-4 hover:text-[#B8281E]"
                   >
                     Close Player
                   </button>

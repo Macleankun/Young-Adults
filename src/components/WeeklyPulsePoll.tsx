@@ -126,7 +126,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
         {/* Left 5 Cols: Poll Selector & Context */}
         <div className="space-y-5 lg:col-span-5">
           <div className="space-y-2.5">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
               <BarChart2 className="h-3.5 w-3.5" />
               <span>Take a Stand · Live Community Pulse</span>
             </p>
@@ -165,7 +165,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                   <span className="flex min-w-0 items-center gap-3">
                     <span
                       className={`font-display text-lg font-extrabold tabular-nums ${
-                        active ? "text-[#DC3F27]" : "text-white/30"
+                        active ? "text-[#B8281E]" : "text-white/30"
                       }`}
                     >
                       0{idx + 1}
@@ -194,7 +194,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.14em]">
             <Link
               href={poll.sessionHref}
-              className="text-[#F27D63] transition hover:text-white"
+              className="text-[#F2A154] transition hover:text-white"
             >
               From: {poll.sessionTag} →
             </Link>
@@ -222,10 +222,10 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                   onClick={() => void handleVote(i)}
                   className={`group relative w-full overflow-hidden border px-4 py-3.5 text-left transition ${
                     isMine
-                      ? "border-[#DC3F27] bg-[#DC3F27]/15"
+                      ? "border-[#B8281E] bg-[#B8281E]/15"
                       : hasVoted
                         ? "border-white/10 bg-white/[0.02]"
-                        : "border-white/15 bg-white/[0.03] hover:border-[#DC3F27] hover:bg-white/[0.07]"
+                        : "border-white/15 bg-white/[0.03] hover:border-[#B8281E] hover:bg-white/[0.07]"
                   }`}
                 >
                   {/* Animated Result Bar */}
@@ -233,7 +233,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                     <div
                       aria-hidden="true"
                       className={`absolute inset-y-0 left-0 transition-all duration-700 ease-out ${
-                        isMine ? "bg-[#DC3F27]/30" : "bg-white/[0.08]"
+                        isMine ? "bg-[#B8281E]/30" : "bg-white/[0.08]"
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -242,7 +242,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                   <div className="relative z-10 flex items-center justify-between gap-4">
                     <span className="flex items-center gap-2.5 text-sm font-semibold text-white">
                       {isMine && (
-                        <Check className="h-4 w-4 shrink-0 text-[#F27D63]" />
+                        <Check className="h-4 w-4 shrink-0 text-[#F2A154]" />
                       )}
                       <span>{opt}</span>
                     </span>
@@ -251,7 +251,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                         {pct}%
                       </span>
                     ) : (
-                      <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/45 group-hover:text-[#F27D63]">
+                      <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/45 group-hover:text-[#F2A154]">
                         Vote
                       </span>
                     )}
@@ -267,7 +267,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
               onSubmit={(e) => void handleQuickTake(e)}
               className="animate-pan-content mt-6 space-y-2.5 border-t border-white/10 pt-5"
             >
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F27D63]">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2A154]">
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>Optional: Tell the group why you voted this way</span>
               </p>
@@ -278,7 +278,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                   value={takeAuthor}
                   onChange={(e) => setTakeAuthor(e.target.value)}
                   placeholder="Name (optional)"
-                  className="border border-white/15 bg-[#0A0B0E] px-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#DC3F27] focus:outline-none"
+                  className="border border-white/15 bg-[#0A0B0E] px-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#B8281E] focus:outline-none"
                 />
                 <div className="flex gap-2">
                   <input
@@ -288,7 +288,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
                     value={takeText}
                     onChange={(e) => setTakeText(e.target.value)}
                     placeholder="Drop a quick thought for everyone on the Q&A Board..."
-                    className="flex-1 border border-white/15 bg-[#0A0B0E] px-3 py-2 text-sm text-white placeholder-white/40 focus:border-[#DC3F27] focus:outline-none"
+                    className="flex-1 border border-white/15 bg-[#0A0B0E] px-3 py-2 text-sm text-white placeholder-white/40 focus:border-[#B8281E] focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -308,7 +308,7 @@ export function WeeklyPulsePoll({ initialTallies }: WeeklyPulsePollProps) {
               <span>Your thought was shared to the Community Q&amp;A Board!</span>
               <Link
                 href="/community"
-                className="inline-flex items-center gap-1 font-bold uppercase tracking-[0.1em] text-white hover:text-[#DC3F27]"
+                className="inline-flex items-center gap-1 font-bold uppercase tracking-[0.1em] text-white hover:text-[#B8281E]"
               >
                 <span>View Board</span>
                 <ArrowRight className="h-3.5 w-3.5" />

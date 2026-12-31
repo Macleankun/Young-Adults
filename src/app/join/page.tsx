@@ -28,7 +28,7 @@ export default async function JoinPage() {
       <section className="relative flex flex-1 items-center py-28 sm:py-36">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(21,128,61,0.22),transparent_48%),radial-gradient(circle_at_25%_75%,rgba(220,63,39,0.16),transparent_45%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(21,128,61,0.22),transparent_48%),radial-gradient(circle_at_25%_75%,rgba(184,40,30,0.16),transparent_45%)]"
         />
 
         <div className="relative z-10 mx-auto grid w-full max-w-[1080px] grid-cols-1 items-center gap-12 px-5 sm:px-8 md:grid-cols-[0.85fr_1.15fr]">

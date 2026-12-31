@@ -24,13 +24,63 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-8",
+    version: "Update 2.8",
+    date: "December 2026",
+    headline: "AY Logo Colorway, Crackling Prayer Fire, Lo-Fi Bible Study Loop & 5 New Peer Features",
+    summary:
+      "Refreshed the whole site in our official Sunset Amber and Cross Crimson logo palette, upgraded the Prayer Sanctuary fire with crackling audio, added a looping lo-fi Bible reader scene, and launched five new ways to connect with one another.",
+    isLatest: true,
+    items: [
+      {
+        category: "improvement",
+        title: "Obsidian, Sunset Amber & Cross Crimson Palette",
+        description:
+          "Matched the site's colors directly to the Adventist Youth logo with deep Obsidian dark stages, Cross Crimson accents, Sunset Amber highlights, and Warm Paper reading surfaces.",
+        href: "/",
+        linkLabel: "Explore Front Page",
+      },
+      {
+        category: "feature",
+        title: "Seamless Campfire Prayer Sanctuary + Crackling Fire Sound",
+        description:
+          "Blended the glowing prayer fire smoothly into the night sanctuary and added a live crackling campfire sound toggle right beneath the flame so you can listen while praying for friends.",
+        href: "/prayer",
+        linkLabel: "Visit Prayer Sanctuary",
+      },
+      {
+        category: "feature",
+        title: "Looping Lo-Fi Bible Reader Animation",
+        description:
+          "Added a calm, custom-matched lo-fi study scene featuring a young adult reading Scripture under a warm amber desk lamp and turning a page every 5 seconds.",
+        href: "/sabbath-school",
+        linkLabel: "See It in Sabbath School",
+      },
+      {
+        category: "feature",
+        title: "Sabbath Check-In, Live Headcount RSVP & Burden Basket",
+        description:
+          "Share a quick one-tap mood check-in for the week, tap 'I'm Coming This Sabbath' (or '+ Bringing a Friend') to join the live Area 14 headcount, and drop anonymous slips in the Burden Basket for peer encouragement.",
+        href: "/community",
+        linkLabel: "Open Community Hub",
+      },
+      {
+        category: "feature",
+        title: "Shared EGW Highlights & Interactive Bible Study Quizzes",
+        description:
+          "Share any paragraph you highlight inside the 18-book Ellen G. White Reader straight to the Community Shared Highlights feed, and test yourself with a 4-question interactive quiz at the end of every Bible study.",
+        href: "/studies/gossip-and-profanity",
+        linkLabel: "Try a Study Quiz",
+      },
+    ],
+  },
+  {
     id: "v2-7",
     version: "Update 2.7",
     date: "December 2026",
     headline: "Live Debate Polls, Peer Reactions, Night Reader & HD WebP Speed",
     summary:
       "Made the site much more interactive between members with live Sabbath Circle polls, one-tap Amen and Great Point reactions, comfortable Night Mode reading, WhatsApp quote sharing, and faster HD WebP photos.",
-    isLatest: true,
     items: [
       {
         category: "feature",

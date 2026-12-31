@@ -40,7 +40,7 @@ export default async function EventsPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1360px] space-y-3 px-5 sm:px-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2A154]">
             Fellowship Lookbook · Area 14 &amp; Beyond
           </p>
           <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
@@ -54,7 +54,7 @@ export default async function EventsPage() {
       </section>
 
       {/* Crisp Light Photographic Lookbook Grid */}
-      <section className="w-full bg-[#F4F3EF] py-14 text-[#111215] sm:py-20">
+      <section className="w-full bg-[#F6F2EB] py-14 text-[#111215] sm:py-20">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-2">
           {events.map((ev) => {
             const upcoming = isEventUpcoming(ev);
@@ -84,7 +84,7 @@ export default async function EventsPage() {
                       ev.isDinner
                         ? "bg-emerald-700"
                         : upcoming
-                          ? "bg-[#DC3F27]"
+                          ? "bg-[#B8281E]"
                           : "bg-[#0A0B0E]/90"
                     }`}
                   >
@@ -102,13 +102,13 @@ export default async function EventsPage() {
                       <span>{ev.date}</span>
                       {rating && rating.count > 0 && (
                         <span className="inline-flex items-center gap-1 text-[#111215]">
-                          <Star className="h-3.5 w-3.5 fill-[#DC3F27] text-[#DC3F27]" />
+                          <Star className="h-3.5 w-3.5 fill-[#B8281E] text-[#B8281E]" />
                           {rating.average.toFixed(1)} ({rating.count})
                         </span>
                       )}
                     </div>
                     <Link href={href}>
-                      <h2 className="font-display text-3xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                      <h2 className="font-display text-3xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#B8281E]">
                         {ev.title}
                       </h2>
                     </Link>
@@ -119,7 +119,7 @@ export default async function EventsPage() {
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E3DC] pt-4 text-xs">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#52555D]">
-                      <MapPin className="h-3.5 w-3.5 text-[#DC3F27]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#B8281E]" />
                       {ev.location}
                     </span>
                     <div className="flex items-center gap-4 font-bold uppercase tracking-[0.1em]">
@@ -136,7 +136,7 @@ export default async function EventsPage() {
                       )}
                       <Link
                         href={href}
-                        className="inline-flex items-center gap-1 text-[#111215] transition hover:text-[#DC3F27]"
+                        className="inline-flex items-center gap-1 text-[#111215] transition hover:text-[#B8281E]"
                       >
                         <span>{ev.isDinner ? "View Recap" : "Explore"}</span>
                         <ArrowRight className="h-3.5 w-3.5" />

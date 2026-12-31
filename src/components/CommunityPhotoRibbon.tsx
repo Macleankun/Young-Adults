@@ -75,7 +75,7 @@ export function CommunityPhotoRibbon() {
       {/* Clean Architectural Strip Header */}
       <div className="mx-auto mb-5 flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F27D63]">
+          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F2A154]">
             <Camera className="h-3.5 w-3.5" />
             <span>Fellowship Filmstrip</span>
           </p>
@@ -95,7 +95,7 @@ export function CommunityPhotoRibbon() {
           >
             {paused ? (
               <>
-                <Play className="h-3 w-3 fill-current text-[#DC3F27]" />
+                <Play className="h-3 w-3 fill-current text-[#B8281E]" />
                 <span>Resume</span>
               </>
             ) : (
@@ -107,7 +107,7 @@ export function CommunityPhotoRibbon() {
           </button>
           <Link
             href="/events"
-            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/80 transition hover:text-[#DC3F27]"
+            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-white/80 transition hover:text-[#B8281E]"
           >
             <span>All Albums</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export function CommunityPhotoRibbon() {
                 tabIndex={isDuplicate ? -1 : 0}
                 aria-hidden={isDuplicate ? "true" : undefined}
                 aria-label={`View photo from ${photo.eventTitle}`}
-                className={`group relative shrink-0 overflow-hidden bg-[#151821] text-left ring-1 ring-white/12 transition duration-300 hover:-translate-y-1 hover:ring-[#DC3F27] focus:outline-none focus:ring-2 focus:ring-[#DC3F27] ${FRAME_SIZE[photo.frame]} ${photo.offsetClass || ""}`}
+                className={`group relative shrink-0 overflow-hidden bg-[#151821] text-left ring-1 ring-white/12 transition duration-300 hover:-translate-y-1 hover:ring-[#B8281E] focus:outline-none focus:ring-2 focus:ring-[#B8281E] ${FRAME_SIZE[photo.frame]} ${photo.offsetClass || ""}`}
               >
                 <img
                   src={photo.src}
@@ -201,7 +201,7 @@ export function CommunityPhotoRibbon() {
                   type="button"
                   onClick={() => setActiveIndex(null)}
                   aria-label="Close photo viewer"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-white transition hover:bg-[#DC3F27]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-white transition hover:bg-[#B8281E]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -231,7 +231,7 @@ export function CommunityPhotoRibbon() {
                     );
                   }}
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/75 text-white transition hover:scale-105 hover:bg-[#DC3F27] active:scale-95"
+                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/75 text-white transition hover:scale-105 hover:bg-[#B8281E] active:scale-95"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -242,7 +242,7 @@ export function CommunityPhotoRibbon() {
                     setActiveIndex((activeIndex + 1) % GALLERY_PHOTOS.length);
                   }}
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/75 text-white transition hover:scale-105 hover:bg-[#DC3F27] active:scale-95"
+                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/75 text-white transition hover:scale-105 hover:bg-[#B8281E] active:scale-95"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

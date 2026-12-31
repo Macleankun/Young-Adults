@@ -1,7 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Flame, Globe, HandHeart, Lock, Plus, Send, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  Flame,
+  Globe,
+  HandHeart,
+  Lock,
+  Plus,
+  Send,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import type { PrayerRequest } from "@/lib/storage";
 import { useUI } from "./ToastProvider";
 
@@ -148,6 +158,193 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   const [isPublic, setIsPublic] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
+  // Real-time Web Audio API Campfire Crackling Synthesizer
+  const [fireAudioOn, setFireAudioOn] = useState(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const masterGainRef = useRef<GainNode | null>(null);
+  const crackleTimerRef = useRef<number | null>(null);
+  const fireAudioOnRef = useRef(false);
+
+  const stopFireAudio = () => {
+    fireAudioOnRef.current = false;
+    setFireAudioOn(false);
+    if (crackleTimerRef.current !== null) {
+      window.clearTimeout(crackleTimerRef.current);
+      crackleTimerRef.current = null;
+    }
+    const ctx = audioCtxRef.current;
+    const gain = masterGainRef.current;
+    if (ctx && gain) {
+      try {
+        const now = ctx.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(gain.gain.value, now);
+        gain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+        window.setTimeout(() => {
+          ctx.close().catch(() => {});
+        }, 280);
+      } catch {
+        ctx.close().catch(() => {});
+      }
+    }
+    audioCtxRef.current = null;
+    masterGainRef.current = null;
+  };
+
+  const startFireAudio = () => {
+    if (typeof window === "undefined") return;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) {
+      showToast("Your browser does not support Web Audio.", "amber");
+      return;
+    }
+
+    try {
+      const ctx = new AudioCtx();
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(0.42, ctx.currentTime + 0.7);
+      master.connect(ctx.destination);
+
+      // Layer 1: Warm deep hearth rumble (Brownian noise -> 175 Hz Lowpass)
+      const sampleRate = ctx.sampleRate;
+      const rumbleBuf = ctx.createBuffer(1, sampleRate * 3, sampleRate);
+      const rumbleData = rumbleBuf.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < rumbleData.length; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.025 * white) / 1.025;
+        rumbleData[i] = lastOut * 3.2;
+      }
+      const rumbleSrc = ctx.createBufferSource();
+      rumbleSrc.buffer = rumbleBuf;
+      rumbleSrc.loop = true;
+
+      const rumbleFilter = ctx.createBiquadFilter();
+      rumbleFilter.type = "lowpass";
+      rumbleFilter.frequency.value = 180;
+      rumbleFilter.Q.value = 0.7;
+
+      const rumbleGain = ctx.createGain();
+      rumbleGain.gain.value = 0.45;
+
+      // Subtle breathing LFO synced with flame pulse (~0.28 Hz)
+      const lfo = ctx.createOscillator();
+      lfo.type = "sine";
+      lfo.frequency.value = 0.28;
+      const lfoDepth = ctx.createGain();
+      lfoDepth.gain.value = 0.1;
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(rumbleGain.gain);
+      lfo.start();
+
+      rumbleSrc.connect(rumbleFilter);
+      rumbleFilter.connect(rumbleGain);
+      rumbleGain.connect(master);
+      rumbleSrc.start();
+
+      // Layer 2: Soft flickering flame hiss (Bandpass around 850 Hz)
+      const hissBuf = ctx.createBuffer(1, sampleRate * 2, sampleRate);
+      const hissData = hissBuf.getChannelData(0);
+      for (let i = 0; i < hissData.length; i++) {
+        hissData[i] = (Math.random() * 2 - 1) * 0.25;
+      }
+      const hissSrc = ctx.createBufferSource();
+      hissSrc.buffer = hissBuf;
+      hissSrc.loop = true;
+
+      const hissFilter = ctx.createBiquadFilter();
+      hissFilter.type = "bandpass";
+      hissFilter.frequency.value = 850;
+      hissFilter.Q.value = 1.1;
+
+      const hissGain = ctx.createGain();
+      hissGain.gain.value = 0.045;
+
+      hissSrc.connect(hissFilter);
+      hissFilter.connect(hissGain);
+      hissGain.connect(master);
+      hissSrc.start();
+
+      audioCtxRef.current = ctx;
+      masterGainRef.current = master;
+      fireAudioOnRef.current = true;
+      setFireAudioOn(true);
+
+      // Layer 3: Organic wood crackles & ember snaps
+      const triggerCrackle = () => {
+        if (!fireAudioOnRef.current || !audioCtxRef.current || !masterGainRef.current) {
+          return;
+        }
+        const activeCtx = audioCtxRef.current;
+        const activeMaster = masterGainRef.current;
+
+        const burstCount = Math.random() < 0.28 ? 2 : 1;
+        for (let b = 0; b < burstCount; b++) {
+          const offset = b * (0.015 + Math.random() * 0.045);
+          const dur = 0.008 + Math.random() * 0.022;
+          const frames = Math.max(64, Math.floor(activeCtx.sampleRate * dur));
+          const buf = activeCtx.createBuffer(1, frames, activeCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < frames; i++) {
+            const env = Math.pow(1 - i / frames, 2.2);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const src = activeCtx.createBufferSource();
+          src.buffer = buf;
+
+          const bp = activeCtx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 1400 + Math.random() * 3400;
+          bp.Q.value = 1.6 + Math.random() * 2.4;
+
+          const popGain = activeCtx.createGain();
+          popGain.gain.value = 0.14 + Math.random() * 0.34;
+
+          src.connect(bp);
+          bp.connect(popGain);
+
+          if (typeof activeCtx.createStereoPanner === "function") {
+            const pan = activeCtx.createStereoPanner();
+            pan.pan.value = (Math.random() - 0.5) * 0.45;
+            popGain.connect(pan);
+            pan.connect(activeMaster);
+          } else {
+            popGain.connect(activeMaster);
+          }
+
+          src.start(activeCtx.currentTime + offset);
+        }
+
+        const nextDelay = 85 + Math.random() * 380;
+        crackleTimerRef.current = window.setTimeout(triggerCrackle, nextDelay);
+      };
+
+      crackleTimerRef.current = window.setTimeout(triggerCrackle, 180);
+    } catch {
+      showToast("Could not start fire sound on this device.", "amber");
+    }
+  };
+
+  const toggleFireAudio = () => {
+    if (fireAudioOn) {
+      stopFireAudio();
+    } else {
+      startFireAudio();
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      stopFireAudio();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(PRAYED_STORAGE_KEY);
@@ -269,17 +466,23 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
           }}
         />
 
-        {/* Delicate Real Flickering Candle Flame Crowning Each Prayer */}
-        <div className="relative mb-2 flex h-10 w-10 items-center justify-center">
+        {/* Delicate Real Flickering Candle Flame Crowning Each Prayer (Feathered & Seamlessly Blended) */}
+        <div className="relative mb-2 flex h-11 w-11 items-center justify-center">
           <div
             aria-hidden="true"
-            className="animate-sanctuary-glow absolute inset-0 rounded-full bg-amber-400/25 blur-md"
+            className="animate-sanctuary-glow pointer-events-none absolute inset-0 rounded-full bg-[#F2A154]/25 blur-md"
           />
           <img
             src="/images/candle-flame.gif"
             alt=""
             aria-hidden="true"
-            className="relative h-9 w-auto select-none object-contain mix-blend-screen"
+            className="h-10 w-auto select-none object-contain brightness-110 contrast-125 mix-blend-screen"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(ellipse 42% 45% at 50% 52%, #000 32%, transparent 72%)",
+              maskImage:
+                "radial-gradient(ellipse 42% 45% at 50% 52%, #000 32%, transparent 72%)",
+            }}
           />
         </div>
 
@@ -375,7 +578,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
         <button
           type="button"
           onClick={() => setComposerOpen((v) => !v)}
-          className="inline-flex h-10 items-center gap-2 bg-gradient-to-r from-amber-500 to-[#DC3F27] px-5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-[0_0_28px_rgba(245,158,11,0.3)] transition hover:brightness-110"
+          className="inline-flex h-10 items-center gap-2 bg-gradient-to-r from-amber-500 to-[#B8281E] px-5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-[0_0_28px_rgba(245,158,11,0.3)] transition hover:brightness-110"
         >
           {composerOpen ? (
             <>
@@ -507,7 +710,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex h-11 items-center gap-2 bg-gradient-to-r from-amber-500 to-[#DC3F27] px-6 text-xs font-bold uppercase tracking-[0.12em] text-white disabled:opacity-60"
+                className="inline-flex h-11 items-center gap-2 bg-gradient-to-r from-amber-500 to-[#B8281E] px-6 text-xs font-bold uppercase tracking-[0.12em] text-white disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>
@@ -543,25 +746,20 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
             )}
           </div>
 
-          {/* CENTERPIECE: Real Moving & Glistening Fire GIF Radiating Warm Light */}
+          {/* CENTERPIECE: Seamless Moving & Glistening Fire Radiating Warm Light (Zero Circle Ring, Zero Box Edges) */}
           <div className="order-1 flex flex-col items-center justify-center py-4 text-center lg:order-2">
             <div className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[320px] sm:w-[320px]">
-              {/* Outer pulsing golden hearth aura */}
+              {/* Outer pulsing sunset amber & crimson hearth aura */}
               <div
                 aria-hidden="true"
-                className="animate-sanctuary-glow pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.38)_0%,rgba(234,88,12,0.20)_42%,transparent_72%)] blur-2xl"
-              />
-              {/* Subtle concentric sanctuary ring */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-5 rounded-full border border-amber-400/15"
+                className="animate-sanctuary-glow pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(242,161,84,0.34)_0%,rgba(184,40,30,0.18)_44%,transparent_72%)] blur-2xl"
               />
               {/* Floating ember sparks */}
               {EMBERS.map((em, i) => (
                 <span
                   key={i}
                   aria-hidden="true"
-                  className={`animate-ember-rise pointer-events-none absolute bottom-16 rounded-full bg-amber-300 shadow-[0_0_8px_#FBBF24] ${em.size}`}
+                  className={`animate-ember-rise pointer-events-none absolute bottom-16 rounded-full bg-[#F2A154] shadow-[0_0_10px_#F2A154] ${em.size}`}
                   style={
                     {
                       left: em.left,
@@ -573,16 +771,22 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                 />
               ))}
 
-              {/* Real Moving/Glistening Looping Fire GIF (Screen-blended onto Obsidian Night) */}
+              {/* Real Moving/Glistening Looping Fire GIF — Radial Feathered Mask + Screen Blend = 100% Seamless */}
               <img
                 src="/images/sanctuary-fire.gif"
                 alt="Glistening sanctuary prayer fire"
-                className="relative z-10 h-[240px] w-[200px] select-none object-contain mix-blend-screen sm:h-[275px] sm:w-[230px]"
+                className="h-[250px] w-[220px] select-none object-contain brightness-110 contrast-125 mix-blend-screen sm:h-[290px] sm:w-[250px]"
+                style={{
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 46% 44% at 50% 60%, #000 32%, rgba(0,0,0,0.55) 52%, transparent 72%)",
+                  maskImage:
+                    "radial-gradient(ellipse 46% 44% at 50% 60%, #000 32%, rgba(0,0,0,0.55) 52%, transparent 72%)",
+                }}
               />
             </div>
 
-            <div className="mt-2 space-y-1">
-              <p className="font-display text-2xl font-extrabold uppercase italic tracking-[0.06em] text-amber-200">
+            <div className="mt-2 flex flex-col items-center space-y-2">
+              <p className="font-display text-2xl font-extrabold uppercase italic tracking-[0.06em] text-[#F2A154]">
                 {totalPrayersLifted}{" "}
                 {totalPrayersLifted === 1 ? "Flame" : "Flames"} Lit
               </p>
@@ -591,14 +795,51 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
                 {prayers.length === 1 ? "Prayer" : "Prayers"} Surrounding the
                 Fire
               </p>
-              <button
-                type="button"
-                onClick={() => setComposerOpen(true)}
-                className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-400 underline decoration-amber-400/40 underline-offset-4 transition hover:text-amber-200"
-              >
-                <Flame className="h-3.5 w-3.5" />
-                <span>Add Your Prayer</span>
-              </button>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={toggleFireAudio}
+                  aria-pressed={fireAudioOn}
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition ${
+                    fireAudioOn
+                      ? "border-[#F2A154]/60 bg-[#F2A154]/15 text-[#F2A154] shadow-[0_0_20px_rgba(242,161,84,0.25)]"
+                      : "border-white/20 bg-white/[0.06] text-white/75 hover:border-[#F2A154]/50 hover:text-white"
+                  }`}
+                >
+                  {fireAudioOn ? (
+                    <>
+                      <Volume2 className="h-3.5 w-3.5 text-[#F2A154]" />
+                      <span>Crackling Fire On</span>
+                      <span className="ml-0.5 inline-flex h-2.5 items-end gap-0.5">
+                        <span className="animate-audio-wave h-full w-[2px] bg-[#F2A154]" />
+                        <span
+                          className="animate-audio-wave h-full w-[2px] bg-[#F2A154]"
+                          style={{ animationDelay: "0.22s" }}
+                        />
+                        <span
+                          className="animate-audio-wave h-full w-[2px] bg-[#F2A154]"
+                          style={{ animationDelay: "0.45s" }}
+                        />
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <VolumeX className="h-3.5 w-3.5 text-white/55" />
+                      <span>Play Fire Crackle</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setComposerOpen(true)}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2A154] underline decoration-[#F2A154]/40 underline-offset-4 transition hover:text-white"
+                >
+                  <Flame className="h-3.5 w-3.5" />
+                  <span>Add Your Prayer</span>
+                </button>
+              </div>
             </div>
           </div>
 

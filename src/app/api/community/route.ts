@@ -8,8 +8,10 @@ import {
 const VALID_KINDS: CommunityPostKind[] = [
   "book-comment",
   "book-question",
+  "book-highlight",
   "ss-reflection",
   "study-icebreaker",
+  "burden-basket",
 ];
 
 export async function GET(req: NextRequest) {
