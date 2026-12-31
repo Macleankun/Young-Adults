@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Sun } from "lucide-react";
 import { CommunityBoardClient } from "@/components/CommunityBoardClient";
-import { listCommunityPosts } from "@/lib/storage";
+import { WeeklyPulsePoll } from "@/components/WeeklyPulsePoll";
+import { COMMUNITY_POLLS } from "@/data/polls";
+import { getAllPollTallies, listCommunityPosts } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default async function CommunityPage() {
-  const initialPosts = await listCommunityPosts({ limit: 120 });
+  const [initialPosts, pollTallies] = await Promise.all([
+    listCommunityPosts({ limit: 120 }),
+    getAllPollTallies(COMMUNITY_POLLS.map((p) => p.id)),
+  ]);
 
   return (
     <div className="flex w-full flex-col">
@@ -59,6 +64,9 @@ export default async function CommunityPage() {
           <CommunityBoardClient initialPosts={initialPosts} />
         </div>
       </section>
+
+      {/* Live Sabbath Circle Polls */}
+      <WeeklyPulsePoll initialTallies={pollTallies} />
     </div>
   );
 }

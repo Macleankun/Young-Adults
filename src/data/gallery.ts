@@ -19,7 +19,7 @@ export interface GalleryPhoto {
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "masks-we-wear-2",
-    src: "/images/gallery/masks-we-wear-2.jpg",
+    src: "/images/gallery/masks-we-wear-2.webp",
     alt: "Thokozile Kadango leading The Masks We Wear mental health session under the trees",
     eventTitle: "The Masks We Wear",
     caption: "Men's Mental Health Awareness session under the trees at the church campsite.",
@@ -31,7 +31,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "youth-hike-2",
-    src: "/images/gallery/youth-hike-2.jpg",
+    src: "/images/gallery/youth-hike-2.webp",
     alt: "Young adults climbing Bunda Mountain overlooking the Lilongwe valley",
     eventTitle: "Youth Hike · Bunda Mountain",
     caption: "Scaling Bunda Mountain together with views stretching across Lilongwe.",
@@ -43,7 +43,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "youth-picnic-1",
-    src: "/images/gallery/youth-picnic-1.jpg",
+    src: "/images/gallery/youth-picnic-1.webp",
     alt: "Young adults playing blindfolded fellowship games at Lilongwe Botanical Garden",
     eventTitle: "Youth Picnic · Botanical Garden",
     caption: "Laughter and blindfolded team games under the trees at the Botanical Garden.",
@@ -55,7 +55,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "courtship-1",
-    src: "/images/gallery/courtship-1.jpg",
+    src: "/images/gallery/courtship-1.webp",
     alt: "Outdoor circle Bible study during the Courtship, Dating & Marriage session",
     eventTitle: "Courtship, Dating & Marriage",
     caption: "Candid Sabbath afternoon circle discussion on intentional dating and marriage.",
@@ -67,7 +67,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "sex-and-romance-2",
-    src: "/images/gallery/sex-and-romance-2.jpg",
+    src: "/images/gallery/sex-and-romance-2.webp",
     alt: "Men's breakout huddle during the Sex and Romance Bible study",
     eventTitle: "Sex and Romance Study",
     caption: "The men's breakout huddle brainstorming spouse qualities and boundaries.",
@@ -79,7 +79,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "youth-picnic-2",
-    src: "/images/gallery/youth-picnic-2.jpg",
+    src: "/images/gallery/youth-picnic-2.webp",
     alt: "Bottle obstacle course game at the Youth Picnic",
     eventTitle: "Youth Picnic · Botanical Garden",
     caption: "Navigating the bottle obstacle course during our afternoon picnic games.",
@@ -91,7 +91,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "standing-firm-1",
-    src: "/images/gallery/standing-firm-1.jpg",
+    src: "/images/gallery/standing-firm-1.webp",
     alt: "Our first Bible study circle inside the Lilongwe Central SDA church hall",
     eventTitle: "Standing Firm Without Isolation",
     caption: "Where it all began: our very first Bible study circle inside the church hall.",
@@ -103,7 +103,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "courtship-3",
-    src: "/images/gallery/courtship-3.jpg",
+    src: "/images/gallery/courtship-3.webp",
     alt: "Young adults sharing insights during the Courtship discussion",
     eventTitle: "Courtship, Dating & Marriage",
     caption: "Open Q&A on communication, prayer, and navigating red flags with wisdom.",
@@ -115,7 +115,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "masks-we-wear-3",
-    src: "/images/gallery/masks-we-wear-3.jpg",
+    src: "/images/gallery/masks-we-wear-3.webp",
     alt: "Small-group breakout discussion during The Masks We Wear",
     eventTitle: "The Masks We Wear",
     caption: "Small-group breakout discussing how to make church a safer space to open up.",
@@ -127,7 +127,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "youth-hike-3",
-    src: "/images/gallery/youth-hike-3.jpg",
+    src: "/images/gallery/youth-hike-3.webp",
     alt: "Rocky summit trail on Bunda Mountain",
     eventTitle: "Youth Hike · Bunda Mountain",
     caption: "Stone steps and clear blue skies along the Bunda Mountain summit trail.",
@@ -139,7 +139,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "sex-and-romance-3",
-    src: "/images/gallery/sex-and-romance-3.jpg",
+    src: "/images/gallery/sex-and-romance-3.webp",
     alt: "Facilitating open dialogue during the Sex and Romance session",
     eventTitle: "Sex and Romance Study",
     caption: "Honest Sabbath afternoon dialogue on God's design for love and purity.",
@@ -151,7 +151,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "youth-picnic-3",
-    src: "/images/gallery/youth-picnic-3.jpg",
+    src: "/images/gallery/youth-picnic-3.webp",
     alt: "Young adults relaxing and sharing stories on picnic mats",
     eventTitle: "Youth Picnic · Botanical Garden",
     caption: "Relaxing on the grass, sharing snacks, and catching up in fellowship.",
@@ -163,7 +163,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "courtship-2",
-    src: "/images/gallery/courtship-2.jpg",
+    src: "/images/gallery/courtship-2.webp",
     alt: "Church elders and young adults engaging in the Courtship study",
     eventTitle: "Courtship, Dating & Marriage",
     caption: "Married church mentors sharing real-life wisdom with our young adults.",
@@ -175,7 +175,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "masks-we-wear-1",
-    src: "/images/gallery/masks-we-wear-1.jpg",
+    src: "/images/gallery/masks-we-wear-1.webp",
     alt: "Full circle gathering under the shade for The Masks We Wear",
     eventTitle: "The Masks We Wear",
     caption: "Gathering together in the shade for an afternoon of honesty and prayer.",
@@ -187,7 +187,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "youth-hike-1",
-    src: "/images/gallery/youth-hike-1.jpg",
+    src: "/images/gallery/youth-hike-1.webp",
     alt: "Hikers pausing on the Bunda Mountain path with panoramic views",
     eventTitle: "Youth Hike · Bunda Mountain",
     caption: "Pausing partway up Bunda Mountain to catch our breath and enjoy God's creation.",
@@ -199,7 +199,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "standing-firm-2",
-    src: "/images/gallery/standing-firm-2.jpg",
+    src: "/images/gallery/standing-firm-2.webp",
     alt: "Small group Bible study circle in the church hall",
     eventTitle: "Standing Firm Without Isolation",
     caption: "Opening our Bibles together during the first Young Adults study session.",
@@ -211,7 +211,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "sex-and-romance-1",
-    src: "/images/gallery/sex-and-romance-1.jpg",
+    src: "/images/gallery/sex-and-romance-1.webp",
     alt: "Young woman speaking passionately during the Sex and Romance debate",
     eventTitle: "Sex and Romance Study",
     caption: "Lively debate during the Love at First Sight ice breaker.",

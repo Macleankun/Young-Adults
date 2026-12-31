@@ -27,12 +27,12 @@ import {
 export const dynamic = "force-dynamic";
 
 const STUDY_HERO_PHOTOS: Record<string, string> = {
-  courtship: "/images/gallery/courtship-1.jpg",
-  "masks-we-wear": "/images/gallery/masks-we-wear-2.jpg",
-  "sex-and-romance": "/images/gallery/sex-and-romance-3.jpg",
-  "gossip-and-profanity": "/images/gallery/courtship-3.jpg",
-  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.jpg",
-  "standing-firm": "/images/gallery/standing-firm-1.jpg",
+  courtship: "/images/gallery/courtship-1.webp",
+  "masks-we-wear": "/images/gallery/masks-we-wear-2.webp",
+  "sex-and-romance": "/images/gallery/sex-and-romance-3.webp",
+  "gossip-and-profanity": "/images/gallery/courtship-3.webp",
+  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.webp",
+  "standing-firm": "/images/gallery/standing-firm-1.webp",
 };
 
 export async function generateMetadata({
@@ -72,7 +72,7 @@ export default async function StudyDetailPage({
 
   const parsedVerses = parseBibleVerses(study.verses);
   const heroPhoto =
-    STUDY_HERO_PHOTOS[study.id] || "/images/gallery/courtship-1.jpg";
+    STUDY_HERO_PHOTOS[study.id] || "/images/gallery/courtship-1.webp";
 
   return (
     <div className="flex w-full flex-col">

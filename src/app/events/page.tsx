@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 const EVENT_PHOTOS: Record<string, string> = {
   "end-of-year-dinner": "/images/dinner-invite.jpg",
-  vespers: "/images/gallery/masks-we-wear-1.jpg",
-  "youth-hike": "/images/gallery/youth-hike-2.jpg",
-  "youth-picnic": "/images/gallery/youth-picnic-1.jpg",
+  vespers: "/images/gallery/masks-we-wear-1.webp",
+  "youth-hike": "/images/gallery/youth-hike-2.webp",
+  "youth-picnic": "/images/gallery/youth-picnic-1.webp",
 };
 
 export default async function EventsPage() {
@@ -30,7 +30,7 @@ export default async function EventsPage() {
       {/* Full-Bleed Bunda Mountain Lookbook Hero */}
       <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-20 sm:pt-36">
         <img
-          src="/images/gallery/youth-hike-2.jpg"
+          src="/images/gallery/youth-hike-2.webp"
           alt="Young adults hiking Bunda Mountain"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-40"
         />
@@ -61,7 +61,7 @@ export default async function EventsPage() {
             const rating = ratingsMap[`event:${ev.id}`];
             const href = ev.isDinner ? "/dinner" : `/events/${ev.id}`;
             const photo =
-              EVENT_PHOTOS[ev.id] || "/images/gallery/youth-picnic-1.jpg";
+              EVENT_PHOTOS[ev.id] || "/images/gallery/youth-picnic-1.webp";
 
             return (
               <article

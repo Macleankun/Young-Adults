@@ -260,6 +260,44 @@
     line-height: 1.55;
   }
 
+  /* Night Mode Reading Surface (Comfortable low-glare reading on phones & desktop) */
+  .reading-prose-dark {
+    color: #e7e4dc;
+  }
+
+  .reading-prose-dark h1,
+  .reading-prose-dark h2,
+  .reading-prose-dark h4 {
+    color: #ffffff;
+  }
+
+  .reading-prose-dark h3 {
+    color: #f27d63;
+  }
+
+  .reading-prose-dark blockquote {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left-color: #dc3f27;
+    color: #f5f3ee;
+  }
+
+  .reading-prose-dark a.verse {
+    color: #f27d63;
+    text-decoration-color: rgba(242, 125, 99, 0.5);
+  }
+
+  .reading-prose-dark a.verse:hover {
+    background-color: #dc3f27;
+    color: #ffffff;
+  }
+
+  .reading-prose-dark .ss-question-callout {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.14);
+    border-left-color: #dc3f27;
+    color: #f5f3ee;
+  }
+
   .verse-prose h2,
   .verse-prose h3 {
     font-family: var(--font-heading);

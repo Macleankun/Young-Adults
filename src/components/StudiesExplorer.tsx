@@ -28,12 +28,12 @@ const FILTERS = [
 type FilterId = (typeof FILTERS)[number]["id"];
 
 const STUDY_PHOTOS: Record<string, string> = {
-  courtship: "/images/gallery/courtship-1.jpg",
-  "masks-we-wear": "/images/gallery/masks-we-wear-2.jpg",
-  "sex-and-romance": "/images/gallery/sex-and-romance-3.jpg",
-  "gossip-and-profanity": "/images/gallery/courtship-3.jpg",
-  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.jpg",
-  "standing-firm": "/images/gallery/standing-firm-1.jpg",
+  courtship: "/images/gallery/courtship-1.webp",
+  "masks-we-wear": "/images/gallery/masks-we-wear-2.webp",
+  "sex-and-romance": "/images/gallery/sex-and-romance-3.webp",
+  "gossip-and-profanity": "/images/gallery/courtship-3.webp",
+  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.webp",
+  "standing-firm": "/images/gallery/standing-firm-1.webp",
 };
 
 export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
@@ -115,7 +115,7 @@ export function StudiesExplorer({ studies, ratingsMap }: StudiesExplorerProps) {
           {filtered.map((study, idx) => {
             const stats = ratingsMap[`study:${study.id}`];
             const photo =
-              STUDY_PHOTOS[study.id] || "/images/gallery/courtship-1.jpg";
+              STUDY_PHOTOS[study.id] || "/images/gallery/courtship-1.webp";
 
             return (
               <Link

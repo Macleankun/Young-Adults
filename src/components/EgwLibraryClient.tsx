@@ -17,10 +17,12 @@ import {
   List,
   MapPin,
   MessageSquare,
+  Moon,
   Reply,
   Search,
   Send,
   StickyNote,
+  Sun,
   Trash2,
   Type,
   X,
@@ -148,6 +150,29 @@ export function EgwLibraryClient() {
   const [notes, setNotes] = useState<Record<string, ParagraphNote>>({});
   const [fontSize, setFontSize] = useState<FontSize>("md");
   const [serifMode, setSerifMode] = useState(true);
+  const [nightMode, setNightMode] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("ya_reader_theme_v1") === "dark") {
+        setNightMode(true);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleNightMode = () => {
+    setNightMode((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("ya_reader_theme_v1", next ? "dark" : "paper");
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   // Reader modal state
   const [bookCache, setBookCache] = useState<Record<string, EgwBookData>>({});
@@ -1180,6 +1205,29 @@ export function EgwLibraryClient() {
                     <Type className="h-3.5 w-3.5" />
                     <span>{serifMode ? "Serif" : "Sans"}</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={toggleNightMode}
+                    aria-pressed={nightMode}
+                    title={nightMode ? "Switch to Warm Paper mode" : "Switch to Night reading mode"}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                      nightMode
+                        ? "border-[#DC3F27] bg-[#0A0B0E] text-white"
+                        : "border-hairline bg-white text-ink hover:border-ink"
+                    }`}
+                  >
+                    {nightMode ? (
+                      <>
+                        <Sun className="h-3.5 w-3.5 text-[#F27D63]" />
+                        <span>Paper</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="h-3.5 w-3.5" />
+                        <span>Night</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -1591,9 +1639,9 @@ export function EgwLibraryClient() {
 
                   {/* Chapter Prose Pane with Interactive Line Spot, Highlighting & Personal Notes */}
                   <div
-                    className={`flex min-h-0 flex-col overflow-hidden bg-white ${
-                      sidebarOpen ? "" : "lg:col-span-2"
-                    }`}
+                    className={`flex min-h-0 flex-col overflow-hidden transition-colors duration-200 ${
+                      nightMode ? "bg-[#12141B] text-[#E7E4DC]" : "bg-white"
+                    } ${sidebarOpen ? "" : "lg:col-span-2"}`}
                   >
                     <div
                       ref={scrollPaneRef}
@@ -1604,7 +1652,7 @@ export function EgwLibraryClient() {
                           key={`${activeBookId}-${currentChapter.id}`}
                           className={`animate-pan-content reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
                             serifMode ? "prose-serif" : ""
-                          }`}
+                          } ${nightMode ? "reading-prose-dark" : ""}`}
                         >
                           <div className="mb-6 border-b border-hairline pb-4">
                             <p className="font-sans text-xs font-semibold tabular-nums text-copper">

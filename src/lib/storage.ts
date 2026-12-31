@@ -1461,6 +1461,8 @@ export interface CommunityReply {
   createdAt: string;
 }
 
+export type CommunityReactionType = "amen" | "insight" | "praying";
+
 export interface CommunityPost {
   id: string;
   kind: CommunityPostKind;
@@ -1471,6 +1473,7 @@ export interface CommunityPost {
   body: string;
   createdAt: string;
   replies: CommunityReply[];
+  reactions?: Record<CommunityReactionType, number>;
 }
 
 interface EncodedCommunityPayload {
@@ -1559,14 +1562,15 @@ export async function listCommunityPosts(filters?: {
 
     if (rawPosts.length > 0) {
       const replyTargets = rawPosts.map((p) => `reply:${p.id}`);
+      const reactTargets = rawPosts.map((p) => `react:${p.id}`);
       const { data: rData, error: rErr } = await supabase
         .from("shoebox_notes")
         .select("id, target_id, body, created_at")
         .eq("target_type", "study")
-        .in("target_id", replyTargets)
+        .in("target_id", [...replyTargets, ...reactTargets])
         .in("status", ["visible", "answered"])
         .order("created_at", { ascending: true })
-        .limit(400);
+        .limit(800);
       if (!rErr && rData) {
         rawReplies = rData;
       }
@@ -1593,7 +1597,10 @@ export async function listCommunityPosts(filters?: {
         created_at: n.createdAt,
       }));
 
-    const postIdSet = new Set(rawPosts.map((p) => `reply:${p.id}`));
+    const postIdSet = new Set([
+      ...rawPosts.map((p) => `reply:${p.id}`),
+      ...rawPosts.map((p) => `react:${p.id}`),
+    ]);
     rawReplies = store.shoeboxNotes
       .filter(
         (n) =>
@@ -1611,7 +1618,25 @@ export async function listCommunityPosts(filters?: {
   }
 
   const repliesByParent = new Map<string, CommunityReply[]>();
+  const reactionsByParent = new Map<
+    string,
+    Record<CommunityReactionType, number>
+  >();
   for (const r of rawReplies) {
+    if (r.target_id.startsWith("react:")) {
+      const parentId = r.target_id.replace(/^react:/, "");
+      const rx = r.body.replace(/^rx:/, "") as CommunityReactionType;
+      if (rx === "amen" || rx === "insight" || rx === "praying") {
+        const counts = reactionsByParent.get(parentId) || {
+          amen: 0,
+          insight: 0,
+          praying: 0,
+        };
+        counts[rx] += 1;
+        reactionsByParent.set(parentId, counts);
+      }
+      continue;
+    }
     const parentId = r.target_id.replace(/^reply:/, "");
     const decoded = decodeCommunityBody(r.body);
     const list = repliesByParent.get(parentId) || [];
@@ -1640,6 +1665,11 @@ export async function listCommunityPosts(filters?: {
       body: decoded.t,
       createdAt: row.created_at,
       replies: repliesByParent.get(row.id) || [],
+      reactions: reactionsByParent.get(row.id) || {
+        amen: 0,
+        insight: 0,
+        praying: 0,
+      },
     };
   });
 }
@@ -1702,4 +1732,70 @@ export async function createCommunityReply(input: {
     body: decoded.t,
     createdAt: created.createdAt,
   };
+}
+
+export async function addCommunityReaction(
+  parentId: string,
+  reaction: CommunityReactionType
+): Promise<void> {
+  await createShoeBoxNote("study", `react:${parentId}`, `rx:${reaction}`);
+}
+
+// ============================================================================
+// LIVE COMMUNITY POLLS (Stored safely in shoebox_notes as target_id = 'poll:*')
+// ============================================================================
+
+export async function getAllPollTallies(
+  pollIds: string[]
+): Promise<Record<string, number[]>> {
+  const supabase = getSupabaseClient();
+  const targets = pollIds.map((id) => `poll:${id}`);
+  let rows: { target_id: string; body: string }[] = [];
+
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("shoebox_notes")
+      .select("target_id, body")
+      .eq("target_type", "study")
+      .in("target_id", targets)
+      .in("status", ["visible", "answered"])
+      .limit(2000);
+    if (!error && data) {
+      rows = data;
+    }
+  } else {
+    const store = readLocalStore();
+    const tSet = new Set(targets);
+    rows = store.shoeboxNotes
+      .filter(
+        (n) =>
+          n.targetType === "study" &&
+          n.status !== "hidden" &&
+          tSet.has(n.targetId)
+      )
+      .map((n) => ({ target_id: n.targetId, body: n.body }));
+  }
+
+  const tallies: Record<string, number[]> = {};
+  for (const id of pollIds) {
+    tallies[id] = [0, 0, 0, 0];
+  }
+
+  for (const row of rows) {
+    const pollId = row.target_id.replace(/^poll:/, "");
+    const match = row.body.match(/^vote:(\d+)$/);
+    if (!match) continue;
+    const idx = Number(match[1]);
+    if (Number.isInteger(idx) && idx >= 0 && idx < 4 && tallies[pollId]) {
+      tallies[pollId][idx] += 1;
+    }
+  }
+  return tallies;
+}
+
+export async function castPollVote(
+  pollId: string,
+  optionIdx: number
+): Promise<void> {
+  await createShoeBoxNote("study", `poll:${pollId}`, `vote:${optionIdx}`);
 }

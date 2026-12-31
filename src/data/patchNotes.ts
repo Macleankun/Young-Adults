@@ -24,13 +24,55 @@ export interface PatchNoteRelease {
 
 export const PATCH_NOTES: PatchNoteRelease[] = [
   {
+    id: "v2-7",
+    version: "Update 2.7",
+    date: "December 2026",
+    headline: "Live Debate Polls, Peer Reactions, Night Reader & HD WebP Speed",
+    summary:
+      "Made the site much more interactive between members with live Sabbath Circle polls, one-tap Amen and Great Point reactions, comfortable Night Mode reading, WhatsApp quote sharing, and faster HD WebP photos.",
+    isLatest: true,
+    items: [
+      {
+        category: "feature",
+        title: "Live 'Take a Stand' Community Polls",
+        description:
+          "Vote anonymously on four real debate questions from our Sabbath Bible studies on the Home page and Q&A Board, see live group percentages immediately, and drop a quick take for everyone to read.",
+        href: "/community",
+        linkLabel: "Vote in Live Polls",
+      },
+      {
+        category: "feature",
+        title: "One-Tap Amen, Great Point & Praying Reactions",
+        description:
+          "Encourage one another directly on any post on the Community Q&A Board with live peer reactions alongside replies.",
+        href: "/community",
+        linkLabel: "Visit Q&A Board",
+      },
+      {
+        category: "feature",
+        title: "Night Mode Toggle in Sabbath School & EGW Readers",
+        description:
+          "Switch effortlessly between Warm Paper and comfortable low-glare Night Mode while reading Sabbath School lessons or any of the 18 Ellen G. White books.",
+        href: "/sabbath-school",
+        linkLabel: "Try Night Mode",
+      },
+      {
+        category: "improvement",
+        title: "One-Tap Quote Sharing & Faster HD WebP Photos",
+        description:
+          "Added Copy and Share on WhatsApp buttons under every Memorable Quote in our Bible studies, and upgraded all 17 HD fellowship photos to lighter WebP files for faster loading on mobile data.",
+        href: "/studies/gossip-and-profanity",
+        linkLabel: "Open Bible Study",
+      },
+    ],
+  },
+  {
     id: "v2-6",
     version: "Update 2.6",
     date: "December 2026",
     headline: "Cinema Dark Redesign & Full-Bleed Photo Hero",
     summary:
       "Rebuilt the front page and navigation with a bold Cinema Dark look, edge-to-edge sliding fellowship photography, sharper typography, and alternating dark and warm light sections.",
-    isLatest: true,
     items: [
       {
         category: "feature",

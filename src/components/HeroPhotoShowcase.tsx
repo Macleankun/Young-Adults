@@ -19,7 +19,7 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: "slide-masks",
-    src: "/images/gallery/masks-we-wear-2.jpg",
+    src: "/images/gallery/masks-we-wear-2.webp",
     alt: "Lilongwe Central SDA Young Adults gathered under the trees for The Masks We Wear",
     eyebrow: "LILONGWE CENTRAL SDA · AREA 14",
     headlineTop: "GROW IN FAITH.",
@@ -31,7 +31,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "slide-picnic",
-    src: "/images/gallery/youth-picnic-1.jpg",
+    src: "/images/gallery/youth-picnic-1.webp",
     alt: "Young adults playing games together at Lilongwe Botanical Garden",
     eyebrow: "FELLOWSHIP BEYOND THE WALLS",
     headlineTop: "REAL COMMUNITY.",
@@ -43,7 +43,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "slide-courtship",
-    src: "/images/gallery/courtship-1.jpg",
+    src: "/images/gallery/courtship-1.webp",
     alt: "Young adults in an outdoor circle discussion on Courtship, Dating & Marriage",
     eyebrow: "REAL SABBATH CONVERSATIONS",
     headlineTop: "HONEST QUESTIONS.",
@@ -55,7 +55,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "slide-picnic-games",
-    src: "/images/gallery/youth-picnic-2.jpg",
+    src: "/images/gallery/youth-picnic-2.webp",
     alt: "Youth obstacle course game at the Botanical Garden",
     eyebrow: "SPIRIT OF PROPHECY LIBRARY",
     headlineTop: "18 CLASSICS.",
@@ -67,7 +67,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "slide-romance",
-    src: "/images/gallery/masks-we-wear-1.jpg",
+    src: "/images/gallery/masks-we-wear-1.webp",
     alt: "Young adults gathered under the trees for Sabbath afternoon fellowship",
     eyebrow: "SHARED REFLECTIONS & Q&A",
     headlineTop: "ASK FREELY.",
@@ -79,7 +79,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "slide-standing-firm",
-    src: "/images/gallery/standing-firm-1.jpg",
+    src: "/images/gallery/standing-firm-1.webp",
     alt: "First Bible study circle inside Lilongwe Central SDA Church Hall",
     eyebrow: "WHERE IT BEGAN · AREA 14",
     headlineTop: "STANDING FIRM.",

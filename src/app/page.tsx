@@ -11,24 +11,31 @@ import {
 import { CommunityPhotoRibbon } from "@/components/CommunityPhotoRibbon";
 import { HeroPhotoShowcase } from "@/components/HeroPhotoShowcase";
 import LiveRadioPlayer from "@/components/LiveRadioPlayer";
+import { WeeklyPulsePoll } from "@/components/WeeklyPulsePoll";
 import { EGW_BOOKS } from "@/data/egw";
 import { PATCH_NOTES } from "@/data/patchNotes";
+import { COMMUNITY_POLLS } from "@/data/polls";
 import {
   SS_WEB_BASE,
   formatSabbathSchoolDayTitle,
   getInitialSabbathSchoolSnapshot,
 } from "@/lib/sabbathSchool";
-import { getAllEvents, getAllStudies, getAllUpdates } from "@/lib/storage";
+import {
+  getAllEvents,
+  getAllPollTallies,
+  getAllStudies,
+  getAllUpdates,
+} from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
 const STUDY_PHOTOS: Record<string, string> = {
-  courtship: "/images/gallery/courtship-1.jpg",
-  "masks-we-wear": "/images/gallery/masks-we-wear-2.jpg",
-  "sex-and-romance": "/images/gallery/sex-and-romance-3.jpg",
-  "gossip-and-profanity": "/images/gallery/courtship-3.jpg",
-  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.jpg",
-  "standing-firm": "/images/gallery/standing-firm-1.jpg",
+  courtship: "/images/gallery/courtship-1.webp",
+  "masks-we-wear": "/images/gallery/masks-we-wear-2.webp",
+  "sex-and-romance": "/images/gallery/sex-and-romance-3.webp",
+  "gossip-and-profanity": "/images/gallery/courtship-3.webp",
+  "drugs-substance-abuse": "/images/gallery/masks-we-wear-3.webp",
+  "standing-firm": "/images/gallery/standing-firm-1.webp",
 };
 
 const FEATURED_BOOK_IDS = [
@@ -39,11 +46,12 @@ const FEATURED_BOOK_IDS = [
 ];
 
 export default async function HomePage() {
-  const [updates, events, studies, ssSnapshot] = await Promise.all([
+  const [updates, events, studies, ssSnapshot, pollTallies] = await Promise.all([
     getAllUpdates(),
     getAllEvents(),
     getAllStudies(),
     getInitialSabbathSchoolSnapshot("inverse"),
+    getAllPollTallies(COMMUNITY_POLLS.map((p) => p.id)),
   ]);
 
   const featuredEvents = events.filter((e) => !e.isDinner).slice(0, 3);
@@ -94,7 +102,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredStudies.map((study) => {
               const photoSrc =
-                STUDY_PHOTOS[study.id] || "/images/gallery/courtship-1.jpg";
+                STUDY_PHOTOS[study.id] || "/images/gallery/courtship-1.webp";
               return (
                 <Link
                   key={study.id}
@@ -214,6 +222,9 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* BAND 4B: Interactive Peer-to-Peer "Take a Stand" Live Polls */}
+      <WeeklyPulsePoll initialTallies={pollTallies} />
+
       {/* BAND 5: Asymmetric 50/50 Light Contrast Split — 18-Book EGW Library (MKBHD "Oldies, But Goodies" Style) */}
       <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
@@ -285,7 +296,7 @@ export default async function HomePage() {
       {/* BAND 6: Full-Bleed Dark Photo Banner (MKBHD "The Director's Cut" Style) */}
       <section className="relative w-full overflow-hidden bg-[#0A0B0E] py-20 text-white sm:py-28">
         <img
-          src="/images/gallery/youth-hike-2.jpg"
+          src="/images/gallery/youth-hike-2.webp"
           alt="Young adults hiking Bunda Mountain"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover object-center"

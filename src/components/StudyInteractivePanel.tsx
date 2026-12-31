@@ -3,12 +3,15 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
+  Check,
   CheckCircle2,
   Circle,
+  Copy,
   HelpCircle,
   MessageCircle,
   Quote,
   Send,
+  Share2,
   Sparkles,
 } from "lucide-react";
 import type { CommunityPost } from "@/lib/storage";
@@ -43,7 +46,29 @@ export function StudyInteractivePanel({
   const [author, setAuthor] = useState("");
   const [answer, setAnswer] = useState("");
   const [activePrompt, setActivePrompt] = useState(iceBreaker);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const handleCopyQuote = (quote: string, idx: number) => {
+    const shareText = `${quote}\n— ${studyTitle} (Lilongwe Central SDA Young Adults)`;
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(shareText);
+    }
+    setCopiedIdx(idx);
+    showToast("Quote copied to clipboard!", "success");
+    window.setTimeout(() => setCopiedIdx((cur) => (cur === idx ? null : cur)), 2000);
+  };
+
+  const handleWhatsAppQuote = (quote: string) => {
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
+    const text = `${quote}\n\nFrom our LCC Young Adults Bible Study "${studyTitle}":\n${origin}/studies/${studyId}`;
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   useEffect(() => {
     try {
@@ -358,9 +383,39 @@ export function StudyInteractivePanel({
                   {memorableQuotes.map((quote, idx) => (
                     <blockquote
                       key={idx}
-                      className="border-l-2 border-[#DC3F27] pl-5 font-serif text-lg leading-relaxed text-white/90"
+                      className="flex flex-col justify-between gap-4 border-l-2 border-[#DC3F27] bg-white/[0.03] p-5"
                     >
-                      {quote}
+                      <p className="font-serif text-lg leading-relaxed text-white/95">
+                        {quote}
+                      </p>
+                      <div className="flex items-center gap-3 border-t border-white/10 pt-3 text-[11px] font-bold uppercase tracking-[0.1em]">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyQuote(quote, idx)}
+                          className="inline-flex items-center gap-1.5 text-white/65 transition hover:text-white"
+                        >
+                          {copiedIdx === idx ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-400" />
+                              <span className="text-emerald-300">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Copy Quote</span>
+                            </>
+                          )}
+                        </button>
+                        <span className="text-white/20">·</span>
+                        <button
+                          type="button"
+                          onClick={() => handleWhatsAppQuote(quote)}
+                          className="inline-flex items-center gap-1.5 text-emerald-300 transition hover:text-emerald-200"
+                        >
+                          <Share2 className="h-3.5 w-3.5" />
+                          <span>Share on WhatsApp</span>
+                        </button>
+                      </div>
                     </blockquote>
                   ))}
                 </div>

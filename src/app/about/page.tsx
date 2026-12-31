@@ -20,7 +20,7 @@ export default function AboutPage() {
       {/* Full-Bleed Dark Studio Masthead */}
       <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-24 sm:pt-36">
         <img
-          src="/images/gallery/standing-firm-1.jpg"
+          src="/images/gallery/standing-firm-1.webp"
           alt="Lilongwe Central SDA Young Adults gathering"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-30"
         />

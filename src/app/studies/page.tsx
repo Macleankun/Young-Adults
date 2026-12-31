@@ -25,7 +25,7 @@ export default async function StudiesPage() {
       {/* Full-Bleed Documentary Photo Hero */}
       <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-14 pt-28 text-white sm:pb-20 sm:pt-36">
         <img
-          src="/images/gallery/courtship-1.jpg"
+          src="/images/gallery/courtship-1.webp"
           alt="Lilongwe Central SDA Young Adults outdoor Bible study circle"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-40"
         />

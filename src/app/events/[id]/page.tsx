@@ -16,16 +16,16 @@ export const dynamic = "force-dynamic";
 
 const EVENT_GALLERIES: Record<string, string[]> = {
   "youth-hike": [
-    "/images/gallery/youth-hike-2.jpg",
-    "/images/gallery/youth-hike-1.jpg",
-    "/images/gallery/youth-hike-3.jpg",
+    "/images/gallery/youth-hike-2.webp",
+    "/images/gallery/youth-hike-1.webp",
+    "/images/gallery/youth-hike-3.webp",
   ],
   "youth-picnic": [
-    "/images/gallery/youth-picnic-1.jpg",
-    "/images/gallery/youth-picnic-2.jpg",
-    "/images/gallery/youth-picnic-3.jpg",
+    "/images/gallery/youth-picnic-1.webp",
+    "/images/gallery/youth-picnic-2.webp",
+    "/images/gallery/youth-picnic-3.webp",
   ],
-  vespers: ["/images/gallery/masks-we-wear-1.jpg"],
+  vespers: ["/images/gallery/masks-we-wear-1.webp"],
 };
 
 export async function generateMetadata({
@@ -61,7 +61,7 @@ export default async function EventDetailPage({
     getRatingSummary("event", ev.id),
     listShoeBoxNotes("event", ev.id),
   ]);
-  const photos = EVENT_GALLERIES[ev.id] || ["/images/gallery/youth-picnic-1.jpg"];
+  const photos = EVENT_GALLERIES[ev.id] || ["/images/gallery/youth-picnic-1.webp"];
 
   return (
     <div className="flex w-full flex-col">

@@ -1,9 +1,12 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   BookOpen,
+  Flame,
+  HandHeart,
   HelpCircle,
+  Lightbulb,
   MessageSquare,
   Plus,
   Reply,
@@ -13,8 +16,24 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import type { CommunityPost, CommunityPostKind } from "@/lib/storage";
+import type {
+  CommunityPost,
+  CommunityPostKind,
+  CommunityReactionType,
+} from "@/lib/storage";
 import { useUI } from "./ToastProvider";
+
+const REACT_STORAGE_KEY = "ya_community_reactions_v1";
+
+const REACTION_BUTTONS: {
+  id: CommunityReactionType;
+  label: string;
+  Icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: "amen", label: "Amen", Icon: Flame },
+  { id: "insight", label: "Great Point", Icon: Lightbulb },
+  { id: "praying", label: "Praying", Icon: HandHeart },
+];
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function formatShortDate(iso: string): string {
@@ -85,6 +104,46 @@ export function CommunityBoardClient({
   const [replyAuthor, setReplyAuthor] = useState("");
   const [replyBody, setReplyBody] = useState("");
   const [replying, setReplying] = useState(false);
+  const [reactedKeys, setReactedKeys] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(REACT_STORAGE_KEY);
+      if (saved) setReactedKeys(JSON.parse(saved) as string[]);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  async function handleReact(postId: string, rx: CommunityReactionType) {
+    const key = `${postId}:${rx}`;
+    if (reactedKeys.includes(key)) return;
+    const nextKeys = [...reactedKeys, key];
+    setReactedKeys(nextKeys);
+    try {
+      window.localStorage.setItem(REACT_STORAGE_KEY, JSON.stringify(nextKeys));
+    } catch {
+      // ignore
+    }
+
+    setPosts((prev) =>
+      prev.map((p) => {
+        if (p.id !== postId) return p;
+        const cur = p.reactions || { amen: 0, insight: 0, praying: 0 };
+        return { ...p, reactions: { ...cur, [rx]: cur[rx] + 1 } };
+      })
+    );
+
+    try {
+      await fetch(`/api/community/${encodeURIComponent(postId)}/react`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reaction: rx }),
+      });
+    } catch {
+      // optimistic UI already applied
+    }
+  }
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -385,21 +444,49 @@ export function CommunityBoardClient({
                   </div>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs">
-                  <span className="font-semibold text-[#6D7078]">
-                    {post.replies.length}{" "}
-                    {post.replies.length === 1 ? "reply" : "replies"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setReplyOpenId(isReplyingHere ? null : post.id)
-                    }
-                    className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.1em] text-[#111215] transition hover:text-[#DC3F27]"
-                  >
-                    <Reply className="h-3.5 w-3.5 text-[#DC3F27]" />
-                    <span>{isReplyingHere ? "Cancel" : "Reply"}</span>
-                  </button>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {REACTION_BUTTONS.map(({ id: rxId, label, Icon: RxIcon }) => {
+                      const count = post.reactions?.[rxId] ?? 0;
+                      const active = reactedKeys.includes(`${post.id}:${rxId}`);
+                      return (
+                        <button
+                          key={rxId}
+                          type="button"
+                          disabled={active}
+                          onClick={() => void handleReact(post.id, rxId)}
+                          className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
+                            active
+                              ? "border-[#DC3F27] bg-[#DC3F27]/10 text-[#DC3F27]"
+                              : "border-[#D5D1C8] bg-white text-[#52555D] hover:border-[#111215] hover:text-[#111215]"
+                          }`}
+                        >
+                          <RxIcon className="h-3 w-3" />
+                          <span>{label}</span>
+                          {count > 0 && (
+                            <span className="tabular-nums">({count})</span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <span className="font-semibold text-[#6D7078]">
+                      {post.replies.length}{" "}
+                      {post.replies.length === 1 ? "reply" : "replies"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setReplyOpenId(isReplyingHere ? null : post.id)
+                      }
+                      className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.1em] text-[#111215] transition hover:text-[#DC3F27]"
+                    >
+                      <Reply className="h-3.5 w-3.5 text-[#DC3F27]" />
+                      <span>{isReplyingHere ? "Cancel" : "Reply"}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {isReplyingHere && (
