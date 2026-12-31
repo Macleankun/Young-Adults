@@ -24,6 +24,7 @@ const FRAME_SIZE: Record<GalleryPhoto["frame"], string> = {
 export function CommunityPhotoRibbon() {
   const [paused, setPaused] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [slideDir, setSlideDir] = useState<"open" | "next" | "prev">("open");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -40,10 +41,12 @@ export function CommunityPhotoRibbon() {
       if (e.key === "Escape") {
         setActiveIndex(null);
       } else if (e.key === "ArrowRight") {
+        setSlideDir("next");
         setActiveIndex((prev) =>
           prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length
         );
       } else if (e.key === "ArrowLeft") {
+        setSlideDir("prev");
         setActiveIndex((prev) =>
           prev === null
             ? null
@@ -141,7 +144,10 @@ export function CommunityPhotoRibbon() {
               <button
                 key={`${photo.id}-${idx}`}
                 type="button"
-                onClick={() => setActiveIndex(realIdx)}
+                onClick={() => {
+                  setSlideDir("open");
+                  setActiveIndex(realIdx);
+                }}
                 tabIndex={isDuplicate ? -1 : 0}
                 aria-hidden={isDuplicate ? "true" : undefined}
                 aria-label={`View photo from ${photo.eventTitle}`}
@@ -175,7 +181,7 @@ export function CommunityPhotoRibbon() {
         activeIndex !== null &&
         createPortal(
           <div
-            className="fixed inset-0 z-[140] flex items-center justify-center bg-[#091822]/85 p-3 backdrop-blur-md sm:p-6"
+            className="animate-backdrop-fade fixed inset-0 z-[140] flex items-center justify-center bg-[#091822]/85 p-3 backdrop-blur-md sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.eventTitle}
@@ -183,7 +189,7 @@ export function CommunityPhotoRibbon() {
               if (e.target === e.currentTarget) setActiveIndex(null);
             }}
           >
-            <div className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#102A3A] text-white shadow-2xl">
+            <div className="animate-modal-pop relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#102A3A] text-white shadow-2xl">
               {/* Top Bar */}
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
                 <div className="min-w-0">
@@ -206,33 +212,42 @@ export function CommunityPhotoRibbon() {
               </div>
 
               {/* Main Photo Stage */}
-              <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#0A1A24] p-2 sm:p-4">
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0A1A24] p-2 sm:p-4">
                 <img
+                  key={activePhoto.id}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="max-h-[60dvh] w-auto max-w-full rounded-lg object-contain shadow-lg"
+                  className={`max-h-[60dvh] w-auto max-w-full rounded-lg object-contain shadow-lg ${
+                    slideDir === "next"
+                      ? "animate-pan-from-right"
+                      : slideDir === "prev"
+                        ? "animate-pan-from-left"
+                        : "animate-modal-pop"
+                  }`}
                 />
 
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    setSlideDir("prev");
                     setActiveIndex(
                       (activeIndex - 1 + GALLERY_PHOTOS.length) %
                         GALLERY_PHOTOS.length
-                    )
-                  }
+                    );
+                  }}
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#102A3A]/85 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-copper"
+                  className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#102A3A]/85 text-white shadow-lg ring-1 ring-white/20 transition hover:scale-105 hover:bg-copper active:scale-95"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    setActiveIndex((activeIndex + 1) % GALLERY_PHOTOS.length)
-                  }
+                  onClick={() => {
+                    setSlideDir("next");
+                    setActiveIndex((activeIndex + 1) % GALLERY_PHOTOS.length);
+                  }}
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#102A3A]/85 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-copper"
+                  className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#102A3A]/85 text-white shadow-lg ring-1 ring-white/20 transition hover:scale-105 hover:bg-copper active:scale-95"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

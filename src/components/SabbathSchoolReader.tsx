@@ -902,6 +902,7 @@ export function SabbathSchoolReader({
                   </div>
                 ) : dayData ? (
                   <article
+                    key={dayData.id}
                     onClick={(e) => {
                       if (openVerseFromEl(e.target as HTMLElement | null)) {
                         e.preventDefault();
@@ -914,7 +915,7 @@ export function SabbathSchoolReader({
                         }
                       }
                     }}
-                    className={`reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
+                    className={`animate-pan-content reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
                       serifMode ? "prose-serif" : ""
                     }`}
                   >

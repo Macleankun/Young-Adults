@@ -110,8 +110,8 @@ export default function LiveRadioPlayer() {
           <div
             className={
               playerState === "modal"
-                ? "fixed inset-0 z-[140] flex items-center justify-center bg-[#0B1C27]/75 p-4 backdrop-blur-sm sm:p-6"
-                : "fixed bottom-4 right-4 z-[140] w-[320px] max-w-[calc(100vw-2rem)] sm:w-[370px]"
+                ? "animate-backdrop-fade fixed inset-0 z-[140] flex items-center justify-center bg-[#0B1C27]/75 p-4 backdrop-blur-sm sm:p-6"
+                : "animate-modal-pop fixed bottom-4 right-4 z-[140] w-[320px] max-w-[calc(100vw-2rem)] sm:w-[370px]"
             }
             role="dialog"
             aria-modal={playerState === "modal"}
@@ -127,7 +127,7 @@ export default function LiveRadioPlayer() {
             }
           >
             <div
-              className={`w-full overflow-hidden rounded-2xl border border-white/15 bg-[#102A3A] text-white shadow-2xl transition-all ${
+              className={`animate-modal-pop w-full overflow-hidden rounded-2xl border border-white/15 bg-[#102A3A] text-white shadow-2xl transition-all duration-300 ${
                 playerState === "modal" ? "max-w-4xl" : ""
               }`}
             >

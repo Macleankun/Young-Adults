@@ -1603,7 +1603,8 @@ export function EgwLibraryClient() {
                     >
                       {currentChapter && (
                         <article
-                          className={`reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
+                          key={`${activeBookId}-${currentChapter.id}`}
+                          className={`animate-pan-content reading-prose mx-auto max-w-[44rem] ${SIZE_CLASSES[fontSize]} ${
                             serifMode ? "prose-serif" : ""
                           }`}
                         >

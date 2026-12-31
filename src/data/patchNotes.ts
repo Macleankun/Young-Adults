@@ -48,6 +48,14 @@ export const PATCH_NOTES: PatchNoteRelease[] = [
         href: "/patch-notes",
         linkLabel: "Browse Patch Notes",
       },
+      {
+        category: "improvement",
+        title: "Directional Panning & Click Transition Animations",
+        description:
+          "Added smooth left/right panning transitions when moving between pages, switching Sabbath School days, turning book chapters, or flipping through lightbox photos, paired with tactile press feedback across buttons and cards.",
+        href: "/sabbath-school",
+        linkLabel: "Try in Sabbath School",
+      },
     ],
   },
   {

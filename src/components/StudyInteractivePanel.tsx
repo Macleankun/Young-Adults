@@ -195,7 +195,10 @@ export function StudyInteractivePanel({
           </Link>
         </div>
 
-        <blockquote className="mt-4 rounded-xl bg-[#FBF0EA] px-5 py-4 font-heading text-lg font-medium leading-snug text-ink sm:text-xl">
+        <blockquote
+          key={activePrompt}
+          className="animate-pan-content mt-4 rounded-xl bg-[#FBF0EA] px-5 py-4 font-heading text-lg font-medium leading-snug text-ink sm:text-xl"
+        >
           &ldquo;{activePrompt}&rdquo;
         </blockquote>
 

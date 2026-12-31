@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Footer, Navbar } from "@/components/Navbar";
+import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PageVisitTracker } from "@/components/PageVisitTracker";
 import { SnowfallCanvas } from "@/components/SnowfallCanvas";
 import { UIProvider } from "@/components/ToastProvider";
@@ -73,8 +74,8 @@ export default function RootLayout({
         <UIProvider>
           <PageVisitTracker />
           <Navbar logoSrc={assets.logo} showDinnerPill={showDinnerPill} />
-          <main className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-14 px-4 pb-20 pt-8 sm:px-6 md:gap-20 md:pt-12">
-            {children}
+          <main className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col px-4 pb-20 pt-8 sm:px-6 md:pt-12">
+            <PageTransitionShell>{children}</PageTransitionShell>
           </main>
           <Footer />
         </UIProvider>
