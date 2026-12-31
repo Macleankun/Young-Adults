@@ -11,106 +11,113 @@ export const metadata: Metadata = {
 
 export default function BeliefsPage() {
   return (
-    <div className="animate-fade-up flex flex-col gap-14">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:items-start">
-        <header className="space-y-5 lg:sticky lg:top-28">
-          <div className="space-y-3">
-            <p className="text-xs font-semibold text-copper">
-              Rooted in Scripture
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Architectural Manifesto Hero */}
+      <section className="w-full bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-24 sm:pt-36">
+        <div className="mx-auto flex max-w-[1360px] flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end">
+          <div className="max-w-3xl space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+              Seventh-day Adventist Faith · Rooted in Scripture
             </p>
-            <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.5rem]">
-              Our Beliefs &amp; Values
+            <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
+              What We Believe
             </h1>
-            <p className="text-sm leading-relaxed text-[#466070]">
-              As Seventh-day Adventists at Lilongwe Central SDA Church, our
-              faith rests squarely on the Bible as God&apos;s inspired Word,
-              pointing us to Jesus Christ in everything we study and live.
+            <p className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+              At Lilongwe Central SDA Church, our faith rests squarely on the
+              Bible as God&apos;s inspired Word, pointing us to Jesus Christ in
+              everything we study, pray, and live.
             </p>
           </div>
 
-          <div className="editorial-card space-y-3 p-5">
-            <p className="text-xs font-semibold text-copper">
-              Official Study Booklet
-            </p>
-            <h2 className="font-heading text-lg font-semibold text-ink">
-              28 Fundamental Beliefs
-            </h2>
-            <p className="text-xs leading-relaxed text-[#466070]">
-              Read or download the full 11-page Seventh-day Adventist 28
-              Fundamental Beliefs reference booklet from our ministry library.
-            </p>
-            <a
-              href="/books/pdfs/28-fundamental-beliefs.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ink inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              <span>Read 28 Beliefs PDF</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </header>
+          <a
+            href="/books/pdfs/28-fundamental-beliefs.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-copper inline-flex h-12 w-fit shrink-0 items-center gap-2 px-6 text-xs font-bold uppercase tracking-[0.12em]"
+          >
+            <FileText className="h-4 w-4" />
+            <span>28 Fundamental Beliefs PDF</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </section>
 
-        <div className="divide-y divide-hairline border-t border-hairline lg:border-t-0">
+      {/* Monumental Numbered Pillars on Warm Alabaster (No 3-Box Grid) */}
+      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
+        <div className="mx-auto max-w-[1180px] divide-y divide-[#D5D1C8] border-y border-[#D5D1C8] px-5 sm:px-8">
           {BELIEFS.map((belief, idx) => (
             <article
               key={belief.title}
-              className={`flex flex-col gap-3 ${idx === 0 ? "pb-8" : "py-8"}`}
+              className="grid grid-cols-1 gap-4 py-10 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline md:gap-8"
             >
-              <span className="text-xs font-semibold text-copper">
-                {belief.verse}
+              <span className="font-display text-5xl font-extrabold italic leading-none text-[#DC3F27]/85">
+                0{idx + 1}
               </span>
-              <h2 className="font-heading text-2xl font-semibold text-ink">
-                {belief.title}
-              </h2>
-              <p className="max-w-[58ch] text-[15.5px] leading-relaxed text-[#3C5565]">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D7078]">
+                  {belief.verse}
+                </p>
+                <h2 className="font-display text-3xl font-extrabold uppercase italic tracking-[0.02em] text-[#111215]">
+                  {belief.title}
+                </h2>
+              </div>
+              <p className="font-serif text-lg leading-relaxed text-[#33363D]">
                 {belief.desc}
               </p>
             </article>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Clear Bridge Between Beliefs (Bible) & The Ellen G. White Library */}
-      <section className="editorial-card grid grid-cols-1 gap-6 border-l-4 border-copper p-6 sm:p-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
-        <div className="space-y-3">
-          <p className="text-xs font-semibold text-copper">
-            Fundamental Belief #18 · The Gift of Prophecy (Revelation 12:17; 19:10)
-          </p>
-          <h2 className="font-heading text-2xl font-semibold text-ink sm:text-[1.8rem]">
-            How Scripture &amp; Ellen G. White&apos;s Writings Work Together
-          </h2>
-          <p className="max-w-[64ch] text-[15px] leading-relaxed text-[#3C5565]">
-            While the Bible alone is our supreme standard of faith and doctrine,
-            Seventh-day Adventists recognize Ellen G. White&apos;s writings as a
-            continuing prophetic voice for the church: a{" "}
-            <strong className="font-semibold text-ink">
-              &ldquo;lesser light to lead men and women to the greater light&rdquo;
-            </strong>{" "}
-            of Scripture. Her books deepen our understanding of God&apos;s love,
-            the life of Jesus, health, relationships, and end-time prophecy.
-          </p>
-        </div>
+      {/* Deep Dark Feature Band: Fundamental Belief #18 Bridge to EGW Library */}
+      <section className="w-full bg-[#111318] py-16 text-white sm:py-24">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F27D63]">
+              Fundamental Belief #18 · Revelation 12:17 &amp; 19:10
+            </p>
+            <h2 className="font-display text-4xl font-extrabold uppercase italic leading-[0.95] tracking-[0.02em] text-white sm:text-5xl">
+              Scripture &amp; Ellen G. White&apos;s Writings
+            </h2>
+            <p className="font-serif text-lg leading-relaxed text-white/80">
+              While the Bible alone is our supreme standard of faith and
+              doctrine, Seventh-day Adventists recognize Ellen G. White&apos;s
+              writings as a continuing prophetic voice for the church: a{" "}
+              <strong className="font-semibold text-white">
+                &ldquo;lesser light to lead men and women to the greater
+                light&rdquo;
+              </strong>{" "}
+              of Scripture.
+            </p>
+          </div>
 
-        <div className="flex flex-col gap-2.5 rounded-xl bg-paper p-5">
-          <p className="text-xs font-semibold text-ink">
-            Ready to explore her writings directly?
-          </p>
-          <p className="text-xs leading-relaxed text-[#466070]">
-            All 18 foundational books (including Steps to Christ, The Desire of
-            Ages, and The Great Controversy) are readable inside our built-in
-            library with highlights, notes, and Q&amp;A.
-          </p>
-          <div className="flex flex-wrap gap-2 pt-1">
-            <Link
-              href="/library"
-              className="btn-copper inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>Explore EGW Library</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+          <div className="space-y-4 border border-white/15 bg-white/[0.04] p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F27D63]">
+              18 Books Readable In-App
+            </p>
+            <p className="text-sm leading-relaxed text-white/75">
+              Explore <strong>Steps to Christ</strong>,{" "}
+              <strong>The Desire of Ages</strong>,{" "}
+              <strong>The Great Controversy</strong>, and 15 more classics right
+              inside our library with line bookmarks, 3-color highlights, and
+              shared Q&amp;A.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/library"
+                className="btn-copper inline-flex h-11 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.12em]"
+              >
+                <BookOpen className="h-4 w-4" />
+                <span>Open EGW Library</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/sabbath-school"
+                className="inline-flex h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
+              >
+                <span>Weekly Study</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

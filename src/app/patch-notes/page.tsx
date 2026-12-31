@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, FileText, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { PatchNotesClient } from "@/components/PatchNotesClient";
 import { EGW_BOOKS } from "@/data/egw";
 import { PATCH_NOTES } from "@/data/patchNotes";
@@ -19,67 +19,58 @@ export default function PatchNotesPage() {
   );
 
   return (
-    <div className="animate-fade-up flex flex-col gap-10">
-      <div>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#466070] transition hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Home</span>
-        </Link>
-      </div>
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Dark Changelog Header */}
+      <section className="w-full bg-[#0A0B0E] pb-14 pt-28 text-white sm:pb-18 sm:pt-36">
+        <div className="mx-auto flex max-w-[1180px] flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end">
+          <div className="max-w-2xl space-y-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/60 transition hover:text-[#DC3F27]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Front Page</span>
+            </Link>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+              What&apos;s New on the Site
+            </p>
+            <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] text-white sm:text-7xl">
+              Patch Notes
+            </h1>
+            <p className="text-sm leading-relaxed text-white/70 sm:text-base">
+              A member-facing log of new features, Ellen G. White books, Bible
+              study sessions, and reading improvements across the site.
+            </p>
+          </div>
 
-      {/* Editorial Header */}
-      <section className="flex flex-col gap-6 border-b border-hairline pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl space-y-3">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>What&apos;s New on the Site</span>
-          </p>
-          <h1 className="font-heading text-4xl font-semibold tracking-[-0.025em] text-ink sm:text-[3rem]">
-            Patch Notes
-          </h1>
-          <p className="text-[15.5px] leading-relaxed text-[#3C5565]">
-            A simple log of new features, Ellen G. White books, Bible study
-            sessions, and reading improvements added for our Young Adults
-            community.
-          </p>
+          <dl className="flex flex-wrap items-center gap-8 border-t border-white/15 pt-5 text-xs font-bold uppercase tracking-[0.12em] lg:border-t-0 lg:pt-0">
+            <div>
+              <dt className="text-white/45">Updates</dt>
+              <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-white">
+                {totalChanges}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-white/45">Books</dt>
+              <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-white">
+                {EGW_BOOKS.length}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-white/45">Studies</dt>
+              <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-white">
+                {STUDIES.length}
+              </dd>
+            </div>
+          </dl>
         </div>
-
-        {/* Grounded Summary Stats */}
-        <dl className="grid grid-cols-3 gap-4 sm:gap-6">
-          <div className="editorial-card px-4 py-3">
-            <dt className="flex items-center gap-1 text-[11px] font-medium text-[#546E7E]">
-              <Sparkles className="h-3 w-3 text-copper" />
-              <span>Updates</span>
-            </dt>
-            <dd className="mt-1 font-heading text-xl font-semibold tabular-nums text-ink">
-              {totalChanges}
-            </dd>
-          </div>
-          <div className="editorial-card px-4 py-3">
-            <dt className="flex items-center gap-1 text-[11px] font-medium text-[#546E7E]">
-              <BookOpen className="h-3 w-3 text-emerald-700" />
-              <span>Books</span>
-            </dt>
-            <dd className="mt-1 font-heading text-xl font-semibold tabular-nums text-ink">
-              {EGW_BOOKS.length}
-            </dd>
-          </div>
-          <div className="editorial-card px-4 py-3">
-            <dt className="flex items-center gap-1 text-[11px] font-medium text-[#546E7E]">
-              <FileText className="h-3 w-3 text-ink" />
-              <span>Studies</span>
-            </dt>
-            <dd className="mt-1 font-heading text-xl font-semibold tabular-nums text-ink">
-              {STUDIES.length}
-            </dd>
-          </div>
-        </dl>
       </section>
 
-      <PatchNotesClient releases={PATCH_NOTES} />
+      <section className="w-full bg-[#F4F3EF] py-14 text-[#111215] sm:py-20">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <PatchNotesClient releases={PATCH_NOTES} />
+        </div>
+      </section>
     </div>
   );
 }

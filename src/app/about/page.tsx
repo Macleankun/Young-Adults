@@ -16,118 +16,141 @@ export default function AboutPage() {
   const assets = getResolvedAssets();
 
   return (
-    <div className="animate-fade-up flex flex-col gap-16">
-      <section className="grid grid-cols-1 items-center gap-8 border-b border-hairline pb-12 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="flex flex-col items-start gap-4">
-          <h1 className="font-heading text-3xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.65rem]">
-            About Young Adults
-          </h1>
-          <p className="max-w-[56ch] text-[15.5px] leading-relaxed text-[#3C5565]">
-            We are a group of young adults at Lilongwe Central SDA Church in
-            Area 14 focused on spiritual growth, mental well-being, practical
-            Bible study, and genuine community.
-          </p>
-          <TrackedExternalLink
-            href={VENUES.church.mapsUrl}
-            eventName="open_directions"
-            targetId="church-about"
-            label="Google Maps: Lilongwe Central SDA Church"
-            className="btn-outline mt-1 inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
-          >
-            <MapPin className="h-4 w-4 text-copper" />
-            <span>Directions to {VENUES.church.name}</span>
-          </TrackedExternalLink>
-        </div>
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Dark Studio Masthead */}
+      <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-24 sm:pt-36">
+        <img
+          src="/images/gallery/standing-firm-1.jpg"
+          alt="Lilongwe Central SDA Young Adults gathering"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0B0E] via-[#0A0B0E]/75 to-[#0A0B0E]/60"
+        />
 
-        <div className="editorial-card flex items-center gap-4 p-5">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-paper p-1.5">
-            <AyEmblem logoSrc={assets.logo} />
+        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-10 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+              Lilongwe Central SDA · Area 14
+            </p>
+            <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] text-white sm:text-7xl">
+              About Young Adults
+            </h1>
+            <p className="max-w-[56ch] text-sm leading-relaxed text-white/75 sm:text-base">
+              We are a community of young adults at Lilongwe Central SDA Church
+              focused on honest Bible study, Spirit of Prophecy reading, mental
+              well-being, prayer, and genuine friendship every Sabbath.
+            </p>
+            <TrackedExternalLink
+              href={VENUES.church.mapsUrl}
+              eventName="open_directions"
+              targetId="church-about"
+              label="Google Maps: Lilongwe Central SDA Church"
+              className="btn-copper inline-flex h-11 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.12em]"
+            >
+              <MapPin className="h-4 w-4" />
+              <span>Area 14 Directions</span>
+            </TrackedExternalLink>
           </div>
-          <div>
-            <p className="font-heading text-lg font-semibold text-ink">
-              Lilongwe Central SDA Church
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#466070]">
-              Area 14, Lilongwe. Weekly Sabbath gatherings, Bible studies, and
-              youth fellowship.
-            </p>
+
+          <div className="flex items-center gap-4 border border-white/15 bg-white/[0.05] p-6 backdrop-blur-sm">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden bg-white p-1.5">
+              <AyEmblem logoSrc={assets.logo} />
+            </div>
+            <div>
+              <p className="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
+                Lilongwe Central SDA
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-white/65">
+                Area 14, Lilongwe, Malawi. Weekly Sabbath worship, afternoon
+                Bible circles under the trees, and youth outreach.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-8 lg:grid-cols-[0.32fr_0.68fr] lg:items-start">
-        <div className="space-y-2 lg:sticky lg:top-32">
-          <h2 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-ink">
-            Leadership &amp; Team
-          </h2>
-          <p className="text-sm leading-relaxed text-[#466070]">
-            The people who help coordinate studies, events, and communications
-            for our youth ministry.
-          </p>
-        </div>
+      {/* Sharp Typographic Leadership Roster */}
+      <section className="w-full bg-[#F4F3EF] py-16 text-[#111215] sm:py-24">
+        <div className="mx-auto max-w-[1360px] space-y-10 px-5 sm:px-8">
+          <div className="border-b border-[#D5D1C8] pb-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+              Serving the Ministry
+            </p>
+            <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic text-[#111215] sm:text-5xl">
+              Leadership &amp; Team
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {LEADERS.map((leader) => {
-            const photoSrc = assets.leaders[leader.slug];
-            return (
-              <article
-                key={leader.slug}
-                className="editorial-card flex flex-col justify-between p-6"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    {photoSrc ? (
-                      <img
-                        src={photoSrc}
-                        alt={leader.name}
-                        className="h-14 w-14 shrink-0 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="font-heading flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-paper text-base font-semibold text-ink"
-                      >
-                        {leader.initials}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {LEADERS.map((leader, idx) => {
+              const photoSrc = assets.leaders[leader.slug];
+              return (
+                <article
+                  key={leader.slug}
+                  className="flex flex-col justify-between gap-6 border border-[#D5D1C8] bg-white p-7"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        {photoSrc ? (
+                          <img
+                            src={photoSrc}
+                            alt={leader.name}
+                            className="h-14 w-14 shrink-0 object-cover"
+                          />
+                        ) : (
+                          <div
+                            aria-hidden="true"
+                            className="font-display flex h-14 w-14 shrink-0 items-center justify-center bg-[#0A0B0E] text-xl font-extrabold uppercase tracking-wider text-white"
+                          >
+                            {leader.initials}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <h3 className="font-display text-2xl font-extrabold uppercase italic leading-tight text-[#111215]">
+                            {leader.name}
+                          </h3>
+                          <p className="mt-0.5 text-xs font-bold uppercase tracking-[0.1em] text-[#DC3F27]">
+                            {leader.role}
+                          </p>
+                        </div>
                       </div>
-                    )}
-                    <div className="min-w-0">
-                      <h3 className="font-heading text-lg font-semibold text-ink">
-                        {leader.name}
-                      </h3>
-                      <p className="text-xs font-semibold text-copper">
-                        {leader.role}
-                      </p>
+                      <span className="font-display text-lg font-extrabold tabular-nums text-[#C5C1B8]">
+                        0{idx + 1}
+                      </span>
                     </div>
+
+                    {leader.statusNote && (
+                      <p className="inline-block border-l-2 border-emerald-700 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
+                        {leader.statusNote}
+                      </p>
+                    )}
+
+                    <p className="text-sm leading-relaxed text-[#52555D]">
+                      {leader.bio}
+                    </p>
                   </div>
 
-                  {leader.statusNote && (
-                    <span className="inline-block rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                      {leader.statusNote}
-                    </span>
+                  {leader.phone && leader.tel && (
+                    <div className="border-t border-[#E6E3DC] pt-4">
+                      <TrackedExternalLink
+                        href={`tel:${leader.tel}`}
+                        eventName="call_leader_phone"
+                        targetId={leader.slug}
+                        label={`Called Leader: ${leader.name}`}
+                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] tabular-nums text-[#111215] transition hover:text-[#DC3F27]"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#DC3F27]" />
+                        <span>{leader.phone}</span>
+                      </TrackedExternalLink>
+                    </div>
                   )}
-
-                  <p className="text-sm leading-relaxed text-[#466070]">
-                    {leader.bio}
-                  </p>
-                </div>
-
-                {leader.phone && leader.tel && (
-                  <div className="mt-5 border-t border-hairline pt-4">
-                    <TrackedExternalLink
-                      href={`tel:${leader.tel}`}
-                      eventName="call_leader_phone"
-                      targetId={leader.slug}
-                      label={`Called Leader: ${leader.name}`}
-                      className="inline-flex items-center gap-2 text-xs font-semibold tabular-nums text-ink transition hover:text-copper"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-copper" />
-                      <span>{leader.phone}</span>
-                    </TrackedExternalLink>
-                  </div>
-                )}
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

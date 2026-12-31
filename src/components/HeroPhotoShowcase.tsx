@@ -67,8 +67,8 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "slide-romance",
-    src: "/images/gallery/sex-and-romance-3.jpg",
-    alt: "Facilitating open dialogue during the Sex and Romance Youth Bible Class",
+    src: "/images/gallery/masks-we-wear-1.jpg",
+    alt: "Young adults gathered under the trees for Sabbath afternoon fellowship",
     eyebrow: "SHARED REFLECTIONS & Q&A",
     headlineTop: "ASK FREELY.",
     headlineAccent: "GROW TOGETHER.",

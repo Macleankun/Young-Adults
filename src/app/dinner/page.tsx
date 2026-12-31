@@ -20,81 +20,95 @@ export default async function DinnerPage() {
   ]);
 
   return (
-    <div className="animate-fade-up flex flex-col gap-10">
-      <Link
-        href="/events"
-        className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-[#466070] transition hover:text-ink"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Back to Events</span>
-      </Link>
+    <div className="flex w-full flex-col">
+      {/* Black-Tie Dark Gala Recap Hero */}
+      <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-24 sm:pt-36">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(220,63,39,0.2),transparent_45%),radial-gradient(circle_at_20%_80%,rgba(16,185,129,0.12),transparent_45%)]"
+        />
 
-      <header className="editorial-card border-l-4 border-emerald-700 p-6 sm:p-10">
-        <div className="space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            <span>Event Concluded · {DINNER_META.dateDisplay}</span>
-          </span>
+        <div className="relative z-10 mx-auto max-w-[1180px] space-y-6 px-5 sm:px-8">
+          <Link
+            href="/events"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/65 transition hover:text-[#DC3F27]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Events</span>
+          </Link>
 
-          <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.6rem]">
-            Thank You for Celebrating With Us
-          </h1>
+          <div className="space-y-4">
+            <span className="inline-flex items-center gap-2 bg-emerald-600/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300 ring-1 ring-emerald-500/35">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              <span>Concluded · {DINNER_META.dateDisplay}</span>
+            </span>
 
-          <p className="max-w-[60ch] text-[15.5px] leading-relaxed text-[#3C5565]">
-            Our 2026{" "}
-            <strong className="font-semibold text-ink">
-              {DINNER_META.title}
-            </strong>{" "}
-            (&ldquo;{DINNER_META.theme}&rdquo;) at {DINNER_META.venue} has
-            officially concluded. We are deeply grateful to everyone who came
-            out, to our speakers{" "}
-            <strong className="font-semibold text-ink">
-              Pastor Dingani Mfune
-            </strong>{" "}
-            and{" "}
-            <strong className="font-semibold text-ink">Samuel Chiwanda</strong>,
-            and to everyone who helped make the night unforgettable.
-          </p>
+            <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] text-white sm:text-7xl">
+              Thank You for Celebrating With Us
+            </h1>
 
-          <div className="rounded-xl border border-dashed border-hairline bg-paper/75 p-5">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
+            <p className="max-w-[62ch] font-serif text-lg leading-relaxed text-white/80">
+              Our 2026{" "}
+              <strong className="font-semibold text-white">
+                {DINNER_META.title}
+              </strong>{" "}
+              (&ldquo;{DINNER_META.theme}&rdquo;) at {DINNER_META.venue} has
+              officially concluded. We are deeply grateful to everyone who came
+              out, to our speakers{" "}
+              <strong className="font-semibold text-white">
+                Pastor Dingani Mfune
+              </strong>{" "}
+              and{" "}
+              <strong className="font-semibold text-white">
+                Samuel Chiwanda
+              </strong>
+              , and to everyone who helped make the night memorable.
+            </p>
+          </div>
+
+          <div className="border border-dashed border-white/25 bg-white/[0.04] p-6">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F27D63]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Official Thank You Poster &amp; Photo Recap Coming Soon</span>
             </p>
-            <p className="mt-1 text-sm text-[#466070]">
-              Our official Thank You poster and event highlights will be posted
+            <p className="mt-1.5 text-sm text-white/70">
+              Our official Thank You poster and event highlights will appear
               right here shortly. In the meantime, leave your rating or favorite
-              memory from the evening below!
+              memory from the evening below.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/sabbath-school"
-              className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+              className="btn-copper inline-flex h-11 items-center px-6 text-xs font-bold uppercase tracking-[0.12em]"
             >
-              <span>Join This Week&apos;s Sabbath School</span>
+              This Week&apos;s Sabbath School
             </Link>
             <Link
               href="/events"
-              className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+              className="inline-flex h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
             >
-              <Heart className="h-3.5 w-3.5 text-copper" />
-              <span>Browse Past Events</span>
+              <Heart className="h-3.5 w-3.5 text-[#DC3F27]" />
+              <span>Past Events</span>
             </Link>
           </div>
         </div>
-      </header>
+      </section>
 
       {/* Post-Event Ratings & Memories Shoe Box */}
-      <InteractiveEngagement
-        targetType="event"
-        targetId={DINNER_META.id}
-        title={`${DINNER_META.title} (Memories & Feedback)`}
-        showRatings={true}
-        initialRating={initialRating}
-        initialNotes={initialNotes}
-      />
+      <section className="w-full bg-[#F4F3EF] py-14 sm:py-16">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <InteractiveEngagement
+            targetType="event"
+            targetId={DINNER_META.id}
+            title={`${DINNER_META.title} (Memories & Feedback)`}
+            showRatings={true}
+            initialRating={initialRating}
+            initialNotes={initialNotes}
+          />
+        </div>
+      </section>
     </div>
   );
 }

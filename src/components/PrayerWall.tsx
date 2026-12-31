@@ -1,15 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import {
-  Globe,
-  HandHeart,
-  Heart,
-  Lock,
-  Send,
-  Sparkles,
-  Sun,
-} from "lucide-react";
+import { Globe, HandHeart, Lock, Plus, Send, X } from "lucide-react";
 import type { PrayerRequest } from "@/lib/storage";
 import { useUI } from "./ToastProvider";
 
@@ -17,14 +9,21 @@ interface PrayerWallProps {
   initialPrayers: PrayerRequest[];
 }
 
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function formatShortDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
 const PRAYED_STORAGE_KEY = "ya_prayed_ids_v1";
 
 const PRAYER_TAGS = [
-  { id: "Guidance", label: "Guidance", bar: "bg-spruce", chip: "bg-well text-ink" },
-  { id: "Peace & Health", label: "Peace & Health", bar: "bg-emerald-700", chip: "bg-emerald-50 text-emerald-800" },
-  { id: "Exams & Work", label: "Exams & Work", bar: "bg-[#2C5368]", chip: "bg-sky-50 text-sky-900" },
-  { id: "Family", label: "Family", bar: "bg-copper", chip: "bg-[#FBF0EA] text-copper" },
-  { id: "Praise", label: "Praise & Gratitude", bar: "bg-amber-600", chip: "bg-amber-50 text-amber-900" },
+  { id: "Guidance", label: "Guidance", accent: "text-[#F27D63]" },
+  { id: "Peace & Health", label: "Peace & Health", accent: "text-emerald-400" },
+  { id: "Exams & Work", label: "Exams & Work", accent: "text-sky-300" },
+  { id: "Family", label: "Family", accent: "text-amber-300" },
+  { id: "Praise", label: "Praise & Gratitude", accent: "text-amber-400" },
 ] as const;
 
 type PrayerTagId = (typeof PRAYER_TAGS)[number]["id"];
@@ -40,7 +39,9 @@ function extractTagAndText(raw: string): {
   tag: PrayerTagId;
   cleanText: string;
 } {
-  const match = raw.match(/^\[(Guidance|Peace & Health|Exams & Work|Family|Praise)\]\s*/);
+  const match = raw.match(
+    /^\[(Guidance|Peace & Health|Exams & Work|Family|Praise)\]\s*/
+  );
   if (match) {
     return {
       tag: match[1] as PrayerTagId,
@@ -48,16 +49,35 @@ function extractTagAndText(raw: string): {
     };
   }
   const lower = raw.toLowerCase();
-  if (lower.includes("thank") || lower.includes("praise") || lower.includes("grateful")) {
+  if (
+    lower.includes("thank") ||
+    lower.includes("praise") ||
+    lower.includes("grateful")
+  ) {
     return { tag: "Praise", cleanText: raw };
   }
-  if (lower.includes("exam") || lower.includes("job") || lower.includes("work") || lower.includes("school")) {
+  if (
+    lower.includes("exam") ||
+    lower.includes("job") ||
+    lower.includes("work") ||
+    lower.includes("school")
+  ) {
     return { tag: "Exams & Work", cleanText: raw };
   }
-  if (lower.includes("family") || lower.includes("mom") || lower.includes("dad") || lower.includes("home")) {
+  if (
+    lower.includes("family") ||
+    lower.includes("mom") ||
+    lower.includes("dad") ||
+    lower.includes("home")
+  ) {
     return { tag: "Family", cleanText: raw };
   }
-  if (lower.includes("heal") || lower.includes("health") || lower.includes("peace") || lower.includes("anxi")) {
+  if (
+    lower.includes("heal") ||
+    lower.includes("health") ||
+    lower.includes("peace") ||
+    lower.includes("anxi")
+  ) {
     return { tag: "Peace & Health", cleanText: raw };
   }
   return { tag: "Guidance", cleanText: raw };
@@ -67,6 +87,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   const { showToast } = useUI();
   const [prayers, setPrayers] = useState<PrayerRequest[]>(initialPrayers);
   const [prayedIds, setPrayedIds] = useState<string[]>([]);
+  const [composerOpen, setComposerOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState<PrayerTagId>("Guidance");
   const [filterTag, setFilterTag] = useState<"all" | PrayerTagId>("all");
   const [authorName, setAuthorName] = useState("");
@@ -128,6 +149,7 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
 
       setAuthorName("");
       setRequestText("");
+      setComposerOpen(false);
     } catch {
       showToast("Network error while sending prayer request.", "amber");
     } finally {
@@ -168,293 +190,277 @@ export function PrayerWall({ initialPrayers }: PrayerWallProps) {
   }
 
   return (
-    <div className="flex flex-col gap-10">
-      {/* Live Prayer Pulse Banner */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="editorial-card flex items-center gap-3.5 p-5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FBF0EA] text-copper">
-            <HandHeart className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="font-heading text-2xl font-semibold tabular-nums text-ink">
+    <div className="space-y-10">
+      {/* Minimal Sanctuary Metrics + Share Request Trigger */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+        <div className="flex flex-wrap items-center gap-6 text-xs font-bold uppercase tracking-[0.14em] text-white/60">
+          <span className="inline-flex items-center gap-2 text-white">
+            <HandHeart className="h-4 w-4 text-[#DC3F27]" />
+            <strong className="font-display text-2xl font-extrabold tabular-nums">
               {totalPrayersLifted}
-            </p>
-            <p className="text-xs font-medium text-[#546E7E]">
-              Prayers lifted up together
-            </p>
-          </div>
-        </div>
-        <div className="editorial-card flex items-center gap-3.5 p-5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-well text-ink">
-            <Sun className="h-5 w-5" />
+            </strong>
+            <span>Prayers Lifted</span>
           </span>
-          <div>
-            <p className="font-heading text-2xl font-semibold tabular-nums text-ink">
+          <span className="text-white/20">|</span>
+          <span>
+            <strong className="font-display text-2xl font-extrabold tabular-nums text-white">
               {prayers.length}
-            </p>
-            <p className="text-xs font-medium text-[#546E7E]">
-              Active wall requests &amp; praises
-            </p>
-          </div>
-        </div>
-        <div className="editorial-card flex items-center gap-3.5 p-5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-            <Heart className="h-5 w-5" />
+            </strong>{" "}
+            Active Requests
           </span>
-          <div>
-            <p className="font-heading text-base font-semibold text-ink">
-              Galatians 6:2
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setComposerOpen((v) => !v)}
+          className="btn-copper inline-flex h-11 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.12em]"
+        >
+          {composerOpen ? (
+            <>
+              <X className="h-4 w-4" />
+              <span>Close Form</span>
+            </>
+          ) : (
+            <>
+              <Plus className="h-4 w-4" />
+              <span>Share a Prayer or Praise</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Expandable Dark Sanctuary Composer */}
+      {composerOpen && (
+        <section className="animate-pan-content border border-white/15 bg-[#12141B] p-6 sm:p-8">
+          <div className="border-b border-white/10 pb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+              Share a Prayer or Praise
             </p>
-            <p className="text-xs text-[#546E7E]">
-              Bear one another&apos;s burdens in love
-            </p>
+            <h2 className="font-display mt-1 text-3xl font-extrabold uppercase italic text-white">
+              How Can We Stand With You Today?
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* Intuitive Prayer Composer */}
-      <section className="editorial-card p-6 sm:p-8">
-        <div className="border-b border-hairline pb-4">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Share a Prayer or Praise</span>
-          </p>
-          <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
-            How Can We Stand With You Today?
-          </h2>
-          <p className="mt-1 text-sm text-[#466070]">
-            Pick a topic, post publicly or anonymously so friends can tap &ldquo;I
-            Prayed,&rdquo; or send it privately straight to our leaders.
-          </p>
-        </div>
+          <form
+            onSubmit={(e) => void handleSubmit(e)}
+            className="mt-6 space-y-5"
+          >
+            {/* Underlined Topic Selector */}
+            <div className="flex flex-wrap gap-4 border-b border-white/10 pb-3">
+              {PRAYER_TAGS.map((t) => {
+                const active = selectedTag === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setSelectedTag(t.id)}
+                    className={`relative pb-1 text-xs font-bold uppercase tracking-[0.12em] transition ${
+                      active
+                        ? "text-white"
+                        : "text-white/50 hover:text-white/85"
+                    }`}
+                  >
+                    {t.label}
+                    {active && (
+                      <span className="absolute inset-x-0 -bottom-3 h-[2px] bg-[#DC3F27]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
-          {/* Topic Pills */}
-          <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-[#546E7E]">
-              Choose a category
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {PRAYER_TAGS.map((t) => (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input
+                type="text"
+                maxLength={80}
+                value={authorName}
+                onChange={(e) => setAuthorName(e.target.value)}
+                placeholder="First name (leave blank to stay anonymous)"
+                className="w-full border border-white/15 bg-[#0A0B0E] px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#DC3F27] focus:outline-none"
+              />
+
+              <div
+                role="group"
+                aria-label="Prayer visibility"
+                className="grid grid-cols-2 gap-2"
+              >
                 <button
-                  key={t.id}
                   type="button"
-                  onClick={() => setSelectedTag(t.id)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                    selectedTag === t.id
-                      ? "bg-ink text-white shadow-sm"
-                      : "bg-paper text-[#466070] hover:bg-well hover:text-ink"
+                  onClick={() => setIsPublic(true)}
+                  className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 border px-3 text-xs font-bold uppercase tracking-[0.08em] transition ${
+                    isPublic
+                      ? "border-[#DC3F27] bg-[#DC3F27] text-white"
+                      : "border-white/15 bg-[#0A0B0E] text-white/60 hover:text-white"
                   }`}
                 >
-                  {t.label}
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>Public Wall</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPublic(false)}
+                  className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 border px-3 text-xs font-bold uppercase tracking-[0.08em] transition ${
+                    !isPublic
+                      ? "border-[#DC3F27] bg-[#DC3F27] text-white"
+                      : "border-white/15 bg-[#0A0B0E] text-white/60 hover:text-white"
+                  }`}
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>Leaders Only</span>
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              rows={3}
+              required
+              maxLength={760}
+              value={requestText}
+              onChange={(e) => setRequestText(e.target.value)}
+              placeholder="Write your prayer request or praise report..."
+              className="w-full border border-white/15 bg-[#0A0B0E] px-4 py-3.5 font-serif text-base text-white placeholder:text-white/40 focus:border-[#DC3F27] focus:outline-none"
+            />
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/45">
+                Starters:
+              </span>
+              {QUICK_STARTERS.map((starter, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setRequestText(starter)}
+                  className="border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-white/70 transition hover:border-white/30 hover:text-white"
+                >
+                  {starter.slice(0, 36)}...
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <input
-              type="text"
-              maxLength={80}
-              value={authorName}
-              onChange={(e) => setAuthorName(e.target.value)}
-              placeholder="Your first name (leave blank to stay anonymous)"
-              className="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
-            />
-
-            <div
-              role="group"
-              aria-label="Prayer visibility"
-              className="grid grid-cols-2 gap-2"
-            >
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span className="text-xs text-white/50">
+                {isPublic
+                  ? "Appears on the Prayer Wall so everyone can pray with you."
+                  : "Private: visible only to ministry leaders."}
+              </span>
               <button
-                type="button"
-                onClick={() => setIsPublic(true)}
-                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition ${
-                  isPublic
-                    ? "border-ink bg-ink text-white"
-                    : "border-hairline bg-paper text-[#466070] hover:text-ink"
-                }`}
+                type="submit"
+                disabled={submitting}
+                className="btn-copper inline-flex h-11 items-center gap-2 px-6 text-xs font-bold uppercase tracking-[0.12em] disabled:opacity-60"
               >
-                <Globe className="h-3.5 w-3.5" />
-                <span>Public Wall</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPublic(false)}
-                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition ${
-                  !isPublic
-                    ? "border-ink bg-ink text-white"
-                    : "border-hairline bg-paper text-[#466070] hover:text-ink"
-                }`}
-              >
-                <Lock className="h-3.5 w-3.5" />
-                <span>Leaders Only</span>
+                <Send className="h-3.5 w-3.5" />
+                <span>
+                  {submitting
+                    ? "Sending..."
+                    : isPublic
+                      ? "Post to Sanctuary Wall"
+                      : "Send Privately"}
+                </span>
               </button>
             </div>
-          </div>
+          </form>
+        </section>
+      )}
 
-          <textarea
-            rows={3}
-            required
-            maxLength={760}
-            value={requestText}
-            onChange={(e) => setRequestText(e.target.value)}
-            placeholder="Share your request or praise report..."
-            className="w-full rounded-lg border border-hairline bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
-          />
-
-          {/* Quick Starters */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-semibold text-[#546E7E]">
-              Quick starters:
-            </span>
-            {QUICK_STARTERS.map((starter, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setRequestText(starter)}
-                className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-medium text-[#466070] transition hover:bg-well hover:text-ink"
-              >
-                {starter.slice(0, 36)}...
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span className="text-xs text-[#546E7E]">
-              {isPublic
-                ? "Visible on the Prayer Wall so everyone can pray with you."
-                : "Private: only ministry leaders signed into /admin can see this."}
-            </span>
+      {/* Underlined Filter Tabs */}
+      <div className="no-scrollbar flex items-center gap-6 overflow-x-auto border-b border-white/15 pb-3">
+        <button
+          type="button"
+          onClick={() => setFilterTag("all")}
+          className={`relative shrink-0 whitespace-nowrap pb-1 text-xs font-bold uppercase tracking-[0.12em] transition ${
+            filterTag === "all"
+              ? "text-white"
+              : "text-white/50 hover:text-white"
+          }`}
+        >
+          All ({prayers.length})
+          {filterTag === "all" && (
+            <span className="absolute inset-x-0 -bottom-3 h-[2px] bg-[#DC3F27]" />
+          )}
+        </button>
+        {PRAYER_TAGS.map((t) => {
+          const active = filterTag === t.id;
+          return (
             <button
-              type="submit"
-              disabled={submitting}
-              className="btn-copper inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
-            >
-              <Send className="h-3.5 w-3.5" />
-              <span>
-                {submitting
-                  ? "Submitting..."
-                  : isPublic
-                  ? "Post to Prayer Wall"
-                  : "Send Privately to Leaders"}
-              </span>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      {/* Filterable Community Prayer Cards */}
-      <section className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
-          <h2 className="font-heading text-2xl font-semibold text-ink">
-            Community Prayer Cards
-          </h2>
-          <div className="flex flex-wrap gap-1.5">
-            <button
+              key={t.id}
               type="button"
-              onClick={() => setFilterTag("all")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                filterTag === "all"
-                  ? "bg-ink text-white"
-                  : "bg-white text-[#466070] hover:bg-well hover:text-ink"
+              onClick={() => setFilterTag(t.id)}
+              className={`relative shrink-0 whitespace-nowrap pb-1 text-xs font-bold uppercase tracking-[0.12em] transition ${
+                active ? "text-white" : "text-white/50 hover:text-white"
               }`}
             >
-              All ({prayers.length})
+              {t.label}
+              {active && (
+                <span className="absolute inset-x-0 -bottom-3 h-[2px] bg-[#DC3F27]" />
+              )}
             </button>
-            {PRAYER_TAGS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setFilterTag(t.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  filterTag === t.id
-                    ? "bg-ink text-white"
-                    : "bg-white text-[#466070] hover:bg-well hover:text-ink"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
+          );
+        })}
+      </div>
+
+      {/* Candlelit Borderless Sanctuary Entries */}
+      {visiblePrayers.length === 0 ? (
+        <div className="border border-white/10 bg-[#12141B] p-12 text-center">
+          <p className="font-display text-2xl font-extrabold uppercase italic text-white">
+            No requests in this category yet
+          </p>
+          <p className="mt-2 font-serif text-base italic text-white/60">
+            &ldquo;Pray without ceasing.&rdquo; (1 Thessalonians 5:17)
+          </p>
         </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {visiblePrayers.map((item) => {
+            const hasPrayed = prayedIds.includes(item.id);
+            const { tag, cleanText } = extractTagAndText(item.requestText);
+            const tagMeta =
+              PRAYER_TAGS.find((t) => t.id === tag) || PRAYER_TAGS[0];
 
-        {visiblePrayers.length === 0 ? (
-          <div className="editorial-card p-10 text-center">
-            <p className="font-heading text-lg font-semibold text-ink">
-              No prayer cards in this category yet.
-            </p>
-            <p className="mt-1.5 text-sm italic text-[#466070]">
-              &ldquo;Pray without ceasing.&rdquo; (1 Thessalonians 5:17)
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {visiblePrayers.map((item) => {
-              const hasPrayed = prayedIds.includes(item.id);
-              const { tag, cleanText } = extractTagAndText(item.requestText);
-              const tagMeta =
-                PRAYER_TAGS.find((t) => t.id === tag) || PRAYER_TAGS[0];
-
-              return (
-                <article
-                  key={item.id}
-                  className="editorial-card relative flex flex-col justify-between gap-5 overflow-hidden p-6 pt-7"
-                >
-                  <span
-                    className={`absolute left-0 right-0 top-0 h-1.5 ${tagMeta.bar}`}
-                    aria-hidden="true"
-                  />
-
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 font-semibold ${tagMeta.chip}`}
-                      >
-                        {tagMeta.label}
-                      </span>
-                      <span className="tabular-nums text-[#546E7E]">
-                        {item.authorName || "Anonymous"} ·{" "}
-                        {new Date(item.createdAt).toLocaleDateString(undefined, {
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </span>
-                    </div>
-                    <p className="text-[15.5px] leading-relaxed text-ink">
-                      {cleanText}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-hairline pt-4">
-                    <span className="text-xs font-medium text-[#546E7E] tabular-nums">
-                      {item.prayedCount === 0
-                        ? "Be the first to pray"
-                        : `${item.prayedCount} ${
-                            item.prayedCount === 1 ? "person" : "people"
-                          } prayed`}
+            return (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between gap-6 border border-white/12 bg-[#12141B] p-6 transition hover:border-white/25"
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.14em]">
+                    <span className={tagMeta.accent}>{tagMeta.label}</span>
+                    <span className="tabular-nums text-white/45">
+                      {item.authorName || "Anonymous"} ·{" "}
+                      {formatShortDate(item.createdAt)}
                     </span>
-                    <button
-                      type="button"
-                      disabled={hasPrayed}
-                      onClick={() => void handlePray(item.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                        hasPrayed
-                          ? "bg-emerald-50 text-emerald-800"
-                          : "btn-ink"
-                      }`}
-                    >
-                      <HandHeart className="h-3.5 w-3.5" />
-                      <span>{hasPrayed ? "Prayed ✓" : "I Prayed for You"}</span>
-                    </button>
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
+                  <p className="font-serif text-lg leading-relaxed text-white/95">
+                    {cleanText}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                  <span className="text-xs font-medium tabular-nums text-white/55">
+                    {item.prayedCount === 0
+                      ? "Be the first to pray"
+                      : `${item.prayedCount} ${
+                          item.prayedCount === 1 ? "person" : "people"
+                        } prayed`}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={hasPrayed}
+                    onClick={() => void handlePray(item.id)}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition ${
+                      hasPrayed
+                        ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                        : "btn-copper"
+                    }`}
+                  >
+                    <HandHeart className="h-3.5 w-3.5" />
+                    <span>{hasPrayed ? "Prayed ✓" : "I Prayed"}</span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

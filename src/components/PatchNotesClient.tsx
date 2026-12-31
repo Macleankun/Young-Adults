@@ -10,10 +10,7 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react";
-import type {
-  PatchNoteCategory,
-  PatchNoteRelease,
-} from "@/data/patchNotes";
+import type { PatchNoteCategory, PatchNoteRelease } from "@/data/patchNotes";
 
 interface PatchNotesClientProps {
   releases: PatchNoteRelease[];
@@ -34,28 +31,28 @@ const CATEGORY_META: Record<
   PatchNoteCategory,
   {
     label: string;
-    badgeClass: string;
+    accent: string;
     Icon: React.ComponentType<{ className?: string }>;
   }
 > = {
   feature: {
     label: "New Feature",
-    badgeClass: "bg-[#FBF0EA] text-copper",
+    accent: "text-[#DC3F27]",
     Icon: Sparkles,
   },
   books: {
     label: "New Books",
-    badgeClass: "bg-emerald-50 text-emerald-800",
+    accent: "text-emerald-800",
     Icon: BookOpen,
   },
   content: {
     label: "New Content",
-    badgeClass: "bg-well text-ink",
+    accent: "text-[#111215]",
     Icon: FileText,
   },
   improvement: {
     label: "Improvement",
-    badgeClass: "bg-paper text-[#466070]",
+    accent: "text-[#52555D]",
     Icon: Wrench,
   },
 };
@@ -90,11 +87,11 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
   );
 
   return (
-    <div className="space-y-8">
-      {/* Filter Controls + Search */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-10">
+      {/* Underlined Filter Tabs + Search */}
+      <div className="flex flex-col gap-5 border-b border-[#D5D1C8] pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="no-scrollbar flex gap-2 overflow-x-auto pb-1"
+          className="no-scrollbar flex items-center gap-6 overflow-x-auto"
           role="group"
           aria-label="Filter patch notes by type"
         >
@@ -105,100 +102,98 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
                 key={f.id}
                 type="button"
                 onClick={() => setCategory(f.id)}
-                className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                className={`relative shrink-0 whitespace-nowrap pb-2 text-xs font-bold uppercase tracking-[0.12em] transition ${
                   active
-                    ? "bg-ink text-white shadow-sm"
-                    : "bg-white text-[#466070] shadow-sm hover:bg-well hover:text-ink"
+                    ? "text-[#111215]"
+                    : "text-[#6D7078] hover:text-[#111215]"
                 }`}
               >
                 {f.label}
+                {active && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                )}
               </button>
             );
           })}
         </div>
 
-        <div className="relative w-full sm:max-w-xs">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6C8494]" />
+        <div className="relative w-full lg:max-w-xs">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D7078]" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search updates, books, features..."
             aria-label="Search patch notes"
-            className="w-full rounded-lg border border-hairline bg-white py-2 pl-10 pr-4 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
+            className="w-full border border-[#D5D1C8] bg-white py-2 pl-9 pr-4 text-sm text-[#111215] placeholder-[#7B7E86] focus:border-[#111215] focus:outline-none"
           />
         </div>
       </div>
 
-      <p className="text-xs font-medium text-[#546E7E]">
+      <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6D7078]">
         Showing {totalMatchingItems}{" "}
         {totalMatchingItems === 1 ? "change" : "changes"} across{" "}
         {filteredReleases.length}{" "}
-        {filteredReleases.length === 1 ? "update" : "updates"}
+        {filteredReleases.length === 1 ? "release" : "releases"}
       </p>
 
-      {/* Release Timeline */}
+      {/* Open Architectural Release Ledger */}
       {filteredReleases.length > 0 ? (
-        <div className="space-y-8">
+        <div className="divide-y divide-[#D5D1C8] border-b border-[#D5D1C8]">
           {filteredReleases.map((release) => (
             <article
               key={release.id}
-              className="editorial-card overflow-hidden p-6 sm:p-8"
+              className="grid grid-cols-1 gap-8 py-10 first:pt-2 lg:grid-cols-[0.34fr_0.66fr]"
             >
-              {/* Release Header */}
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-5">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-ink px-3 py-0.5 font-semibold text-white">
-                      {release.version}
+              {/* Sticky Left Release Column */}
+              <div className="space-y-2.5 lg:sticky lg:top-24 lg:self-start">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em]">
+                  <span className="bg-[#0A0B0E] px-2.5 py-1 text-white">
+                    {release.version}
+                  </span>
+                  {release.isLatest && (
+                    <span className="bg-[#DC3F27] px-2.5 py-1 text-white">
+                      Latest
                     </span>
-                    {release.isLatest && (
-                      <span className="rounded-full bg-[#FBF0EA] px-2.5 py-0.5 font-semibold text-copper">
-                        Latest
-                      </span>
-                    )}
-                    <span className="font-medium text-[#546E7E]">
-                      {release.date}
-                    </span>
-                  </div>
-                  <h2 className="font-heading text-2xl font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[1.75rem]">
-                    {release.headline}
-                  </h2>
-                  <p className="max-w-[65ch] text-sm leading-relaxed text-[#466070]">
-                    {release.summary}
-                  </p>
+                  )}
                 </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#6D7078]">
+                  {release.date}
+                </p>
+                <h2 className="font-display text-3xl font-extrabold uppercase italic leading-[0.98] text-[#111215]">
+                  {release.headline}
+                </h2>
+                <p className="text-sm leading-relaxed text-[#52555D]">
+                  {release.summary}
+                </p>
               </div>
 
-              {/* Release Items */}
-              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {/* Right Release Entries */}
+              <div className="divide-y divide-[#E2DFD7] border-t border-[#E2DFD7] lg:border-t-0">
                 {release.items.map((item, idx) => {
                   const meta = CATEGORY_META[item.category];
                   const Icon = meta.Icon;
                   return (
                     <div
                       key={`${release.id}-${idx}`}
-                      className="flex flex-col justify-between gap-3.5 rounded-xl border border-hairline bg-paper/65 p-4 sm:p-5"
+                      className="space-y-2 py-5 first:pt-0"
                     >
-                      <div className="space-y-2">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
-                        >
-                          <Icon className="h-3 w-3" />
-                          <span>{meta.label}</span>
-                        </span>
-                        <h3 className="font-heading text-lg font-semibold leading-snug text-ink">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-[#466070]">
-                          {item.description}
-                        </p>
-                      </div>
-
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] ${meta.accent}`}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                        <span>{meta.label}</span>
+                      </span>
+                      <h3 className="text-lg font-bold leading-snug text-[#111215]">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[#52555D]">
+                        {item.description}
+                      </p>
                       {item.href && item.linkLabel && (
                         <Link
                           href={item.href}
-                          className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-ink transition hover:text-copper"
+                          className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-[0.1em] text-[#111215] transition hover:text-[#DC3F27]"
                         >
                           <span>{item.linkLabel}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -212,9 +207,9 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
           ))}
         </div>
       ) : (
-        <div className="editorial-card p-10 text-center">
-          <p className="text-sm font-semibold text-ink">
-            No patch notes matched that filter or search.
+        <div className="border border-[#D5D1C8] bg-white p-12 text-center">
+          <p className="font-display text-2xl font-extrabold uppercase italic text-[#111215]">
+            No patch notes matched
           </p>
           <button
             type="button"
@@ -222,7 +217,7 @@ export function PatchNotesClient({ releases }: PatchNotesClientProps) {
               setCategory("all");
               setSearch("");
             }}
-            className="btn-outline mt-4 inline-flex items-center rounded-lg px-4 py-2 text-xs font-semibold"
+            className="btn-ink mt-4 inline-flex h-10 items-center px-5 text-xs font-bold uppercase tracking-[0.12em]"
           >
             Show All Updates
           </button>

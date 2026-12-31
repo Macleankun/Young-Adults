@@ -14,6 +14,20 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const EVENT_GALLERIES: Record<string, string[]> = {
+  "youth-hike": [
+    "/images/gallery/youth-hike-2.jpg",
+    "/images/gallery/youth-hike-1.jpg",
+    "/images/gallery/youth-hike-3.jpg",
+  ],
+  "youth-picnic": [
+    "/images/gallery/youth-picnic-1.jpg",
+    "/images/gallery/youth-picnic-2.jpg",
+    "/images/gallery/youth-picnic-3.jpg",
+  ],
+  vespers: ["/images/gallery/masks-we-wear-1.jpg"],
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -47,93 +61,115 @@ export default async function EventDetailPage({
     getRatingSummary("event", ev.id),
     listShoeBoxNotes("event", ev.id),
   ]);
+  const photos = EVENT_GALLERIES[ev.id] || ["/images/gallery/youth-picnic-1.jpg"];
 
   return (
-    <div className="animate-fade-up flex flex-col gap-7">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/events"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#466070] transition hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Events</span>
-        </Link>
-
-        <ShareWhatsAppButton
-          message={`Check out "${ev.title}" (${ev.date} at ${ev.location}) with LCC Young Adults:`}
-          path={`/events/${ev.id}`}
-          targetId={ev.id}
-          trackLabel={`Shared Event: ${ev.title}`}
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Event Cover */}
+      <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-24 text-white sm:pb-20 sm:pt-32">
+        <img
+          src={photos[0]}
+          alt={ev.title}
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
         />
-      </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0B0E] via-[#0A0B0E]/70 to-[#0A0B0E]/55"
+        />
 
-      <section className="editorial-card p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-well px-3 py-0.5 text-ink">
-            {ev.category}
-          </span>
-          {ev.isPopular && (
-            <span className="rounded-full bg-crimson/10 px-3 py-0.5 text-crimson">
-              Popular
-            </span>
-          )}
-        </div>
+        <div className="relative z-10 mx-auto max-w-[1180px] space-y-6 px-5 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/75 transition hover:text-[#DC3F27]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>All Events</span>
+            </Link>
 
-        <h1 className="font-heading mt-3 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
-          {ev.title}
-        </h1>
+            <ShareWhatsAppButton
+              message={`Check out "${ev.title}" (${ev.date} at ${ev.location}) with LCC Young Adults:`}
+              path={`/events/${ev.id}`}
+              targetId={ev.id}
+              trackLabel={`Shared Event: ${ev.title}`}
+            />
+          </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-3.5 text-xs text-[#466070]">
-          <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Calendar className="h-3.5 w-3.5 text-[#5E7888]" />
-            {ev.date}
-          </span>
-          <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Clock className="h-3.5 w-3.5 text-[#5E7888]" />
-            {ev.time}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-gold" />
-            {ev.location}
-          </span>
-        </div>
-
-        <p className="mt-5 text-sm leading-relaxed text-[#2C4657] sm:text-base">
-          {ev.description}
-        </p>
-      </section>
-
-      {ev.googlePhotosLink && (
-        <div className="editorial-card flex flex-col items-center justify-between gap-4 bg-paper p-6 text-center sm:flex-row sm:text-left">
-          <div>
-            <h2 className="font-heading text-base font-bold text-ink">
-              Event Google Photos Album
-            </h2>
-            <p className="mt-0.5 text-sm text-[#466070]">
-              View and download all pictures from this gathering.
+          <div className="space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F27D63]">
+              {ev.category}
+            </p>
+            <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.94] text-white sm:text-7xl">
+              {ev.title}
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+              {ev.description}
             </p>
           </div>
-          <TrackedExternalLink
-            href={ev.googlePhotosLink}
-            eventName="open_photo_album"
-            label={`Photo Album: ${ev.title}`}
-            targetId={ev.id}
-            className="btn-ink inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
-          >
-            <span>Open Album</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </TrackedExternalLink>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/15 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-white/75">
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Calendar className="h-3.5 w-3.5 text-[#DC3F27]" />
+              {ev.date}
+            </span>
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Clock className="h-3.5 w-3.5 text-white/50" />
+              {ev.time}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#DC3F27]" />
+              {ev.location}
+            </span>
+          </div>
+
+          {ev.googlePhotosLink && (
+            <TrackedExternalLink
+              href={ev.googlePhotosLink}
+              eventName="open_photo_album"
+              label={`Photo Album: ${ev.title}`}
+              targetId={ev.id}
+              className="btn-copper inline-flex h-11 items-center gap-2 px-6 text-xs font-bold uppercase tracking-[0.12em]"
+            >
+              <span>Open Full Google Photos Album</span>
+              <ArrowRight className="h-4 w-4" />
+            </TrackedExternalLink>
+          )}
         </div>
+      </section>
+
+      {/* Real Event Photo Triptych */}
+      {photos.length > 1 && (
+        <section className="w-full bg-[#111318] py-12">
+          <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-4 px-5 sm:grid-cols-3 sm:px-8">
+            {photos.map((src, i) => (
+              <div
+                key={src}
+                className="aspect-[4/3] overflow-hidden bg-black ring-1 ring-white/10"
+              >
+                <img
+                  src={src}
+                  alt={`${ev.title} photo ${i + 1}`}
+                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
-      <InteractiveEngagement
-        targetType="event"
-        targetId={ev.id}
-        title={ev.title}
-        showRatings={!upcoming}
-        initialRating={initialRating}
-        initialNotes={initialNotes}
-      />
+      {/* Ratings & Shoe Box */}
+      <section className="w-full bg-[#F4F3EF] py-14 sm:py-16">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <InteractiveEngagement
+            targetType="event"
+            targetId={ev.id}
+            title={ev.title}
+            showRatings={!upcoming}
+            initialRating={initialRating}
+            initialNotes={initialNotes}
+          />
+        </div>
+      </section>
     </div>
   );
 }

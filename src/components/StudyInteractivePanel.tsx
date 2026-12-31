@@ -92,7 +92,7 @@ export function StudyInteractivePanel({
       }
       setPosts((prev) => [data.post as CommunityPost, ...prev]);
       setAnswer("");
-      showToast("Ice breaker response shared!", "success");
+      showToast("Response shared to the study board!", "success");
     } catch {
       showToast("Network error while sharing.", "amber");
     } finally {
@@ -106,259 +106,266 @@ export function StudyInteractivePanel({
       : 0;
 
   return (
-    <div className="space-y-6">
-      {/* Interactive Key Takeaways Cards (Larger, Tactile, Checkable!) */}
-      <section className="editorial-card p-6 sm:p-8">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
-          <div>
-            <p className="text-xs font-semibold text-copper">
-              Interactive Study Takeaways
-            </p>
-            <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
-              Key Points Discussed
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              Tap each takeaway as you reflect on it or apply it this week.
-            </p>
-          </div>
-          <div className="flex items-center gap-2.5 text-xs font-semibold tabular-nums text-ink">
-            <span>
-              {checked.length}/{keyPoints.length} reflected
-            </span>
-            <div className="h-2 w-24 overflow-hidden rounded-full bg-well">
-              <div
-                className="h-full rounded-full bg-copper transition-all"
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 grid grid-cols-1 gap-3.5">
-          {keyPoints.map((pt, idx) => {
-            const isDone = checked.includes(idx);
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => togglePoint(idx)}
-                className={`group flex w-full items-start gap-4 rounded-xl border p-4 text-left transition sm:p-5 ${
-                  isDone
-                    ? "border-emerald-700/35 bg-emerald-50/70"
-                    : "border-hairline bg-paper/65 hover:border-copper hover:bg-white"
-                }`}
-              >
-                <span className="mt-0.5 shrink-0">
-                  {isDone ? (
-                    <CheckCircle2 className="h-6 w-6 text-emerald-700" />
-                  ) : (
-                    <Circle className="h-6 w-6 text-[#6C8494] group-hover:text-copper" />
-                  )}
+    <div className="w-full">
+      {/* Light Editorial Band: Interactive Key Takeaways + Live Ice Breaker */}
+      <section className="w-full bg-[#F4F3EF] py-14 text-[#111215] sm:py-20">
+        <div className="mx-auto max-w-[1180px] space-y-14 px-5 sm:px-8">
+          {/* Takeaways Checklist (Open Architectural Ledger, No Puffy Boxes) */}
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#111215]/15 pb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DC3F27]">
+                  Interactive Study Takeaways
+                </p>
+                <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic tracking-[0.02em] text-[#111215] sm:text-5xl">
+                  Key Points Discussed
+                </h2>
+              </div>
+              <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.1em] tabular-nums text-[#111215]">
+                <span>
+                  {checked.length}/{keyPoints.length} Reflected
                 </span>
-                <div className="min-w-0 flex-1">
-                  <span className="text-xs font-bold uppercase tracking-wide text-copper tabular-nums">
-                    Takeaway 0{idx + 1}
-                  </span>
-                  <p
-                    className={`mt-1 text-base leading-relaxed sm:text-[17px] ${
-                      isDone
-                        ? "font-medium text-emerald-950"
-                        : "font-medium text-ink"
+                <div className="h-1.5 w-28 overflow-hidden bg-[#D9D6CE]">
+                  <div
+                    className="h-full bg-[#DC3F27] transition-all duration-300"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#D5D1C8] border-b border-[#D5D1C8]">
+              {keyPoints.map((pt, idx) => {
+                const isDone = checked.includes(idx);
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => togglePoint(idx)}
+                    className={`group flex w-full items-start gap-5 py-5 text-left transition ${
+                      isDone ? "bg-emerald-950/[0.04] px-3" : "hover:bg-white/70 hover:px-3"
                     }`}
                   >
-                    {pt}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Interactive Ice Breaker Prompt & Live Responses */}
-      <section className="editorial-card border-l-4 border-copper p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Conversation Starter</span>
-            </p>
-            <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
-              Ice Breaker
-            </h2>
+                    <span className="mt-1 shrink-0 font-display text-2xl font-extrabold tabular-nums text-[#DC3F27]">
+                      0{idx + 1}
+                    </span>
+                    <p
+                      className={`min-w-0 flex-1 text-base leading-relaxed sm:text-[17px] ${
+                        isDone
+                          ? "font-medium text-emerald-900"
+                          : "font-medium text-[#111215]"
+                      }`}
+                    >
+                      {pt}
+                    </p>
+                    <span className="mt-1 shrink-0">
+                      {isDone ? (
+                        <CheckCircle2 className="h-5 w-5 text-emerald-700" />
+                      ) : (
+                        <Circle className="h-5 w-5 text-[#9EA0A6] group-hover:text-[#DC3F27]" />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <Link
-            href="/community"
-            className="text-xs font-semibold text-ink underline decoration-hairline underline-offset-4 hover:text-copper"
-          >
-            See all community answers
-          </Link>
-        </div>
 
-        <blockquote
-          key={activePrompt}
-          className="animate-pan-content mt-4 rounded-xl bg-[#FBF0EA] px-5 py-4 font-heading text-lg font-medium leading-snug text-ink sm:text-xl"
-        >
-          &ldquo;{activePrompt}&rdquo;
-        </blockquote>
+          {/* Live Ice Breaker & Community Responses */}
+          <div className="border-l-4 border-[#DC3F27] bg-white p-6 sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#DC3F27]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Conversation Starter</span>
+                </p>
+                <h2 className="font-display mt-1 text-3xl font-extrabold uppercase italic text-[#111215]">
+                  Ice Breaker
+                </h2>
+              </div>
+              <Link
+                href="/community"
+                className="text-xs font-bold uppercase tracking-[0.1em] text-[#111215] underline decoration-[#DC3F27] underline-offset-4 hover:text-[#DC3F27]"
+              >
+                All community answers
+              </Link>
+            </div>
 
-        {extraIceBreakers && extraIceBreakers.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {[iceBreaker, ...extraIceBreakers].map((prompt, i) => {
-              const selected = activePrompt === prompt;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setActivePrompt(prompt)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                    selected
-                      ? "bg-ink text-white"
-                      : "border border-hairline bg-paper text-[#466070] hover:border-copper hover:text-ink"
-                  }`}
-                >
-                  Prompt {i + 1}
-                </button>
-              );
-            })}
-          </div>
-        )}
+            {extraIceBreakers && extraIceBreakers.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-4 border-b border-[#E6E3DC] pb-3">
+                {[iceBreaker, ...extraIceBreakers].map((prompt, i) => {
+                  const selected = activePrompt === prompt;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setActivePrompt(prompt)}
+                      className={`relative pb-1 text-xs font-bold uppercase tracking-[0.12em] transition ${
+                        selected
+                          ? "text-[#111215]"
+                          : "text-[#6D7078] hover:text-[#111215]"
+                      }`}
+                    >
+                      Prompt 0{i + 1}
+                      {selected && (
+                        <span className="absolute inset-x-0 -bottom-3 h-[2px] bg-[#DC3F27]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-        <form
-          onSubmit={(e) => void handleIcebreakerSubmit(e)}
-          className="mt-5 space-y-3"
-        >
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[0.38fr_0.62fr]">
-            <input
-              type="text"
-              maxLength={48}
-              value={author}
-              onChange={(e) => setAuthor(e.target.value)}
-              placeholder="Name (optional, blank = Anonymous)"
-              className="rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
-            />
-            <div className="flex gap-2">
+            <blockquote
+              key={activePrompt}
+              className="animate-pan-content mt-5 font-serif text-xl font-medium leading-snug text-[#111215] sm:text-2xl"
+            >
+              &ldquo;{activePrompt}&rdquo;
+            </blockquote>
+
+            <form
+              onSubmit={(e) => void handleIcebreakerSubmit(e)}
+              className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-[0.34fr_0.66fr]"
+            >
               <input
                 type="text"
-                required
-                maxLength={300}
-                value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                placeholder="Share your honest answer to this ice breaker..."
-                className="flex-1 rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:bg-white focus:outline-none"
+                maxLength={48}
+                value={author}
+                onChange={(e) => setAuthor(e.target.value)}
+                placeholder="Name (optional, blank = Anonymous)"
+                className="border border-[#D5D1C8] bg-[#F4F3EF] px-3.5 py-2.5 text-sm text-[#111215] placeholder-[#7B7E86] focus:border-[#111215] focus:bg-white focus:outline-none"
               />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="btn-copper inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold disabled:opacity-60"
-              >
-                <Send className="h-3.5 w-3.5" />
-                <span>{submitting ? "..." : "Share"}</span>
-              </button>
-            </div>
-          </div>
-        </form>
-
-        {posts.length > 0 && (
-          <div className="mt-5 space-y-2.5 border-t border-hairline pt-4">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#546E7E]">
-              <MessageCircle className="h-3.5 w-3.5 text-copper" />
-              <span>Community Ice Breaker Responses ({posts.length})</span>
-            </p>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {posts.map((p) => (
-                <div
-                  key={p.id}
-                  className="rounded-lg border border-hairline bg-paper/70 px-4 py-3 text-sm"
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  required
+                  maxLength={300}
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  placeholder="Share your honest answer to this prompt..."
+                  className="flex-1 border border-[#D5D1C8] bg-[#F4F3EF] px-3.5 py-2.5 text-sm text-[#111215] placeholder-[#7B7E86] focus:border-[#111215] focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-copper inline-flex h-[42px] shrink-0 items-center gap-1.5 px-5 text-xs font-bold uppercase tracking-[0.1em] disabled:opacity-60"
                 >
-                  {p.promptQuestion && p.promptQuestion !== iceBreaker && (
-                    <p className="mb-1 text-[11px] font-semibold text-copper">
-                      Re: {p.promptQuestion}
-                    </p>
-                  )}
-                  <p className="leading-relaxed text-ink">&ldquo;{p.body}&rdquo;</p>
-                  <p className="mt-1.5 text-xs font-medium text-[#546E7E]">
-                    {p.authorName || "Anonymous"}
-                  </p>
+                  <Send className="h-3.5 w-3.5" />
+                  <span>{submitting ? "..." : "Share"}</span>
+                </button>
+              </div>
+            </form>
+
+            {posts.length > 0 && (
+              <div className="mt-6 space-y-3 border-t border-[#E6E3DC] pt-5">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#52555D]">
+                  <MessageCircle className="h-3.5 w-3.5 text-[#DC3F27]" />
+                  <span>Community Responses ({posts.length})</span>
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {posts.map((p) => (
+                    <div
+                      key={p.id}
+                      className="border border-[#E6E3DC] bg-[#F4F3EF]/70 px-4 py-3 text-sm"
+                    >
+                      {p.promptQuestion && p.promptQuestion !== iceBreaker && (
+                        <p className="mb-1 text-[11px] font-bold text-[#DC3F27]">
+                          Re: {p.promptQuestion}
+                        </p>
+                      )}
+                      <p className="leading-relaxed text-[#111215]">
+                        &ldquo;{p.body}&rdquo;
+                      </p>
+                      <p className="mt-1.5 text-xs font-semibold text-[#6D7078]">
+                        {p.authorName || "Anonymous"}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </section>
 
-      {/* Real Questions Asked in the Room */}
-      {discussionQuestions && discussionQuestions.length > 0 && (
-        <section className="editorial-card p-6 sm:p-8">
-          <div className="border-b border-hairline pb-4">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
-              <HelpCircle className="h-3.5 w-3.5" />
-              <span>From Our Live Discussion</span>
-            </p>
-            <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
-              Questions Asked in the Room
-            </h2>
-            <p className="mt-1 text-sm text-[#466070]">
-              Real questions raised by young adults during this session. Tap any
-              question to load it into the response box above and share your view.
-            </p>
-          </div>
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {discussionQuestions.map((q, idx) => {
-              const isSelected = activePrompt === q;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => {
-                    setActivePrompt(q);
-                    showToast(
-                      "Question selected! Scroll up to the response box to share your answer.",
-                      "success"
-                    );
-                  }}
-                  className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
-                    isSelected
-                      ? "border-copper bg-[#FBF0EA]/80"
-                      : "border-hairline bg-paper/65 hover:border-copper hover:bg-white"
-                  }`}
-                >
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-well text-xs font-bold tabular-nums text-ink">
-                    {idx + 1}
-                  </span>
-                  <span className="text-sm font-medium leading-relaxed text-ink">
-                    {q}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      {/* Dark Cinema Documentary Band: Room Questions & Pull Quotes */}
+      {((discussionQuestions && discussionQuestions.length > 0) ||
+        (memorableQuotes && memorableQuotes.length > 0)) && (
+        <section className="w-full bg-[#0E1015] py-16 text-white sm:py-20">
+          <div className="mx-auto max-w-[1180px] space-y-14 px-5 sm:px-8">
+            {discussionQuestions && discussionQuestions.length > 0 && (
+              <div className="space-y-6">
+                <div className="border-b border-white/15 pb-4">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+                    <HelpCircle className="h-3.5 w-3.5" />
+                    <span>From Our Live Discussion</span>
+                  </p>
+                  <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic text-white">
+                    Questions Asked in the Room
+                  </h2>
+                  <p className="mt-1 text-sm text-white/60">
+                    Tap any question to load it into the response box above and
+                    add your perspective.
+                  </p>
+                </div>
 
-      {/* Memorable Quotes & Practical Counsel */}
-      {memorableQuotes && memorableQuotes.length > 0 && (
-        <section className="editorial-card p-6 sm:p-8">
-          <div className="border-b border-hairline pb-4">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-copper">
-              <Quote className="h-3.5 w-3.5" />
-              <span>Voices From the Session</span>
-            </p>
-            <h2 className="font-heading mt-1 text-2xl font-semibold text-ink">
-              Memorable Quotes &amp; Practical Advice
-            </h2>
-          </div>
-          <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
-            {memorableQuotes.map((quote, idx) => (
-              <blockquote
-                key={idx}
-                className="flex flex-col justify-between rounded-xl border border-hairline bg-paper/60 p-4 text-sm leading-relaxed text-ink"
-              >
-                <p className="font-heading text-[15.5px] font-medium leading-relaxed text-ink">
-                  {quote}
-                </p>
-              </blockquote>
-            ))}
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                  {discussionQuestions.map((q, idx) => {
+                    const isSelected = activePrompt === q;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          setActivePrompt(q);
+                          showToast(
+                            "Question loaded! Scroll up to the Ice Breaker box to share your answer.",
+                            "success"
+                          );
+                        }}
+                        className={`flex items-start gap-4 border p-4 text-left transition ${
+                          isSelected
+                            ? "border-[#DC3F27] bg-[#DC3F27]/15"
+                            : "border-white/15 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.06]"
+                        }`}
+                      >
+                        <span className="font-display text-xl font-extrabold tabular-nums text-[#F27D63]">
+                          0{idx + 1}
+                        </span>
+                        <span className="text-sm font-medium leading-relaxed text-white/90">
+                          {q}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {memorableQuotes && memorableQuotes.length > 0 && (
+              <div className="space-y-6">
+                <div className="border-b border-white/15 pb-4">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F27D63]">
+                    <Quote className="h-3.5 w-3.5" />
+                    <span>Voices From the Session</span>
+                  </p>
+                  <h2 className="font-display mt-1 text-4xl font-extrabold uppercase italic text-white">
+                    Memorable Quotes &amp; Advice
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {memorableQuotes.map((quote, idx) => (
+                    <blockquote
+                      key={idx}
+                      className="border-l-2 border-[#DC3F27] pl-5 font-serif text-lg leading-relaxed text-white/90"
+                    >
+                      {quote}
+                    </blockquote>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}

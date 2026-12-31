@@ -99,7 +99,7 @@ export function PageTransitionShell({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
-  const isHome = pathname === "/";
+  const isContainedUtility = pathname.startsWith("/admin");
 
   const transitionClass =
     transitionDir === "forward"
@@ -134,7 +134,7 @@ export function PageTransitionShell({
         </div>
       )}
 
-      {isHome ? (
+      {!isContainedUtility ? (
         <main
           key={pathname}
           className={`relative z-10 flex w-full flex-1 flex-col ${transitionClass}`}

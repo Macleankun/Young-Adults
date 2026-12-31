@@ -48,11 +48,11 @@ export function ShareWhatsAppButton({
       onClick={handleShare}
       className={
         className ||
-        "btn-outline inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
+        "inline-flex min-h-[40px] items-center justify-center gap-2 border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-600 hover:text-white"
       }
     >
       <Share2
-        className={`h-3.5 w-3.5 ${className ? "text-current" : "text-emerald-700"}`}
+        className={`h-3.5 w-3.5 ${className ? "text-current" : "text-emerald-300"}`}
       />
       <span>{buttonLabel}</span>
     </button>

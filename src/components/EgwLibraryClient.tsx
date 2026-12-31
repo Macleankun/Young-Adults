@@ -679,70 +679,122 @@ export function EgwLibraryClient() {
   const totalNotesCount = Object.keys(notes).length;
 
   return (
-    <div className="animate-fade-up flex flex-col gap-10">
-      {/* Header */}
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold text-copper">
-            Spirit of Prophecy Library · All 18 Books Readable In-App
-          </p>
-          <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.5rem]">
-            Ellen G. White Library
-          </h1>
-          <p className="max-w-[62ch] text-sm leading-relaxed text-[#466070]">
-            Every book below opens directly inside our reader with line-level
-            reading spots, paragraph highlights, personal study notes, full-text
-            search, PDF downloads, and a shared comments &amp; Q&amp;A board.
-          </p>
-        </div>
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Dark Exhibition Archive Header */}
+      <section className="w-full bg-[#0A0B0E] pb-10 pt-28 text-white sm:pb-12 sm:pt-36">
+        <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+                Spirit of Prophecy Archive · All 18 Books Readable In-App
+              </p>
+              <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
+                Ellen G. White Library
+              </h1>
+              <p className="text-sm leading-relaxed text-white/70 sm:text-base">
+                Read every classic right inside the site with line-level reading
+                spots, 3-color highlighting, personal study notes, in-book
+                search, PDFs, and shared Q&amp;A.
+              </p>
+            </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            href="/community"
-            className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-          >
-            <MessageSquare className="h-3.5 w-3.5 text-copper" />
-            <span>Book Comments &amp; Q&amp;A Board</span>
-          </Link>
-          <a
-            href={egwArchiveSearchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-          >
-            <span>
-              {search.trim()
-                ? `Search "${search.trim()}" on EGW Estate`
-                : "EGW Estate Archive"}
-            </span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/community"
+                className="inline-flex h-10 items-center gap-2 border border-white/25 bg-white/5 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
+              >
+                <MessageSquare className="h-3.5 w-3.5 text-[#DC3F27]" />
+                <span>Book Q&amp;A Board</span>
+              </Link>
+              <a
+                href={egwArchiveSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-copper inline-flex h-10 items-center gap-1.5 px-4 text-xs font-bold uppercase tracking-[0.1em]"
+              >
+                <span>
+                  {search.trim()
+                    ? `Search "${search.trim()}"`
+                    : "EGW Estate Archive"}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Underlined Category Index + Search Directly on Dark Stage */}
+          <div className="flex flex-col gap-4 border-t border-white/15 pt-5 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              className="no-scrollbar flex items-center gap-4 overflow-x-auto sm:gap-5"
+              role="tablist"
+              aria-label="Filter Ellen G. White Books"
+            >
+              {EGW_CATEGORIES.map((cat) => {
+                const active = category === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setCategory(cat.id)}
+                    className={`relative shrink-0 whitespace-nowrap pb-2 text-xs font-bold uppercase tracking-[0.12em] transition ${
+                      active
+                        ? "text-white"
+                        : "text-white/55 hover:text-white/90"
+                    }`}
+                  >
+                    {cat.label}
+                    {active && (
+                      <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full lg:max-w-[260px]">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search titles, topics, SC, DA, GC..."
+                aria-label="Search Ellen G. White Library"
+                className="w-full border border-white/20 bg-[#141720] py-2 pl-9 pr-3 text-sm text-white placeholder-white/45 focus:border-[#DC3F27] focus:outline-none"
+              />
+            </div>
+          </div>
         </div>
-      </header>
+      </section>
+
+      {/* Warm Alabaster Bookshelf Exhibition */}
+      <div className="w-full bg-[#F4F3EF] py-12 sm:py-16">
+        <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
 
       {/* Continue Reading Banner (with exact line spot!) */}
       {recentEntry && (
-        <section className="editorial-card flex flex-wrap items-center justify-between gap-4 border-l-4 border-copper p-5">
-          <div className="flex items-start gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-copper/10 text-copper">
+        <section className="flex flex-wrap items-center justify-between gap-4 border-l-4 border-[#DC3F27] bg-white p-6">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0A0B0E] text-[#F27D63]">
               <BookMarked className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs font-semibold text-copper">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#DC3F27]">
                 {recentEntry.spot
                   ? `Stopped at Paragraph ${recentEntry.spot.paragraphIdx + 1}`
                   : "Continue Reading"}
               </p>
-              <h2 className="font-heading text-lg font-semibold text-ink">
+              <h2 className="font-display text-2xl font-extrabold uppercase italic text-[#111215]">
                 {recentEntry.book.title}
               </h2>
-              <p className="text-xs text-[#466070]">
+              <p className="text-xs font-medium text-[#52555D]">
                 {recentEntry.progress.chapterTitle} (Chapter{" "}
                 {recentEntry.progress.chapterIdx + 1} of{" "}
                 {recentEntry.progress.totalChapters})
               </p>
               {recentEntry.spot && (
-                <p className="mt-1 line-clamp-1 max-w-xl text-xs italic text-[#546E7E]">
+                <p className="mt-1 line-clamp-1 max-w-xl font-serif text-xs italic text-[#6D7078]">
                   &ldquo;{recentEntry.spot.snippet}...&rdquo;
                 </p>
               )}
@@ -752,7 +804,7 @@ export function EgwLibraryClient() {
           <button
             type="button"
             onClick={() => void openBookReader(recentEntry.book.id)}
-            className="btn-copper inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
+            className="btn-copper inline-flex h-10 items-center gap-2 px-5 text-xs font-bold uppercase tracking-[0.1em]"
           >
             <span>Resume Exact Spot</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -768,73 +820,32 @@ export function EgwLibraryClient() {
               key={bm.key}
               type="button"
               onClick={() => void openBookReader(bm.bookId, bm.chapterIdx)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-copper hover:text-copper"
+              className="inline-flex items-center gap-1.5 border border-[#D5D1C8] bg-white px-3 py-1.5 font-semibold text-[#111215] transition hover:border-[#DC3F27] hover:text-[#DC3F27]"
             >
-              <Bookmark className="h-3 w-3 fill-copper text-copper" />
+              <Bookmark className="h-3 w-3 fill-[#DC3F27] text-[#DC3F27]" />
               <span>
                 {bm.bookTitle}: {bm.chapterTitle}
               </span>
             </button>
           ))}
           {totalHighlightsCount > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FDE9DB] px-3 py-1.5 font-semibold text-ink">
-              <Highlighter className="h-3.5 w-3.5 text-copper" />
-              <span>{totalHighlightsCount} saved highlights</span>
+            <span className="inline-flex items-center gap-1.5 border border-[#D5D1C8] bg-white px-3 py-1.5 font-semibold text-[#111215]">
+              <Highlighter className="h-3.5 w-3.5 text-[#DC3F27]" />
+              <span>{totalHighlightsCount} highlights</span>
             </span>
           )}
           {totalNotesCount > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-well px-3 py-1.5 font-semibold text-ink">
-              <StickyNote className="h-3.5 w-3.5 text-ink" />
-              <span>{totalNotesCount} personal notes</span>
+            <span className="inline-flex items-center gap-1.5 border border-[#D5D1C8] bg-white px-3 py-1.5 font-semibold text-[#111215]">
+              <StickyNote className="h-3.5 w-3.5 text-[#111215]" />
+              <span>{totalNotesCount} notes</span>
             </span>
           )}
         </section>
       )}
 
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          className="flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Filter Ellen G. White Books"
-        >
-          {EGW_CATEGORIES.map((cat) => {
-            const active = category === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setCategory(cat.id)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                  active
-                    ? "bg-ink text-white"
-                    : "bg-white text-[#466070] shadow-sm hover:bg-well hover:text-ink"
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full lg:max-w-xs">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6C8494]" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search titles, topics, SC, DA, GC..."
-            aria-label="Search Ellen G. White Library"
-            className="w-full rounded-lg border border-hairline bg-white py-2 pl-9 pr-3 text-sm text-ink placeholder-[#6C8494] focus:border-ink focus:outline-none"
-          />
-        </div>
-      </div>
-
-      {/* All 18 Complete In-App Books Grid */}
+      {/* All 18 Complete In-App Books Grid (Sharp Architectural Mats) */}
       {filteredBooks.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredBooks.map((book) => {
             const prog = progressMap[book.id];
             const spot = lineSpots[book.id];
@@ -852,71 +863,56 @@ export function EgwLibraryClient() {
             return (
               <article
                 key={book.id}
-                className="editorial-card editorial-card-interactive relative flex flex-col justify-between gap-4 overflow-hidden p-5 pl-6"
+                className="tile-zoom group flex flex-col justify-between gap-5 bg-white p-6"
               >
-                <span
-                  className={`absolute bottom-0 left-0 top-0 w-1.5 ${book.spineColor}`}
-                  aria-hidden="true"
-                />
-
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-copper">
-                      {book.categoryLabel}
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="bg-[#0A0B0E] px-2.5 py-1 font-display text-sm font-extrabold uppercase tracking-widest text-white">
+                      {book.abbr}
                     </span>
-                    <span className="rounded-full bg-paper px-2.5 py-0.5 font-semibold tabular-nums text-ink">
-                      {book.abbr} · {book.year}
-                    </span>
+                    <div className="text-right">
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#DC3F27]">
+                        {book.categoryLabel}
+                      </span>
+                      <span className="text-[11px] font-semibold tabular-nums text-[#6D7078]">
+                        {book.year} · {book.chaptersCount} ch.
+                      </span>
+                    </div>
                   </div>
 
                   <div>
-                    <h2 className="font-heading text-xl font-semibold leading-snug text-ink">
+                    <h2 className="font-display text-2xl font-extrabold uppercase italic leading-[1.02] tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
                       {book.title}
                     </h2>
-                    <p className="mt-1 text-xs font-medium tabular-nums text-[#546E7E]">
-                      {book.chaptersCount} chapters · {book.pagesCount} pages
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#52555D]">
+                      {book.description}
                     </p>
                   </div>
 
-                  <p className="line-clamp-3 text-sm leading-relaxed text-[#3C5565]">
-                    {book.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {book.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-medium text-[#466070]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
                   {(prog || spot || bookHlCount > 0 || bookNoteCount > 0) && (
-                    <div className="space-y-1.5 rounded-lg bg-paper/75 p-2.5">
+                    <div className="space-y-1.5 border-l-2 border-[#DC3F27] bg-[#F4F3EF] p-3">
                       {prog && (
                         <>
-                          <div className="flex items-center justify-between text-[11px] font-medium text-[#546E7E]">
+                          <div className="flex items-center justify-between text-[11px] font-semibold text-[#52555D]">
                             <span className="max-w-[78%] truncate">
                               {spot
                                 ? `Spot: ${spot.chapterTitle} (¶${spot.paragraphIdx + 1})`
                                 : prog.chapterTitle}
                             </span>
-                            <span className="font-semibold tabular-nums text-copper">
+                            <span className="font-bold tabular-nums text-[#DC3F27]">
                               {pct}%
                             </span>
                           </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-well">
+                          <div className="h-1 w-full overflow-hidden bg-[#DDDAD2]">
                             <div
-                              className="h-full rounded-full bg-copper transition-all"
+                              className="h-full bg-[#DC3F27] transition-all"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
                         </>
                       )}
                       {(bookHlCount > 0 || bookNoteCount > 0) && (
-                        <p className="text-[11px] font-medium text-[#466070]">
+                        <p className="text-[11px] font-semibold text-[#52555D]">
                           {bookHlCount} highlights · {bookNoteCount} notes
                         </p>
                       )}
@@ -924,14 +920,14 @@ export function EgwLibraryClient() {
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-3.5">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#E6E3DC] pt-4">
                   <button
                     type="button"
                     onClick={() => void openBookReader(book.id)}
-                    className="btn-ink inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
+                    className="btn-ink inline-flex h-10 flex-1 items-center justify-center gap-1.5 px-4 text-xs font-bold uppercase tracking-[0.1em]"
                   >
                     <BookOpen className="h-3.5 w-3.5" />
-                    <span>{prog || spot ? "Continue" : "Read Now"}</span>
+                    <span>{prog || spot ? "Continue" : "Read Book"}</span>
                   </button>
                   <button
                     type="button"
@@ -939,9 +935,9 @@ export function EgwLibraryClient() {
                       void openBookReader(book.id, undefined, undefined, "community")
                     }
                     title="Comments & Questions on this book"
-                    className="btn-outline inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold"
+                    className="btn-outline inline-flex h-10 items-center gap-1 px-3 text-xs font-bold uppercase tracking-[0.08em]"
                   >
-                    <MessageSquare className="h-3.5 w-3.5 text-copper" />
+                    <MessageSquare className="h-3.5 w-3.5 text-[#DC3F27]" />
                     <span>Q&amp;A</span>
                   </button>
                   <a
@@ -949,9 +945,9 @@ export function EgwLibraryClient() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Open PDF"
-                    className="btn-outline inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold"
+                    className="btn-outline inline-flex h-10 items-center gap-1 px-3 text-xs font-bold uppercase tracking-[0.08em]"
                   >
-                    <FileText className="h-3.5 w-3.5 text-copper" />
+                    <FileText className="h-3.5 w-3.5 text-[#DC3F27]" />
                     <span>PDF</span>
                   </a>
                 </div>
@@ -975,6 +971,8 @@ export function EgwLibraryClient() {
           </a>
         </div>
       )}
+        </div>
+      </div>
 
       {/* Full Editorial Book Reader Modal (Portaled to body) */}
       {readerOpen &&

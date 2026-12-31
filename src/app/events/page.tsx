@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin, Star } from "lucide-react";
+import { ArrowRight, ExternalLink, MapPin, Star } from "lucide-react";
 import { isEventUpcoming } from "@/data/events";
 import { getAllEvents, getAllRatingsMap } from "@/lib/storage";
 
@@ -9,26 +9,15 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Events & Gatherings",
   description:
-    "Explore upcoming and past Lilongwe Central SDA Young Adults events, fellowship hikes, picnics, vespers, and the Year-End Dinner.",
+    "Documentary lookbook of Lilongwe Central SDA Young Adults hikes, picnics, vespers, and our concluded 2026 End of Year Youth Dinner.",
 };
 
-function parseDateParts(dateStr: string): { top: string; bottom: string } {
-  const match = dateStr.match(/(\d{1,2})\w*\s+([A-Za-z]{3,9})/);
-  if (match) {
-    return {
-      top: match[1].padStart(2, "0"),
-      bottom: match[2].slice(0, 3).toUpperCase(),
-    };
-  }
-  const monthMatch = dateStr.match(/([A-Za-z]{3,9})\s+(\d{1,2})/);
-  if (monthMatch) {
-    return {
-      top: monthMatch[2].padStart(2, "0"),
-      bottom: monthMatch[1].slice(0, 3).toUpperCase(),
-    };
-  }
-  return { top: "26", bottom: dateStr.slice(0, 3).toUpperCase() };
-}
+const EVENT_PHOTOS: Record<string, string> = {
+  "end-of-year-dinner": "/images/dinner-invite.jpg",
+  vespers: "/images/gallery/masks-we-wear-1.jpg",
+  "youth-hike": "/images/gallery/youth-hike-2.jpg",
+  "youth-picnic": "/images/gallery/youth-picnic-1.jpg",
+};
 
 export default async function EventsPage() {
   const [events, ratingsMap] = await Promise.all([
@@ -37,100 +26,129 @@ export default async function EventsPage() {
   ]);
 
   return (
-    <div className="animate-fade-up flex flex-col gap-10">
-      <header className="border-b border-hairline pb-5">
-        <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.65rem]">
-          Events &amp; Gatherings
-        </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#466070]">
-          Details for our upcoming End of Year Youth Dinner and photo albums
-          from recent gatherings.
-        </p>
-      </header>
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Bunda Mountain Lookbook Hero */}
+      <section className="relative w-full overflow-hidden bg-[#0A0B0E] pb-16 pt-28 text-white sm:pb-20 sm:pt-36">
+        <img
+          src="/images/gallery/youth-hike-2.jpg"
+          alt="Young adults hiking Bunda Mountain"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-40"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0B0E] via-[#0A0B0E]/65 to-[#0A0B0E]/55"
+        />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {events.map((ev, idx) => {
-          const upcoming = isEventUpcoming(ev);
-          const rating = ratingsMap[`event:${ev.id}`];
-          const href = ev.isDinner ? "/dinner" : `/events/${ev.id}`;
-          const dp = parseDateParts(ev.date);
+        <div className="relative z-10 mx-auto max-w-[1360px] space-y-3 px-5 sm:px-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+            Fellowship Lookbook · Area 14 &amp; Beyond
+          </p>
+          <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-7xl">
+            Events &amp; Gatherings
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+            Hikes up Bunda Mountain, afternoons at the Botanical Garden, Friday
+            vespers, and memories from our 2026 End of Year Youth Dinner.
+          </p>
+        </div>
+      </section>
 
-          return (
-            <Link
-              key={ev.id}
-              href={href}
-              className={`editorial-card editorial-card-interactive group flex flex-col justify-between p-6 ${
-                idx === 0 ? "lg:col-span-7" : idx === 1 ? "lg:col-span-5" : "lg:col-span-6"
-              }`}
-            >
-              <div className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div
-                    className={`flex shrink-0 flex-col items-center justify-center rounded-lg px-3.5 py-2 text-center ${
-                      upcoming
-                        ? "bg-copper/12 text-copper"
-                        : "bg-paper text-ink"
+      {/* Crisp Light Photographic Lookbook Grid */}
+      <section className="w-full bg-[#F4F3EF] py-14 text-[#111215] sm:py-20">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-2">
+          {events.map((ev) => {
+            const upcoming = isEventUpcoming(ev);
+            const rating = ratingsMap[`event:${ev.id}`];
+            const href = ev.isDinner ? "/dinner" : `/events/${ev.id}`;
+            const photo =
+              EVENT_PHOTOS[ev.id] || "/images/gallery/youth-picnic-1.jpg";
+
+            return (
+              <article
+                key={ev.id}
+                className="tile-zoom group flex flex-col bg-white p-5"
+              >
+                <Link
+                  href={href}
+                  className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0A0B0E]"
+                >
+                  <img
+                    src={photo}
+                    alt={ev.title}
+                    className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.04] ${
+                      ev.isDinner ? "object-top" : "object-center"
+                    }`}
+                  />
+                  <span
+                    className={`absolute left-3.5 top-3.5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white ${
+                      ev.isDinner
+                        ? "bg-emerald-700"
+                        : upcoming
+                          ? "bg-[#DC3F27]"
+                          : "bg-[#0A0B0E]/90"
                     }`}
                   >
-                    <span className="font-heading text-lg font-semibold leading-none tabular-nums">
-                      {dp.top}
-                    </span>
-                    <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide">
-                      {dp.bottom}
-                    </span>
+                    {ev.isDinner
+                      ? "Concluded · Recap"
+                      : upcoming
+                        ? "Upcoming"
+                        : ev.category}
+                  </span>
+                </Link>
+
+                <div className="flex flex-1 flex-col justify-between gap-5 pt-5">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#6D7078]">
+                      <span>{ev.date}</span>
+                      {rating && rating.count > 0 && (
+                        <span className="inline-flex items-center gap-1 text-[#111215]">
+                          <Star className="h-3.5 w-3.5 fill-[#DC3F27] text-[#DC3F27]" />
+                          {rating.average.toFixed(1)} ({rating.count})
+                        </span>
+                      )}
+                    </div>
+                    <Link href={href}>
+                      <h2 className="font-display text-3xl font-extrabold uppercase italic leading-tight tracking-[0.02em] text-[#111215] transition group-hover:text-[#DC3F27]">
+                        {ev.title}
+                      </h2>
+                    </Link>
+                    <p className="line-clamp-3 text-sm leading-relaxed text-[#52555D]">
+                      {ev.description}
+                    </p>
                   </div>
 
-                  <div className="text-right">
-                    <span
-                      className={`text-xs font-semibold ${
-                        upcoming ? "text-copper" : "text-[#546E7E]"
-                      }`}
-                    >
-                      {upcoming ? "Upcoming" : ev.category}
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E3DC] pt-4 text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#52555D]">
+                      <MapPin className="h-3.5 w-3.5 text-[#DC3F27]" />
+                      {ev.location}
                     </span>
-                    <div className="mt-0.5 text-xs tabular-nums text-[#546E7E]">
-                      {ev.date}
+                    <div className="flex items-center gap-4 font-bold uppercase tracking-[0.1em]">
+                      {ev.googlePhotosLink && (
+                        <a
+                          href={ev.googlePhotosLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#6D7078] transition hover:text-[#111215]"
+                        >
+                          <span>Album</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      <Link
+                        href={href}
+                        className="inline-flex items-center gap-1 text-[#111215] transition hover:text-[#DC3F27]"
+                      >
+                        <span>{ev.isDinner ? "View Recap" : "Explore"}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
                   </div>
                 </div>
-
-                <div>
-                  <h2 className="font-heading text-xl font-semibold text-ink transition group-hover:text-copper">
-                    {ev.title}
-                  </h2>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#466070]">
-                    {ev.description}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 pt-1 text-xs text-[#546E7E]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-copper" />
-                    {ev.location}
-                  </span>
-                  {rating && rating.count > 0 && (
-                    <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-ink">
-                      <Star className="h-3.5 w-3.5 fill-copper text-copper" />
-                      {rating.average.toFixed(1)} ({rating.count})
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-hairline pt-4 text-xs font-semibold text-ink">
-                <span>
-                  {upcoming
-                    ? "Details, Posters & RSVP"
-                    : ev.googlePhotosLink
-                    ? "Photo Album & Shoe Box"
-                    : "View Details"}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </div>
-            </Link>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

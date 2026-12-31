@@ -42,11 +42,11 @@ export const PATCH_NOTES: PatchNoteRelease[] = [
       },
       {
         category: "improvement",
-        title: "Cinema Dark Aesthetic, Sharper Fonts & Snowfall Removed",
+        title: "Every Page Redesigned With Its Own Character & HD Photos",
         description:
-          "Switched to crisp architectural display typography, sharp photographic grids with smooth hover zoom, a minimal centered dark footer, and removed the falling snow background so the site feels warm and rooted in Lilongwe.",
+          "Upgraded gallery and hero photography to crisp high resolution, gave every section (Sabbath School, EGW Library, Bible Studies, Prayer Sanctuary, Q&A Broadsheet, Events Lookbook, Beliefs, About, and Join) its own distinct layout within the Cinema Dark theme, and removed snowfall completely.",
         href: "/studies",
-        linkLabel: "Browse Studies",
+        linkLabel: "Explore Studies",
       },
     ],
   },

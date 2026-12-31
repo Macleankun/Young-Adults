@@ -513,102 +513,120 @@ export function SabbathSchoolReader({
   const lessonArtworkSrc = lesson?.cover || quarterly?.cover || null;
 
   return (
-    <div className="animate-fade-up flex flex-col gap-10">
-      {/* Page Header */}
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold text-copper">
-            Weekly Seventh-day Adventist Bible Study Guide
-          </p>
-          <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.5rem]">
-            Sabbath School Weekly Lessons
-          </h1>
-          <p className="max-w-[60ch] text-sm leading-relaxed text-[#466070]">
-            Read this week&apos;s daily lesson, tap any Bible verse to read it
-            inline, and share your anonymous reflections to the community
-            answers board.
-          </p>
-        </div>
+    <div className="flex w-full flex-col">
+      {/* Full-Bleed Dark Sanctuary Study Desk Header */}
+      <section className="w-full bg-[#0A0B0E] pb-10 pt-28 text-white sm:pb-12 sm:pt-36">
+        <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="flex items-start gap-5">
+              {quarterly?.cover && (
+                <img
+                  src={quarterly.cover}
+                  alt={quarterly.title}
+                  className="hidden h-28 w-20 shrink-0 object-cover ring-1 ring-white/20 sm:block"
+                />
+              )}
+              <div className="space-y-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F27D63]">
+                  Weekly SDA Bible Study Guide · {activeTrackObj.label}
+                </p>
+                <h1 className="font-display text-5xl font-extrabold uppercase italic leading-[0.92] tracking-[0.01em] text-white sm:text-6xl">
+                  Sabbath School
+                </h1>
+                <p className="max-w-[58ch] text-sm leading-relaxed text-white/70">
+                  Read this week&apos;s daily lesson, tap any Bible verse to
+                  read it inline, and share your anonymous reflections to the
+                  Community Q&amp;A Board.
+                </p>
+              </div>
+            </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            href="/community"
-            className="btn-outline inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
-          >
-            <MessageSquare className="h-3.5 w-3.5 text-copper" />
-            <span>Community Answers</span>
-          </Link>
-          <a
-            href={ssExternalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ink inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold"
-          >
-            <span>Open Official Site</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </header>
-
-      {/* Plain-English Study Guide Switcher + Quarter Dropdown */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          className="flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Choose Study Guide Edition"
-        >
-          {SS_TRACKS.map((t) => {
-            const active = track === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                title={t.subtitle}
-                onClick={() => void handleSelectTrack(t.id)}
-                className={`rounded-lg px-3.5 py-2 text-left transition ${
-                  active
-                    ? "bg-ink text-white shadow-sm"
-                    : "bg-white text-[#466070] shadow-sm hover:bg-well hover:text-ink"
-                }`}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/community"
+                className="inline-flex h-10 items-center gap-2 border border-white/25 bg-white/5 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-[#0A0B0E]"
               >
-                <span className="block text-xs font-semibold">{t.label}</span>
-                <span
-                  className={`block text-[10.5px] ${
-                    active ? "text-white/75" : "text-[#6C8494]"
-                  }`}
-                >
-                  {t.subtitle}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {trackQuarterlies.length > 0 && (
-          <div className="flex items-center gap-2">
-            <label
-              htmlFor="ss-quarter-select"
-              className="text-xs font-semibold text-[#546E7E]"
-            >
-              Quarter
-            </label>
-            <select
-              id="ss-quarter-select"
-              value={selectedQId}
-              onChange={(e) => void loadQuarterly(e.target.value)}
-              className="max-w-full rounded-lg border border-hairline bg-white px-3 py-2 text-xs font-semibold text-ink focus:border-ink focus:outline-none"
-            >
-              {trackQuarterlies.map((q) => (
-                <option key={q.id} value={q.id}>
-                  {q.human_date || q.id}: {q.title}
-                </option>
-              ))}
-            </select>
+                <MessageSquare className="h-3.5 w-3.5 text-[#DC3F27]" />
+                <span>Community Answers</span>
+              </Link>
+              <a
+                href={ssExternalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-copper inline-flex h-10 items-center gap-1.5 px-4 text-xs font-bold uppercase tracking-[0.1em]"
+              >
+                <span>Official Site</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
-        )}
-      </div>
+
+          {/* Underlined Edition Tabs + Quarter Selector on Dark Stage */}
+          <div className="flex flex-col gap-4 border-t border-white/15 pt-5 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              className="no-scrollbar flex items-center gap-6 overflow-x-auto"
+              role="tablist"
+              aria-label="Choose Study Guide Edition"
+            >
+              {SS_TRACKS.map((t) => {
+                const active = track === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    title={t.subtitle}
+                    onClick={() => void handleSelectTrack(t.id)}
+                    className={`relative shrink-0 whitespace-nowrap pb-2 text-left transition ${
+                      active
+                        ? "text-white"
+                        : "text-white/55 hover:text-white/90"
+                    }`}
+                  >
+                    <span className="block text-xs font-bold uppercase tracking-[0.12em]">
+                      {t.label}
+                    </span>
+                    <span className="block text-[10.5px] text-white/45">
+                      {t.subtitle}
+                    </span>
+                    {active && (
+                      <span className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#DC3F27]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {trackQuarterlies.length > 0 && (
+              <div className="flex items-center gap-2.5">
+                <label
+                  htmlFor="ss-quarter-select"
+                  className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/55"
+                >
+                  Quarter
+                </label>
+                <select
+                  id="ss-quarter-select"
+                  value={selectedQId}
+                  onChange={(e) => void loadQuarterly(e.target.value)}
+                  className="max-w-full border border-white/20 bg-[#141720] px-3 py-2 text-xs font-semibold text-white focus:border-[#DC3F27] focus:outline-none"
+                >
+                  {trackQuarterlies.map((q) => (
+                    <option key={q.id} value={q.id}>
+                      {q.human_date || q.id}: {q.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Warm Alabaster Study Studio */}
+      <div className="w-full bg-[#F4F3EF] py-10 sm:py-14">
+        <div className="mx-auto max-w-[1360px] space-y-8 px-5 sm:px-8">
 
       {/* Error State */}
       {error && (
@@ -1190,6 +1208,8 @@ export function SabbathSchoolReader({
           </div>
         </div>
       )}
+        </div>
+      </div>
 
       {/* Scripture Reference Modal (Portaled to body) */}
       {verseModal &&
